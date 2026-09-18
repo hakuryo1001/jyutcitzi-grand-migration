@@ -1,0 +1,283 @@
+{
+  "items": [
+    {
+      "id": "goetsu-taon-nyie",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "taon nyie = 當年"
+    },
+    {
+      "id": "goetsu-taon-nyiq",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "taon nyiq = 當日"
+    },
+    {
+      "id": "goetsu-zie-se-nyie",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "zie se nyie = 前歲年"
+    },
+    {
+      "id": "goetsu-gheu-khe-le",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "gheu khe le = 去起來"
+    },
+    {
+      "id": "goetsu-zaon-he",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "zaon he = 上海"
+    },
+    {
+      "id": "goetsu-wu-ngiu",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "wu ngiu = 吳語"
+    },
+    {
+      "id": "goetsu-wo-yoq",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "wo yoq = 吳越"
+    },
+    {
+      "id": "goetsu-yoq-zhiq-ku",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "text": "",
+      "note": "yoq zhiq ku = 越絕歌"
+    },
+    {
+      "id": "jcz-example-1",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱞧󱝏",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-2",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󰟧󰻦󰞟󰺟",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-3",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱥧󱥦󱤷󱤷",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-4",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󰺖󱤖",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-5",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱗧󱗡󰄥󰄥",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-6",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󲉆󲉆󰥡",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-7",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󰋇󰼆󰈮󰹮",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-8",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱌶󱯢󲈖",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-9",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱦞󰼞󱣖󰹖",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-10",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󰺜󰞜",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-11",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱞦󰻦󱠞󰽞",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-12",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󰹥󰈥",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-13",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱖎󱖙󰝒󰽒󱯢",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-14",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󰀒󱂦󰀒󱃦",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-15",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱞧󱝏",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-16",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱞧󱝏",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-17",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱞧󱝏",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-18",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱞧󱝏",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-19",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "󱞧󱝏",
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "none-hanzi",
+      "hoped": "none",
+      "expected_ok": [
+        "none"
+      ],
+      "text": "香港粵語吳越",
+      "note": "hanzi only"
+    },
+    {
+      "id": "none-latin",
+      "hoped": "none",
+      "expected_ok": [
+        "none"
+      ],
+      "text": "taon nyie gi4 gat4",
+      "note": "romanization only"
+    },
+    {
+      "id": "ambiguous-shared-one",
+      "hoped": "ambiguous",
+      "expected_ok": [
+        "ambiguous"
+      ],
+      "text": "",
+      "note": "single shared-ink U+F021"
+    },
+    {
+      "id": "overlap-plus-jcz-sure",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "text": "",
+      "note": "overlap U+F021 + jcz-sure U+E000"
+    }
+  ]
+}

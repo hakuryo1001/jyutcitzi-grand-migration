@@ -1,0 +1,604 @@
+{
+  "total": 31,
+  "mismatches": 0,
+  "results": [
+    {
+      "id": "goetsu-taon-nyie",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.5,
+      "pua_count": 2,
+      "buckets": {
+        "goetsuese_band": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "taon nyie = 當年"
+    },
+    {
+      "id": "goetsu-taon-nyiq",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.5,
+      "pua_count": 2,
+      "buckets": {
+        "goetsuese_band": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "taon nyiq = 當日"
+    },
+    {
+      "id": "goetsu-zie-se-nyie",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.75,
+      "pua_count": 3,
+      "buckets": {
+        "goetsuese_band": 3
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "zie se nyie = 前歲年"
+    },
+    {
+      "id": "goetsu-gheu-khe-le",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.75,
+      "pua_count": 3,
+      "buckets": {
+        "goetsuese_band": 3
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "gheu khe le = 去起來"
+    },
+    {
+      "id": "goetsu-zaon-he",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.5,
+      "pua_count": 2,
+      "buckets": {
+        "goetsuese_band": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "zaon he = 上海"
+    },
+    {
+      "id": "goetsu-wu-ngiu",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.5,
+      "pua_count": 2,
+      "buckets": {
+        "goetsuese_band": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "wu ngiu = 吳語"
+    },
+    {
+      "id": "goetsu-wo-yoq",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.5,
+      "pua_count": 2,
+      "buckets": {
+        "goetsuese_band": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "wo yoq = 吳越"
+    },
+    {
+      "id": "goetsu-yoq-zhiq-ku",
+      "hoped": "goetsuese",
+      "expected_ok": [
+        "goetsuese"
+      ],
+      "got": "goetsuese",
+      "ok": true,
+      "confidence": 0.75,
+      "pua_count": 3,
+      "buckets": {
+        "goetsuese_band": 3
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "yoq zhiq ku = 越絕歌"
+    },
+    {
+      "id": "jcz-example-1",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F17A7",
+        "U+F174F"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-2",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 4,
+      "buckets": {
+        "spua_a": 4
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F07E7",
+        "U+F0EE6",
+        "U+F079F",
+        "U+F0E9F"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-3",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 4,
+      "buckets": {
+        "spua_a": 4
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F1967",
+        "U+F1966",
+        "U+F1937"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-4",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F0E96",
+        "U+F1916"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-5",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 4,
+      "buckets": {
+        "spua_a": 4
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F15E7",
+        "U+F15E1",
+        "U+F0125"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-6",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 3,
+      "buckets": {
+        "spua_a": 3
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F2246",
+        "U+F0961"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-7",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 4,
+      "buckets": {
+        "spua_a": 4
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F02C7",
+        "U+F0F06",
+        "U+F022E",
+        "U+F0E6E"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-8",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 3,
+      "buckets": {
+        "spua_a": 3
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F1336",
+        "U+F1BE2",
+        "U+F2216"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-9",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 4,
+      "buckets": {
+        "spua_a": 4
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F199E",
+        "U+F0F1E",
+        "U+F18D6",
+        "U+F0E56"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-10",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F0E9C",
+        "U+F079C"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-11",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 4,
+      "buckets": {
+        "spua_a": 4
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F17A6",
+        "U+F0EE6",
+        "U+F181E",
+        "U+F0F5E"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-12",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F0E65",
+        "U+F0225"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-13",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 5,
+      "buckets": {
+        "spua_a": 5
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F158E",
+        "U+F1599",
+        "U+F0752",
+        "U+F0F52",
+        "U+F1BE2"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-14",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 4,
+      "buckets": {
+        "spua_a": 4
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F0012",
+        "U+F10A6",
+        "U+F10E6"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-15",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F17A7",
+        "U+F174F"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-16",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F17A7",
+        "U+F174F"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-17",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F17A7",
+        "U+F174F"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-18",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F17A7",
+        "U+F174F"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "jcz-example-19",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "spua_a": 2
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+F17A7",
+        "U+F174F"
+      ],
+      "note": "copied from natural-jyutping/examples.ts jyutcitzi field"
+    },
+    {
+      "id": "none-hanzi",
+      "hoped": "none",
+      "expected_ok": [
+        "none"
+      ],
+      "got": "none",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 0,
+      "buckets": {},
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "hanzi only"
+    },
+    {
+      "id": "none-latin",
+      "hoped": "none",
+      "expected_ok": [
+        "none"
+      ],
+      "got": "none",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 0,
+      "buckets": {},
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "romanization only"
+    },
+    {
+      "id": "ambiguous-shared-one",
+      "hoped": "ambiguous",
+      "expected_ok": [
+        "ambiguous"
+      ],
+      "got": "ambiguous",
+      "ok": true,
+      "confidence": 0.0,
+      "pua_count": 1,
+      "buckets": {
+        "goetsuese_band": 1
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [],
+      "note": "single shared-ink U+F021"
+    },
+    {
+      "id": "overlap-plus-jcz-sure",
+      "hoped": "jyutcitzi",
+      "expected_ok": [
+        "jyutcitzi"
+      ],
+      "got": "jyutcitzi",
+      "ok": true,
+      "confidence": 1.0,
+      "pua_count": 2,
+      "buckets": {
+        "bmp_e000_efff": 1,
+        "goetsuese_band": 1
+      },
+      "goetsu_exclusive": [],
+      "jcz_exclusive": [
+        "U+E000"
+      ],
+      "note": "overlap U+F021 + jcz-sure U+E000"
+    }
+  ]
+}

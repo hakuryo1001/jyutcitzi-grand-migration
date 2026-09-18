@@ -1,0 +1,298 @@
+@font-face {
+  font-family: Goetsusioji;
+  src: url("../fonts/goetsusioji.ttf") format("truetype");
+  font-display: block;
+}
+
+@font-face {
+  font-family: Jyutcitzi;
+  src: url("../fonts/JyutcitziWithSourceHanSerifTCRegular.ttf") format("truetype");
+  font-display: block;
+}
+
+@font-face {
+  font-family: JyutcitziSPUAB;
+  src: url("../fonts/JyutcitziSPUAB-Regular.ttf") format("truetype");
+  font-display: block;
+}
+
+:root {
+  --bg: #f6f4ef;
+  --ink: #1a1814;
+  --muted: #6b6560;
+  --line: #d9d3c8;
+  --both: #e8f0e4;
+  --jcz: #e4eaf4;
+  --extra: #f4efe4;
+  --collision: #f4e8e4;
+  --cell: 120px;
+  --row: 118px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 0.85rem 1rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  background: #fffdf8;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.lede {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  align-items: center;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 0;
+  padding: 0.25rem 0.5rem 0.35rem;
+  min-width: 0;
+}
+
+legend {
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 0.25rem;
+}
+
+label {
+  font-size: 0.82rem;
+  margin-right: 0.55rem;
+  white-space: nowrap;
+}
+
+input[type="search"] {
+  font: inherit;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-width: 11rem;
+}
+
+#status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.preview-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+  margin-top: 0.7rem;
+}
+
+#paste {
+  flex: 1;
+  min-height: 2.6rem;
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+#preview {
+  flex: 1.4;
+  min-height: 2.6rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 1.7rem;
+  line-height: 1.35;
+  overflow: auto;
+}
+
+#preview.goetsu,
+.grid.goetsu .glyph {
+  font-family: Goetsusioji, serif;
+}
+
+#preview.jcz,
+.grid.jcz .glyph {
+  font-family: Jyutcitzi, serif;
+}
+
+#preview.jcz_new,
+.grid.jcz_new .glyph {
+  font-family: JyutcitziSPUAB, serif;
+}
+
+.glyph-goetsu {
+  font-family: Goetsusioji, serif;
+}
+
+.glyph-jcz {
+  font-family: Jyutcitzi, serif;
+}
+
+.glyph-new {
+  font-family: JyutcitziSPUAB, serif;
+}
+
+.trio,
+#preview.all .trio {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: center;
+}
+
+#preview.all .trio {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#preview.all .pane {
+  min-width: 4rem;
+}
+
+#preview.all .pane-label {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  margin-bottom: 0.15rem;
+}
+
+#scroller {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+#spacer {
+  width: 100%;
+  pointer-events: none;
+}
+
+#window {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr));
+}
+
+.cell {
+  height: var(--row);
+  border: 1px solid var(--line);
+  padding: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.cell.both {
+  background: var(--both);
+}
+
+.cell.jcz {
+  background: var(--jcz);
+}
+
+.cell.extra {
+  background: var(--extra);
+}
+
+.cell.collision {
+  background: var(--collision);
+}
+
+.cell.hole {
+  outline: 1px dashed #6a7bb0;
+  outline-offset: -3px;
+}
+
+.glyph,
+.glyph-goetsu,
+.glyph-jcz,
+.glyph-new {
+  font-size: 1.45rem;
+  line-height: 1;
+  min-width: 1.2em;
+  text-align: center;
+}
+
+.grid:not(.all) .trio .glyph-goetsu,
+.grid:not(.all) .trio .glyph-jcz,
+.grid:not(.all) .trio .glyph-new {
+  display: none;
+}
+
+.grid.goetsu .trio .glyph-goetsu,
+.grid.jcz .trio .glyph-jcz,
+.grid.jcz_new .trio .glyph-new {
+  display: block;
+}
+
+.grid.all .trio .glyph-goetsu,
+.grid.all .trio .glyph-jcz,
+.grid.all .trio .glyph-new {
+  display: block;
+}
+
+.hex {
+  margin-top: 0.2rem;
+  font-size: 0.58rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gid {
+  font-size: 0.55rem;
+  color: var(--ink);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: 2rem;
+  color: var(--muted);
+}
+
+.blank {
+  color: #ccc;
+}

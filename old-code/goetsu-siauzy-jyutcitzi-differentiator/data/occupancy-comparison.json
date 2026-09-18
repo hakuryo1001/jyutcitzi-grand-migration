@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "goetsu_font": "/Users/bon/Documents/goetsuese/goetsusioji-mapping/goetsusioji.ttf",
+    "jcz_font": "/Users/bon/Documents/goetsuese/goetsu-siauzy-jyutcitzi-differentiator/fonts/JyutcitziWithSourceHanSerifTCRegular.ttf",
+    "goetsu_ink": 1085,
+    "jcz_ink": 35667,
+    "goetsu_only": 0,
+    "jcz_only": 34582,
+    "both_ink": 1085,
+    "jcz_ink_goetsu_empty": 34582,
+    "goetsu_ink_jcz_empty": 0,
+    "cmap_only_goetsu": 0,
+    "cmap_only_jcz": 34582,
+    "cmap_both": 1085,
+    "goetsu_only_by_bucket": {},
+    "jcz_only_by_bucket": {
+      "bmp_e000_efff": 4096,
+      "bmp_f000_f020": 33,
+      "bmp_f546_f8ff": 738,
+      "goetsuese_band": 232,
+      "spua_a": 29483
+    },
+    "both_ink_by_bucket": {
+      "goetsuese_band": 1085
+    },
+    "goetsuese_band": {
+      "goetsu_only": 0,
+      "jcz_only": 232,
+      "both_ink": 1085,
+      "jcz_only_examples": [
+        "U+F03E",
+        "U+F03F",
+        "U+F05A",
+        "U+F05B",
+        "U+F05C",
+        "U+F05D",
+        "U+F05E",
+        "U+F05F"
+      ],
+      "goetsu_only_examples": [],
+      "both_examples": [
+        "U+F021",
+        "U+F022",
+        "U+F023",
+        "U+F024",
+        "U+F025",
+        "U+F026",
+        "U+F027",
+        "U+F028"
+      ]
+    },
+    "examples": {
+      "goetsu_only": [],
+      "jcz_only": [
+        "U+E000",
+        "U+E001",
+        "U+E002",
+        "U+E003",
+        "U+E004",
+        "U+E005",
+        "U+E006",
+        "U+E007"
+      ],
+      "both_ink": [
+        "U+F021",
+        "U+F022",
+        "U+F023",
+        "U+F024",
+        "U+F025",
+        "U+F026",
+        "U+F027",
+        "U+F028"
+      ]
+    },
+    "hypothesis": {
+      "jcz_has_exclusive_pua": true,
+      "jcz_fills_goetsu_empty_slots": true,
+      "shared_ink_exists": true
+    }
+  }
+}

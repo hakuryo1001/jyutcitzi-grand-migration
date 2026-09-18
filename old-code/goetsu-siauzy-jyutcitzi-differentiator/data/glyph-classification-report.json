@@ -1,0 +1,54 @@
+{
+  "per_glyph": {
+    "goetsuese": {
+      "source": "goetsuese",
+      "total": 1085,
+      "detected": {
+        "ambiguous": 1085
+      },
+      "expected": {
+        "ambiguous": 1085
+      },
+      "identifying_fraction": 0.0,
+      "shared_fraction": 1.0,
+      "unexpected": [],
+      "unexpected_count": 0
+    },
+    "jyutcitzi": {
+      "source": "jyutcitzi",
+      "total": 35667,
+      "detected": {
+        "jyutcitzi": 34582,
+        "ambiguous": 1085
+      },
+      "expected": {
+        "jyutcitzi": 34582,
+        "ambiguous": 1085
+      },
+      "identifying_fraction": 0.9696,
+      "shared_fraction": 0.0304,
+      "unexpected": [],
+      "unexpected_count": 0
+    }
+  },
+  "random_8mers": {
+    "goetsuese": {
+      "source": "goetsuese",
+      "length": 8,
+      "samples": 100,
+      "labels": {
+        "ambiguous": 100
+      },
+      "ambiguous_fraction": 1.0
+    },
+    "jyutcitzi": {
+      "source": "jyutcitzi",
+      "length": 8,
+      "samples": 100,
+      "labels": {
+        "jyutcitzi": 100
+      },
+      "ambiguous_fraction": 0.0
+    }
+  }
+}

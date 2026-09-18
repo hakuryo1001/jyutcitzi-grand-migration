@@ -1,0 +1,8692 @@
+{
+  "meta": {
+    "label": "goetsuese",
+    "font": "/Users/bon/Documents/goetsuese/goetsusioji-mapping/goetsusioji.ttf",
+    "count": 1085,
+    "by_bucket": {
+      "goetsuese_band": 1085
+    }
+  },
+  "glyphs": [
+    {
+      "codepoint": "U+F021",
+      "cp": 61473,
+      "char": "",
+      "name": "uniF021",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F022",
+      "cp": 61474,
+      "char": "",
+      "name": "uniF022",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F023",
+      "cp": 61475,
+      "char": "",
+      "name": "uniF023",
+      "bucket": "goetsuese_band",
+      "width": 1002
+    },
+    {
+      "codepoint": "U+F024",
+      "cp": 61476,
+      "char": "",
+      "name": "uniF024",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F025",
+      "cp": 61477,
+      "char": "",
+      "name": "uniF025",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F026",
+      "cp": 61478,
+      "char": "",
+      "name": "uniF026",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F027",
+      "cp": 61479,
+      "char": "",
+      "name": "uniF027",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F028",
+      "cp": 61480,
+      "char": "",
+      "name": "uniF028",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F029",
+      "cp": 61481,
+      "char": "",
+      "name": "uniF029",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F02A",
+      "cp": 61482,
+      "char": "",
+      "name": "uniF02A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F02B",
+      "cp": 61483,
+      "char": "",
+      "name": "uniF02B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F02C",
+      "cp": 61484,
+      "char": "",
+      "name": "uniF02C",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F02D",
+      "cp": 61485,
+      "char": "",
+      "name": "uniF02D",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F02E",
+      "cp": 61486,
+      "char": "",
+      "name": "uniF02E",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F02F",
+      "cp": 61487,
+      "char": "",
+      "name": "uniF02F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F030",
+      "cp": 61488,
+      "char": "",
+      "name": "uniF030",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F031",
+      "cp": 61489,
+      "char": "",
+      "name": "uniF031",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F032",
+      "cp": 61490,
+      "char": "",
+      "name": "uniF032",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F033",
+      "cp": 61491,
+      "char": "",
+      "name": "uniF033",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F034",
+      "cp": 61492,
+      "char": "",
+      "name": "uniF034",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F035",
+      "cp": 61493,
+      "char": "",
+      "name": "uniF035",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F036",
+      "cp": 61494,
+      "char": "",
+      "name": "uniF036",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F037",
+      "cp": 61495,
+      "char": "",
+      "name": "uniF037",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F038",
+      "cp": 61496,
+      "char": "",
+      "name": "uniF038",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F039",
+      "cp": 61497,
+      "char": "",
+      "name": "uniF039",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F03A",
+      "cp": 61498,
+      "char": "",
+      "name": "uniF03A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F03B",
+      "cp": 61499,
+      "char": "",
+      "name": "uniF03B",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F03C",
+      "cp": 61500,
+      "char": "",
+      "name": "uniF03C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F03D",
+      "cp": 61501,
+      "char": "",
+      "name": "uniF03D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F040",
+      "cp": 61504,
+      "char": "",
+      "name": "uniF040",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F041",
+      "cp": 61505,
+      "char": "",
+      "name": "uniF041",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F042",
+      "cp": 61506,
+      "char": "",
+      "name": "uniF042",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F043",
+      "cp": 61507,
+      "char": "",
+      "name": "uniF043",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F044",
+      "cp": 61508,
+      "char": "",
+      "name": "uniF044",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F045",
+      "cp": 61509,
+      "char": "",
+      "name": "uniF045",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F046",
+      "cp": 61510,
+      "char": "",
+      "name": "uniF046",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F047",
+      "cp": 61511,
+      "char": "",
+      "name": "uniF047",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F048",
+      "cp": 61512,
+      "char": "",
+      "name": "uniF048",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F049",
+      "cp": 61513,
+      "char": "",
+      "name": "uniF049",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F04A",
+      "cp": 61514,
+      "char": "",
+      "name": "uniF04A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F04B",
+      "cp": 61515,
+      "char": "",
+      "name": "uniF04B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F04C",
+      "cp": 61516,
+      "char": "",
+      "name": "uniF04C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F04D",
+      "cp": 61517,
+      "char": "",
+      "name": "uniF04D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F04E",
+      "cp": 61518,
+      "char": "",
+      "name": "uniF04E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F04F",
+      "cp": 61519,
+      "char": "",
+      "name": "uniF04F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F050",
+      "cp": 61520,
+      "char": "",
+      "name": "uniF050",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F051",
+      "cp": 61521,
+      "char": "",
+      "name": "uniF051",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F052",
+      "cp": 61522,
+      "char": "",
+      "name": "uniF052",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F053",
+      "cp": 61523,
+      "char": "",
+      "name": "uniF053",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F054",
+      "cp": 61524,
+      "char": "",
+      "name": "uniF054",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F055",
+      "cp": 61525,
+      "char": "",
+      "name": "uniF055",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F056",
+      "cp": 61526,
+      "char": "",
+      "name": "uniF056",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F057",
+      "cp": 61527,
+      "char": "",
+      "name": "uniF057",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F058",
+      "cp": 61528,
+      "char": "",
+      "name": "uniF058",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F059",
+      "cp": 61529,
+      "char": "",
+      "name": "uniF059",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F060",
+      "cp": 61536,
+      "char": "",
+      "name": "uniF060",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F061",
+      "cp": 61537,
+      "char": "",
+      "name": "uniF061",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F062",
+      "cp": 61538,
+      "char": "",
+      "name": "uniF062",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F063",
+      "cp": 61539,
+      "char": "",
+      "name": "uniF063",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F064",
+      "cp": 61540,
+      "char": "",
+      "name": "uniF064",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F065",
+      "cp": 61541,
+      "char": "",
+      "name": "uniF065",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F066",
+      "cp": 61542,
+      "char": "",
+      "name": "uniF066",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F067",
+      "cp": 61543,
+      "char": "",
+      "name": "uniF067",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F068",
+      "cp": 61544,
+      "char": "",
+      "name": "uniF068",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F069",
+      "cp": 61545,
+      "char": "",
+      "name": "uniF069",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F06A",
+      "cp": 61546,
+      "char": "",
+      "name": "uniF06A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F06B",
+      "cp": 61547,
+      "char": "",
+      "name": "uniF06B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F06C",
+      "cp": 61548,
+      "char": "",
+      "name": "uniF06C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F06D",
+      "cp": 61549,
+      "char": "",
+      "name": "uniF06D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F06E",
+      "cp": 61550,
+      "char": "",
+      "name": "uniF06E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F06F",
+      "cp": 61551,
+      "char": "",
+      "name": "uniF06F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F070",
+      "cp": 61552,
+      "char": "",
+      "name": "uniF070",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F071",
+      "cp": 61553,
+      "char": "",
+      "name": "uniF071",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F072",
+      "cp": 61554,
+      "char": "",
+      "name": "uniF072",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F073",
+      "cp": 61555,
+      "char": "",
+      "name": "uniF073",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F074",
+      "cp": 61556,
+      "char": "",
+      "name": "uniF074",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F075",
+      "cp": 61557,
+      "char": "",
+      "name": "uniF075",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F076",
+      "cp": 61558,
+      "char": "",
+      "name": "uniF076",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F077",
+      "cp": 61559,
+      "char": "",
+      "name": "uniF077",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F078",
+      "cp": 61560,
+      "char": "",
+      "name": "uniF078",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F079",
+      "cp": 61561,
+      "char": "",
+      "name": "uniF079",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F080",
+      "cp": 61568,
+      "char": "",
+      "name": "uniF080",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F081",
+      "cp": 61569,
+      "char": "",
+      "name": "uniF081",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F082",
+      "cp": 61570,
+      "char": "",
+      "name": "uniF082",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F083",
+      "cp": 61571,
+      "char": "",
+      "name": "uniF083",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F084",
+      "cp": 61572,
+      "char": "",
+      "name": "uniF084",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F085",
+      "cp": 61573,
+      "char": "",
+      "name": "uniF085",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F086",
+      "cp": 61574,
+      "char": "",
+      "name": "uniF086",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F087",
+      "cp": 61575,
+      "char": "",
+      "name": "uniF087",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F088",
+      "cp": 61576,
+      "char": "",
+      "name": "uniF088",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F089",
+      "cp": 61577,
+      "char": "",
+      "name": "uniF089",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F08A",
+      "cp": 61578,
+      "char": "",
+      "name": "uniF08A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F08B",
+      "cp": 61579,
+      "char": "",
+      "name": "uniF08B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F08C",
+      "cp": 61580,
+      "char": "",
+      "name": "uniF08C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F08D",
+      "cp": 61581,
+      "char": "",
+      "name": "uniF08D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F08E",
+      "cp": 61582,
+      "char": "",
+      "name": "uniF08E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F08F",
+      "cp": 61583,
+      "char": "",
+      "name": "uniF08F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F090",
+      "cp": 61584,
+      "char": "",
+      "name": "uniF090",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F091",
+      "cp": 61585,
+      "char": "",
+      "name": "uniF091",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F092",
+      "cp": 61586,
+      "char": "",
+      "name": "uniF092",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F093",
+      "cp": 61587,
+      "char": "",
+      "name": "uniF093",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F094",
+      "cp": 61588,
+      "char": "",
+      "name": "uniF094",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F095",
+      "cp": 61589,
+      "char": "",
+      "name": "uniF095",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F096",
+      "cp": 61590,
+      "char": "",
+      "name": "uniF096",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F097",
+      "cp": 61591,
+      "char": "",
+      "name": "uniF097",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F098",
+      "cp": 61592,
+      "char": "",
+      "name": "uniF098",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F099",
+      "cp": 61593,
+      "char": "",
+      "name": "uniF099",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A0",
+      "cp": 61600,
+      "char": "",
+      "name": "uniF0A0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A1",
+      "cp": 61601,
+      "char": "",
+      "name": "uniF0A1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A2",
+      "cp": 61602,
+      "char": "",
+      "name": "uniF0A2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A3",
+      "cp": 61603,
+      "char": "",
+      "name": "uniF0A3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A4",
+      "cp": 61604,
+      "char": "",
+      "name": "uniF0A4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A5",
+      "cp": 61605,
+      "char": "",
+      "name": "uniF0A5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A6",
+      "cp": 61606,
+      "char": "",
+      "name": "uniF0A6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A7",
+      "cp": 61607,
+      "char": "",
+      "name": "uniF0A7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A8",
+      "cp": 61608,
+      "char": "",
+      "name": "uniF0A8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0A9",
+      "cp": 61609,
+      "char": "",
+      "name": "uniF0A9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0AA",
+      "cp": 61610,
+      "char": "",
+      "name": "uniF0AA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0AB",
+      "cp": 61611,
+      "char": "",
+      "name": "uniF0AB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0AC",
+      "cp": 61612,
+      "char": "",
+      "name": "uniF0AC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0AD",
+      "cp": 61613,
+      "char": "",
+      "name": "uniF0AD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0AE",
+      "cp": 61614,
+      "char": "",
+      "name": "uniF0AE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0AF",
+      "cp": 61615,
+      "char": "",
+      "name": "uniF0AF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B0",
+      "cp": 61616,
+      "char": "",
+      "name": "uniF0B0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B1",
+      "cp": 61617,
+      "char": "",
+      "name": "uniF0B1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B2",
+      "cp": 61618,
+      "char": "",
+      "name": "uniF0B2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B3",
+      "cp": 61619,
+      "char": "",
+      "name": "uniF0B3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B4",
+      "cp": 61620,
+      "char": "",
+      "name": "uniF0B4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B5",
+      "cp": 61621,
+      "char": "",
+      "name": "uniF0B5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B6",
+      "cp": 61622,
+      "char": "",
+      "name": "uniF0B6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B7",
+      "cp": 61623,
+      "char": "",
+      "name": "uniF0B7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B8",
+      "cp": 61624,
+      "char": "",
+      "name": "uniF0B8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0B9",
+      "cp": 61625,
+      "char": "",
+      "name": "uniF0B9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C0",
+      "cp": 61632,
+      "char": "",
+      "name": "uniF0C0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C1",
+      "cp": 61633,
+      "char": "",
+      "name": "uniF0C1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C2",
+      "cp": 61634,
+      "char": "",
+      "name": "uniF0C2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C3",
+      "cp": 61635,
+      "char": "",
+      "name": "uniF0C3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C4",
+      "cp": 61636,
+      "char": "",
+      "name": "uniF0C4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C5",
+      "cp": 61637,
+      "char": "",
+      "name": "uniF0C5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C6",
+      "cp": 61638,
+      "char": "",
+      "name": "uniF0C6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C7",
+      "cp": 61639,
+      "char": "",
+      "name": "uniF0C7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C8",
+      "cp": 61640,
+      "char": "",
+      "name": "uniF0C8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0C9",
+      "cp": 61641,
+      "char": "",
+      "name": "uniF0C9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0CA",
+      "cp": 61642,
+      "char": "",
+      "name": "uniF0CA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0CB",
+      "cp": 61643,
+      "char": "",
+      "name": "uniF0CB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0CC",
+      "cp": 61644,
+      "char": "",
+      "name": "uniF0CC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0CD",
+      "cp": 61645,
+      "char": "",
+      "name": "uniF0CD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0CE",
+      "cp": 61646,
+      "char": "",
+      "name": "uniF0CE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0CF",
+      "cp": 61647,
+      "char": "",
+      "name": "uniF0CF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D0",
+      "cp": 61648,
+      "char": "",
+      "name": "uniF0D0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D1",
+      "cp": 61649,
+      "char": "",
+      "name": "uniF0D1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D2",
+      "cp": 61650,
+      "char": "",
+      "name": "uniF0D2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D3",
+      "cp": 61651,
+      "char": "",
+      "name": "uniF0D3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D4",
+      "cp": 61652,
+      "char": "",
+      "name": "uniF0D4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D5",
+      "cp": 61653,
+      "char": "",
+      "name": "uniF0D5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D6",
+      "cp": 61654,
+      "char": "",
+      "name": "uniF0D6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D7",
+      "cp": 61655,
+      "char": "",
+      "name": "uniF0D7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D8",
+      "cp": 61656,
+      "char": "",
+      "name": "uniF0D8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0D9",
+      "cp": 61657,
+      "char": "",
+      "name": "uniF0D9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E0",
+      "cp": 61664,
+      "char": "",
+      "name": "uniF0E0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E1",
+      "cp": 61665,
+      "char": "",
+      "name": "uniF0E1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E2",
+      "cp": 61666,
+      "char": "",
+      "name": "uniF0E2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E3",
+      "cp": 61667,
+      "char": "",
+      "name": "uniF0E3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E4",
+      "cp": 61668,
+      "char": "",
+      "name": "uniF0E4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E5",
+      "cp": 61669,
+      "char": "",
+      "name": "uniF0E5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E6",
+      "cp": 61670,
+      "char": "",
+      "name": "uniF0E6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E7",
+      "cp": 61671,
+      "char": "",
+      "name": "uniF0E7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E8",
+      "cp": 61672,
+      "char": "",
+      "name": "uniF0E8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0E9",
+      "cp": 61673,
+      "char": "",
+      "name": "uniF0E9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0EA",
+      "cp": 61674,
+      "char": "",
+      "name": "uniF0EA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0EB",
+      "cp": 61675,
+      "char": "",
+      "name": "uniF0EB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0EC",
+      "cp": 61676,
+      "char": "",
+      "name": "uniF0EC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0ED",
+      "cp": 61677,
+      "char": "",
+      "name": "uniF0ED",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0EE",
+      "cp": 61678,
+      "char": "",
+      "name": "uniF0EE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0EF",
+      "cp": 61679,
+      "char": "",
+      "name": "uniF0EF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F0",
+      "cp": 61680,
+      "char": "",
+      "name": "uniF0F0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F1",
+      "cp": 61681,
+      "char": "",
+      "name": "uniF0F1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F2",
+      "cp": 61682,
+      "char": "",
+      "name": "uniF0F2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F3",
+      "cp": 61683,
+      "char": "",
+      "name": "uniF0F3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F4",
+      "cp": 61684,
+      "char": "",
+      "name": "uniF0F4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F5",
+      "cp": 61685,
+      "char": "",
+      "name": "uniF0F5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F6",
+      "cp": 61686,
+      "char": "",
+      "name": "uniF0F6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F7",
+      "cp": 61687,
+      "char": "",
+      "name": "uniF0F7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F8",
+      "cp": 61688,
+      "char": "",
+      "name": "uniF0F8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F0F9",
+      "cp": 61689,
+      "char": "",
+      "name": "uniF0F9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F100",
+      "cp": 61696,
+      "char": "",
+      "name": "uniF100",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F101",
+      "cp": 61697,
+      "char": "",
+      "name": "uniF101",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F102",
+      "cp": 61698,
+      "char": "",
+      "name": "uniF102",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F103",
+      "cp": 61699,
+      "char": "",
+      "name": "uniF103",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F104",
+      "cp": 61700,
+      "char": "",
+      "name": "uniF104",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F105",
+      "cp": 61701,
+      "char": "",
+      "name": "uniF105",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F106",
+      "cp": 61702,
+      "char": "",
+      "name": "uniF106",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F107",
+      "cp": 61703,
+      "char": "",
+      "name": "uniF107",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F108",
+      "cp": 61704,
+      "char": "",
+      "name": "uniF108",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F109",
+      "cp": 61705,
+      "char": "",
+      "name": "uniF109",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F10A",
+      "cp": 61706,
+      "char": "",
+      "name": "uniF10A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F10B",
+      "cp": 61707,
+      "char": "",
+      "name": "uniF10B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F10C",
+      "cp": 61708,
+      "char": "",
+      "name": "uniF10C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F10D",
+      "cp": 61709,
+      "char": "",
+      "name": "uniF10D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F10E",
+      "cp": 61710,
+      "char": "",
+      "name": "uniF10E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F10F",
+      "cp": 61711,
+      "char": "",
+      "name": "uniF10F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F110",
+      "cp": 61712,
+      "char": "",
+      "name": "uniF110",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F111",
+      "cp": 61713,
+      "char": "",
+      "name": "uniF111",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F112",
+      "cp": 61714,
+      "char": "",
+      "name": "uniF112",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F113",
+      "cp": 61715,
+      "char": "",
+      "name": "uniF113",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F114",
+      "cp": 61716,
+      "char": "",
+      "name": "uniF114",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F115",
+      "cp": 61717,
+      "char": "",
+      "name": "uniF115",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F116",
+      "cp": 61718,
+      "char": "",
+      "name": "uniF116",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F117",
+      "cp": 61719,
+      "char": "",
+      "name": "uniF117",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F118",
+      "cp": 61720,
+      "char": "",
+      "name": "uniF118",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F119",
+      "cp": 61721,
+      "char": "",
+      "name": "uniF119",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F120",
+      "cp": 61728,
+      "char": "",
+      "name": "uniF120",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F121",
+      "cp": 61729,
+      "char": "",
+      "name": "uniF121",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F122",
+      "cp": 61730,
+      "char": "",
+      "name": "uniF122",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F123",
+      "cp": 61731,
+      "char": "",
+      "name": "uniF123",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F124",
+      "cp": 61732,
+      "char": "",
+      "name": "uniF124",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F125",
+      "cp": 61733,
+      "char": "",
+      "name": "uniF125",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F126",
+      "cp": 61734,
+      "char": "",
+      "name": "uniF126",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F127",
+      "cp": 61735,
+      "char": "",
+      "name": "uniF127",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F128",
+      "cp": 61736,
+      "char": "",
+      "name": "uniF128",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F129",
+      "cp": 61737,
+      "char": "",
+      "name": "uniF129",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F12A",
+      "cp": 61738,
+      "char": "",
+      "name": "uniF12A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F12B",
+      "cp": 61739,
+      "char": "",
+      "name": "uniF12B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F12C",
+      "cp": 61740,
+      "char": "",
+      "name": "uniF12C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F12D",
+      "cp": 61741,
+      "char": "",
+      "name": "uniF12D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F12E",
+      "cp": 61742,
+      "char": "",
+      "name": "uniF12E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F12F",
+      "cp": 61743,
+      "char": "",
+      "name": "uniF12F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F130",
+      "cp": 61744,
+      "char": "",
+      "name": "uniF130",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F131",
+      "cp": 61745,
+      "char": "",
+      "name": "uniF131",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F132",
+      "cp": 61746,
+      "char": "",
+      "name": "uniF132",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F133",
+      "cp": 61747,
+      "char": "",
+      "name": "uniF133",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F134",
+      "cp": 61748,
+      "char": "",
+      "name": "uniF134",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F135",
+      "cp": 61749,
+      "char": "",
+      "name": "uniF135",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F136",
+      "cp": 61750,
+      "char": "",
+      "name": "uniF136",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F137",
+      "cp": 61751,
+      "char": "",
+      "name": "uniF137",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F138",
+      "cp": 61752,
+      "char": "",
+      "name": "uniF138",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F139",
+      "cp": 61753,
+      "char": "",
+      "name": "uniF139",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F140",
+      "cp": 61760,
+      "char": "",
+      "name": "uniF140",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F141",
+      "cp": 61761,
+      "char": "",
+      "name": "uniF141",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F142",
+      "cp": 61762,
+      "char": "",
+      "name": "uniF142",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F143",
+      "cp": 61763,
+      "char": "",
+      "name": "uniF143",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F144",
+      "cp": 61764,
+      "char": "",
+      "name": "uniF144",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F145",
+      "cp": 61765,
+      "char": "",
+      "name": "uniF145",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F146",
+      "cp": 61766,
+      "char": "",
+      "name": "uniF146",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F147",
+      "cp": 61767,
+      "char": "",
+      "name": "uniF147",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F148",
+      "cp": 61768,
+      "char": "",
+      "name": "uniF148",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F149",
+      "cp": 61769,
+      "char": "",
+      "name": "uniF149",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F14A",
+      "cp": 61770,
+      "char": "",
+      "name": "uniF14A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F14B",
+      "cp": 61771,
+      "char": "",
+      "name": "uniF14B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F14C",
+      "cp": 61772,
+      "char": "",
+      "name": "uniF14C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F14D",
+      "cp": 61773,
+      "char": "",
+      "name": "uniF14D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F14E",
+      "cp": 61774,
+      "char": "",
+      "name": "uniF14E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F14F",
+      "cp": 61775,
+      "char": "",
+      "name": "uniF14F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F150",
+      "cp": 61776,
+      "char": "",
+      "name": "uniF150",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F151",
+      "cp": 61777,
+      "char": "",
+      "name": "uniF151",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F152",
+      "cp": 61778,
+      "char": "",
+      "name": "uniF152",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F153",
+      "cp": 61779,
+      "char": "",
+      "name": "uniF153",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F154",
+      "cp": 61780,
+      "char": "",
+      "name": "uniF154",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F155",
+      "cp": 61781,
+      "char": "",
+      "name": "uniF155",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F156",
+      "cp": 61782,
+      "char": "",
+      "name": "uniF156",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F157",
+      "cp": 61783,
+      "char": "",
+      "name": "uniF157",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F158",
+      "cp": 61784,
+      "char": "",
+      "name": "uniF158",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F159",
+      "cp": 61785,
+      "char": "",
+      "name": "uniF159",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F160",
+      "cp": 61792,
+      "char": "",
+      "name": "uniF160",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F161",
+      "cp": 61793,
+      "char": "",
+      "name": "uniF161",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F162",
+      "cp": 61794,
+      "char": "",
+      "name": "uniF162",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F163",
+      "cp": 61795,
+      "char": "",
+      "name": "uniF163",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F164",
+      "cp": 61796,
+      "char": "",
+      "name": "uniF164",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F165",
+      "cp": 61797,
+      "char": "",
+      "name": "uniF165",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F166",
+      "cp": 61798,
+      "char": "",
+      "name": "uniF166",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F167",
+      "cp": 61799,
+      "char": "",
+      "name": "uniF167",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F168",
+      "cp": 61800,
+      "char": "",
+      "name": "uniF168",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F169",
+      "cp": 61801,
+      "char": "",
+      "name": "uniF169",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F16A",
+      "cp": 61802,
+      "char": "",
+      "name": "uniF16A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F16B",
+      "cp": 61803,
+      "char": "",
+      "name": "uniF16B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F16C",
+      "cp": 61804,
+      "char": "",
+      "name": "uniF16C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F16D",
+      "cp": 61805,
+      "char": "",
+      "name": "uniF16D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F16E",
+      "cp": 61806,
+      "char": "",
+      "name": "uniF16E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F16F",
+      "cp": 61807,
+      "char": "",
+      "name": "uniF16F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F170",
+      "cp": 61808,
+      "char": "",
+      "name": "uniF170",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F171",
+      "cp": 61809,
+      "char": "",
+      "name": "uniF171",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F172",
+      "cp": 61810,
+      "char": "",
+      "name": "uniF172",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F173",
+      "cp": 61811,
+      "char": "",
+      "name": "uniF173",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F174",
+      "cp": 61812,
+      "char": "",
+      "name": "uniF174",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F175",
+      "cp": 61813,
+      "char": "",
+      "name": "uniF175",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F176",
+      "cp": 61814,
+      "char": "",
+      "name": "uniF176",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F177",
+      "cp": 61815,
+      "char": "",
+      "name": "uniF177",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F178",
+      "cp": 61816,
+      "char": "",
+      "name": "uniF178",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F179",
+      "cp": 61817,
+      "char": "",
+      "name": "uniF179",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F180",
+      "cp": 61824,
+      "char": "",
+      "name": "uniF180",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F181",
+      "cp": 61825,
+      "char": "",
+      "name": "uniF181",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F182",
+      "cp": 61826,
+      "char": "",
+      "name": "uniF182",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F183",
+      "cp": 61827,
+      "char": "",
+      "name": "uniF183",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F184",
+      "cp": 61828,
+      "char": "",
+      "name": "uniF184",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F185",
+      "cp": 61829,
+      "char": "",
+      "name": "uniF185",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F186",
+      "cp": 61830,
+      "char": "",
+      "name": "uniF186",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F187",
+      "cp": 61831,
+      "char": "",
+      "name": "uniF187",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F188",
+      "cp": 61832,
+      "char": "",
+      "name": "uniF188",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F189",
+      "cp": 61833,
+      "char": "",
+      "name": "uniF189",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F18A",
+      "cp": 61834,
+      "char": "",
+      "name": "uniF18A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F18B",
+      "cp": 61835,
+      "char": "",
+      "name": "uniF18B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F18C",
+      "cp": 61836,
+      "char": "",
+      "name": "uniF18C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F18D",
+      "cp": 61837,
+      "char": "",
+      "name": "uniF18D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F18E",
+      "cp": 61838,
+      "char": "",
+      "name": "uniF18E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F18F",
+      "cp": 61839,
+      "char": "",
+      "name": "uniF18F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F190",
+      "cp": 61840,
+      "char": "",
+      "name": "uniF190",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F191",
+      "cp": 61841,
+      "char": "",
+      "name": "uniF191",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F192",
+      "cp": 61842,
+      "char": "",
+      "name": "uniF192",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F193",
+      "cp": 61843,
+      "char": "",
+      "name": "uniF193",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F194",
+      "cp": 61844,
+      "char": "",
+      "name": "uniF194",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F195",
+      "cp": 61845,
+      "char": "",
+      "name": "uniF195",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F196",
+      "cp": 61846,
+      "char": "",
+      "name": "uniF196",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F197",
+      "cp": 61847,
+      "char": "",
+      "name": "uniF197",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F198",
+      "cp": 61848,
+      "char": "",
+      "name": "uniF198",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F199",
+      "cp": 61849,
+      "char": "",
+      "name": "uniF199",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A0",
+      "cp": 61856,
+      "char": "",
+      "name": "uniF1A0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A1",
+      "cp": 61857,
+      "char": "",
+      "name": "uniF1A1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A2",
+      "cp": 61858,
+      "char": "",
+      "name": "uniF1A2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A3",
+      "cp": 61859,
+      "char": "",
+      "name": "uniF1A3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A4",
+      "cp": 61860,
+      "char": "",
+      "name": "uniF1A4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A5",
+      "cp": 61861,
+      "char": "",
+      "name": "uniF1A5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A6",
+      "cp": 61862,
+      "char": "",
+      "name": "uniF1A6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A7",
+      "cp": 61863,
+      "char": "",
+      "name": "uniF1A7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A8",
+      "cp": 61864,
+      "char": "",
+      "name": "uniF1A8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1A9",
+      "cp": 61865,
+      "char": "",
+      "name": "uniF1A9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1AA",
+      "cp": 61866,
+      "char": "",
+      "name": "uniF1AA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1AB",
+      "cp": 61867,
+      "char": "",
+      "name": "uniF1AB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1AC",
+      "cp": 61868,
+      "char": "",
+      "name": "uniF1AC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1AD",
+      "cp": 61869,
+      "char": "",
+      "name": "uniF1AD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1AE",
+      "cp": 61870,
+      "char": "",
+      "name": "uniF1AE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1AF",
+      "cp": 61871,
+      "char": "",
+      "name": "uniF1AF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B0",
+      "cp": 61872,
+      "char": "",
+      "name": "uniF1B0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B1",
+      "cp": 61873,
+      "char": "",
+      "name": "uniF1B1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B2",
+      "cp": 61874,
+      "char": "",
+      "name": "uniF1B2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B3",
+      "cp": 61875,
+      "char": "",
+      "name": "uniF1B3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B4",
+      "cp": 61876,
+      "char": "",
+      "name": "uniF1B4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B5",
+      "cp": 61877,
+      "char": "",
+      "name": "uniF1B5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B6",
+      "cp": 61878,
+      "char": "",
+      "name": "uniF1B6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B7",
+      "cp": 61879,
+      "char": "",
+      "name": "uniF1B7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B8",
+      "cp": 61880,
+      "char": "",
+      "name": "uniF1B8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1B9",
+      "cp": 61881,
+      "char": "",
+      "name": "uniF1B9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C0",
+      "cp": 61888,
+      "char": "",
+      "name": "uniF1C0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C1",
+      "cp": 61889,
+      "char": "",
+      "name": "uniF1C1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C2",
+      "cp": 61890,
+      "char": "",
+      "name": "uniF1C2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C3",
+      "cp": 61891,
+      "char": "",
+      "name": "uniF1C3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C4",
+      "cp": 61892,
+      "char": "",
+      "name": "uniF1C4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C5",
+      "cp": 61893,
+      "char": "",
+      "name": "uniF1C5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C6",
+      "cp": 61894,
+      "char": "",
+      "name": "uniF1C6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C7",
+      "cp": 61895,
+      "char": "",
+      "name": "uniF1C7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C8",
+      "cp": 61896,
+      "char": "",
+      "name": "uniF1C8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1C9",
+      "cp": 61897,
+      "char": "",
+      "name": "uniF1C9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1CA",
+      "cp": 61898,
+      "char": "",
+      "name": "uniF1CA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1CB",
+      "cp": 61899,
+      "char": "",
+      "name": "uniF1CB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1CC",
+      "cp": 61900,
+      "char": "",
+      "name": "uniF1CC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1CD",
+      "cp": 61901,
+      "char": "",
+      "name": "uniF1CD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1CE",
+      "cp": 61902,
+      "char": "",
+      "name": "uniF1CE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1CF",
+      "cp": 61903,
+      "char": "",
+      "name": "uniF1CF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D0",
+      "cp": 61904,
+      "char": "",
+      "name": "uniF1D0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D1",
+      "cp": 61905,
+      "char": "",
+      "name": "uniF1D1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D2",
+      "cp": 61906,
+      "char": "",
+      "name": "uniF1D2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D3",
+      "cp": 61907,
+      "char": "",
+      "name": "uniF1D3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D4",
+      "cp": 61908,
+      "char": "",
+      "name": "uniF1D4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D5",
+      "cp": 61909,
+      "char": "",
+      "name": "uniF1D5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D6",
+      "cp": 61910,
+      "char": "",
+      "name": "uniF1D6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D7",
+      "cp": 61911,
+      "char": "",
+      "name": "uniF1D7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D8",
+      "cp": 61912,
+      "char": "",
+      "name": "uniF1D8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1D9",
+      "cp": 61913,
+      "char": "",
+      "name": "uniF1D9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E0",
+      "cp": 61920,
+      "char": "",
+      "name": "uniF1E0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E1",
+      "cp": 61921,
+      "char": "",
+      "name": "uniF1E1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E2",
+      "cp": 61922,
+      "char": "",
+      "name": "uniF1E2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E3",
+      "cp": 61923,
+      "char": "",
+      "name": "uniF1E3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E4",
+      "cp": 61924,
+      "char": "",
+      "name": "uniF1E4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E5",
+      "cp": 61925,
+      "char": "",
+      "name": "uniF1E5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E6",
+      "cp": 61926,
+      "char": "",
+      "name": "uniF1E6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E7",
+      "cp": 61927,
+      "char": "",
+      "name": "uniF1E7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E8",
+      "cp": 61928,
+      "char": "",
+      "name": "uniF1E8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1E9",
+      "cp": 61929,
+      "char": "",
+      "name": "uniF1E9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1EA",
+      "cp": 61930,
+      "char": "",
+      "name": "uniF1EA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1EB",
+      "cp": 61931,
+      "char": "",
+      "name": "uniF1EB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1EC",
+      "cp": 61932,
+      "char": "",
+      "name": "uniF1EC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1ED",
+      "cp": 61933,
+      "char": "",
+      "name": "uniF1ED",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1EE",
+      "cp": 61934,
+      "char": "",
+      "name": "uniF1EE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1EF",
+      "cp": 61935,
+      "char": "",
+      "name": "uniF1EF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F0",
+      "cp": 61936,
+      "char": "",
+      "name": "uniF1F0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F1",
+      "cp": 61937,
+      "char": "",
+      "name": "uniF1F1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F2",
+      "cp": 61938,
+      "char": "",
+      "name": "uniF1F2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F3",
+      "cp": 61939,
+      "char": "",
+      "name": "uniF1F3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F4",
+      "cp": 61940,
+      "char": "",
+      "name": "uniF1F4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F5",
+      "cp": 61941,
+      "char": "",
+      "name": "uniF1F5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F6",
+      "cp": 61942,
+      "char": "",
+      "name": "uniF1F6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F7",
+      "cp": 61943,
+      "char": "",
+      "name": "uniF1F7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F8",
+      "cp": 61944,
+      "char": "",
+      "name": "uniF1F8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F1F9",
+      "cp": 61945,
+      "char": "",
+      "name": "uniF1F9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F200",
+      "cp": 61952,
+      "char": "",
+      "name": "uniF200",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F201",
+      "cp": 61953,
+      "char": "",
+      "name": "uniF201",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F202",
+      "cp": 61954,
+      "char": "",
+      "name": "uniF202",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F203",
+      "cp": 61955,
+      "char": "",
+      "name": "uniF203",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F204",
+      "cp": 61956,
+      "char": "",
+      "name": "uniF204",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F205",
+      "cp": 61957,
+      "char": "",
+      "name": "uniF205",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F206",
+      "cp": 61958,
+      "char": "",
+      "name": "uniF206",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F207",
+      "cp": 61959,
+      "char": "",
+      "name": "uniF207",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F208",
+      "cp": 61960,
+      "char": "",
+      "name": "uniF208",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F209",
+      "cp": 61961,
+      "char": "",
+      "name": "uniF209",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F20A",
+      "cp": 61962,
+      "char": "",
+      "name": "uniF20A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F20B",
+      "cp": 61963,
+      "char": "",
+      "name": "uniF20B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F20C",
+      "cp": 61964,
+      "char": "",
+      "name": "uniF20C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F20D",
+      "cp": 61965,
+      "char": "",
+      "name": "uniF20D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F20E",
+      "cp": 61966,
+      "char": "",
+      "name": "uniF20E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F20F",
+      "cp": 61967,
+      "char": "",
+      "name": "uniF20F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F210",
+      "cp": 61968,
+      "char": "",
+      "name": "uniF210",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F211",
+      "cp": 61969,
+      "char": "",
+      "name": "uniF211",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F212",
+      "cp": 61970,
+      "char": "",
+      "name": "uniF212",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F213",
+      "cp": 61971,
+      "char": "",
+      "name": "uniF213",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F214",
+      "cp": 61972,
+      "char": "",
+      "name": "uniF214",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F215",
+      "cp": 61973,
+      "char": "",
+      "name": "uniF215",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F216",
+      "cp": 61974,
+      "char": "",
+      "name": "uniF216",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F217",
+      "cp": 61975,
+      "char": "",
+      "name": "uniF217",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F218",
+      "cp": 61976,
+      "char": "",
+      "name": "uniF218",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F219",
+      "cp": 61977,
+      "char": "",
+      "name": "uniF219",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F220",
+      "cp": 61984,
+      "char": "",
+      "name": "uniF220",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F221",
+      "cp": 61985,
+      "char": "",
+      "name": "uniF221",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F222",
+      "cp": 61986,
+      "char": "",
+      "name": "uniF222",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F223",
+      "cp": 61987,
+      "char": "",
+      "name": "uniF223",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F224",
+      "cp": 61988,
+      "char": "",
+      "name": "uniF224",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F225",
+      "cp": 61989,
+      "char": "",
+      "name": "uniF225",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F226",
+      "cp": 61990,
+      "char": "",
+      "name": "uniF226",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F227",
+      "cp": 61991,
+      "char": "",
+      "name": "uniF227",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F228",
+      "cp": 61992,
+      "char": "",
+      "name": "uniF228",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F229",
+      "cp": 61993,
+      "char": "",
+      "name": "uniF229",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F22A",
+      "cp": 61994,
+      "char": "",
+      "name": "uniF22A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F22B",
+      "cp": 61995,
+      "char": "",
+      "name": "uniF22B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F22C",
+      "cp": 61996,
+      "char": "",
+      "name": "uniF22C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F22D",
+      "cp": 61997,
+      "char": "",
+      "name": "uniF22D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F22E",
+      "cp": 61998,
+      "char": "",
+      "name": "uniF22E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F22F",
+      "cp": 61999,
+      "char": "",
+      "name": "uniF22F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F230",
+      "cp": 62000,
+      "char": "",
+      "name": "uniF230",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F231",
+      "cp": 62001,
+      "char": "",
+      "name": "uniF231",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F232",
+      "cp": 62002,
+      "char": "",
+      "name": "uniF232",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F233",
+      "cp": 62003,
+      "char": "",
+      "name": "uniF233",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F234",
+      "cp": 62004,
+      "char": "",
+      "name": "uniF234",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F235",
+      "cp": 62005,
+      "char": "",
+      "name": "uniF235",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F236",
+      "cp": 62006,
+      "char": "",
+      "name": "uniF236",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F237",
+      "cp": 62007,
+      "char": "",
+      "name": "uniF237",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F238",
+      "cp": 62008,
+      "char": "",
+      "name": "uniF238",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F239",
+      "cp": 62009,
+      "char": "",
+      "name": "uniF239",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F240",
+      "cp": 62016,
+      "char": "",
+      "name": "uniF240",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F241",
+      "cp": 62017,
+      "char": "",
+      "name": "uniF241",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F242",
+      "cp": 62018,
+      "char": "",
+      "name": "uniF242",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F243",
+      "cp": 62019,
+      "char": "",
+      "name": "uniF243",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F244",
+      "cp": 62020,
+      "char": "",
+      "name": "uniF244",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F245",
+      "cp": 62021,
+      "char": "",
+      "name": "uniF245",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F246",
+      "cp": 62022,
+      "char": "",
+      "name": "uniF246",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F247",
+      "cp": 62023,
+      "char": "",
+      "name": "uniF247",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F248",
+      "cp": 62024,
+      "char": "",
+      "name": "uniF248",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F249",
+      "cp": 62025,
+      "char": "",
+      "name": "uniF249",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F24A",
+      "cp": 62026,
+      "char": "",
+      "name": "uniF24A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F24B",
+      "cp": 62027,
+      "char": "",
+      "name": "uniF24B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F24C",
+      "cp": 62028,
+      "char": "",
+      "name": "uniF24C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F24D",
+      "cp": 62029,
+      "char": "",
+      "name": "uniF24D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F24E",
+      "cp": 62030,
+      "char": "",
+      "name": "uniF24E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F24F",
+      "cp": 62031,
+      "char": "",
+      "name": "uniF24F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F250",
+      "cp": 62032,
+      "char": "",
+      "name": "uniF250",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F251",
+      "cp": 62033,
+      "char": "",
+      "name": "uniF251",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F252",
+      "cp": 62034,
+      "char": "",
+      "name": "uniF252",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F253",
+      "cp": 62035,
+      "char": "",
+      "name": "uniF253",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F254",
+      "cp": 62036,
+      "char": "",
+      "name": "uniF254",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F255",
+      "cp": 62037,
+      "char": "",
+      "name": "uniF255",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F256",
+      "cp": 62038,
+      "char": "",
+      "name": "uniF256",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F257",
+      "cp": 62039,
+      "char": "",
+      "name": "uniF257",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F258",
+      "cp": 62040,
+      "char": "",
+      "name": "uniF258",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F259",
+      "cp": 62041,
+      "char": "",
+      "name": "uniF259",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F260",
+      "cp": 62048,
+      "char": "",
+      "name": "uniF260",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F261",
+      "cp": 62049,
+      "char": "",
+      "name": "uniF261",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F262",
+      "cp": 62050,
+      "char": "",
+      "name": "uniF262",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F263",
+      "cp": 62051,
+      "char": "",
+      "name": "uniF263",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F264",
+      "cp": 62052,
+      "char": "",
+      "name": "uniF264",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F265",
+      "cp": 62053,
+      "char": "",
+      "name": "uniF265",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F266",
+      "cp": 62054,
+      "char": "",
+      "name": "uniF266",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F267",
+      "cp": 62055,
+      "char": "",
+      "name": "uniF267",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F268",
+      "cp": 62056,
+      "char": "",
+      "name": "uniF268",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F269",
+      "cp": 62057,
+      "char": "",
+      "name": "uniF269",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F26A",
+      "cp": 62058,
+      "char": "",
+      "name": "uniF26A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F26B",
+      "cp": 62059,
+      "char": "",
+      "name": "uniF26B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F26C",
+      "cp": 62060,
+      "char": "",
+      "name": "uniF26C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F26D",
+      "cp": 62061,
+      "char": "",
+      "name": "uniF26D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F26E",
+      "cp": 62062,
+      "char": "",
+      "name": "uniF26E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F26F",
+      "cp": 62063,
+      "char": "",
+      "name": "uniF26F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F270",
+      "cp": 62064,
+      "char": "",
+      "name": "uniF270",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F271",
+      "cp": 62065,
+      "char": "",
+      "name": "uniF271",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F272",
+      "cp": 62066,
+      "char": "",
+      "name": "uniF272",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F273",
+      "cp": 62067,
+      "char": "",
+      "name": "uniF273",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F274",
+      "cp": 62068,
+      "char": "",
+      "name": "uniF274",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F275",
+      "cp": 62069,
+      "char": "",
+      "name": "uniF275",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F276",
+      "cp": 62070,
+      "char": "",
+      "name": "uniF276",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F277",
+      "cp": 62071,
+      "char": "",
+      "name": "uniF277",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F278",
+      "cp": 62072,
+      "char": "",
+      "name": "uniF278",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F279",
+      "cp": 62073,
+      "char": "",
+      "name": "uniF279",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F280",
+      "cp": 62080,
+      "char": "",
+      "name": "uniF280",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F281",
+      "cp": 62081,
+      "char": "",
+      "name": "uniF281",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F282",
+      "cp": 62082,
+      "char": "",
+      "name": "uniF282",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F283",
+      "cp": 62083,
+      "char": "",
+      "name": "uniF283",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F284",
+      "cp": 62084,
+      "char": "",
+      "name": "uniF284",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F285",
+      "cp": 62085,
+      "char": "",
+      "name": "uniF285",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F286",
+      "cp": 62086,
+      "char": "",
+      "name": "uniF286",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F287",
+      "cp": 62087,
+      "char": "",
+      "name": "uniF287",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F288",
+      "cp": 62088,
+      "char": "",
+      "name": "uniF288",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F289",
+      "cp": 62089,
+      "char": "",
+      "name": "uniF289",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F28A",
+      "cp": 62090,
+      "char": "",
+      "name": "uniF28A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F28B",
+      "cp": 62091,
+      "char": "",
+      "name": "uniF28B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F28C",
+      "cp": 62092,
+      "char": "",
+      "name": "uniF28C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F28D",
+      "cp": 62093,
+      "char": "",
+      "name": "uniF28D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F28E",
+      "cp": 62094,
+      "char": "",
+      "name": "uniF28E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F28F",
+      "cp": 62095,
+      "char": "",
+      "name": "uniF28F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F290",
+      "cp": 62096,
+      "char": "",
+      "name": "uniF290",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F291",
+      "cp": 62097,
+      "char": "",
+      "name": "uniF291",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F292",
+      "cp": 62098,
+      "char": "",
+      "name": "uniF292",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F293",
+      "cp": 62099,
+      "char": "",
+      "name": "uniF293",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F294",
+      "cp": 62100,
+      "char": "",
+      "name": "uniF294",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F295",
+      "cp": 62101,
+      "char": "",
+      "name": "uniF295",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F296",
+      "cp": 62102,
+      "char": "",
+      "name": "uniF296",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F297",
+      "cp": 62103,
+      "char": "",
+      "name": "uniF297",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F298",
+      "cp": 62104,
+      "char": "",
+      "name": "uniF298",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F299",
+      "cp": 62105,
+      "char": "",
+      "name": "uniF299",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A0",
+      "cp": 62112,
+      "char": "",
+      "name": "uniF2A0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A1",
+      "cp": 62113,
+      "char": "",
+      "name": "uniF2A1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A2",
+      "cp": 62114,
+      "char": "",
+      "name": "uniF2A2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A3",
+      "cp": 62115,
+      "char": "",
+      "name": "uniF2A3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A4",
+      "cp": 62116,
+      "char": "",
+      "name": "uniF2A4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A5",
+      "cp": 62117,
+      "char": "",
+      "name": "uniF2A5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A6",
+      "cp": 62118,
+      "char": "",
+      "name": "uniF2A6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A7",
+      "cp": 62119,
+      "char": "",
+      "name": "uniF2A7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A8",
+      "cp": 62120,
+      "char": "",
+      "name": "uniF2A8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2A9",
+      "cp": 62121,
+      "char": "",
+      "name": "uniF2A9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2AA",
+      "cp": 62122,
+      "char": "",
+      "name": "uniF2AA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2AB",
+      "cp": 62123,
+      "char": "",
+      "name": "uniF2AB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2AC",
+      "cp": 62124,
+      "char": "",
+      "name": "uniF2AC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2AD",
+      "cp": 62125,
+      "char": "",
+      "name": "uniF2AD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2AE",
+      "cp": 62126,
+      "char": "",
+      "name": "uniF2AE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2AF",
+      "cp": 62127,
+      "char": "",
+      "name": "uniF2AF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B0",
+      "cp": 62128,
+      "char": "",
+      "name": "uniF2B0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B1",
+      "cp": 62129,
+      "char": "",
+      "name": "uniF2B1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B2",
+      "cp": 62130,
+      "char": "",
+      "name": "uniF2B2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B3",
+      "cp": 62131,
+      "char": "",
+      "name": "uniF2B3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B4",
+      "cp": 62132,
+      "char": "",
+      "name": "uniF2B4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B5",
+      "cp": 62133,
+      "char": "",
+      "name": "uniF2B5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B6",
+      "cp": 62134,
+      "char": "",
+      "name": "uniF2B6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B7",
+      "cp": 62135,
+      "char": "",
+      "name": "uniF2B7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B8",
+      "cp": 62136,
+      "char": "",
+      "name": "uniF2B8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2B9",
+      "cp": 62137,
+      "char": "",
+      "name": "uniF2B9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C0",
+      "cp": 62144,
+      "char": "",
+      "name": "uniF2C0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C1",
+      "cp": 62145,
+      "char": "",
+      "name": "uniF2C1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C2",
+      "cp": 62146,
+      "char": "",
+      "name": "uniF2C2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C3",
+      "cp": 62147,
+      "char": "",
+      "name": "uniF2C3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C4",
+      "cp": 62148,
+      "char": "",
+      "name": "uniF2C4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C5",
+      "cp": 62149,
+      "char": "",
+      "name": "uniF2C5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C6",
+      "cp": 62150,
+      "char": "",
+      "name": "uniF2C6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C7",
+      "cp": 62151,
+      "char": "",
+      "name": "uniF2C7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C8",
+      "cp": 62152,
+      "char": "",
+      "name": "uniF2C8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2C9",
+      "cp": 62153,
+      "char": "",
+      "name": "uniF2C9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2CA",
+      "cp": 62154,
+      "char": "",
+      "name": "uniF2CA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2CB",
+      "cp": 62155,
+      "char": "",
+      "name": "uniF2CB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2CC",
+      "cp": 62156,
+      "char": "",
+      "name": "uniF2CC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2CD",
+      "cp": 62157,
+      "char": "",
+      "name": "uniF2CD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2CE",
+      "cp": 62158,
+      "char": "",
+      "name": "uniF2CE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2CF",
+      "cp": 62159,
+      "char": "",
+      "name": "uniF2CF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D0",
+      "cp": 62160,
+      "char": "",
+      "name": "uniF2D0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D1",
+      "cp": 62161,
+      "char": "",
+      "name": "uniF2D1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D2",
+      "cp": 62162,
+      "char": "",
+      "name": "uniF2D2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D3",
+      "cp": 62163,
+      "char": "",
+      "name": "uniF2D3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D4",
+      "cp": 62164,
+      "char": "",
+      "name": "uniF2D4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D5",
+      "cp": 62165,
+      "char": "",
+      "name": "uniF2D5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D6",
+      "cp": 62166,
+      "char": "",
+      "name": "uniF2D6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D7",
+      "cp": 62167,
+      "char": "",
+      "name": "uniF2D7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D8",
+      "cp": 62168,
+      "char": "",
+      "name": "uniF2D8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2D9",
+      "cp": 62169,
+      "char": "",
+      "name": "uniF2D9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E0",
+      "cp": 62176,
+      "char": "",
+      "name": "uniF2E0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E1",
+      "cp": 62177,
+      "char": "",
+      "name": "uniF2E1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E2",
+      "cp": 62178,
+      "char": "",
+      "name": "uniF2E2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E3",
+      "cp": 62179,
+      "char": "",
+      "name": "uniF2E3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E4",
+      "cp": 62180,
+      "char": "",
+      "name": "uniF2E4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E5",
+      "cp": 62181,
+      "char": "",
+      "name": "uniF2E5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E6",
+      "cp": 62182,
+      "char": "",
+      "name": "uniF2E6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E7",
+      "cp": 62183,
+      "char": "",
+      "name": "uniF2E7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E8",
+      "cp": 62184,
+      "char": "",
+      "name": "uniF2E8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2E9",
+      "cp": 62185,
+      "char": "",
+      "name": "uniF2E9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2EA",
+      "cp": 62186,
+      "char": "",
+      "name": "uniF2EA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2EB",
+      "cp": 62187,
+      "char": "",
+      "name": "uniF2EB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2EC",
+      "cp": 62188,
+      "char": "",
+      "name": "uniF2EC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2ED",
+      "cp": 62189,
+      "char": "",
+      "name": "uniF2ED",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2EE",
+      "cp": 62190,
+      "char": "",
+      "name": "uniF2EE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2EF",
+      "cp": 62191,
+      "char": "",
+      "name": "uniF2EF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F0",
+      "cp": 62192,
+      "char": "",
+      "name": "uniF2F0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F1",
+      "cp": 62193,
+      "char": "",
+      "name": "uniF2F1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F2",
+      "cp": 62194,
+      "char": "",
+      "name": "uniF2F2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F3",
+      "cp": 62195,
+      "char": "",
+      "name": "uniF2F3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F4",
+      "cp": 62196,
+      "char": "",
+      "name": "uniF2F4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F5",
+      "cp": 62197,
+      "char": "",
+      "name": "uniF2F5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F6",
+      "cp": 62198,
+      "char": "",
+      "name": "uniF2F6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F7",
+      "cp": 62199,
+      "char": "",
+      "name": "uniF2F7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F8",
+      "cp": 62200,
+      "char": "",
+      "name": "uniF2F8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F2F9",
+      "cp": 62201,
+      "char": "",
+      "name": "uniF2F9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F300",
+      "cp": 62208,
+      "char": "",
+      "name": "uniF300",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F301",
+      "cp": 62209,
+      "char": "",
+      "name": "uniF301",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F302",
+      "cp": 62210,
+      "char": "",
+      "name": "uniF302",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F303",
+      "cp": 62211,
+      "char": "",
+      "name": "uniF303",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F304",
+      "cp": 62212,
+      "char": "",
+      "name": "uniF304",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F305",
+      "cp": 62213,
+      "char": "",
+      "name": "uniF305",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F306",
+      "cp": 62214,
+      "char": "",
+      "name": "uniF306",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F307",
+      "cp": 62215,
+      "char": "",
+      "name": "uniF307",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F308",
+      "cp": 62216,
+      "char": "",
+      "name": "uniF308",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F309",
+      "cp": 62217,
+      "char": "",
+      "name": "uniF309",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F30A",
+      "cp": 62218,
+      "char": "",
+      "name": "uniF30A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F30B",
+      "cp": 62219,
+      "char": "",
+      "name": "uniF30B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F30C",
+      "cp": 62220,
+      "char": "",
+      "name": "uniF30C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F30D",
+      "cp": 62221,
+      "char": "",
+      "name": "uniF30D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F30E",
+      "cp": 62222,
+      "char": "",
+      "name": "uniF30E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F30F",
+      "cp": 62223,
+      "char": "",
+      "name": "uniF30F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F310",
+      "cp": 62224,
+      "char": "",
+      "name": "uniF310",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F311",
+      "cp": 62225,
+      "char": "",
+      "name": "uniF311",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F312",
+      "cp": 62226,
+      "char": "",
+      "name": "uniF312",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F313",
+      "cp": 62227,
+      "char": "",
+      "name": "uniF313",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F314",
+      "cp": 62228,
+      "char": "",
+      "name": "uniF314",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F315",
+      "cp": 62229,
+      "char": "",
+      "name": "uniF315",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F316",
+      "cp": 62230,
+      "char": "",
+      "name": "uniF316",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F317",
+      "cp": 62231,
+      "char": "",
+      "name": "uniF317",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F318",
+      "cp": 62232,
+      "char": "",
+      "name": "uniF318",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F319",
+      "cp": 62233,
+      "char": "",
+      "name": "uniF319",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F320",
+      "cp": 62240,
+      "char": "",
+      "name": "uniF320",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F321",
+      "cp": 62241,
+      "char": "",
+      "name": "uniF321",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F322",
+      "cp": 62242,
+      "char": "",
+      "name": "uniF322",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F323",
+      "cp": 62243,
+      "char": "",
+      "name": "uniF323",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F324",
+      "cp": 62244,
+      "char": "",
+      "name": "uniF324",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F325",
+      "cp": 62245,
+      "char": "",
+      "name": "uniF325",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F326",
+      "cp": 62246,
+      "char": "",
+      "name": "uniF326",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F327",
+      "cp": 62247,
+      "char": "",
+      "name": "uniF327",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F328",
+      "cp": 62248,
+      "char": "",
+      "name": "uniF328",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F329",
+      "cp": 62249,
+      "char": "",
+      "name": "uniF329",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F32A",
+      "cp": 62250,
+      "char": "",
+      "name": "uniF32A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F32B",
+      "cp": 62251,
+      "char": "",
+      "name": "uniF32B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F32C",
+      "cp": 62252,
+      "char": "",
+      "name": "uniF32C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F32D",
+      "cp": 62253,
+      "char": "",
+      "name": "uniF32D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F32E",
+      "cp": 62254,
+      "char": "",
+      "name": "uniF32E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F32F",
+      "cp": 62255,
+      "char": "",
+      "name": "uniF32F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F330",
+      "cp": 62256,
+      "char": "",
+      "name": "uniF330",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F331",
+      "cp": 62257,
+      "char": "",
+      "name": "uniF331",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F332",
+      "cp": 62258,
+      "char": "",
+      "name": "uniF332",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F333",
+      "cp": 62259,
+      "char": "",
+      "name": "uniF333",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F334",
+      "cp": 62260,
+      "char": "",
+      "name": "uniF334",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F335",
+      "cp": 62261,
+      "char": "",
+      "name": "uniF335",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F336",
+      "cp": 62262,
+      "char": "",
+      "name": "uniF336",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F337",
+      "cp": 62263,
+      "char": "",
+      "name": "uniF337",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F338",
+      "cp": 62264,
+      "char": "",
+      "name": "uniF338",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F339",
+      "cp": 62265,
+      "char": "",
+      "name": "uniF339",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F340",
+      "cp": 62272,
+      "char": "",
+      "name": "uniF340",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F341",
+      "cp": 62273,
+      "char": "",
+      "name": "uniF341",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F342",
+      "cp": 62274,
+      "char": "",
+      "name": "uniF342",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F343",
+      "cp": 62275,
+      "char": "",
+      "name": "uniF343",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F344",
+      "cp": 62276,
+      "char": "",
+      "name": "uniF344",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F345",
+      "cp": 62277,
+      "char": "",
+      "name": "uniF345",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F346",
+      "cp": 62278,
+      "char": "",
+      "name": "uniF346",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F347",
+      "cp": 62279,
+      "char": "",
+      "name": "uniF347",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F348",
+      "cp": 62280,
+      "char": "",
+      "name": "uniF348",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F349",
+      "cp": 62281,
+      "char": "",
+      "name": "uniF349",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F34A",
+      "cp": 62282,
+      "char": "",
+      "name": "uniF34A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F34B",
+      "cp": 62283,
+      "char": "",
+      "name": "uniF34B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F34C",
+      "cp": 62284,
+      "char": "",
+      "name": "uniF34C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F34D",
+      "cp": 62285,
+      "char": "",
+      "name": "uniF34D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F34E",
+      "cp": 62286,
+      "char": "",
+      "name": "uniF34E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F34F",
+      "cp": 62287,
+      "char": "",
+      "name": "uniF34F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F350",
+      "cp": 62288,
+      "char": "",
+      "name": "uniF350",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F351",
+      "cp": 62289,
+      "char": "",
+      "name": "uniF351",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F352",
+      "cp": 62290,
+      "char": "",
+      "name": "uniF352",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F353",
+      "cp": 62291,
+      "char": "",
+      "name": "uniF353",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F354",
+      "cp": 62292,
+      "char": "",
+      "name": "uniF354",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F355",
+      "cp": 62293,
+      "char": "",
+      "name": "uniF355",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F356",
+      "cp": 62294,
+      "char": "",
+      "name": "uniF356",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F357",
+      "cp": 62295,
+      "char": "",
+      "name": "uniF357",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F358",
+      "cp": 62296,
+      "char": "",
+      "name": "uniF358",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F359",
+      "cp": 62297,
+      "char": "",
+      "name": "uniF359",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F360",
+      "cp": 62304,
+      "char": "",
+      "name": "uniF360",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F361",
+      "cp": 62305,
+      "char": "",
+      "name": "uniF361",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F362",
+      "cp": 62306,
+      "char": "",
+      "name": "uniF362",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F363",
+      "cp": 62307,
+      "char": "",
+      "name": "uniF363",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F364",
+      "cp": 62308,
+      "char": "",
+      "name": "uniF364",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F365",
+      "cp": 62309,
+      "char": "",
+      "name": "uniF365",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F366",
+      "cp": 62310,
+      "char": "",
+      "name": "uniF366",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F367",
+      "cp": 62311,
+      "char": "",
+      "name": "uniF367",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F368",
+      "cp": 62312,
+      "char": "",
+      "name": "uniF368",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F369",
+      "cp": 62313,
+      "char": "",
+      "name": "uniF369",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F36A",
+      "cp": 62314,
+      "char": "",
+      "name": "uniF36A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F36B",
+      "cp": 62315,
+      "char": "",
+      "name": "uniF36B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F36C",
+      "cp": 62316,
+      "char": "",
+      "name": "uniF36C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F36D",
+      "cp": 62317,
+      "char": "",
+      "name": "uniF36D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F36E",
+      "cp": 62318,
+      "char": "",
+      "name": "uniF36E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F36F",
+      "cp": 62319,
+      "char": "",
+      "name": "uniF36F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F370",
+      "cp": 62320,
+      "char": "",
+      "name": "uniF370",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F371",
+      "cp": 62321,
+      "char": "",
+      "name": "uniF371",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F372",
+      "cp": 62322,
+      "char": "",
+      "name": "uniF372",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F373",
+      "cp": 62323,
+      "char": "",
+      "name": "uniF373",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F374",
+      "cp": 62324,
+      "char": "",
+      "name": "uniF374",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F375",
+      "cp": 62325,
+      "char": "",
+      "name": "uniF375",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F376",
+      "cp": 62326,
+      "char": "",
+      "name": "uniF376",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F377",
+      "cp": 62327,
+      "char": "",
+      "name": "uniF377",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F378",
+      "cp": 62328,
+      "char": "",
+      "name": "uniF378",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F379",
+      "cp": 62329,
+      "char": "",
+      "name": "uniF379",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F380",
+      "cp": 62336,
+      "char": "",
+      "name": "uniF380",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F381",
+      "cp": 62337,
+      "char": "",
+      "name": "uniF381",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F382",
+      "cp": 62338,
+      "char": "",
+      "name": "uniF382",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F383",
+      "cp": 62339,
+      "char": "",
+      "name": "uniF383",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F384",
+      "cp": 62340,
+      "char": "",
+      "name": "uniF384",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F385",
+      "cp": 62341,
+      "char": "",
+      "name": "uniF385",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F386",
+      "cp": 62342,
+      "char": "",
+      "name": "uniF386",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F387",
+      "cp": 62343,
+      "char": "",
+      "name": "uniF387",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F388",
+      "cp": 62344,
+      "char": "",
+      "name": "uniF388",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F389",
+      "cp": 62345,
+      "char": "",
+      "name": "uniF389",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F38A",
+      "cp": 62346,
+      "char": "",
+      "name": "uniF38A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F38B",
+      "cp": 62347,
+      "char": "",
+      "name": "uniF38B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F38C",
+      "cp": 62348,
+      "char": "",
+      "name": "uniF38C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F38D",
+      "cp": 62349,
+      "char": "",
+      "name": "uniF38D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F38E",
+      "cp": 62350,
+      "char": "",
+      "name": "uniF38E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F38F",
+      "cp": 62351,
+      "char": "",
+      "name": "uniF38F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F390",
+      "cp": 62352,
+      "char": "",
+      "name": "uniF390",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F391",
+      "cp": 62353,
+      "char": "",
+      "name": "uniF391",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F392",
+      "cp": 62354,
+      "char": "",
+      "name": "uniF392",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F393",
+      "cp": 62355,
+      "char": "",
+      "name": "uniF393",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F394",
+      "cp": 62356,
+      "char": "",
+      "name": "uniF394",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F395",
+      "cp": 62357,
+      "char": "",
+      "name": "uniF395",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F396",
+      "cp": 62358,
+      "char": "",
+      "name": "uniF396",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F397",
+      "cp": 62359,
+      "char": "",
+      "name": "uniF397",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F398",
+      "cp": 62360,
+      "char": "",
+      "name": "uniF398",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F399",
+      "cp": 62361,
+      "char": "",
+      "name": "uniF399",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A0",
+      "cp": 62368,
+      "char": "",
+      "name": "uniF3A0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A1",
+      "cp": 62369,
+      "char": "",
+      "name": "uniF3A1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A2",
+      "cp": 62370,
+      "char": "",
+      "name": "uniF3A2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A3",
+      "cp": 62371,
+      "char": "",
+      "name": "uniF3A3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A4",
+      "cp": 62372,
+      "char": "",
+      "name": "uniF3A4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A5",
+      "cp": 62373,
+      "char": "",
+      "name": "uniF3A5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A6",
+      "cp": 62374,
+      "char": "",
+      "name": "uniF3A6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A7",
+      "cp": 62375,
+      "char": "",
+      "name": "uniF3A7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A8",
+      "cp": 62376,
+      "char": "",
+      "name": "uniF3A8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3A9",
+      "cp": 62377,
+      "char": "",
+      "name": "uniF3A9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3AA",
+      "cp": 62378,
+      "char": "",
+      "name": "uniF3AA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3AB",
+      "cp": 62379,
+      "char": "",
+      "name": "uniF3AB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3AC",
+      "cp": 62380,
+      "char": "",
+      "name": "uniF3AC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3AD",
+      "cp": 62381,
+      "char": "",
+      "name": "uniF3AD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3AE",
+      "cp": 62382,
+      "char": "",
+      "name": "uniF3AE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3AF",
+      "cp": 62383,
+      "char": "",
+      "name": "uniF3AF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B0",
+      "cp": 62384,
+      "char": "",
+      "name": "uniF3B0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B1",
+      "cp": 62385,
+      "char": "",
+      "name": "uniF3B1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B2",
+      "cp": 62386,
+      "char": "",
+      "name": "uniF3B2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B3",
+      "cp": 62387,
+      "char": "",
+      "name": "uniF3B3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B4",
+      "cp": 62388,
+      "char": "",
+      "name": "uniF3B4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B5",
+      "cp": 62389,
+      "char": "",
+      "name": "uniF3B5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B6",
+      "cp": 62390,
+      "char": "",
+      "name": "uniF3B6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B7",
+      "cp": 62391,
+      "char": "",
+      "name": "uniF3B7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B8",
+      "cp": 62392,
+      "char": "",
+      "name": "uniF3B8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3B9",
+      "cp": 62393,
+      "char": "",
+      "name": "uniF3B9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C0",
+      "cp": 62400,
+      "char": "",
+      "name": "uniF3C0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C1",
+      "cp": 62401,
+      "char": "",
+      "name": "uniF3C1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C2",
+      "cp": 62402,
+      "char": "",
+      "name": "uniF3C2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C3",
+      "cp": 62403,
+      "char": "",
+      "name": "uniF3C3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C4",
+      "cp": 62404,
+      "char": "",
+      "name": "uniF3C4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C5",
+      "cp": 62405,
+      "char": "",
+      "name": "uniF3C5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C6",
+      "cp": 62406,
+      "char": "",
+      "name": "uniF3C6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C7",
+      "cp": 62407,
+      "char": "",
+      "name": "uniF3C7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C8",
+      "cp": 62408,
+      "char": "",
+      "name": "uniF3C8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3C9",
+      "cp": 62409,
+      "char": "",
+      "name": "uniF3C9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3CA",
+      "cp": 62410,
+      "char": "",
+      "name": "uniF3CA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3CB",
+      "cp": 62411,
+      "char": "",
+      "name": "uniF3CB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3CC",
+      "cp": 62412,
+      "char": "",
+      "name": "uniF3CC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3CD",
+      "cp": 62413,
+      "char": "",
+      "name": "uniF3CD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3CE",
+      "cp": 62414,
+      "char": "",
+      "name": "uniF3CE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3CF",
+      "cp": 62415,
+      "char": "",
+      "name": "uniF3CF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D0",
+      "cp": 62416,
+      "char": "",
+      "name": "uniF3D0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D1",
+      "cp": 62417,
+      "char": "",
+      "name": "uniF3D1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D2",
+      "cp": 62418,
+      "char": "",
+      "name": "uniF3D2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D3",
+      "cp": 62419,
+      "char": "",
+      "name": "uniF3D3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D4",
+      "cp": 62420,
+      "char": "",
+      "name": "uniF3D4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D5",
+      "cp": 62421,
+      "char": "",
+      "name": "uniF3D5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D6",
+      "cp": 62422,
+      "char": "",
+      "name": "uniF3D6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D7",
+      "cp": 62423,
+      "char": "",
+      "name": "uniF3D7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D8",
+      "cp": 62424,
+      "char": "",
+      "name": "uniF3D8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3D9",
+      "cp": 62425,
+      "char": "",
+      "name": "uniF3D9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E0",
+      "cp": 62432,
+      "char": "",
+      "name": "uniF3E0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E1",
+      "cp": 62433,
+      "char": "",
+      "name": "uniF3E1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E2",
+      "cp": 62434,
+      "char": "",
+      "name": "uniF3E2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E3",
+      "cp": 62435,
+      "char": "",
+      "name": "uniF3E3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E4",
+      "cp": 62436,
+      "char": "",
+      "name": "uniF3E4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E5",
+      "cp": 62437,
+      "char": "",
+      "name": "uniF3E5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E6",
+      "cp": 62438,
+      "char": "",
+      "name": "uniF3E6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E7",
+      "cp": 62439,
+      "char": "",
+      "name": "uniF3E7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E8",
+      "cp": 62440,
+      "char": "",
+      "name": "uniF3E8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3E9",
+      "cp": 62441,
+      "char": "",
+      "name": "uniF3E9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3EA",
+      "cp": 62442,
+      "char": "",
+      "name": "uniF3EA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3EB",
+      "cp": 62443,
+      "char": "",
+      "name": "uniF3EB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3EC",
+      "cp": 62444,
+      "char": "",
+      "name": "uniF3EC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3ED",
+      "cp": 62445,
+      "char": "",
+      "name": "uniF3ED",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3EE",
+      "cp": 62446,
+      "char": "",
+      "name": "uniF3EE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3EF",
+      "cp": 62447,
+      "char": "",
+      "name": "uniF3EF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F0",
+      "cp": 62448,
+      "char": "",
+      "name": "uniF3F0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F1",
+      "cp": 62449,
+      "char": "",
+      "name": "uniF3F1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F2",
+      "cp": 62450,
+      "char": "",
+      "name": "uniF3F2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F3",
+      "cp": 62451,
+      "char": "",
+      "name": "uniF3F3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F4",
+      "cp": 62452,
+      "char": "",
+      "name": "uniF3F4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F5",
+      "cp": 62453,
+      "char": "",
+      "name": "uniF3F5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F6",
+      "cp": 62454,
+      "char": "",
+      "name": "uniF3F6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F7",
+      "cp": 62455,
+      "char": "",
+      "name": "uniF3F7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F8",
+      "cp": 62456,
+      "char": "",
+      "name": "uniF3F8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F3F9",
+      "cp": 62457,
+      "char": "",
+      "name": "uniF3F9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F400",
+      "cp": 62464,
+      "char": "",
+      "name": "uniF400",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F401",
+      "cp": 62465,
+      "char": "",
+      "name": "uniF401",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F402",
+      "cp": 62466,
+      "char": "",
+      "name": "uniF402",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F403",
+      "cp": 62467,
+      "char": "",
+      "name": "uniF403",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F404",
+      "cp": 62468,
+      "char": "",
+      "name": "uniF404",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F405",
+      "cp": 62469,
+      "char": "",
+      "name": "uniF405",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F406",
+      "cp": 62470,
+      "char": "",
+      "name": "uniF406",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F407",
+      "cp": 62471,
+      "char": "",
+      "name": "uniF407",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F408",
+      "cp": 62472,
+      "char": "",
+      "name": "uniF408",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F409",
+      "cp": 62473,
+      "char": "",
+      "name": "uniF409",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F40A",
+      "cp": 62474,
+      "char": "",
+      "name": "uniF40A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F40B",
+      "cp": 62475,
+      "char": "",
+      "name": "uniF40B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F40C",
+      "cp": 62476,
+      "char": "",
+      "name": "uniF40C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F40D",
+      "cp": 62477,
+      "char": "",
+      "name": "uniF40D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F40E",
+      "cp": 62478,
+      "char": "",
+      "name": "uniF40E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F40F",
+      "cp": 62479,
+      "char": "",
+      "name": "uniF40F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F410",
+      "cp": 62480,
+      "char": "",
+      "name": "uniF410",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F411",
+      "cp": 62481,
+      "char": "",
+      "name": "uniF411",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F412",
+      "cp": 62482,
+      "char": "",
+      "name": "uniF412",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F413",
+      "cp": 62483,
+      "char": "",
+      "name": "uniF413",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F414",
+      "cp": 62484,
+      "char": "",
+      "name": "uniF414",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F415",
+      "cp": 62485,
+      "char": "",
+      "name": "uniF415",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F416",
+      "cp": 62486,
+      "char": "",
+      "name": "uniF416",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F417",
+      "cp": 62487,
+      "char": "",
+      "name": "uniF417",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F418",
+      "cp": 62488,
+      "char": "",
+      "name": "uniF418",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F419",
+      "cp": 62489,
+      "char": "",
+      "name": "uniF419",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F420",
+      "cp": 62496,
+      "char": "",
+      "name": "uniF420",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F421",
+      "cp": 62497,
+      "char": "",
+      "name": "uniF421",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F422",
+      "cp": 62498,
+      "char": "",
+      "name": "uniF422",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F423",
+      "cp": 62499,
+      "char": "",
+      "name": "uniF423",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F424",
+      "cp": 62500,
+      "char": "",
+      "name": "uniF424",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F425",
+      "cp": 62501,
+      "char": "",
+      "name": "uniF425",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F426",
+      "cp": 62502,
+      "char": "",
+      "name": "uniF426",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F427",
+      "cp": 62503,
+      "char": "",
+      "name": "uniF427",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F428",
+      "cp": 62504,
+      "char": "",
+      "name": "uniF428",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F429",
+      "cp": 62505,
+      "char": "",
+      "name": "uniF429",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F42A",
+      "cp": 62506,
+      "char": "",
+      "name": "uniF42A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F42B",
+      "cp": 62507,
+      "char": "",
+      "name": "uniF42B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F42C",
+      "cp": 62508,
+      "char": "",
+      "name": "uniF42C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F42D",
+      "cp": 62509,
+      "char": "",
+      "name": "uniF42D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F42E",
+      "cp": 62510,
+      "char": "",
+      "name": "uniF42E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F42F",
+      "cp": 62511,
+      "char": "",
+      "name": "uniF42F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F430",
+      "cp": 62512,
+      "char": "",
+      "name": "uniF430",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F431",
+      "cp": 62513,
+      "char": "",
+      "name": "uniF431",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F432",
+      "cp": 62514,
+      "char": "",
+      "name": "uniF432",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F433",
+      "cp": 62515,
+      "char": "",
+      "name": "uniF433",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F434",
+      "cp": 62516,
+      "char": "",
+      "name": "uniF434",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F435",
+      "cp": 62517,
+      "char": "",
+      "name": "uniF435",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F436",
+      "cp": 62518,
+      "char": "",
+      "name": "uniF436",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F437",
+      "cp": 62519,
+      "char": "",
+      "name": "uniF437",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F438",
+      "cp": 62520,
+      "char": "",
+      "name": "uniF438",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F439",
+      "cp": 62521,
+      "char": "",
+      "name": "uniF439",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F440",
+      "cp": 62528,
+      "char": "",
+      "name": "uniF440",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F441",
+      "cp": 62529,
+      "char": "",
+      "name": "uniF441",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F442",
+      "cp": 62530,
+      "char": "",
+      "name": "uniF442",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F443",
+      "cp": 62531,
+      "char": "",
+      "name": "uniF443",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F444",
+      "cp": 62532,
+      "char": "",
+      "name": "uniF444",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F445",
+      "cp": 62533,
+      "char": "",
+      "name": "uniF445",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F446",
+      "cp": 62534,
+      "char": "",
+      "name": "uniF446",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F447",
+      "cp": 62535,
+      "char": "",
+      "name": "uniF447",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F448",
+      "cp": 62536,
+      "char": "",
+      "name": "uniF448",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F449",
+      "cp": 62537,
+      "char": "",
+      "name": "uniF449",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F44A",
+      "cp": 62538,
+      "char": "",
+      "name": "uniF44A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F44B",
+      "cp": 62539,
+      "char": "",
+      "name": "uniF44B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F44C",
+      "cp": 62540,
+      "char": "",
+      "name": "uniF44C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F44D",
+      "cp": 62541,
+      "char": "",
+      "name": "uniF44D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F44E",
+      "cp": 62542,
+      "char": "",
+      "name": "uniF44E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F44F",
+      "cp": 62543,
+      "char": "",
+      "name": "uniF44F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F450",
+      "cp": 62544,
+      "char": "",
+      "name": "uniF450",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F451",
+      "cp": 62545,
+      "char": "",
+      "name": "uniF451",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F452",
+      "cp": 62546,
+      "char": "",
+      "name": "uniF452",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F453",
+      "cp": 62547,
+      "char": "",
+      "name": "uniF453",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F454",
+      "cp": 62548,
+      "char": "",
+      "name": "uniF454",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F455",
+      "cp": 62549,
+      "char": "",
+      "name": "uniF455",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F456",
+      "cp": 62550,
+      "char": "",
+      "name": "uniF456",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F457",
+      "cp": 62551,
+      "char": "",
+      "name": "uniF457",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F458",
+      "cp": 62552,
+      "char": "",
+      "name": "uniF458",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F459",
+      "cp": 62553,
+      "char": "",
+      "name": "uniF459",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F460",
+      "cp": 62560,
+      "char": "",
+      "name": "uniF460",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F461",
+      "cp": 62561,
+      "char": "",
+      "name": "uniF461",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F462",
+      "cp": 62562,
+      "char": "",
+      "name": "uniF462",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F463",
+      "cp": 62563,
+      "char": "",
+      "name": "uniF463",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F464",
+      "cp": 62564,
+      "char": "",
+      "name": "uniF464",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F465",
+      "cp": 62565,
+      "char": "",
+      "name": "uniF465",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F466",
+      "cp": 62566,
+      "char": "",
+      "name": "uniF466",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F467",
+      "cp": 62567,
+      "char": "",
+      "name": "uniF467",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F468",
+      "cp": 62568,
+      "char": "",
+      "name": "uniF468",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F469",
+      "cp": 62569,
+      "char": "",
+      "name": "uniF469",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F46A",
+      "cp": 62570,
+      "char": "",
+      "name": "uniF46A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F46B",
+      "cp": 62571,
+      "char": "",
+      "name": "uniF46B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F46C",
+      "cp": 62572,
+      "char": "",
+      "name": "uniF46C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F46D",
+      "cp": 62573,
+      "char": "",
+      "name": "uniF46D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F46E",
+      "cp": 62574,
+      "char": "",
+      "name": "uniF46E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F46F",
+      "cp": 62575,
+      "char": "",
+      "name": "uniF46F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F470",
+      "cp": 62576,
+      "char": "",
+      "name": "uniF470",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F471",
+      "cp": 62577,
+      "char": "",
+      "name": "uniF471",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F472",
+      "cp": 62578,
+      "char": "",
+      "name": "uniF472",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F473",
+      "cp": 62579,
+      "char": "",
+      "name": "uniF473",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F474",
+      "cp": 62580,
+      "char": "",
+      "name": "uniF474",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F475",
+      "cp": 62581,
+      "char": "",
+      "name": "uniF475",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F476",
+      "cp": 62582,
+      "char": "",
+      "name": "uniF476",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F477",
+      "cp": 62583,
+      "char": "",
+      "name": "uniF477",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F478",
+      "cp": 62584,
+      "char": "",
+      "name": "uniF478",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F479",
+      "cp": 62585,
+      "char": "",
+      "name": "uniF479",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F480",
+      "cp": 62592,
+      "char": "",
+      "name": "uniF480",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F481",
+      "cp": 62593,
+      "char": "",
+      "name": "uniF481",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F482",
+      "cp": 62594,
+      "char": "",
+      "name": "uniF482",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F483",
+      "cp": 62595,
+      "char": "",
+      "name": "uniF483",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F484",
+      "cp": 62596,
+      "char": "",
+      "name": "uniF484",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F485",
+      "cp": 62597,
+      "char": "",
+      "name": "uniF485",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F486",
+      "cp": 62598,
+      "char": "",
+      "name": "uniF486",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F487",
+      "cp": 62599,
+      "char": "",
+      "name": "uniF487",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F488",
+      "cp": 62600,
+      "char": "",
+      "name": "uniF488",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F489",
+      "cp": 62601,
+      "char": "",
+      "name": "uniF489",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F48A",
+      "cp": 62602,
+      "char": "",
+      "name": "uniF48A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F48B",
+      "cp": 62603,
+      "char": "",
+      "name": "uniF48B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F48C",
+      "cp": 62604,
+      "char": "",
+      "name": "uniF48C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F48D",
+      "cp": 62605,
+      "char": "",
+      "name": "uniF48D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F48E",
+      "cp": 62606,
+      "char": "",
+      "name": "uniF48E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F48F",
+      "cp": 62607,
+      "char": "",
+      "name": "uniF48F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F490",
+      "cp": 62608,
+      "char": "",
+      "name": "uniF490",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F491",
+      "cp": 62609,
+      "char": "",
+      "name": "uniF491",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F492",
+      "cp": 62610,
+      "char": "",
+      "name": "uniF492",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F493",
+      "cp": 62611,
+      "char": "",
+      "name": "uniF493",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F494",
+      "cp": 62612,
+      "char": "",
+      "name": "uniF494",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F495",
+      "cp": 62613,
+      "char": "",
+      "name": "uniF495",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F496",
+      "cp": 62614,
+      "char": "",
+      "name": "uniF496",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F497",
+      "cp": 62615,
+      "char": "",
+      "name": "uniF497",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F498",
+      "cp": 62616,
+      "char": "",
+      "name": "uniF498",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F499",
+      "cp": 62617,
+      "char": "",
+      "name": "uniF499",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A0",
+      "cp": 62624,
+      "char": "",
+      "name": "uniF4A0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A1",
+      "cp": 62625,
+      "char": "",
+      "name": "uniF4A1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A2",
+      "cp": 62626,
+      "char": "",
+      "name": "uniF4A2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A3",
+      "cp": 62627,
+      "char": "",
+      "name": "uniF4A3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A4",
+      "cp": 62628,
+      "char": "",
+      "name": "uniF4A4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A5",
+      "cp": 62629,
+      "char": "",
+      "name": "uniF4A5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A6",
+      "cp": 62630,
+      "char": "",
+      "name": "uniF4A6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A7",
+      "cp": 62631,
+      "char": "",
+      "name": "uniF4A7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A8",
+      "cp": 62632,
+      "char": "",
+      "name": "uniF4A8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4A9",
+      "cp": 62633,
+      "char": "",
+      "name": "uniF4A9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4AA",
+      "cp": 62634,
+      "char": "",
+      "name": "uniF4AA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4AB",
+      "cp": 62635,
+      "char": "",
+      "name": "uniF4AB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4AC",
+      "cp": 62636,
+      "char": "",
+      "name": "uniF4AC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4AD",
+      "cp": 62637,
+      "char": "",
+      "name": "uniF4AD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4AE",
+      "cp": 62638,
+      "char": "",
+      "name": "uniF4AE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4AF",
+      "cp": 62639,
+      "char": "",
+      "name": "uniF4AF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B0",
+      "cp": 62640,
+      "char": "",
+      "name": "uniF4B0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B1",
+      "cp": 62641,
+      "char": "",
+      "name": "uniF4B1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B2",
+      "cp": 62642,
+      "char": "",
+      "name": "uniF4B2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B3",
+      "cp": 62643,
+      "char": "",
+      "name": "uniF4B3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B4",
+      "cp": 62644,
+      "char": "",
+      "name": "uniF4B4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B5",
+      "cp": 62645,
+      "char": "",
+      "name": "uniF4B5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B6",
+      "cp": 62646,
+      "char": "",
+      "name": "uniF4B6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B7",
+      "cp": 62647,
+      "char": "",
+      "name": "uniF4B7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B8",
+      "cp": 62648,
+      "char": "",
+      "name": "uniF4B8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4B9",
+      "cp": 62649,
+      "char": "",
+      "name": "uniF4B9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C0",
+      "cp": 62656,
+      "char": "",
+      "name": "uniF4C0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C1",
+      "cp": 62657,
+      "char": "",
+      "name": "uniF4C1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C2",
+      "cp": 62658,
+      "char": "",
+      "name": "uniF4C2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C3",
+      "cp": 62659,
+      "char": "",
+      "name": "uniF4C3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C4",
+      "cp": 62660,
+      "char": "",
+      "name": "uniF4C4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C5",
+      "cp": 62661,
+      "char": "",
+      "name": "uniF4C5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C6",
+      "cp": 62662,
+      "char": "",
+      "name": "uniF4C6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C7",
+      "cp": 62663,
+      "char": "",
+      "name": "uniF4C7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C8",
+      "cp": 62664,
+      "char": "",
+      "name": "uniF4C8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4C9",
+      "cp": 62665,
+      "char": "",
+      "name": "uniF4C9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4CA",
+      "cp": 62666,
+      "char": "",
+      "name": "uniF4CA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4CB",
+      "cp": 62667,
+      "char": "",
+      "name": "uniF4CB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4CC",
+      "cp": 62668,
+      "char": "",
+      "name": "uniF4CC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4CD",
+      "cp": 62669,
+      "char": "",
+      "name": "uniF4CD",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4CE",
+      "cp": 62670,
+      "char": "",
+      "name": "uniF4CE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4CF",
+      "cp": 62671,
+      "char": "",
+      "name": "uniF4CF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D0",
+      "cp": 62672,
+      "char": "",
+      "name": "uniF4D0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D1",
+      "cp": 62673,
+      "char": "",
+      "name": "uniF4D1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D2",
+      "cp": 62674,
+      "char": "",
+      "name": "uniF4D2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D3",
+      "cp": 62675,
+      "char": "",
+      "name": "uniF4D3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D4",
+      "cp": 62676,
+      "char": "",
+      "name": "uniF4D4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D5",
+      "cp": 62677,
+      "char": "",
+      "name": "uniF4D5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D6",
+      "cp": 62678,
+      "char": "",
+      "name": "uniF4D6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D7",
+      "cp": 62679,
+      "char": "",
+      "name": "uniF4D7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D8",
+      "cp": 62680,
+      "char": "",
+      "name": "uniF4D8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4D9",
+      "cp": 62681,
+      "char": "",
+      "name": "uniF4D9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E0",
+      "cp": 62688,
+      "char": "",
+      "name": "uniF4E0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E1",
+      "cp": 62689,
+      "char": "",
+      "name": "uniF4E1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E2",
+      "cp": 62690,
+      "char": "",
+      "name": "uniF4E2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E3",
+      "cp": 62691,
+      "char": "",
+      "name": "uniF4E3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E4",
+      "cp": 62692,
+      "char": "",
+      "name": "uniF4E4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E5",
+      "cp": 62693,
+      "char": "",
+      "name": "uniF4E5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E6",
+      "cp": 62694,
+      "char": "",
+      "name": "uniF4E6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E7",
+      "cp": 62695,
+      "char": "",
+      "name": "uniF4E7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E8",
+      "cp": 62696,
+      "char": "",
+      "name": "uniF4E8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4E9",
+      "cp": 62697,
+      "char": "",
+      "name": "uniF4E9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4EA",
+      "cp": 62698,
+      "char": "",
+      "name": "uniF4EA",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4EB",
+      "cp": 62699,
+      "char": "",
+      "name": "uniF4EB",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4EC",
+      "cp": 62700,
+      "char": "",
+      "name": "uniF4EC",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4ED",
+      "cp": 62701,
+      "char": "",
+      "name": "uniF4ED",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4EE",
+      "cp": 62702,
+      "char": "",
+      "name": "uniF4EE",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4EF",
+      "cp": 62703,
+      "char": "",
+      "name": "uniF4EF",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F0",
+      "cp": 62704,
+      "char": "",
+      "name": "uniF4F0",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F1",
+      "cp": 62705,
+      "char": "",
+      "name": "uniF4F1",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F2",
+      "cp": 62706,
+      "char": "",
+      "name": "uniF4F2",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F3",
+      "cp": 62707,
+      "char": "",
+      "name": "uniF4F3",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F4",
+      "cp": 62708,
+      "char": "",
+      "name": "uniF4F4",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F5",
+      "cp": 62709,
+      "char": "",
+      "name": "uniF4F5",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F6",
+      "cp": 62710,
+      "char": "",
+      "name": "uniF4F6",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F7",
+      "cp": 62711,
+      "char": "",
+      "name": "uniF4F7",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F8",
+      "cp": 62712,
+      "char": "",
+      "name": "uniF4F8",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F4F9",
+      "cp": 62713,
+      "char": "",
+      "name": "uniF4F9",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F500",
+      "cp": 62720,
+      "char": "",
+      "name": "uniF500",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F501",
+      "cp": 62721,
+      "char": "",
+      "name": "uniF501",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F502",
+      "cp": 62722,
+      "char": "",
+      "name": "uniF502",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F503",
+      "cp": 62723,
+      "char": "",
+      "name": "uniF503",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F504",
+      "cp": 62724,
+      "char": "",
+      "name": "uniF504",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F505",
+      "cp": 62725,
+      "char": "",
+      "name": "uniF505",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F506",
+      "cp": 62726,
+      "char": "",
+      "name": "uniF506",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F507",
+      "cp": 62727,
+      "char": "",
+      "name": "uniF507",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F508",
+      "cp": 62728,
+      "char": "",
+      "name": "uniF508",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F509",
+      "cp": 62729,
+      "char": "",
+      "name": "uniF509",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F50A",
+      "cp": 62730,
+      "char": "",
+      "name": "uniF50A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F50B",
+      "cp": 62731,
+      "char": "",
+      "name": "uniF50B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F50C",
+      "cp": 62732,
+      "char": "",
+      "name": "uniF50C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F50D",
+      "cp": 62733,
+      "char": "",
+      "name": "uniF50D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F50E",
+      "cp": 62734,
+      "char": "",
+      "name": "uniF50E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F50F",
+      "cp": 62735,
+      "char": "",
+      "name": "uniF50F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F510",
+      "cp": 62736,
+      "char": "",
+      "name": "uniF510",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F511",
+      "cp": 62737,
+      "char": "",
+      "name": "uniF511",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F512",
+      "cp": 62738,
+      "char": "",
+      "name": "uniF512",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F513",
+      "cp": 62739,
+      "char": "",
+      "name": "uniF513",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F514",
+      "cp": 62740,
+      "char": "",
+      "name": "uniF514",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F515",
+      "cp": 62741,
+      "char": "",
+      "name": "uniF515",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F516",
+      "cp": 62742,
+      "char": "",
+      "name": "uniF516",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F517",
+      "cp": 62743,
+      "char": "",
+      "name": "uniF517",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F518",
+      "cp": 62744,
+      "char": "",
+      "name": "uniF518",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F519",
+      "cp": 62745,
+      "char": "",
+      "name": "uniF519",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F51A",
+      "cp": 62746,
+      "char": "",
+      "name": "uniF51A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F51B",
+      "cp": 62747,
+      "char": "",
+      "name": "uniF51B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F51C",
+      "cp": 62748,
+      "char": "",
+      "name": "uniF51C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F51D",
+      "cp": 62749,
+      "char": "",
+      "name": "uniF51D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F51E",
+      "cp": 62750,
+      "char": "",
+      "name": "uniF51E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F51F",
+      "cp": 62751,
+      "char": "",
+      "name": "uniF51F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F520",
+      "cp": 62752,
+      "char": "",
+      "name": "uniF520",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F521",
+      "cp": 62753,
+      "char": "",
+      "name": "uniF521",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F522",
+      "cp": 62754,
+      "char": "",
+      "name": "uniF522",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F523",
+      "cp": 62755,
+      "char": "",
+      "name": "uniF523",
+      "bucket": "goetsuese_band",
+      "width": 1002
+    },
+    {
+      "codepoint": "U+F524",
+      "cp": 62756,
+      "char": "",
+      "name": "uniF524",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F525",
+      "cp": 62757,
+      "char": "",
+      "name": "uniF525",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F526",
+      "cp": 62758,
+      "char": "",
+      "name": "uniF526",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F527",
+      "cp": 62759,
+      "char": "",
+      "name": "uniF527",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F528",
+      "cp": 62760,
+      "char": "",
+      "name": "uniF528",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F529",
+      "cp": 62761,
+      "char": "",
+      "name": "uniF529",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F52A",
+      "cp": 62762,
+      "char": "",
+      "name": "uniF52A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F52B",
+      "cp": 62763,
+      "char": "",
+      "name": "uniF52B",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F52C",
+      "cp": 62764,
+      "char": "",
+      "name": "uniF52C",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F52D",
+      "cp": 62765,
+      "char": "",
+      "name": "uniF52D",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F52E",
+      "cp": 62766,
+      "char": "",
+      "name": "uniF52E",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F52F",
+      "cp": 62767,
+      "char": "",
+      "name": "uniF52F",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F530",
+      "cp": 62768,
+      "char": "",
+      "name": "uniF530",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F531",
+      "cp": 62769,
+      "char": "",
+      "name": "uniF531",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F532",
+      "cp": 62770,
+      "char": "",
+      "name": "uniF532",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F533",
+      "cp": 62771,
+      "char": "",
+      "name": "uniF533",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F534",
+      "cp": 62772,
+      "char": "",
+      "name": "uniF534",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F535",
+      "cp": 62773,
+      "char": "",
+      "name": "uniF535",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F536",
+      "cp": 62774,
+      "char": "",
+      "name": "uniF536",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F537",
+      "cp": 62775,
+      "char": "",
+      "name": "uniF537",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F538",
+      "cp": 62776,
+      "char": "",
+      "name": "uniF538",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F539",
+      "cp": 62777,
+      "char": "",
+      "name": "uniF539",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F53A",
+      "cp": 62778,
+      "char": "",
+      "name": "uniF53A",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F53B",
+      "cp": 62779,
+      "char": "",
+      "name": "uniF53B",
+      "bucket": "goetsuese_band",
+      "width": 1001
+    },
+    {
+      "codepoint": "U+F53C",
+      "cp": 62780,
+      "char": "",
+      "name": "uniF53C",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F53D",
+      "cp": 62781,
+      "char": "",
+      "name": "uniF53D",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F540",
+      "cp": 62784,
+      "char": "",
+      "name": "uniF540",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F541",
+      "cp": 62785,
+      "char": "",
+      "name": "uniF541",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F542",
+      "cp": 62786,
+      "char": "",
+      "name": "uniF542",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F543",
+      "cp": 62787,
+      "char": "",
+      "name": "uniF543",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F544",
+      "cp": 62788,
+      "char": "",
+      "name": "uniF544",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    },
+    {
+      "codepoint": "U+F545",
+      "cp": 62789,
+      "char": "",
+      "name": "uniF545",
+      "bucket": "goetsuese_band",
+      "width": 1000
+    }
+  ]
+}

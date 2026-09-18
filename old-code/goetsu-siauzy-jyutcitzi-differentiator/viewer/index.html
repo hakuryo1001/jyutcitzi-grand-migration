@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Goetsuese / Jyutcitzi PUA viewer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>PUA glyph viewer</h1>
+    <p class="lede">
+      Same codepoints, two fonts. Toggle Goetsuese vs Jyutcitzi.
+      Shared overlap is green; Jyutcitzi-only is blue; dashed outline marks the 232 Goetsuese-band holes.
+    </p>
+    <div class="controls">
+      <fieldset>
+        <legend>Font</legend>
+        <label><input type="radio" name="font" value="jcz" checked/> Jyutcitzi</label>
+        <label><input type="radio" name="font" value="goetsu"/> Goetsuese</label>
+        <label><input type="radio" name="font" value="both"/> Side by side</label>
+      </fieldset>
+      <fieldset>
+        <legend>Filter</legend>
+        <label><input type="radio" name="filter" value="all" checked/> All</label>
+        <label><input type="radio" name="filter" value="overlap"/> Overlap F021–F545</label>
+        <label><input type="radio" name="filter" value="holes"/> Band holes (232)</label>
+        <label><input type="radio" name="filter" value="bmp_e000_efff"/> E000–EFFF</label>
+        <label><input type="radio" name="filter" value="bmp_f546_f8ff"/> F546–F8FF</label>
+        <label><input type="radio" name="filter" value="spua_a"/> SPUA-A</label>
+      </fieldset>
+      <label>Hex <input id="hex" type="search" placeholder="F03E or U+F0000" autocomplete="off"/></label>
+      <span id="status">Loading…</span>
+    </div>
+    <div class="preview-row">
+      <textarea id="paste" placeholder="Paste PUA text to preview under the current font toggle"></textarea>
+      <div id="preview" class="jcz" aria-label="Preview"></div>
+    </div>
+  </header>
+  <div id="scroller">
+    <div id="spacer"></div>
+    <div id="window" class="grid jcz"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

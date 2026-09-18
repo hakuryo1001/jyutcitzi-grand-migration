@@ -1,0 +1,28 @@
+[project]
+name = "goetsu-jcz-detect"
+version = "0.2.0"
+description = "Detect Goetsuese vs old/new font-encoded Jyutcitzi from PUA occupancy; three-way glyph viewer."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+analyze = ["fonttools>=4.50"]
+dev = ["fonttools>=4.50", "pytest>=8.0"]
+
+[project.scripts]
+goetsu-jcz-detect = "goetsu_jcz_detect.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+goetsu_jcz_detect = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
