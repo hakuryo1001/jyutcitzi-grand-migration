@@ -1,6 +1,6 @@
 """Encode SyllableParse → glyph_id, IDS, and optional SPUA-B.
 
-Composed-mode IDS follows thoughts-and-decisions/jyutcitzi-ruleset.md.
+Composed-mode IDS follows README.md (repository root).
 No middle-dot (·) delimiters — interchange is IDS; display cache is SPUA-B.
 No semanophore wraps in this layer.
 """

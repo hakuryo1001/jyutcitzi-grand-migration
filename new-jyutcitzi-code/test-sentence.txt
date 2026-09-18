@@ -180,7 +180,7 @@ goetsu siauzy
 
 ## Ruleset edge cases (IDS)
 
-Gold composed IDS from thoughts-and-decisions/jyutcitzi-ruleset.md (no semanophore wraps).
+Gold composed IDS from README.md (no semanophore wraps).
 Interchange is IDS. Linear is bare letters. ⺍ only on length-1 composed phonetics.
 Short /a/ is 下; /aa/ is 乍. Dual VC splits of short-a use 下 (sam → 厶今 | 厶下文).
 
