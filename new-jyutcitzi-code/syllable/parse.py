@@ -6,6 +6,8 @@ from dataclasses import dataclass
 
 from .inventory import (
     FINALS,
+    SYLLABIC_M,
+    SYLLABIC_NG,
     VC_SPLIT,
     _SKIP_SPLIT_V,
     coda_letters,
@@ -32,14 +34,14 @@ class SyllableParse:
     @property
     def letters(self) -> str:
         if self.is_syllabic:
-            return "𠄡"
+            return self.nucleus
         return "".join(self.onset) + self.nucleus + "".join(self.coda)
 
     @property
     def glyph_id(self) -> str:
         """Stable identity string (letters + optional tone / standalone tick)."""
         if self.is_syllabic:
-            return f"ng`{self.tone}" if self.tone else "𠄡"
+            return f"{self.nucleus}`{self.tone}" if self.tone else f"{self.nucleus}`"
         letters = self.letters
         if not self.onset and self.nucleus and not self.coda:
             return f"{self.nucleus}`{self.tone}" if self.tone else f"{self.nucleus}`"
@@ -97,9 +99,10 @@ def _make_parse(
 
     is_syllabic = onset_r in {"m", "ng"} and final_r == "" and coda_r == ""
     if is_syllabic:
+        letter = SYLLABIC_M if onset_r == "m" else SYLLABIC_NG
         return SyllableParse(
             onset=(),
-            nucleus="𠄡",
+            nucleus=letter,
             coda=(),
             tone=tone_mark(tone_digit, vertical_tones),
             is_syllabic=True,

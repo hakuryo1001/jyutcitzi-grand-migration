@@ -36,9 +36,19 @@ def test_dual_sdwenfs():
 
 
 def test_syllabic():
-    enc = encode_parse(parse_all("ng")[0])
-    assert enc.font == "𠄡"
-    assert enc.ids == "𠄡"
+    m = encode_parse(parse_all("m")[0])
+    assert m.letters == "五"
+    assert m.ids == "⿱⺍五"
+    assert encode_syllable("m", mode="letters")[0] == "五"
+
+    ng = encode_parse(parse_all("ng")[0])
+    assert ng.letters == "乂"
+    assert ng.ids == "⿱⺍乂"
+    assert encode_syllable("ng", mode="letters")[0] == "乂"
+
+    # Onset ng (before vowel) is also 乂, classical dual
+    assert encode_syllable("ngaa", mode="letters")[0] == "乂乍"
+    assert encode_syllable("ngaa", mode="ids")[0] == "⿱乂乍"
 
 
 def test_unary_mark():
@@ -65,8 +75,19 @@ def test_short_a():
 
 def test_remaining_axis():
     assert encode_syllable("kis", mode="ids")[0] == "⿰⿱臼子厶"
-    assert encode_syllable("paas", mode="ids")[0] == "⿱⿰并乍厶"
+    assert encode_syllable("paas", mode="ids")[0] == "⿰⿰并乍厶"
     assert encode_syllable("kis1", mode="ids")[0] == "⿰⿱臼子厶¯"
+
+
+def test_cluster_not_remaining_axis():
+    """c[vc]c and c[v]cc use ⿲ columns, not remaining-axis."""
+    # baams → b + aam + s
+    assert encode_syllable("baams", mode="ids")[0] == "⿲比彡厶"
+    # Dual VC split of baams also yields b+aa+ms → remaining-axis? aa is V, coda ms is 2 → columns
+    ids = encode_syllable("baams", mode="ids")
+    assert "⿲比彡厶" in ids
+    # kist → k + i + st (c[v]cc)
+    assert encode_syllable("kist", mode="ids")[0] == "⿲臼子⿱厶天"
 
 
 def test_vc_horizontal():
@@ -78,10 +99,38 @@ def test_cc_ccc():
     assert encode_syllable("st", mode="ids")[0] == "⿱厶天"
     assert encode_syllable("fl", mode="ids")[0] == "⿰夫力"
     assert encode_syllable("sdw", mode="ids")[0] == "⿳厶大禾"
+    assert encode_syllable("sbw", mode="ids")[0] == "⿳厶比禾"
+
+
+def test_exhaustive_clusters():
+    """Any ≤3-atom stack (incl. repeats); multi-atom m → 五."""
+    # Repeats
+    assert encode_syllable("zzzaa", mode="letters")[0] == "止止止乍"
+    assert encode_syllable("zzzaa", mode="ids")[0] == "⿰⿳止止止乍"
+    assert parse_all("accc")[0].letters == "下此此此"
+
+    # Former samples still work
+    assert encode_syllable("sgw", mode="letters")[0] == "厶古"
+    assert encode_syllable("shw", mode="letters")[0] == "厶亾禾"
+    assert encode_syllable("ngw", mode="letters")[0] == "乂禾"
+    assert encode_syllable("sbw", mode="letters")[0] == "厶比禾"
+
+    # m in multi-atom stacks → 五; classical single onset m → 文
+    assert encode_syllable("sm", mode="letters")[0] == "厶五"
+    assert encode_syllable("sm", mode="ids")[0] == "⿱厶五"
+    assert encode_syllable("mwaa", mode="letters")[0] == "五禾乍"
+    assert encode_syllable("smw", mode="letters")[0] == "厶五禾"
+    assert encode_syllable("maa", mode="letters")[0] == "文乍"
+    # VC dual coda m stays 文
+    letters = {p.letters for p in parse_all("sam")}
+    assert "厶下文" in letters
+
+    # 4+ atoms rejected
+    assert parse_all("zzzzaa") == []
 
 
 def test_no_middle_dot_anywhere():
-    for syl in ("baa1", "sdwenfs", "sik6", "aa3", "gwong2", "a", "kis"):
+    for syl in ("baa1", "sdwenfs", "sik6", "aa3", "gwong2", "a", "kis", "m", "ng", "sm", "zzzaa"):
         for mode in ("ids", "font", "letters"):
             for out in encode_syllable(syl, mode=mode):
                 assert "·" not in out, (syl, mode, out)
@@ -100,8 +149,10 @@ if __name__ == "__main__":
     test_unary_mark()
     test_short_a()
     test_remaining_axis()
+    test_cluster_not_remaining_axis()
     test_vc_horizontal()
     test_cc_ccc()
+    test_exhaustive_clusters()
     test_no_middle_dot_anywhere()
     test_no_mandarin_extras()
     print("ok")

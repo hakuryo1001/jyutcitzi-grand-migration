@@ -8,7 +8,7 @@ Composed phonetics follow the spatial cases in the ruleset / [encoding.md](encod
 | --- | --- |
 | Classical dual | 50/50 `⿰` or `⿱` per onset initial |
 | Unary | `⿱` head (𭕄 picture for IDS ⺍) over the letter |
-| `c[v]c` | **remaining-axis** (`compose_remaining_axis`): tb → C\|V stacked, coda column; lr → C\|V on top, coda under |
+| `c[v]c` | **remaining-axis** (`compose_remaining_axis`): classical dual by onset IDC, then always `⿰` with coda (`kis` → `⿰⿱…`; `paas` → `⿰⿰…`) |
 | `[v]c` | always horizontal `⿰` |
 | `cc` / `ccc` | leading IDC / vertical stack |
 | Cluster + nucleus (+ coda) | equal-width columns (`⿲`) with vertical stacks on the sides |

@@ -27,7 +27,8 @@ INITIAL_MODE = {
     "丩": "lr",
     "臼": "tb",
     "亾": "lr",
-    "爻": "tb",
+    "乂": "tb",
+    "五": "tb",
     "古": "lr",
     "夸": "lr",
     "禾": "tb",
@@ -166,28 +167,16 @@ def compose_remaining_axis(
     size: int = SIZE,
     offset: float = 5.0,
 ) -> ET.Element:
-    """c[v]c remaining-axis layout (old merge_three lrb/tbr).
+    """c[v]c remaining-axis: classical dual by onset IDC, then ⿰ with coda.
 
-    mode 'tb' (initial prefers ⿱): C and V stacked on the left, coda as last column.
-    mode 'lr' (initial prefers ⿰): C and V side by side on top, coda underneath.
+    kis (tb): ⿰(⿱(臼子)厶) — stack on the left, coda as right column.
+    paas (lr): ⿰(⿰(并乍)厶) — side-by-side dual on the left, coda as right column.
     """
     assert mode in ("lr", "tb")
-    half = size / 2
-    if mode == "lr":
-        # lrb: C | V on top row; coda full-width bottom
-        sx = (half - offset) / size
-        sy = (half - offset) / size
-        g1 = _group(initial, f"translate({offset:.3f},{offset:.3f}) scale({sx:.6f},{sy:.6f})")
-        g2 = _group(nucleus, f"translate({half:.3f},{offset:.3f}) scale({sx:.6f},{sy:.6f})")
-        g3 = _group(coda, f"translate(0,{half:.3f}) scale(1,{sy:.6f})")
-        return _svg([g1, g2, g3], size=size)
-    # tbr: C over V on left column; coda full-height right column
-    sx = (half - offset) / size
-    sy = (half - offset) / size
-    g1 = _group(initial, f"translate({offset:.3f},{offset:.3f}) scale({sx:.6f},{sy:.6f})")
-    g2 = _group(nucleus, f"translate({offset:.3f},{half:.3f}) scale({sx:.6f},{sy:.6f})")
-    g3 = _group(coda, f"translate({half:.3f},0) scale({sx:.6f},1)")
-    return _svg([g1, g2, g3], size=size)
+    dual = ET.Element("g")
+    for g in merge_two(initial, nucleus, mode, size=size, offset=offset):
+        dual.append(g)
+    return _svg(merge_two([dual], coda, "lr", size=size, offset=offset), size=size)
 
 
 def compose_extended_v2(

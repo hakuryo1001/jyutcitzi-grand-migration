@@ -10,16 +10,20 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .inventory import (
+    FINALS,
     IDC_LR,
     IDC_TB,
     IDC_THREE_LR,
     IDC_THREE_TB,
     INITIAL_MODE,
-    SYLLABIC_NG_M,
     UNARY_MARK,
+    V_FINALS,
 )
 from .lookup import GlyphMaps, load_maps
 from .parse import SyllableParse, parse_syllable
+
+# Pure V nucleus letters (not VC atoms) — for remaining-axis gate.
+_V_LETTERS = frozenset(FINALS[r] for r in V_FINALS if r in FINALS)
 
 
 @dataclass(frozen=True)
@@ -73,13 +77,14 @@ def _cc_ids(parts: list[str]) -> str:
 
 def to_ids(parse: SyllableParse) -> str:
     """Build composed-mode IDS for a parse. Tone marks append after the structure."""
-    if parse.is_syllabic:
-        return SYLLABIC_NG_M + parse.tone
-
     onset = list(parse.onset)
     nuc = parse.nucleus
     coda = list(parse.coda)
     tone = parse.tone
+
+    # Syllabic m/ng and other length-1 nuclei: unary ⺍
+    if parse.is_syllabic:
+        return _unary_ids(nuc) + tone
 
     # Unary [v] / [vc]
     if not onset and nuc and not coda:
@@ -93,23 +98,20 @@ def to_ids(parse: SyllableParse) -> str:
     if len(onset) == 1 and nuc and not coda:
         return _classical_ids(onset[0], nuc) + tone
 
-    # c[v]c remaining-axis (single onset + nucleus + coda)
-    if len(onset) == 1 and nuc and coda:
+    # Remaining-axis: only exact c[v]c (one onset, V nucleus, one coda letter).
+    # Classical c[v] by onset IDC, then always ⿰ with coda as right unit:
+    # kis → ⿰⿱臼子厶; paas → ⿰⿰并乍厶
+    if len(onset) == 1 and nuc in _V_LETTERS and len(coda) == 1:
         inner = _classical_ids(onset[0], nuc)
-        right = _stack_ids(coda)
-        mode = INITIAL_MODE.get(onset[0], "lr")
-        # remaining axis: tb initial → coda as last column (⿰); lr → coda underneath (⿱)
-        if mode == "tb":
-            return f"{IDC_LR}{inner}{right}{tone}"
-        return f"{IDC_TB}{inner}{right}{tone}"
+        return f"{IDC_LR}{inner}{coda[0]}{tone}"
 
     # [v]c / [vc]c — always horizontal; no ⺍
     if not onset and nuc and coda:
         return f"{IDC_LR}{nuc}{_stack_ids(coda)}{tone}"
 
-    # Cluster onset + nucleus (+ optional coda): columns
-    if len(onset) >= 2 and nuc:
-        left = _stack_ids(onset)
+    # Cluster columns: onset + nucleus (+ optional coda), not remaining-axis
+    if onset and nuc:
+        left = _stack_ids(onset) if len(onset) > 1 else onset[0]
         if coda:
             return f"{IDC_THREE_LR}{left}{nuc}{_stack_ids(coda)}{tone}"
         return f"{IDC_LR}{left}{nuc}{tone}"
@@ -129,10 +131,13 @@ def _font_lookup_ids(parse: SyllableParse, maps: GlyphMaps) -> list[str]:
     tone = parse.tone
 
     if parse.is_syllabic:
-        if not tone:
-            cands = ["𠄡", "ng_m", "ng`"]
-        else:
-            cands = [f"ng`{tone}", f"m`{tone}", gid]
+        letter = parse.nucleus  # 五 or 乂
+        tick = f"{letter}`{tone}" if tone else f"{letter}`"
+        cands = [tick, letter, gid]
+        if letter == "五":
+            cands.extend([f"m`{tone}" if tone else "m`", "m`"])
+        elif letter == "乂":
+            cands.extend([f"ng`{tone}" if tone else "ng`", "ng`", "爻`", "ng_m"])
         return cands
 
     # Bare nucleus / unary
@@ -147,7 +152,12 @@ def _font_lookup_ids(parse: SyllableParse, maps: GlyphMaps) -> list[str]:
         if len(letters) == 1:
             cands.append(f"{letters}`")
 
-    return cands
+    # Legacy seats still use 爻 for onset ng; new letters use 乂.
+    aliased: list[str] = []
+    for c in cands:
+        if "乂" in c:
+            aliased.append(c.replace("乂", "爻"))
+    return cands + aliased
 
 
 def encode_parse(
@@ -162,12 +172,8 @@ def encode_parse(
         ch = maps.chr(cand)
         if ch is not None:
             font_ch = ch
-            if not (parse.is_syllabic and not parse.tone):
-                glyph_id = cand
+            glyph_id = cand
             break
-    if parse.is_syllabic and not parse.tone:
-        font_ch = SYLLABIC_NG_M
-        glyph_id = "𠄡"
 
     return EncodeResult(
         parse=parse,

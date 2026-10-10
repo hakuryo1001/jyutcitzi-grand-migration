@@ -19,15 +19,23 @@
 | g | 丩 | ⿰ |
 | k | 臼 | ⿱ |
 | h | 亾 | ⿰ |
-| ng | 爻 | ⿱ |
+| ng | 乂 | ⿱ |
 | gw | 古 | ⿰ |
 | kw | 夸 | ⿰ |
 | w | 禾 | ⿱ |
-| m (syllabic) | 𠄡 | — |
+| m (syllabic) | 五 | composable; unary `⿱⺍五` |
+| ng (syllabic) | 乂 | unary `⿱⺍乂` (no separate glyph) |
 
-Loan clusters use stacked classical letters (e.g. `sdw` 厶大禾, `wl` 禾力 for English *r*). Bare Mandarin extras (ㄖ, 圭, 亇, ㄦ, 止 as *-i*) are **not** in the inventory.
+Loan / extended clusters are **not** listed. Any onset or coda of up to **three** consonant atoms from the alphabet below is legal (including repeats such as `zzz`, `ccc`), via longest-match romanization (`ng`/`gw`/`kw` before single letters). Alias `wl` → 禾力 (English *r*). Bare Mandarin extras (ㄖ, 圭, 亇, ㄦ, 止 as *-i*) are **not** in the inventory.
 
-**ng** as 〤 remains an open design problem; code and fonts still use 爻.
+| Context | Glyph for `m` |
+| --- | --- |
+| Classical single onset + final (`maa`) | **文** |
+| Single coda token (VC split, e.g. `sam` → 厶下文) | **文** |
+| Syllabic body `m` | **五** |
+| Inside a multi-atom stack (`sm`, `mw`, `smw`, …) | **五** |
+
+Legacy **爻** / **𠄡** seats remain in maps as aliases for **乂** / **五**.
 
 ## Finals
 

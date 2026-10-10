@@ -48,7 +48,7 @@ INITIALS = [
     "丩",
     "臼",
     "亾",
-    "爻",
+    "乂",
     "古",
     "夸",
     "禾",
@@ -113,7 +113,8 @@ FINALS = [
     "乙",
 ]
 # Glyphs not in the legacy TTF (or needing remaining-axis / new short-a forms).
-EXTENDED = [
+# Matrix samples in all.txt are merged in below (source of truth for those seats).
+_EXTENDED_BASE = [
     "厶大禾円夫厶",
     "厶大禾旡乃夫厶",
     "厶大禾乍臼厶",
@@ -122,13 +123,55 @@ EXTENDED = [
     "厶臼頁",
     "厶天乍",
     "厶亾禾生",
+    "五禾乍",
+    "止止止乍",
     "臼子厶",
     "并乍厶",
+    "比彡厶",
+    "臼子厶天",
     "厶天",
     "夫力",
+    "厶五",
     "厶大禾",
+    "厶五禾",
     "下`",
+    "五`",
+    "乂`",
 ]
+
+ALL_TXT = PKG / "all.txt"
+
+
+def _seats_from_all_txt() -> list[str]:
+    """Unique glyph seats from matrix sample pack (all.txt)."""
+    if not ALL_TXT.exists():
+        return []
+    seats: list[str] = []
+    for raw in ALL_TXT.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) < 4:
+            continue
+        letters, family = parts[1], parts[3]
+        seat = f"{letters}`" if family.startswith("unary") else letters
+        if seat not in seats:
+            seats.append(seat)
+    return seats
+
+
+def _merge_extended(base: list[str], extra: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for gid in base + extra:
+        if gid not in seen:
+            seen.add(gid)
+            out.append(gid)
+    return out
+
+
+EXTENDED = _merge_extended(_EXTENDED_BASE, _seats_from_all_txt())
 
 
 def safe_filename(glyph_id: str) -> str:

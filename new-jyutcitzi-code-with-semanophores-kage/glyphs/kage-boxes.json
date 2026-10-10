@@ -1,0 +1,34 @@
+{
+  "canvas": 200,
+  "unary": {
+    "mark": [0, 0, 200, 56],
+    "letter": [8, 52, 192, 200]
+  },
+  "lr": {
+    "left": [0, 0, 100, 200],
+    "right": [100, 0, 200, 200]
+  },
+  "tb": {
+    "top": [0, 0, 200, 100],
+    "bottom": [0, 100, 200, 200]
+  },
+  "remaining_axis_lr": {
+    "inner_left": [0, 0, 130, 200],
+    "coda": [130, 0, 200, 200]
+  },
+  "wrap": {
+    "s-left": { "radical": [0, 0, 70, 200], "phonetic": [70, 0, 200, 200] },
+    "s-right": { "phonetic": [0, 0, 130, 200], "radical": [130, 0, 200, 200] },
+    "s-top": { "radical": [0, 0, 200, 70], "phonetic": [0, 70, 200, 200] },
+    "s-bottom": { "phonetic": [0, 0, 200, 130], "radical": [0, 130, 200, 200] },
+    "s-surrounding": { "radical": [0, 0, 200, 200], "phonetic": [40, 40, 160, 160] },
+    "s-cap": { "radical": [0, 0, 200, 76], "phonetic": [12, 70, 188, 200] },
+    "s-cup": { "phonetic": [12, 0, 188, 130], "radical": [0, 124, 200, 200] },
+    "s-left-parentheses": { "radical": [0, 0, 64, 200], "phonetic": [56, 8, 200, 192] },
+    "s-top-left-cover": { "radical": [0, 0, 200, 200], "phonetic": [48, 48, 200, 200] },
+    "s-top-right-cover": { "radical": [0, 0, 200, 200], "phonetic": [0, 48, 152, 200] },
+    "s-bottom-left-support": { "radical": [0, 0, 200, 200], "phonetic": [48, 0, 200, 152] }
+  },
+  "column_gap": 2,
+  "stack_gap": 2
+}

@@ -1,0 +1,6219 @@
+{
+  "wraps": [
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "瓜",
+      "atom": "wrap-atoms/瓜.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "爿",
+      "atom": "wrap-atoms/爿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "馬",
+      "atom": "wrap-atoms/馬.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "歹",
+      "atom": "wrap-atoms/歹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "彐",
+      "atom": "wrap-atoms/彐.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "尢",
+      "atom": "wrap-atoms/尢.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "魚",
+      "atom": "wrap-atoms/魚.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鳥",
+      "atom": "wrap-atoms/鳥.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "丨",
+      "atom": "wrap-atoms/丨.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "丿",
+      "atom": "wrap-atoms/丿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "丄",
+      "atom": "wrap-atoms/丄.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "亻",
+      "atom": "wrap-atoms/亻.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "冫",
+      "atom": "wrap-atoms/冫.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "刀",
+      "atom": "wrap-atoms/刀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "力",
+      "atom": "atoms/力.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "亡",
+      "atom": "wrap-atoms/亡.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "口",
+      "atom": "atoms/口.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "土",
+      "atom": "wrap-atoms/土.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "大",
+      "atom": "atoms/大.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "女",
+      "atom": "wrap-atoms/女.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "子",
+      "atom": "atoms/子.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "小",
+      "atom": "wrap-atoms/小.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "尸",
+      "atom": "wrap-atoms/尸.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "屮",
+      "atom": "wrap-atoms/屮.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "山",
+      "atom": "wrap-atoms/山.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "巾",
+      "atom": "wrap-atoms/巾.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "幺",
+      "atom": "wrap-atoms/幺.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "弓",
+      "atom": "wrap-atoms/弓.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "彡",
+      "atom": "atoms/彡.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "彳",
+      "atom": "atoms/彳.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "忄",
+      "atom": "atoms/忄.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "扌",
+      "atom": "atoms/扌.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "氵",
+      "atom": "wrap-atoms/氵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "犭",
+      "atom": "wrap-atoms/犭.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "阝",
+      "atom": "wrap-atoms/阝.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "⾘",
+      "atom": "wrap-atoms/⾘.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "丑",
+      "atom": "wrap-atoms/丑.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "丰",
+      "atom": "wrap-atoms/丰.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "丹",
+      "atom": "wrap-atoms/丹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "予",
+      "atom": "wrap-atoms/予.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "仌",
+      "atom": "wrap-atoms/仌.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "勿",
+      "atom": "wrap-atoms/勿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "午",
+      "atom": "wrap-atoms/午.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "心",
+      "atom": "wrap-atoms/心.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "户",
+      "atom": "wrap-atoms/户.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "手",
+      "atom": "wrap-atoms/手.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "支",
+      "atom": "wrap-atoms/支.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "攴",
+      "atom": "wrap-atoms/攴.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "攵",
+      "atom": "wrap-atoms/攵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "文",
+      "atom": "atoms/文.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "斗",
+      "atom": "wrap-atoms/斗.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "斤",
+      "atom": "wrap-atoms/斤.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "方",
+      "atom": "wrap-atoms/方.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "日",
+      "atom": "wrap-atoms/日.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "曰",
+      "atom": "wrap-atoms/曰.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "月",
+      "atom": "wrap-atoms/月.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "木",
+      "atom": "wrap-atoms/木.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "欠",
+      "atom": "atoms/欠.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "殳",
+      "atom": "wrap-atoms/殳.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "水",
+      "atom": "wrap-atoms/水.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "火",
+      "atom": "wrap-atoms/火.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "爪",
+      "atom": "wrap-atoms/爪.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "爻",
+      "atom": "atoms/爻.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "片",
+      "atom": "wrap-atoms/片.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "牙",
+      "atom": "wrap-atoms/牙.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "牛",
+      "atom": "wrap-atoms/牛.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "犬",
+      "atom": "wrap-atoms/犬.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "王",
+      "atom": "atoms/王.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "艹",
+      "atom": "wrap-atoms/艹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "乐",
+      "atom": "wrap-atoms/乐.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "包",
+      "atom": "wrap-atoms/包.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "半",
+      "atom": "wrap-atoms/半.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "可",
+      "atom": "wrap-atoms/可.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "史",
+      "atom": "wrap-atoms/史.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "号",
+      "atom": "wrap-atoms/号.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "未",
+      "atom": "wrap-atoms/未.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "歺",
+      "atom": "wrap-atoms/歺.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "民",
+      "atom": "wrap-atoms/民.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "永",
+      "atom": "wrap-atoms/永.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "玄",
+      "atom": "wrap-atoms/玄.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "甘",
+      "atom": "wrap-atoms/甘.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "田",
+      "atom": "wrap-atoms/田.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "由",
+      "atom": "atoms/由.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "申",
+      "atom": "wrap-atoms/申.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "皮",
+      "atom": "wrap-atoms/皮.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "目",
+      "atom": "wrap-atoms/目.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "矛",
+      "atom": "wrap-atoms/矛.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "矢",
+      "atom": "wrap-atoms/矢.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "石",
+      "atom": "wrap-atoms/石.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "示",
+      "atom": "wrap-atoms/示.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "礻",
+      "atom": "wrap-atoms/礻.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "禾",
+      "atom": "atoms/禾.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "穴",
+      "atom": "wrap-atoms/穴.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "㐆",
+      "atom": "wrap-atoms/㐆.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "先",
+      "atom": "wrap-atoms/先.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "危",
+      "atom": "wrap-atoms/危.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "后",
+      "atom": "wrap-atoms/后.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "尗",
+      "atom": "wrap-atoms/尗.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "旨",
+      "atom": "wrap-atoms/旨.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "朿",
+      "atom": "wrap-atoms/朿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "竹",
+      "atom": "wrap-atoms/竹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "米",
+      "atom": "wrap-atoms/米.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "糸",
+      "atom": "atoms/糸.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "缶",
+      "atom": "wrap-atoms/缶.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "羊",
+      "atom": "wrap-atoms/羊.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "羽",
+      "atom": "wrap-atoms/羽.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "耒",
+      "atom": "wrap-atoms/耒.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "耳",
+      "atom": "atoms/耳.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "聿",
+      "atom": "wrap-atoms/聿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "肉",
+      "atom": "wrap-atoms/肉.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "臣",
+      "atom": "atoms/臣.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "自",
+      "atom": "atoms/自.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "至",
+      "atom": "wrap-atoms/至.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "舌",
+      "atom": "wrap-atoms/舌.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "舟",
+      "atom": "wrap-atoms/舟.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "虫",
+      "atom": "wrap-atoms/虫.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "衣",
+      "atom": "wrap-atoms/衣.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "衤",
+      "atom": "wrap-atoms/衤.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "𠂢",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "㡀",
+      "atom": "wrap-atoms/㡀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "㫗",
+      "atom": "wrap-atoms/㫗.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "告",
+      "atom": "wrap-atoms/告.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "步",
+      "atom": "wrap-atoms/步.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "甬",
+      "atom": "wrap-atoms/甬.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "男",
+      "atom": "wrap-atoms/男.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "皀",
+      "atom": "wrap-atoms/皀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "見",
+      "atom": "wrap-atoms/見.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "角",
+      "atom": "wrap-atoms/角.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "言",
+      "atom": "wrap-atoms/言.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "谷",
+      "atom": "wrap-atoms/谷.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "豆",
+      "atom": "wrap-atoms/豆.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "豕",
+      "atom": "wrap-atoms/豕.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "豸",
+      "atom": "wrap-atoms/豸.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "貝",
+      "atom": "wrap-atoms/貝.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "足",
+      "atom": "wrap-atoms/足.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "身",
+      "atom": "wrap-atoms/身.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "車",
+      "atom": "wrap-atoms/車.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "辛",
+      "atom": "wrap-atoms/辛.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "辵",
+      "atom": "wrap-atoms/辵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "酉",
+      "atom": "wrap-atoms/酉.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "釆",
+      "atom": "wrap-atoms/釆.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "里",
+      "atom": "wrap-atoms/里.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "𦣞",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "㐭",
+      "atom": "wrap-atoms/㐭.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "㚔",
+      "atom": "wrap-atoms/㚔.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "京",
+      "atom": "wrap-atoms/京.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "來",
+      "atom": "wrap-atoms/來.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "兔",
+      "atom": "wrap-atoms/兔.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "叀",
+      "atom": "wrap-atoms/叀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "虎",
+      "atom": "wrap-atoms/虎.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "金",
+      "atom": "wrap-atoms/金.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "釒",
+      "atom": "wrap-atoms/釒.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "阜",
+      "atom": "wrap-atoms/阜.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "隶",
+      "atom": "wrap-atoms/隶.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "隹",
+      "atom": "wrap-atoms/隹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "㲋",
+      "atom": "wrap-atoms/㲋.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "亯",
+      "atom": "wrap-atoms/亯.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "宫",
+      "atom": "wrap-atoms/宫.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "思",
+      "atom": "wrap-atoms/思.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "盾",
+      "atom": "wrap-atoms/盾.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "眉",
+      "atom": "wrap-atoms/眉.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "耑",
+      "atom": "wrap-atoms/耑.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "酋",
+      "atom": "wrap-atoms/酋.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "重",
+      "atom": "wrap-atoms/重.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "革",
+      "atom": "wrap-atoms/革.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "韋",
+      "atom": "wrap-atoms/韋.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "音",
+      "atom": "wrap-atoms/音.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "頁",
+      "atom": "atoms/頁.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "風",
+      "atom": "wrap-atoms/風.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "食",
+      "atom": "wrap-atoms/食.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "飠",
+      "atom": "wrap-atoms/飠.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "首",
+      "atom": "wrap-atoms/首.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "丵",
+      "atom": "wrap-atoms/丵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "倉",
+      "atom": "wrap-atoms/倉.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "畗",
+      "atom": "wrap-atoms/畗.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "豈",
+      "atom": "wrap-atoms/豈.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "骨",
+      "atom": "wrap-atoms/骨.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "高",
+      "atom": "wrap-atoms/高.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鬯",
+      "atom": "wrap-atoms/鬯.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鬲",
+      "atom": "wrap-atoms/鬲.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鬼",
+      "atom": "wrap-atoms/鬼.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "堇",
+      "atom": "wrap-atoms/堇.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "桼",
+      "atom": "wrap-atoms/桼.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鹵",
+      "atom": "wrap-atoms/鹵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鹿",
+      "atom": "wrap-atoms/鹿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "麥",
+      "atom": "wrap-atoms/麥.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "喜",
+      "atom": "wrap-atoms/喜.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "菐",
+      "atom": "wrap-atoms/菐.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "華",
+      "atom": "wrap-atoms/華.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "象",
+      "atom": "wrap-atoms/象.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "雈",
+      "atom": "wrap-atoms/雈.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "雲",
+      "atom": "wrap-atoms/雲.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "黍",
+      "atom": "wrap-atoms/黍.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "黹",
+      "atom": "atoms/黹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "黽",
+      "atom": "wrap-atoms/黽.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鼠",
+      "atom": "wrap-atoms/鼠.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "雚",
+      "atom": "wrap-atoms/雚.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "鼻",
+      "atom": "wrap-atoms/鼻.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "嘼",
+      "atom": "wrap-atoms/嘼.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "char": "齒",
+      "atom": "wrap-atoms/齒.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "乚",
+      "atom": "wrap-atoms/乚.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "亅",
+      "atom": "wrap-atoms/亅.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "邑",
+      "atom": "wrap-atoms/邑.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "刂",
+      "atom": "wrap-atoms/刂.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "力",
+      "atom": "atoms/力.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "卜",
+      "atom": "wrap-atoms/卜.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "卩",
+      "atom": "wrap-atoms/卩.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "又",
+      "atom": "wrap-atoms/又.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "香",
+      "atom": "wrap-atoms/香.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "靑",
+      "atom": "wrap-atoms/靑.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "韭",
+      "atom": "wrap-atoms/韭.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "夊",
+      "atom": "wrap-atoms/夊.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "大",
+      "atom": "atoms/大.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "女",
+      "atom": "wrap-atoms/女.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "子",
+      "atom": "atoms/子.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "寸",
+      "atom": "wrap-atoms/寸.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "小",
+      "atom": "wrap-atoms/小.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "巳",
+      "atom": "wrap-atoms/巳.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "才",
+      "atom": "wrap-atoms/才.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "阝",
+      "atom": "wrap-atoms/阝.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "从",
+      "atom": "wrap-atoms/从.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "心",
+      "atom": "wrap-atoms/心.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "手",
+      "atom": "wrap-atoms/手.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "攴",
+      "atom": "wrap-atoms/攴.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "攵",
+      "atom": "wrap-atoms/攵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "斗",
+      "atom": "wrap-atoms/斗.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "斤",
+      "atom": "wrap-atoms/斤.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "欠",
+      "atom": "atoms/欠.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "殳",
+      "atom": "wrap-atoms/殳.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "火",
+      "atom": "wrap-atoms/火.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "犬",
+      "atom": "wrap-atoms/犬.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "𫧇",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "且",
+      "atom": "wrap-atoms/且.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "丘",
+      "atom": "wrap-atoms/丘.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "皿",
+      "atom": "wrap-atoms/皿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "䇂",
+      "atom": "wrap-atoms/䇂.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "羊",
+      "atom": "wrap-atoms/羊.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "羽",
+      "atom": "wrap-atoms/羽.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "色",
+      "atom": "wrap-atoms/色.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "虫",
+      "atom": "wrap-atoms/虫.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "𠂤",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "雚",
+      "atom": "wrap-atoms/雚.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "弟",
+      "atom": "wrap-atoms/弟.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "見",
+      "atom": "wrap-atoms/見.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "足",
+      "atom": "wrap-atoms/足.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "身",
+      "atom": "wrap-atoms/身.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "㣇",
+      "atom": "wrap-atoms/㣇.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "录",
+      "atom": "wrap-atoms/录.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "戔",
+      "atom": "wrap-atoms/戔.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "長",
+      "atom": "wrap-atoms/長.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "阜",
+      "atom": "wrap-atoms/阜.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "隹",
+      "atom": "wrap-atoms/隹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "青",
+      "atom": "wrap-atoms/青.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "頁",
+      "atom": "atoms/頁.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "氏",
+      "atom": "wrap-atoms/氏.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "艮",
+      "atom": "atoms/艮.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "冓",
+      "atom": "wrap-atoms/冓.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "烏",
+      "atom": "wrap-atoms/烏.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "鬼",
+      "atom": "wrap-atoms/鬼.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "鳥",
+      "atom": "wrap-atoms/鳥.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "龠",
+      "atom": "wrap-atoms/龠.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "char": "瞿",
+      "atom": "wrap-atoms/瞿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "一",
+      "atom": "wrap-atoms/一.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "亠",
+      "atom": "wrap-atoms/亠.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "⺈",
+      "atom": "wrap-atoms/⺈.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "人",
+      "atom": "wrap-atoms/人.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "冖",
+      "atom": "wrap-atoms/冖.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "𠆢",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "亼",
+      "atom": "wrap-atoms/亼.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "土",
+      "atom": "wrap-atoms/土.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "士",
+      "atom": "wrap-atoms/士.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "大",
+      "atom": "atoms/大.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "宀",
+      "atom": "wrap-atoms/宀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "小",
+      "atom": "wrap-atoms/小.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "山",
+      "atom": "wrap-atoms/山.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "巛",
+      "atom": "wrap-atoms/巛.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "彑",
+      "atom": "wrap-atoms/彑.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "不",
+      "atom": "wrap-atoms/不.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "日",
+      "atom": "wrap-atoms/日.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "曰",
+      "atom": "wrap-atoms/曰.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "月",
+      "atom": "wrap-atoms/月.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "爫",
+      "atom": "wrap-atoms/爫.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "艹",
+      "atom": "wrap-atoms/艹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "𠫓",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "四",
+      "atom": "wrap-atoms/四.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "宁",
+      "atom": "wrap-atoms/宁.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "田",
+      "atom": "wrap-atoms/田.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "癶",
+      "atom": "wrap-atoms/癶.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "白",
+      "atom": "wrap-atoms/白.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "目",
+      "atom": "wrap-atoms/目.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "穴",
+      "atom": "wrap-atoms/穴.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "罒",
+      "atom": "wrap-atoms/罒.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "共",
+      "atom": "wrap-atoms/共.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "幵",
+      "atom": "wrap-atoms/幵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "曲",
+      "atom": "wrap-atoms/曲.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "竹",
+      "atom": "wrap-atoms/竹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "网",
+      "atom": "wrap-atoms/网.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "羊",
+      "atom": "wrap-atoms/羊.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "羽",
+      "atom": "wrap-atoms/羽.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "自",
+      "atom": "atoms/自.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "臼",
+      "atom": "atoms/臼.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "虍",
+      "atom": "wrap-atoms/虍.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "覀",
+      "atom": "wrap-atoms/覀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "𢆶",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "𦍌",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "林",
+      "atom": "wrap-atoms/林.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "雨",
+      "atom": "wrap-atoms/雨.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "非",
+      "atom": "wrap-atoms/非.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "秝",
+      "atom": "wrap-atoms/秝.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "髟",
+      "atom": "wrap-atoms/髟.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "𤇾",
+      "atom": "wrap-atoms/𤇾.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "鹿",
+      "atom": "wrap-atoms/鹿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "char": "麻",
+      "atom": "wrap-atoms/麻.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "人",
+      "atom": "wrap-atoms/人.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "刀",
+      "atom": "wrap-atoms/刀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "力",
+      "atom": "atoms/力.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "义",
+      "atom": "wrap-atoms/义.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "也",
+      "atom": "wrap-atoms/也.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "刃",
+      "atom": "wrap-atoms/刃.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "土",
+      "atom": "wrap-atoms/土.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "士",
+      "atom": "wrap-atoms/士.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "女",
+      "atom": "wrap-atoms/女.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "子",
+      "atom": "atoms/子.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "山",
+      "atom": "wrap-atoms/山.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "巾",
+      "atom": "wrap-atoms/巾.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "𠔼",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "井",
+      "atom": "wrap-atoms/井.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "冃",
+      "atom": "wrap-atoms/冃.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "凶",
+      "atom": "wrap-atoms/凶.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "夭",
+      "atom": "wrap-atoms/夭.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "巿",
+      "atom": "wrap-atoms/巿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "帀",
+      "atom": "wrap-atoms/帀.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "开",
+      "atom": "wrap-atoms/开.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "心",
+      "atom": "wrap-atoms/心.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "手",
+      "atom": "wrap-atoms/手.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "日",
+      "atom": "wrap-atoms/日.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "月",
+      "atom": "wrap-atoms/月.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "木",
+      "atom": "wrap-atoms/木.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "毛",
+      "atom": "wrap-atoms/毛.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "水",
+      "atom": "wrap-atoms/水.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "火",
+      "atom": "wrap-atoms/火.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "灬",
+      "atom": "wrap-atoms/灬.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "犬",
+      "atom": "wrap-atoms/犬.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "王",
+      "atom": "atoms/王.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "禸",
+      "atom": "wrap-atoms/禸.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "冉",
+      "atom": "wrap-atoms/冉.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "册",
+      "atom": "wrap-atoms/册.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "去",
+      "atom": "wrap-atoms/去.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "司",
+      "atom": "wrap-atoms/司.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "旦",
+      "atom": "wrap-atoms/旦.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "氺",
+      "atom": "wrap-atoms/氺.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "玄",
+      "atom": "wrap-atoms/玄.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "玉",
+      "atom": "atoms/玉.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "瓦",
+      "atom": "wrap-atoms/瓦.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "用",
+      "atom": "wrap-atoms/用.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "田",
+      "atom": "wrap-atoms/田.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "电",
+      "atom": "wrap-atoms/电.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "疋",
+      "atom": "wrap-atoms/疋.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "皿",
+      "atom": "wrap-atoms/皿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "目",
+      "atom": "wrap-atoms/目.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "石",
+      "atom": "wrap-atoms/石.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "示",
+      "atom": "wrap-atoms/示.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "禾",
+      "atom": "atoms/禾.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "立",
+      "atom": "wrap-atoms/立.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "交",
+      "atom": "wrap-atoms/交.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "囟",
+      "atom": "wrap-atoms/囟.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "死",
+      "atom": "wrap-atoms/死.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "米",
+      "atom": "wrap-atoms/米.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "网",
+      "atom": "wrap-atoms/网.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "而",
+      "atom": "wrap-atoms/而.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "耳",
+      "atom": "atoms/耳.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "肉",
+      "atom": "wrap-atoms/肉.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "自",
+      "atom": "atoms/自.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "舛",
+      "atom": "wrap-atoms/舛.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "血",
+      "atom": "wrap-atoms/血.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "衣",
+      "atom": "wrap-atoms/衣.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "囧",
+      "atom": "wrap-atoms/囧.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "囱",
+      "atom": "wrap-atoms/囱.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "巫",
+      "atom": "wrap-atoms/巫.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "束",
+      "atom": "wrap-atoms/束.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "系",
+      "atom": "wrap-atoms/系.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "言",
+      "atom": "wrap-atoms/言.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "貝",
+      "atom": "wrap-atoms/貝.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "走",
+      "atom": "wrap-atoms/走.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "足",
+      "atom": "wrap-atoms/足.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "邑",
+      "atom": "wrap-atoms/邑.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "亞",
+      "atom": "wrap-atoms/亞.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "兔",
+      "atom": "wrap-atoms/兔.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "隹",
+      "atom": "wrap-atoms/隹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "𠂹",
+      "atom": null,
+      "has_atom": false
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "㲋",
+      "atom": "wrap-atoms/㲋.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "盾",
+      "atom": "wrap-atoms/盾.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "面",
+      "atom": "wrap-atoms/面.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "食",
+      "atom": "wrap-atoms/食.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "馬",
+      "atom": "wrap-atoms/馬.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "㣺",
+      "atom": "wrap-atoms/㣺.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "亲",
+      "atom": "wrap-atoms/亲.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "魚",
+      "atom": "wrap-atoms/魚.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "鳥",
+      "atom": "wrap-atoms/鳥.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "黑",
+      "atom": "wrap-atoms/黑.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "黽",
+      "atom": "wrap-atoms/黽.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "龜",
+      "atom": "wrap-atoms/龜.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "char": "彐",
+      "atom": "wrap-atoms/彐.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿴",
+      "slot": "s-surrounding",
+      "char": "囗",
+      "atom": "wrap-atoms/囗.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿵",
+      "slot": "s-cap",
+      "char": "冂",
+      "atom": "wrap-atoms/冂.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿵",
+      "slot": "s-cap",
+      "char": "門",
+      "atom": "wrap-atoms/門.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿶",
+      "slot": "s-cup",
+      "char": "凵",
+      "atom": "wrap-atoms/凵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿷",
+      "slot": "s-left-parentheses",
+      "char": "匚",
+      "atom": "wrap-atoms/匚.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿷",
+      "slot": "s-left-parentheses",
+      "char": "匸",
+      "atom": "wrap-atoms/匸.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "厂",
+      "atom": "wrap-atoms/厂.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "尸",
+      "atom": "wrap-atoms/尸.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "广",
+      "atom": "wrap-atoms/广.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "戶",
+      "atom": "wrap-atoms/戶.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "户",
+      "atom": "wrap-atoms/户.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "屵",
+      "atom": "wrap-atoms/屵.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "疒",
+      "atom": "wrap-atoms/疒.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "虍",
+      "atom": "wrap-atoms/虍.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "虎",
+      "atom": "wrap-atoms/虎.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "鬼",
+      "atom": "wrap-atoms/鬼.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "鹿",
+      "atom": "wrap-atoms/鹿.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "char": "麻",
+      "atom": "wrap-atoms/麻.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿹",
+      "slot": "s-top-right-cover",
+      "char": "勹",
+      "atom": "wrap-atoms/勹.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿹",
+      "slot": "s-top-right-cover",
+      "char": "弋",
+      "atom": "wrap-atoms/弋.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿹",
+      "slot": "s-top-right-cover",
+      "char": "戈",
+      "atom": "atoms/戈.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿹",
+      "slot": "s-top-right-cover",
+      "char": "气",
+      "atom": "wrap-atoms/气.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿹",
+      "slot": "s-top-right-cover",
+      "char": "戊",
+      "atom": "wrap-atoms/戊.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿹",
+      "slot": "s-top-right-cover",
+      "char": "成",
+      "atom": "wrap-atoms/成.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "廴",
+      "atom": "wrap-atoms/廴.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "辶",
+      "atom": "atoms/辶.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "疋",
+      "atom": "wrap-atoms/疋.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "走",
+      "atom": "wrap-atoms/走.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "足",
+      "atom": "wrap-atoms/足.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "是",
+      "atom": "wrap-atoms/是.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "風",
+      "atom": "wrap-atoms/風.svg",
+      "has_atom": true
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "char": "鬼",
+      "atom": "wrap-atoms/鬼.svg",
+      "has_atom": true
+    }
+  ],
+  "phonetics": [
+    {
+      "roman": "b",
+      "letters": "比",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍比",
+      "seat": "比`",
+      "svg": "syllables/比_tick.svg"
+    },
+    {
+      "roman": "p",
+      "letters": "并",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍并",
+      "seat": "并`",
+      "svg": "syllables/并_tick.svg"
+    },
+    {
+      "roman": "f",
+      "letters": "夫",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍夫",
+      "seat": "夫`",
+      "svg": "syllables/夫_tick.svg"
+    },
+    {
+      "roman": "d",
+      "letters": "大",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍大",
+      "seat": "大`",
+      "svg": "syllables/大_tick.svg"
+    },
+    {
+      "roman": "t",
+      "letters": "天",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍天",
+      "seat": "天`",
+      "svg": "syllables/天_tick.svg"
+    },
+    {
+      "roman": "n",
+      "letters": "乃",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍乃",
+      "seat": "乃`",
+      "svg": "syllables/乃_tick.svg"
+    },
+    {
+      "roman": "l",
+      "letters": "力",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍力",
+      "seat": "力`",
+      "svg": "syllables/力_tick.svg"
+    },
+    {
+      "roman": "z",
+      "letters": "止",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍止",
+      "seat": "止`",
+      "svg": "syllables/止_tick.svg"
+    },
+    {
+      "roman": "c",
+      "letters": "此",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍此",
+      "seat": "此`",
+      "svg": "syllables/此_tick.svg"
+    },
+    {
+      "roman": "s",
+      "letters": "厶",
+      "shape": "[c]",
+      "family": "unary",
+      "ids": "⿱⺍厶",
+      "seat": "厶`",
+      "svg": "syllables/厶_tick.svg"
+    },
+    {
+      "roman": "st",
+      "letters": "厶天",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿱厶天",
+      "seat": "厶天",
+      "svg": "syllables/厶天.svg"
+    },
+    {
+      "roman": "sf",
+      "letters": "厶夫",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿱厶夫",
+      "seat": "厶夫",
+      "svg": "syllables/厶夫.svg"
+    },
+    {
+      "roman": "sp",
+      "letters": "厶并",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿱厶并",
+      "seat": "厶并",
+      "svg": "syllables/厶并.svg"
+    },
+    {
+      "roman": "sk",
+      "letters": "厶臼",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿱厶臼",
+      "seat": "厶臼",
+      "svg": "syllables/厶臼.svg"
+    },
+    {
+      "roman": "sw",
+      "letters": "厶禾",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿱厶禾",
+      "seat": "厶禾",
+      "svg": "syllables/厶禾.svg"
+    },
+    {
+      "roman": "sl",
+      "letters": "厶力",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿱厶力",
+      "seat": "厶力",
+      "svg": "syllables/厶力.svg"
+    },
+    {
+      "roman": "sd",
+      "letters": "厶大",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿱厶大",
+      "seat": "厶大",
+      "svg": "syllables/厶大.svg"
+    },
+    {
+      "roman": "zb",
+      "letters": "止比",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿰止比",
+      "seat": "止比",
+      "svg": "syllables/止比.svg"
+    },
+    {
+      "roman": "ft",
+      "letters": "夫天",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿰夫天",
+      "seat": "夫天",
+      "svg": "syllables/夫天.svg"
+    },
+    {
+      "roman": "fs",
+      "letters": "夫厶",
+      "shape": "cc",
+      "family": "cluster / cc",
+      "ids": "⿰夫厶",
+      "seat": "夫厶",
+      "svg": "syllables/夫厶.svg"
+    },
+    {
+      "roman": "sdw",
+      "letters": "厶大禾",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳厶大禾",
+      "seat": "厶大禾",
+      "svg": "syllables/厶大禾.svg"
+    },
+    {
+      "roman": "stw",
+      "letters": "厶天禾",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳厶天禾",
+      "seat": "厶天禾",
+      "svg": "syllables/厶天禾.svg"
+    },
+    {
+      "roman": "sfw",
+      "letters": "厶夫禾",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳厶夫禾",
+      "seat": "厶夫禾",
+      "svg": "syllables/厶夫禾.svg"
+    },
+    {
+      "roman": "zbw",
+      "letters": "止比禾",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳止比禾",
+      "seat": "止比禾",
+      "svg": "syllables/止比禾.svg"
+    },
+    {
+      "roman": "zzz",
+      "letters": "止止止",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳止止止",
+      "seat": "止止止",
+      "svg": "syllables/止止止.svg"
+    },
+    {
+      "roman": "ccc",
+      "letters": "此此此",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳此此此",
+      "seat": "此此此",
+      "svg": "syllables/此此此.svg"
+    },
+    {
+      "roman": "sss",
+      "letters": "厶厶厶",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳厶厶厶",
+      "seat": "厶厶厶",
+      "svg": "syllables/厶厶厶.svg"
+    },
+    {
+      "roman": "ttt",
+      "letters": "天天天",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳天天天",
+      "seat": "天天天",
+      "svg": "syllables/天天天.svg"
+    },
+    {
+      "roman": "kkk",
+      "letters": "臼臼臼",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳臼臼臼",
+      "seat": "臼臼臼",
+      "svg": "syllables/臼臼臼.svg"
+    },
+    {
+      "roman": "sdl",
+      "letters": "厶大力",
+      "shape": "ccc",
+      "family": "cluster / ccc",
+      "ids": "⿳厶大力",
+      "seat": "厶大力",
+      "svg": "syllables/厶大力.svg"
+    },
+    {
+      "roman": "aai",
+      "letters": "介",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍介",
+      "seat": "介`",
+      "svg": "syllables/介_tick.svg"
+    },
+    {
+      "roman": "aau",
+      "letters": "丂",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍丂",
+      "seat": "丂`",
+      "svg": "syllables/丂_tick.svg"
+    },
+    {
+      "roman": "eoi",
+      "letters": "句",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍句",
+      "seat": "句`",
+      "svg": "syllables/句_tick.svg"
+    },
+    {
+      "roman": "aa",
+      "letters": "乍",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍乍",
+      "seat": "乍`",
+      "svg": "syllables/乍_tick.svg"
+    },
+    {
+      "roman": "ai",
+      "letters": "兮",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍兮",
+      "seat": "兮`",
+      "svg": "syllables/兮_tick.svg"
+    },
+    {
+      "roman": "au",
+      "letters": "久",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍久",
+      "seat": "久`",
+      "svg": "syllables/久_tick.svg"
+    },
+    {
+      "roman": "ei",
+      "letters": "丌",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍丌",
+      "seat": "丌`",
+      "svg": "syllables/丌_tick.svg"
+    },
+    {
+      "roman": "eu",
+      "letters": "了",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍了",
+      "seat": "了`",
+      "svg": "syllables/了_tick.svg"
+    },
+    {
+      "roman": "iu",
+      "letters": "么",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍么",
+      "seat": "么`",
+      "svg": "syllables/么_tick.svg"
+    },
+    {
+      "roman": "oe",
+      "letters": "居",
+      "shape": "[v]",
+      "family": "unary",
+      "ids": "⿱⺍居",
+      "seat": "居`",
+      "svg": "syllables/居_tick.svg"
+    },
+    {
+      "roman": "aaib",
+      "letters": "介比",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介比",
+      "seat": "介比",
+      "svg": "syllables/介比.svg"
+    },
+    {
+      "roman": "aaip",
+      "letters": "介并",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介并",
+      "seat": "介并",
+      "svg": "syllables/介并.svg"
+    },
+    {
+      "roman": "aaif",
+      "letters": "介夫",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介夫",
+      "seat": "介夫",
+      "svg": "syllables/介夫.svg"
+    },
+    {
+      "roman": "aaid",
+      "letters": "介大",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介大",
+      "seat": "介大",
+      "svg": "syllables/介大.svg"
+    },
+    {
+      "roman": "aait",
+      "letters": "介天",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介天",
+      "seat": "介天",
+      "svg": "syllables/介天.svg"
+    },
+    {
+      "roman": "aain",
+      "letters": "介乃",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介乃",
+      "seat": "介乃",
+      "svg": "syllables/介乃.svg"
+    },
+    {
+      "roman": "aail",
+      "letters": "介力",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介力",
+      "seat": "介力",
+      "svg": "syllables/介力.svg"
+    },
+    {
+      "roman": "aaiz",
+      "letters": "介止",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介止",
+      "seat": "介止",
+      "svg": "syllables/介止.svg"
+    },
+    {
+      "roman": "aaic",
+      "letters": "介此",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介此",
+      "seat": "介此",
+      "svg": "syllables/介此.svg"
+    },
+    {
+      "roman": "aais",
+      "letters": "介厶",
+      "shape": "[v]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰介厶",
+      "seat": "介厶",
+      "svg": "syllables/介厶.svg"
+    },
+    {
+      "roman": "aaist",
+      "letters": "介厶天",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱厶天",
+      "seat": "介厶天",
+      "svg": "syllables/介厶天.svg"
+    },
+    {
+      "roman": "aaifs",
+      "letters": "介夫厶",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱夫厶",
+      "seat": "介夫厶",
+      "svg": "syllables/介夫厶.svg"
+    },
+    {
+      "roman": "aaifl",
+      "letters": "介夫力",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱夫力",
+      "seat": "介夫力",
+      "svg": "syllables/介夫力.svg"
+    },
+    {
+      "roman": "aaisp",
+      "letters": "介厶并",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱厶并",
+      "seat": "介厶并",
+      "svg": "syllables/介厶并.svg"
+    },
+    {
+      "roman": "aaisk",
+      "letters": "介厶臼",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱厶臼",
+      "seat": "介厶臼",
+      "svg": "syllables/介厶臼.svg"
+    },
+    {
+      "roman": "aaisw",
+      "letters": "介厶禾",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱厶禾",
+      "seat": "介厶禾",
+      "svg": "syllables/介厶禾.svg"
+    },
+    {
+      "roman": "aaisl",
+      "letters": "介厶力",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱厶力",
+      "seat": "介厶力",
+      "svg": "syllables/介厶力.svg"
+    },
+    {
+      "roman": "aaisd",
+      "letters": "介厶大",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱厶大",
+      "seat": "介厶大",
+      "svg": "syllables/介厶大.svg"
+    },
+    {
+      "roman": "aaizb",
+      "letters": "介止比",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱止比",
+      "seat": "介止比",
+      "svg": "syllables/介止比.svg"
+    },
+    {
+      "roman": "aaift",
+      "letters": "介夫天",
+      "shape": "[v]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿱夫天",
+      "seat": "介夫天",
+      "svg": "syllables/介夫天.svg"
+    },
+    {
+      "roman": "aaistw",
+      "letters": "介厶天禾",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳厶天禾",
+      "seat": "介厶天禾",
+      "svg": "syllables/介厶天禾.svg"
+    },
+    {
+      "roman": "aaibfl",
+      "letters": "介比夫力",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳比夫力",
+      "seat": "介比夫力",
+      "svg": "syllables/介比夫力.svg"
+    },
+    {
+      "roman": "aaisdw",
+      "letters": "介厶大禾",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳厶大禾",
+      "seat": "介厶大禾",
+      "svg": "syllables/介厶大禾.svg"
+    },
+    {
+      "roman": "aaisfw",
+      "letters": "介厶夫禾",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳厶夫禾",
+      "seat": "介厶夫禾",
+      "svg": "syllables/介厶夫禾.svg"
+    },
+    {
+      "roman": "aaizzz",
+      "letters": "介止止止",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳止止止",
+      "seat": "介止止止",
+      "svg": "syllables/介止止止.svg"
+    },
+    {
+      "roman": "aaiccc",
+      "letters": "介此此此",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳此此此",
+      "seat": "介此此此",
+      "svg": "syllables/介此此此.svg"
+    },
+    {
+      "roman": "aaikfl",
+      "letters": "介臼夫力",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳臼夫力",
+      "seat": "介臼夫力",
+      "svg": "syllables/介臼夫力.svg"
+    },
+    {
+      "roman": "aaipst",
+      "letters": "介并厶天",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳并厶天",
+      "seat": "介并厶天",
+      "svg": "syllables/介并厶天.svg"
+    },
+    {
+      "roman": "aaingst",
+      "letters": "介乂厶天",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳乂厶天",
+      "seat": "介乂厶天",
+      "svg": "syllables/介乂厶天.svg"
+    },
+    {
+      "roman": "aaiflt",
+      "letters": "介夫力天",
+      "shape": "[v]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰介⿳夫力天",
+      "seat": "介夫力天",
+      "svg": "syllables/介夫力天.svg"
+    },
+    {
+      "roman": "baai",
+      "letters": "比介",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比介",
+      "seat": "比介",
+      "svg": "syllables/比介.svg"
+    },
+    {
+      "roman": "baau",
+      "letters": "比丂",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比丂",
+      "seat": "比丂",
+      "svg": "syllables/比丂.svg"
+    },
+    {
+      "roman": "beoi",
+      "letters": "比句",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比句",
+      "seat": "比句",
+      "svg": "syllables/比句.svg"
+    },
+    {
+      "roman": "baa",
+      "letters": "比乍",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比乍",
+      "seat": "比乍",
+      "svg": "syllables/比乍.svg"
+    },
+    {
+      "roman": "bai",
+      "letters": "比兮",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比兮",
+      "seat": "比兮",
+      "svg": "syllables/比兮.svg"
+    },
+    {
+      "roman": "bau",
+      "letters": "比久",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比久",
+      "seat": "比久",
+      "svg": "syllables/比久.svg"
+    },
+    {
+      "roman": "bei",
+      "letters": "比丌",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比丌",
+      "seat": "比丌",
+      "svg": "syllables/比丌.svg"
+    },
+    {
+      "roman": "beu",
+      "letters": "比了",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比了",
+      "seat": "比了",
+      "svg": "syllables/比了.svg"
+    },
+    {
+      "roman": "biu",
+      "letters": "比么",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比么",
+      "seat": "比么",
+      "svg": "syllables/比么.svg"
+    },
+    {
+      "roman": "boe",
+      "letters": "比居",
+      "shape": "c[v]",
+      "family": "classical",
+      "ids": "⿱比居",
+      "seat": "比居",
+      "svg": "syllables/比居.svg"
+    },
+    {
+      "roman": "baaib",
+      "letters": "比介比",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介比",
+      "seat": "比介比",
+      "svg": "syllables/比介比.svg"
+    },
+    {
+      "roman": "baaip",
+      "letters": "比介并",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介并",
+      "seat": "比介并",
+      "svg": "syllables/比介并.svg"
+    },
+    {
+      "roman": "baaif",
+      "letters": "比介夫",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介夫",
+      "seat": "比介夫",
+      "svg": "syllables/比介夫.svg"
+    },
+    {
+      "roman": "baaid",
+      "letters": "比介大",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介大",
+      "seat": "比介大",
+      "svg": "syllables/比介大.svg"
+    },
+    {
+      "roman": "baait",
+      "letters": "比介天",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介天",
+      "seat": "比介天",
+      "svg": "syllables/比介天.svg"
+    },
+    {
+      "roman": "baain",
+      "letters": "比介乃",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介乃",
+      "seat": "比介乃",
+      "svg": "syllables/比介乃.svg"
+    },
+    {
+      "roman": "baail",
+      "letters": "比介力",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介力",
+      "seat": "比介力",
+      "svg": "syllables/比介力.svg"
+    },
+    {
+      "roman": "baaiz",
+      "letters": "比介止",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介止",
+      "seat": "比介止",
+      "svg": "syllables/比介止.svg"
+    },
+    {
+      "roman": "baaic",
+      "letters": "比介此",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介此",
+      "seat": "比介此",
+      "svg": "syllables/比介此.svg"
+    },
+    {
+      "roman": "baais",
+      "letters": "比介厶",
+      "shape": "c[v]c",
+      "family": "remaining-axis",
+      "ids": "⿰⿱比介厶",
+      "seat": "比介厶",
+      "svg": "syllables/比介厶.svg"
+    },
+    {
+      "roman": "baaist",
+      "letters": "比介厶天",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱厶天",
+      "seat": "比介厶天",
+      "svg": "syllables/比介厶天.svg"
+    },
+    {
+      "roman": "baaifs",
+      "letters": "比介夫厶",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱夫厶",
+      "seat": "比介夫厶",
+      "svg": "syllables/比介夫厶.svg"
+    },
+    {
+      "roman": "baaifl",
+      "letters": "比介夫力",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱夫力",
+      "seat": "比介夫力",
+      "svg": "syllables/比介夫力.svg"
+    },
+    {
+      "roman": "baaisp",
+      "letters": "比介厶并",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱厶并",
+      "seat": "比介厶并",
+      "svg": "syllables/比介厶并.svg"
+    },
+    {
+      "roman": "baaisk",
+      "letters": "比介厶臼",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱厶臼",
+      "seat": "比介厶臼",
+      "svg": "syllables/比介厶臼.svg"
+    },
+    {
+      "roman": "baaisw",
+      "letters": "比介厶禾",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱厶禾",
+      "seat": "比介厶禾",
+      "svg": "syllables/比介厶禾.svg"
+    },
+    {
+      "roman": "baaisl",
+      "letters": "比介厶力",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱厶力",
+      "seat": "比介厶力",
+      "svg": "syllables/比介厶力.svg"
+    },
+    {
+      "roman": "baaisd",
+      "letters": "比介厶大",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱厶大",
+      "seat": "比介厶大",
+      "svg": "syllables/比介厶大.svg"
+    },
+    {
+      "roman": "baaizb",
+      "letters": "比介止比",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱止比",
+      "seat": "比介止比",
+      "svg": "syllables/比介止比.svg"
+    },
+    {
+      "roman": "baaift",
+      "letters": "比介夫天",
+      "shape": "c[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿱夫天",
+      "seat": "比介夫天",
+      "svg": "syllables/比介夫天.svg"
+    },
+    {
+      "roman": "baaistw",
+      "letters": "比介厶天禾",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳厶天禾",
+      "seat": "比介厶天禾",
+      "svg": "syllables/比介厶天禾.svg"
+    },
+    {
+      "roman": "baaibfl",
+      "letters": "比介比夫力",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳比夫力",
+      "seat": "比介比夫力",
+      "svg": "syllables/比介比夫力.svg"
+    },
+    {
+      "roman": "baaisdw",
+      "letters": "比介厶大禾",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳厶大禾",
+      "seat": "比介厶大禾",
+      "svg": "syllables/比介厶大禾.svg"
+    },
+    {
+      "roman": "baaisfw",
+      "letters": "比介厶夫禾",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳厶夫禾",
+      "seat": "比介厶夫禾",
+      "svg": "syllables/比介厶夫禾.svg"
+    },
+    {
+      "roman": "baaizzz",
+      "letters": "比介止止止",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳止止止",
+      "seat": "比介止止止",
+      "svg": "syllables/比介止止止.svg"
+    },
+    {
+      "roman": "baaiccc",
+      "letters": "比介此此此",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳此此此",
+      "seat": "比介此此此",
+      "svg": "syllables/比介此此此.svg"
+    },
+    {
+      "roman": "baaikfl",
+      "letters": "比介臼夫力",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳臼夫力",
+      "seat": "比介臼夫力",
+      "svg": "syllables/比介臼夫力.svg"
+    },
+    {
+      "roman": "baaipst",
+      "letters": "比介并厶天",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳并厶天",
+      "seat": "比介并厶天",
+      "svg": "syllables/比介并厶天.svg"
+    },
+    {
+      "roman": "baaingst",
+      "letters": "比介乂厶天",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳乂厶天",
+      "seat": "比介乂厶天",
+      "svg": "syllables/比介乂厶天.svg"
+    },
+    {
+      "roman": "baaiflt",
+      "letters": "比介夫力天",
+      "shape": "c[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比介⿳夫力天",
+      "seat": "比介夫力天",
+      "svg": "syllables/比介夫力天.svg"
+    },
+    {
+      "roman": "staai",
+      "letters": "厶天介",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天介",
+      "seat": "厶天介",
+      "svg": "syllables/厶天介.svg"
+    },
+    {
+      "roman": "staau",
+      "letters": "厶天丂",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天丂",
+      "seat": "厶天丂",
+      "svg": "syllables/厶天丂.svg"
+    },
+    {
+      "roman": "steoi",
+      "letters": "厶天句",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天句",
+      "seat": "厶天句",
+      "svg": "syllables/厶天句.svg"
+    },
+    {
+      "roman": "staa",
+      "letters": "厶天乍",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天乍",
+      "seat": "厶天乍",
+      "svg": "syllables/厶天乍.svg"
+    },
+    {
+      "roman": "stai",
+      "letters": "厶天兮",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天兮",
+      "seat": "厶天兮",
+      "svg": "syllables/厶天兮.svg"
+    },
+    {
+      "roman": "stau",
+      "letters": "厶天久",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天久",
+      "seat": "厶天久",
+      "svg": "syllables/厶天久.svg"
+    },
+    {
+      "roman": "stei",
+      "letters": "厶天丌",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天丌",
+      "seat": "厶天丌",
+      "svg": "syllables/厶天丌.svg"
+    },
+    {
+      "roman": "steu",
+      "letters": "厶天了",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天了",
+      "seat": "厶天了",
+      "svg": "syllables/厶天了.svg"
+    },
+    {
+      "roman": "stiu",
+      "letters": "厶天么",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天么",
+      "seat": "厶天么",
+      "svg": "syllables/厶天么.svg"
+    },
+    {
+      "roman": "stoe",
+      "letters": "厶天居",
+      "shape": "cc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天居",
+      "seat": "厶天居",
+      "svg": "syllables/厶天居.svg"
+    },
+    {
+      "roman": "staaib",
+      "letters": "厶天介比",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介比",
+      "seat": "厶天介比",
+      "svg": "syllables/厶天介比.svg"
+    },
+    {
+      "roman": "staaip",
+      "letters": "厶天介并",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介并",
+      "seat": "厶天介并",
+      "svg": "syllables/厶天介并.svg"
+    },
+    {
+      "roman": "staaif",
+      "letters": "厶天介夫",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介夫",
+      "seat": "厶天介夫",
+      "svg": "syllables/厶天介夫.svg"
+    },
+    {
+      "roman": "staaid",
+      "letters": "厶天介大",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介大",
+      "seat": "厶天介大",
+      "svg": "syllables/厶天介大.svg"
+    },
+    {
+      "roman": "staait",
+      "letters": "厶天介天",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介天",
+      "seat": "厶天介天",
+      "svg": "syllables/厶天介天.svg"
+    },
+    {
+      "roman": "staain",
+      "letters": "厶天介乃",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介乃",
+      "seat": "厶天介乃",
+      "svg": "syllables/厶天介乃.svg"
+    },
+    {
+      "roman": "staail",
+      "letters": "厶天介力",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介力",
+      "seat": "厶天介力",
+      "svg": "syllables/厶天介力.svg"
+    },
+    {
+      "roman": "staaiz",
+      "letters": "厶天介止",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介止",
+      "seat": "厶天介止",
+      "svg": "syllables/厶天介止.svg"
+    },
+    {
+      "roman": "staaic",
+      "letters": "厶天介此",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介此",
+      "seat": "厶天介此",
+      "svg": "syllables/厶天介此.svg"
+    },
+    {
+      "roman": "staais",
+      "letters": "厶天介厶",
+      "shape": "cc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介厶",
+      "seat": "厶天介厶",
+      "svg": "syllables/厶天介厶.svg"
+    },
+    {
+      "roman": "staaist",
+      "letters": "厶天介厶天",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱厶天",
+      "seat": "厶天介厶天",
+      "svg": "syllables/厶天介厶天.svg"
+    },
+    {
+      "roman": "staaifs",
+      "letters": "厶天介夫厶",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱夫厶",
+      "seat": "厶天介夫厶",
+      "svg": "syllables/厶天介夫厶.svg"
+    },
+    {
+      "roman": "staaifl",
+      "letters": "厶天介夫力",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱夫力",
+      "seat": "厶天介夫力",
+      "svg": "syllables/厶天介夫力.svg"
+    },
+    {
+      "roman": "staaisp",
+      "letters": "厶天介厶并",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱厶并",
+      "seat": "厶天介厶并",
+      "svg": "syllables/厶天介厶并.svg"
+    },
+    {
+      "roman": "staaisk",
+      "letters": "厶天介厶臼",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱厶臼",
+      "seat": "厶天介厶臼",
+      "svg": "syllables/厶天介厶臼.svg"
+    },
+    {
+      "roman": "staaisw",
+      "letters": "厶天介厶禾",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱厶禾",
+      "seat": "厶天介厶禾",
+      "svg": "syllables/厶天介厶禾.svg"
+    },
+    {
+      "roman": "staaisl",
+      "letters": "厶天介厶力",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱厶力",
+      "seat": "厶天介厶力",
+      "svg": "syllables/厶天介厶力.svg"
+    },
+    {
+      "roman": "staaisd",
+      "letters": "厶天介厶大",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱厶大",
+      "seat": "厶天介厶大",
+      "svg": "syllables/厶天介厶大.svg"
+    },
+    {
+      "roman": "staaizb",
+      "letters": "厶天介止比",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱止比",
+      "seat": "厶天介止比",
+      "svg": "syllables/厶天介止比.svg"
+    },
+    {
+      "roman": "staaift",
+      "letters": "厶天介夫天",
+      "shape": "cc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿱夫天",
+      "seat": "厶天介夫天",
+      "svg": "syllables/厶天介夫天.svg"
+    },
+    {
+      "roman": "staaistw",
+      "letters": "厶天介厶天禾",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳厶天禾",
+      "seat": "厶天介厶天禾",
+      "svg": "syllables/厶天介厶天禾.svg"
+    },
+    {
+      "roman": "staaibfl",
+      "letters": "厶天介比夫力",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳比夫力",
+      "seat": "厶天介比夫力",
+      "svg": "syllables/厶天介比夫力.svg"
+    },
+    {
+      "roman": "staaisdw",
+      "letters": "厶天介厶大禾",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳厶大禾",
+      "seat": "厶天介厶大禾",
+      "svg": "syllables/厶天介厶大禾.svg"
+    },
+    {
+      "roman": "staaisfw",
+      "letters": "厶天介厶夫禾",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳厶夫禾",
+      "seat": "厶天介厶夫禾",
+      "svg": "syllables/厶天介厶夫禾.svg"
+    },
+    {
+      "roman": "staaizzz",
+      "letters": "厶天介止止止",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳止止止",
+      "seat": "厶天介止止止",
+      "svg": "syllables/厶天介止止止.svg"
+    },
+    {
+      "roman": "staaiccc",
+      "letters": "厶天介此此此",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳此此此",
+      "seat": "厶天介此此此",
+      "svg": "syllables/厶天介此此此.svg"
+    },
+    {
+      "roman": "staaikfl",
+      "letters": "厶天介臼夫力",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳臼夫力",
+      "seat": "厶天介臼夫力",
+      "svg": "syllables/厶天介臼夫力.svg"
+    },
+    {
+      "roman": "staaipst",
+      "letters": "厶天介并厶天",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳并厶天",
+      "seat": "厶天介并厶天",
+      "svg": "syllables/厶天介并厶天.svg"
+    },
+    {
+      "roman": "staaingst",
+      "letters": "厶天介乂厶天",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳乂厶天",
+      "seat": "厶天介乂厶天",
+      "svg": "syllables/厶天介乂厶天.svg"
+    },
+    {
+      "roman": "staaiflt",
+      "letters": "厶天介夫力天",
+      "shape": "cc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天介⿳夫力天",
+      "seat": "厶天介夫力天",
+      "svg": "syllables/厶天介夫力天.svg"
+    },
+    {
+      "roman": "sdwaai",
+      "letters": "厶大禾介",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾介",
+      "seat": "厶大禾介",
+      "svg": "syllables/厶大禾介.svg"
+    },
+    {
+      "roman": "sdwaau",
+      "letters": "厶大禾丂",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾丂",
+      "seat": "厶大禾丂",
+      "svg": "syllables/厶大禾丂.svg"
+    },
+    {
+      "roman": "sdweoi",
+      "letters": "厶大禾句",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾句",
+      "seat": "厶大禾句",
+      "svg": "syllables/厶大禾句.svg"
+    },
+    {
+      "roman": "sdwaa",
+      "letters": "厶大禾乍",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾乍",
+      "seat": "厶大禾乍",
+      "svg": "syllables/厶大禾乍.svg"
+    },
+    {
+      "roman": "sdwai",
+      "letters": "厶大禾兮",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾兮",
+      "seat": "厶大禾兮",
+      "svg": "syllables/厶大禾兮.svg"
+    },
+    {
+      "roman": "sdwau",
+      "letters": "厶大禾久",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾久",
+      "seat": "厶大禾久",
+      "svg": "syllables/厶大禾久.svg"
+    },
+    {
+      "roman": "sdwei",
+      "letters": "厶大禾丌",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾丌",
+      "seat": "厶大禾丌",
+      "svg": "syllables/厶大禾丌.svg"
+    },
+    {
+      "roman": "sdweu",
+      "letters": "厶大禾了",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾了",
+      "seat": "厶大禾了",
+      "svg": "syllables/厶大禾了.svg"
+    },
+    {
+      "roman": "sdwiu",
+      "letters": "厶大禾么",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾么",
+      "seat": "厶大禾么",
+      "svg": "syllables/厶大禾么.svg"
+    },
+    {
+      "roman": "sdwoe",
+      "letters": "厶大禾居",
+      "shape": "ccc[v]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾居",
+      "seat": "厶大禾居",
+      "svg": "syllables/厶大禾居.svg"
+    },
+    {
+      "roman": "sdwaaib",
+      "letters": "厶大禾介比",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介比",
+      "seat": "厶大禾介比",
+      "svg": "syllables/厶大禾介比.svg"
+    },
+    {
+      "roman": "sdwaaip",
+      "letters": "厶大禾介并",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介并",
+      "seat": "厶大禾介并",
+      "svg": "syllables/厶大禾介并.svg"
+    },
+    {
+      "roman": "sdwaaif",
+      "letters": "厶大禾介夫",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介夫",
+      "seat": "厶大禾介夫",
+      "svg": "syllables/厶大禾介夫.svg"
+    },
+    {
+      "roman": "sdwaaid",
+      "letters": "厶大禾介大",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介大",
+      "seat": "厶大禾介大",
+      "svg": "syllables/厶大禾介大.svg"
+    },
+    {
+      "roman": "sdwaait",
+      "letters": "厶大禾介天",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介天",
+      "seat": "厶大禾介天",
+      "svg": "syllables/厶大禾介天.svg"
+    },
+    {
+      "roman": "sdwaain",
+      "letters": "厶大禾介乃",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介乃",
+      "seat": "厶大禾介乃",
+      "svg": "syllables/厶大禾介乃.svg"
+    },
+    {
+      "roman": "sdwaail",
+      "letters": "厶大禾介力",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介力",
+      "seat": "厶大禾介力",
+      "svg": "syllables/厶大禾介力.svg"
+    },
+    {
+      "roman": "sdwaaiz",
+      "letters": "厶大禾介止",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介止",
+      "seat": "厶大禾介止",
+      "svg": "syllables/厶大禾介止.svg"
+    },
+    {
+      "roman": "sdwaaic",
+      "letters": "厶大禾介此",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介此",
+      "seat": "厶大禾介此",
+      "svg": "syllables/厶大禾介此.svg"
+    },
+    {
+      "roman": "sdwaais",
+      "letters": "厶大禾介厶",
+      "shape": "ccc[v]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介厶",
+      "seat": "厶大禾介厶",
+      "svg": "syllables/厶大禾介厶.svg"
+    },
+    {
+      "roman": "sdwaaist",
+      "letters": "厶大禾介厶天",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱厶天",
+      "seat": "厶大禾介厶天",
+      "svg": "syllables/厶大禾介厶天.svg"
+    },
+    {
+      "roman": "sdwaaifs",
+      "letters": "厶大禾介夫厶",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱夫厶",
+      "seat": "厶大禾介夫厶",
+      "svg": "syllables/厶大禾介夫厶.svg"
+    },
+    {
+      "roman": "sdwaaifl",
+      "letters": "厶大禾介夫力",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱夫力",
+      "seat": "厶大禾介夫力",
+      "svg": "syllables/厶大禾介夫力.svg"
+    },
+    {
+      "roman": "sdwaaisp",
+      "letters": "厶大禾介厶并",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱厶并",
+      "seat": "厶大禾介厶并",
+      "svg": "syllables/厶大禾介厶并.svg"
+    },
+    {
+      "roman": "sdwaaisk",
+      "letters": "厶大禾介厶臼",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱厶臼",
+      "seat": "厶大禾介厶臼",
+      "svg": "syllables/厶大禾介厶臼.svg"
+    },
+    {
+      "roman": "sdwaaisw",
+      "letters": "厶大禾介厶禾",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱厶禾",
+      "seat": "厶大禾介厶禾",
+      "svg": "syllables/厶大禾介厶禾.svg"
+    },
+    {
+      "roman": "sdwaaisl",
+      "letters": "厶大禾介厶力",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱厶力",
+      "seat": "厶大禾介厶力",
+      "svg": "syllables/厶大禾介厶力.svg"
+    },
+    {
+      "roman": "sdwaaisd",
+      "letters": "厶大禾介厶大",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱厶大",
+      "seat": "厶大禾介厶大",
+      "svg": "syllables/厶大禾介厶大.svg"
+    },
+    {
+      "roman": "sdwaaizb",
+      "letters": "厶大禾介止比",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱止比",
+      "seat": "厶大禾介止比",
+      "svg": "syllables/厶大禾介止比.svg"
+    },
+    {
+      "roman": "sdwaaift",
+      "letters": "厶大禾介夫天",
+      "shape": "ccc[v]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿱夫天",
+      "seat": "厶大禾介夫天",
+      "svg": "syllables/厶大禾介夫天.svg"
+    },
+    {
+      "roman": "sdwaaistw",
+      "letters": "厶大禾介厶天禾",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳厶天禾",
+      "seat": "厶大禾介厶天禾",
+      "svg": "syllables/厶大禾介厶天禾.svg"
+    },
+    {
+      "roman": "sdwaaibfl",
+      "letters": "厶大禾介比夫力",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳比夫力",
+      "seat": "厶大禾介比夫力",
+      "svg": "syllables/厶大禾介比夫力.svg"
+    },
+    {
+      "roman": "sdwaaisdw",
+      "letters": "厶大禾介厶大禾",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳厶大禾",
+      "seat": "厶大禾介厶大禾",
+      "svg": "syllables/厶大禾介厶大禾.svg"
+    },
+    {
+      "roman": "sdwaaisfw",
+      "letters": "厶大禾介厶夫禾",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳厶夫禾",
+      "seat": "厶大禾介厶夫禾",
+      "svg": "syllables/厶大禾介厶夫禾.svg"
+    },
+    {
+      "roman": "sdwaaizzz",
+      "letters": "厶大禾介止止止",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳止止止",
+      "seat": "厶大禾介止止止",
+      "svg": "syllables/厶大禾介止止止.svg"
+    },
+    {
+      "roman": "sdwaaiccc",
+      "letters": "厶大禾介此此此",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳此此此",
+      "seat": "厶大禾介此此此",
+      "svg": "syllables/厶大禾介此此此.svg"
+    },
+    {
+      "roman": "sdwaaikfl",
+      "letters": "厶大禾介臼夫力",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳臼夫力",
+      "seat": "厶大禾介臼夫力",
+      "svg": "syllables/厶大禾介臼夫力.svg"
+    },
+    {
+      "roman": "sdwaaipst",
+      "letters": "厶大禾介并厶天",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳并厶天",
+      "seat": "厶大禾介并厶天",
+      "svg": "syllables/厶大禾介并厶天.svg"
+    },
+    {
+      "roman": "sdwaaingst",
+      "letters": "厶大禾介乂厶天",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳乂厶天",
+      "seat": "厶大禾介乂厶天",
+      "svg": "syllables/厶大禾介乂厶天.svg"
+    },
+    {
+      "roman": "sdwaaiflt",
+      "letters": "厶大禾介夫力天",
+      "shape": "ccc[v]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾介⿳夫力天",
+      "seat": "厶大禾介夫力天",
+      "svg": "syllables/厶大禾介夫力天.svg"
+    },
+    {
+      "roman": "aang",
+      "letters": "生",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍生",
+      "seat": "生`",
+      "svg": "syllables/生_tick.svg"
+    },
+    {
+      "roman": "oeng",
+      "letters": "丈",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍丈",
+      "seat": "丈`",
+      "svg": "syllables/丈_tick.svg"
+    },
+    {
+      "roman": "aak",
+      "letters": "百",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍百",
+      "seat": "百`",
+      "svg": "syllables/百_tick.svg"
+    },
+    {
+      "roman": "aam",
+      "letters": "彡",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍彡",
+      "seat": "彡`",
+      "svg": "syllables/彡_tick.svg"
+    },
+    {
+      "roman": "aan",
+      "letters": "万",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍万",
+      "seat": "万`",
+      "svg": "syllables/万_tick.svg"
+    },
+    {
+      "roman": "aap",
+      "letters": "甲",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍甲",
+      "seat": "甲`",
+      "svg": "syllables/甲_tick.svg"
+    },
+    {
+      "roman": "aat",
+      "letters": "压",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍压",
+      "seat": "压`",
+      "svg": "syllables/压_tick.svg"
+    },
+    {
+      "roman": "ang",
+      "letters": "亙",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍亙",
+      "seat": "亙`",
+      "svg": "syllables/亙_tick.svg"
+    },
+    {
+      "roman": "eng",
+      "letters": "正",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍正",
+      "seat": "正`",
+      "svg": "syllables/正_tick.svg"
+    },
+    {
+      "roman": "eon",
+      "letters": "卂",
+      "shape": "[vc]",
+      "family": "unary",
+      "ids": "⿱⺍卂",
+      "seat": "卂`",
+      "svg": "syllables/卂_tick.svg"
+    },
+    {
+      "roman": "aangb",
+      "letters": "生比",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生比",
+      "seat": "生比",
+      "svg": "syllables/生比.svg"
+    },
+    {
+      "roman": "aangp",
+      "letters": "生并",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生并",
+      "seat": "生并",
+      "svg": "syllables/生并.svg"
+    },
+    {
+      "roman": "aangf",
+      "letters": "生夫",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生夫",
+      "seat": "生夫",
+      "svg": "syllables/生夫.svg"
+    },
+    {
+      "roman": "aangd",
+      "letters": "生大",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生大",
+      "seat": "生大",
+      "svg": "syllables/生大.svg"
+    },
+    {
+      "roman": "aangt",
+      "letters": "生天",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生天",
+      "seat": "生天",
+      "svg": "syllables/生天.svg"
+    },
+    {
+      "roman": "aangn",
+      "letters": "生乃",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生乃",
+      "seat": "生乃",
+      "svg": "syllables/生乃.svg"
+    },
+    {
+      "roman": "aangl",
+      "letters": "生力",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生力",
+      "seat": "生力",
+      "svg": "syllables/生力.svg"
+    },
+    {
+      "roman": "aangz",
+      "letters": "生止",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生止",
+      "seat": "生止",
+      "svg": "syllables/生止.svg"
+    },
+    {
+      "roman": "aangc",
+      "letters": "生此",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生此",
+      "seat": "生此",
+      "svg": "syllables/生此.svg"
+    },
+    {
+      "roman": "aangs",
+      "letters": "生厶",
+      "shape": "[vc]c",
+      "family": "nucleus‖coda",
+      "ids": "⿰生厶",
+      "seat": "生厶",
+      "svg": "syllables/生厶.svg"
+    },
+    {
+      "roman": "aangst",
+      "letters": "生厶天",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱厶天",
+      "seat": "生厶天",
+      "svg": "syllables/生厶天.svg"
+    },
+    {
+      "roman": "aangfs",
+      "letters": "生夫厶",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱夫厶",
+      "seat": "生夫厶",
+      "svg": "syllables/生夫厶.svg"
+    },
+    {
+      "roman": "aangfl",
+      "letters": "生夫力",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱夫力",
+      "seat": "生夫力",
+      "svg": "syllables/生夫力.svg"
+    },
+    {
+      "roman": "aangsp",
+      "letters": "生厶并",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱厶并",
+      "seat": "生厶并",
+      "svg": "syllables/生厶并.svg"
+    },
+    {
+      "roman": "aangsk",
+      "letters": "生厶臼",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱厶臼",
+      "seat": "生厶臼",
+      "svg": "syllables/生厶臼.svg"
+    },
+    {
+      "roman": "aangsw",
+      "letters": "生厶禾",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱厶禾",
+      "seat": "生厶禾",
+      "svg": "syllables/生厶禾.svg"
+    },
+    {
+      "roman": "aangsl",
+      "letters": "生厶力",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱厶力",
+      "seat": "生厶力",
+      "svg": "syllables/生厶力.svg"
+    },
+    {
+      "roman": "aangsd",
+      "letters": "生厶大",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱厶大",
+      "seat": "生厶大",
+      "svg": "syllables/生厶大.svg"
+    },
+    {
+      "roman": "aangzb",
+      "letters": "生止比",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱止比",
+      "seat": "生止比",
+      "svg": "syllables/生止比.svg"
+    },
+    {
+      "roman": "aangft",
+      "letters": "生夫天",
+      "shape": "[vc]cc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿱夫天",
+      "seat": "生夫天",
+      "svg": "syllables/生夫天.svg"
+    },
+    {
+      "roman": "aangstw",
+      "letters": "生厶天禾",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳厶天禾",
+      "seat": "生厶天禾",
+      "svg": "syllables/生厶天禾.svg"
+    },
+    {
+      "roman": "aangbfl",
+      "letters": "生比夫力",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳比夫力",
+      "seat": "生比夫力",
+      "svg": "syllables/生比夫力.svg"
+    },
+    {
+      "roman": "aangsdw",
+      "letters": "生厶大禾",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳厶大禾",
+      "seat": "生厶大禾",
+      "svg": "syllables/生厶大禾.svg"
+    },
+    {
+      "roman": "aangsfw",
+      "letters": "生厶夫禾",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳厶夫禾",
+      "seat": "生厶夫禾",
+      "svg": "syllables/生厶夫禾.svg"
+    },
+    {
+      "roman": "aangzzz",
+      "letters": "生止止止",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳止止止",
+      "seat": "生止止止",
+      "svg": "syllables/生止止止.svg"
+    },
+    {
+      "roman": "aangccc",
+      "letters": "生此此此",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳此此此",
+      "seat": "生此此此",
+      "svg": "syllables/生此此此.svg"
+    },
+    {
+      "roman": "aangkfl",
+      "letters": "生臼夫力",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳臼夫力",
+      "seat": "生臼夫力",
+      "svg": "syllables/生臼夫力.svg"
+    },
+    {
+      "roman": "aangpst",
+      "letters": "生并厶天",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳并厶天",
+      "seat": "生并厶天",
+      "svg": "syllables/生并厶天.svg"
+    },
+    {
+      "roman": "aangngst",
+      "letters": "生乂厶天",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳乂厶天",
+      "seat": "生乂厶天",
+      "svg": "syllables/生乂厶天.svg"
+    },
+    {
+      "roman": "aangflt",
+      "letters": "生夫力天",
+      "shape": "[vc]ccc",
+      "family": "nucleus‖coda",
+      "ids": "⿰生⿳夫力天",
+      "seat": "生夫力天",
+      "svg": "syllables/生夫力天.svg"
+    },
+    {
+      "roman": "baang",
+      "letters": "比生",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比生",
+      "seat": "比生",
+      "svg": "syllables/比生.svg"
+    },
+    {
+      "roman": "boeng",
+      "letters": "比丈",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比丈",
+      "seat": "比丈",
+      "svg": "syllables/比丈.svg"
+    },
+    {
+      "roman": "baak",
+      "letters": "比百",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比百",
+      "seat": "比百",
+      "svg": "syllables/比百.svg"
+    },
+    {
+      "roman": "baam",
+      "letters": "比彡",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比彡",
+      "seat": "比彡",
+      "svg": "syllables/比彡.svg"
+    },
+    {
+      "roman": "baan",
+      "letters": "比万",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比万",
+      "seat": "比万",
+      "svg": "syllables/比万.svg"
+    },
+    {
+      "roman": "baap",
+      "letters": "比甲",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比甲",
+      "seat": "比甲",
+      "svg": "syllables/比甲.svg"
+    },
+    {
+      "roman": "baat",
+      "letters": "比压",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比压",
+      "seat": "比压",
+      "svg": "syllables/比压.svg"
+    },
+    {
+      "roman": "bang",
+      "letters": "比亙",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比亙",
+      "seat": "比亙",
+      "svg": "syllables/比亙.svg"
+    },
+    {
+      "roman": "beng",
+      "letters": "比正",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比正",
+      "seat": "比正",
+      "svg": "syllables/比正.svg"
+    },
+    {
+      "roman": "beon",
+      "letters": "比卂",
+      "shape": "c[vc]",
+      "family": "classical",
+      "ids": "⿱比卂",
+      "seat": "比卂",
+      "svg": "syllables/比卂.svg"
+    },
+    {
+      "roman": "baangb",
+      "letters": "比生比",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生比",
+      "seat": "比生比",
+      "svg": "syllables/比生比.svg"
+    },
+    {
+      "roman": "baangp",
+      "letters": "比生并",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生并",
+      "seat": "比生并",
+      "svg": "syllables/比生并.svg"
+    },
+    {
+      "roman": "baangf",
+      "letters": "比生夫",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生夫",
+      "seat": "比生夫",
+      "svg": "syllables/比生夫.svg"
+    },
+    {
+      "roman": "baangd",
+      "letters": "比生大",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生大",
+      "seat": "比生大",
+      "svg": "syllables/比生大.svg"
+    },
+    {
+      "roman": "baangt",
+      "letters": "比生天",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生天",
+      "seat": "比生天",
+      "svg": "syllables/比生天.svg"
+    },
+    {
+      "roman": "baangn",
+      "letters": "比生乃",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生乃",
+      "seat": "比生乃",
+      "svg": "syllables/比生乃.svg"
+    },
+    {
+      "roman": "baangl",
+      "letters": "比生力",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生力",
+      "seat": "比生力",
+      "svg": "syllables/比生力.svg"
+    },
+    {
+      "roman": "baangz",
+      "letters": "比生止",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生止",
+      "seat": "比生止",
+      "svg": "syllables/比生止.svg"
+    },
+    {
+      "roman": "baangc",
+      "letters": "比生此",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生此",
+      "seat": "比生此",
+      "svg": "syllables/比生此.svg"
+    },
+    {
+      "roman": "baangs",
+      "letters": "比生厶",
+      "shape": "c[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲比生厶",
+      "seat": "比生厶",
+      "svg": "syllables/比生厶.svg"
+    },
+    {
+      "roman": "baangst",
+      "letters": "比生厶天",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱厶天",
+      "seat": "比生厶天",
+      "svg": "syllables/比生厶天.svg"
+    },
+    {
+      "roman": "baangfs",
+      "letters": "比生夫厶",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱夫厶",
+      "seat": "比生夫厶",
+      "svg": "syllables/比生夫厶.svg"
+    },
+    {
+      "roman": "baangfl",
+      "letters": "比生夫力",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱夫力",
+      "seat": "比生夫力",
+      "svg": "syllables/比生夫力.svg"
+    },
+    {
+      "roman": "baangsp",
+      "letters": "比生厶并",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱厶并",
+      "seat": "比生厶并",
+      "svg": "syllables/比生厶并.svg"
+    },
+    {
+      "roman": "baangsk",
+      "letters": "比生厶臼",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱厶臼",
+      "seat": "比生厶臼",
+      "svg": "syllables/比生厶臼.svg"
+    },
+    {
+      "roman": "baangsw",
+      "letters": "比生厶禾",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱厶禾",
+      "seat": "比生厶禾",
+      "svg": "syllables/比生厶禾.svg"
+    },
+    {
+      "roman": "baangsl",
+      "letters": "比生厶力",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱厶力",
+      "seat": "比生厶力",
+      "svg": "syllables/比生厶力.svg"
+    },
+    {
+      "roman": "baangsd",
+      "letters": "比生厶大",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱厶大",
+      "seat": "比生厶大",
+      "svg": "syllables/比生厶大.svg"
+    },
+    {
+      "roman": "baangzb",
+      "letters": "比生止比",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱止比",
+      "seat": "比生止比",
+      "svg": "syllables/比生止比.svg"
+    },
+    {
+      "roman": "baangft",
+      "letters": "比生夫天",
+      "shape": "c[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿱夫天",
+      "seat": "比生夫天",
+      "svg": "syllables/比生夫天.svg"
+    },
+    {
+      "roman": "baangstw",
+      "letters": "比生厶天禾",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳厶天禾",
+      "seat": "比生厶天禾",
+      "svg": "syllables/比生厶天禾.svg"
+    },
+    {
+      "roman": "baangbfl",
+      "letters": "比生比夫力",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳比夫力",
+      "seat": "比生比夫力",
+      "svg": "syllables/比生比夫力.svg"
+    },
+    {
+      "roman": "baangsdw",
+      "letters": "比生厶大禾",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳厶大禾",
+      "seat": "比生厶大禾",
+      "svg": "syllables/比生厶大禾.svg"
+    },
+    {
+      "roman": "baangsfw",
+      "letters": "比生厶夫禾",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳厶夫禾",
+      "seat": "比生厶夫禾",
+      "svg": "syllables/比生厶夫禾.svg"
+    },
+    {
+      "roman": "baangzzz",
+      "letters": "比生止止止",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳止止止",
+      "seat": "比生止止止",
+      "svg": "syllables/比生止止止.svg"
+    },
+    {
+      "roman": "baangccc",
+      "letters": "比生此此此",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳此此此",
+      "seat": "比生此此此",
+      "svg": "syllables/比生此此此.svg"
+    },
+    {
+      "roman": "baangkfl",
+      "letters": "比生臼夫力",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳臼夫力",
+      "seat": "比生臼夫力",
+      "svg": "syllables/比生臼夫力.svg"
+    },
+    {
+      "roman": "baangpst",
+      "letters": "比生并厶天",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳并厶天",
+      "seat": "比生并厶天",
+      "svg": "syllables/比生并厶天.svg"
+    },
+    {
+      "roman": "baangngst",
+      "letters": "比生乂厶天",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳乂厶天",
+      "seat": "比生乂厶天",
+      "svg": "syllables/比生乂厶天.svg"
+    },
+    {
+      "roman": "baangflt",
+      "letters": "比生夫力天",
+      "shape": "c[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲比生⿳夫力天",
+      "seat": "比生夫力天",
+      "svg": "syllables/比生夫力天.svg"
+    },
+    {
+      "roman": "staang",
+      "letters": "厶天生",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天生",
+      "seat": "厶天生",
+      "svg": "syllables/厶天生.svg"
+    },
+    {
+      "roman": "stoeng",
+      "letters": "厶天丈",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天丈",
+      "seat": "厶天丈",
+      "svg": "syllables/厶天丈.svg"
+    },
+    {
+      "roman": "staak",
+      "letters": "厶天百",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天百",
+      "seat": "厶天百",
+      "svg": "syllables/厶天百.svg"
+    },
+    {
+      "roman": "staam",
+      "letters": "厶天彡",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天彡",
+      "seat": "厶天彡",
+      "svg": "syllables/厶天彡.svg"
+    },
+    {
+      "roman": "staan",
+      "letters": "厶天万",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天万",
+      "seat": "厶天万",
+      "svg": "syllables/厶天万.svg"
+    },
+    {
+      "roman": "staap",
+      "letters": "厶天甲",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天甲",
+      "seat": "厶天甲",
+      "svg": "syllables/厶天甲.svg"
+    },
+    {
+      "roman": "staat",
+      "letters": "厶天压",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天压",
+      "seat": "厶天压",
+      "svg": "syllables/厶天压.svg"
+    },
+    {
+      "roman": "stang",
+      "letters": "厶天亙",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天亙",
+      "seat": "厶天亙",
+      "svg": "syllables/厶天亙.svg"
+    },
+    {
+      "roman": "steng",
+      "letters": "厶天正",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天正",
+      "seat": "厶天正",
+      "svg": "syllables/厶天正.svg"
+    },
+    {
+      "roman": "steon",
+      "letters": "厶天卂",
+      "shape": "cc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿱厶天卂",
+      "seat": "厶天卂",
+      "svg": "syllables/厶天卂.svg"
+    },
+    {
+      "roman": "staangb",
+      "letters": "厶天生比",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生比",
+      "seat": "厶天生比",
+      "svg": "syllables/厶天生比.svg"
+    },
+    {
+      "roman": "staangp",
+      "letters": "厶天生并",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生并",
+      "seat": "厶天生并",
+      "svg": "syllables/厶天生并.svg"
+    },
+    {
+      "roman": "staangf",
+      "letters": "厶天生夫",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生夫",
+      "seat": "厶天生夫",
+      "svg": "syllables/厶天生夫.svg"
+    },
+    {
+      "roman": "staangd",
+      "letters": "厶天生大",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生大",
+      "seat": "厶天生大",
+      "svg": "syllables/厶天生大.svg"
+    },
+    {
+      "roman": "staangt",
+      "letters": "厶天生天",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生天",
+      "seat": "厶天生天",
+      "svg": "syllables/厶天生天.svg"
+    },
+    {
+      "roman": "staangn",
+      "letters": "厶天生乃",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生乃",
+      "seat": "厶天生乃",
+      "svg": "syllables/厶天生乃.svg"
+    },
+    {
+      "roman": "staangl",
+      "letters": "厶天生力",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生力",
+      "seat": "厶天生力",
+      "svg": "syllables/厶天生力.svg"
+    },
+    {
+      "roman": "staangz",
+      "letters": "厶天生止",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生止",
+      "seat": "厶天生止",
+      "svg": "syllables/厶天生止.svg"
+    },
+    {
+      "roman": "staangc",
+      "letters": "厶天生此",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生此",
+      "seat": "厶天生此",
+      "svg": "syllables/厶天生此.svg"
+    },
+    {
+      "roman": "staangs",
+      "letters": "厶天生厶",
+      "shape": "cc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生厶",
+      "seat": "厶天生厶",
+      "svg": "syllables/厶天生厶.svg"
+    },
+    {
+      "roman": "staangst",
+      "letters": "厶天生厶天",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱厶天",
+      "seat": "厶天生厶天",
+      "svg": "syllables/厶天生厶天.svg"
+    },
+    {
+      "roman": "staangfs",
+      "letters": "厶天生夫厶",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱夫厶",
+      "seat": "厶天生夫厶",
+      "svg": "syllables/厶天生夫厶.svg"
+    },
+    {
+      "roman": "staangfl",
+      "letters": "厶天生夫力",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱夫力",
+      "seat": "厶天生夫力",
+      "svg": "syllables/厶天生夫力.svg"
+    },
+    {
+      "roman": "staangsp",
+      "letters": "厶天生厶并",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱厶并",
+      "seat": "厶天生厶并",
+      "svg": "syllables/厶天生厶并.svg"
+    },
+    {
+      "roman": "staangsk",
+      "letters": "厶天生厶臼",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱厶臼",
+      "seat": "厶天生厶臼",
+      "svg": "syllables/厶天生厶臼.svg"
+    },
+    {
+      "roman": "staangsw",
+      "letters": "厶天生厶禾",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱厶禾",
+      "seat": "厶天生厶禾",
+      "svg": "syllables/厶天生厶禾.svg"
+    },
+    {
+      "roman": "staangsl",
+      "letters": "厶天生厶力",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱厶力",
+      "seat": "厶天生厶力",
+      "svg": "syllables/厶天生厶力.svg"
+    },
+    {
+      "roman": "staangsd",
+      "letters": "厶天生厶大",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱厶大",
+      "seat": "厶天生厶大",
+      "svg": "syllables/厶天生厶大.svg"
+    },
+    {
+      "roman": "staangzb",
+      "letters": "厶天生止比",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱止比",
+      "seat": "厶天生止比",
+      "svg": "syllables/厶天生止比.svg"
+    },
+    {
+      "roman": "staangft",
+      "letters": "厶天生夫天",
+      "shape": "cc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿱夫天",
+      "seat": "厶天生夫天",
+      "svg": "syllables/厶天生夫天.svg"
+    },
+    {
+      "roman": "staangstw",
+      "letters": "厶天生厶天禾",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳厶天禾",
+      "seat": "厶天生厶天禾",
+      "svg": "syllables/厶天生厶天禾.svg"
+    },
+    {
+      "roman": "staangbfl",
+      "letters": "厶天生比夫力",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳比夫力",
+      "seat": "厶天生比夫力",
+      "svg": "syllables/厶天生比夫力.svg"
+    },
+    {
+      "roman": "staangsdw",
+      "letters": "厶天生厶大禾",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳厶大禾",
+      "seat": "厶天生厶大禾",
+      "svg": "syllables/厶天生厶大禾.svg"
+    },
+    {
+      "roman": "staangsfw",
+      "letters": "厶天生厶夫禾",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳厶夫禾",
+      "seat": "厶天生厶夫禾",
+      "svg": "syllables/厶天生厶夫禾.svg"
+    },
+    {
+      "roman": "staangzzz",
+      "letters": "厶天生止止止",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳止止止",
+      "seat": "厶天生止止止",
+      "svg": "syllables/厶天生止止止.svg"
+    },
+    {
+      "roman": "staangccc",
+      "letters": "厶天生此此此",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳此此此",
+      "seat": "厶天生此此此",
+      "svg": "syllables/厶天生此此此.svg"
+    },
+    {
+      "roman": "staangkfl",
+      "letters": "厶天生臼夫力",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳臼夫力",
+      "seat": "厶天生臼夫力",
+      "svg": "syllables/厶天生臼夫力.svg"
+    },
+    {
+      "roman": "staangpst",
+      "letters": "厶天生并厶天",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳并厶天",
+      "seat": "厶天生并厶天",
+      "svg": "syllables/厶天生并厶天.svg"
+    },
+    {
+      "roman": "staangngst",
+      "letters": "厶天生乂厶天",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳乂厶天",
+      "seat": "厶天生乂厶天",
+      "svg": "syllables/厶天生乂厶天.svg"
+    },
+    {
+      "roman": "staangflt",
+      "letters": "厶天生夫力天",
+      "shape": "cc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿱厶天生⿳夫力天",
+      "seat": "厶天生夫力天",
+      "svg": "syllables/厶天生夫力天.svg"
+    },
+    {
+      "roman": "sdwaang",
+      "letters": "厶大禾生",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾生",
+      "seat": "厶大禾生",
+      "svg": "syllables/厶大禾生.svg"
+    },
+    {
+      "roman": "sdwoeng",
+      "letters": "厶大禾丈",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾丈",
+      "seat": "厶大禾丈",
+      "svg": "syllables/厶大禾丈.svg"
+    },
+    {
+      "roman": "sdwaak",
+      "letters": "厶大禾百",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾百",
+      "seat": "厶大禾百",
+      "svg": "syllables/厶大禾百.svg"
+    },
+    {
+      "roman": "sdwaam",
+      "letters": "厶大禾彡",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾彡",
+      "seat": "厶大禾彡",
+      "svg": "syllables/厶大禾彡.svg"
+    },
+    {
+      "roman": "sdwaan",
+      "letters": "厶大禾万",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾万",
+      "seat": "厶大禾万",
+      "svg": "syllables/厶大禾万.svg"
+    },
+    {
+      "roman": "sdwaap",
+      "letters": "厶大禾甲",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾甲",
+      "seat": "厶大禾甲",
+      "svg": "syllables/厶大禾甲.svg"
+    },
+    {
+      "roman": "sdwaat",
+      "letters": "厶大禾压",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾压",
+      "seat": "厶大禾压",
+      "svg": "syllables/厶大禾压.svg"
+    },
+    {
+      "roman": "sdwang",
+      "letters": "厶大禾亙",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾亙",
+      "seat": "厶大禾亙",
+      "svg": "syllables/厶大禾亙.svg"
+    },
+    {
+      "roman": "sdweng",
+      "letters": "厶大禾正",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾正",
+      "seat": "厶大禾正",
+      "svg": "syllables/厶大禾正.svg"
+    },
+    {
+      "roman": "sdweon",
+      "letters": "厶大禾卂",
+      "shape": "ccc[vc]",
+      "family": "cluster columns",
+      "ids": "⿰⿳厶大禾卂",
+      "seat": "厶大禾卂",
+      "svg": "syllables/厶大禾卂.svg"
+    },
+    {
+      "roman": "sdwaangb",
+      "letters": "厶大禾生比",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生比",
+      "seat": "厶大禾生比",
+      "svg": "syllables/厶大禾生比.svg"
+    },
+    {
+      "roman": "sdwaangp",
+      "letters": "厶大禾生并",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生并",
+      "seat": "厶大禾生并",
+      "svg": "syllables/厶大禾生并.svg"
+    },
+    {
+      "roman": "sdwaangf",
+      "letters": "厶大禾生夫",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生夫",
+      "seat": "厶大禾生夫",
+      "svg": "syllables/厶大禾生夫.svg"
+    },
+    {
+      "roman": "sdwaangd",
+      "letters": "厶大禾生大",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生大",
+      "seat": "厶大禾生大",
+      "svg": "syllables/厶大禾生大.svg"
+    },
+    {
+      "roman": "sdwaangt",
+      "letters": "厶大禾生天",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生天",
+      "seat": "厶大禾生天",
+      "svg": "syllables/厶大禾生天.svg"
+    },
+    {
+      "roman": "sdwaangn",
+      "letters": "厶大禾生乃",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生乃",
+      "seat": "厶大禾生乃",
+      "svg": "syllables/厶大禾生乃.svg"
+    },
+    {
+      "roman": "sdwaangl",
+      "letters": "厶大禾生力",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生力",
+      "seat": "厶大禾生力",
+      "svg": "syllables/厶大禾生力.svg"
+    },
+    {
+      "roman": "sdwaangz",
+      "letters": "厶大禾生止",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生止",
+      "seat": "厶大禾生止",
+      "svg": "syllables/厶大禾生止.svg"
+    },
+    {
+      "roman": "sdwaangc",
+      "letters": "厶大禾生此",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生此",
+      "seat": "厶大禾生此",
+      "svg": "syllables/厶大禾生此.svg"
+    },
+    {
+      "roman": "sdwaangs",
+      "letters": "厶大禾生厶",
+      "shape": "ccc[vc]c",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生厶",
+      "seat": "厶大禾生厶",
+      "svg": "syllables/厶大禾生厶.svg"
+    },
+    {
+      "roman": "sdwaangst",
+      "letters": "厶大禾生厶天",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱厶天",
+      "seat": "厶大禾生厶天",
+      "svg": "syllables/厶大禾生厶天.svg"
+    },
+    {
+      "roman": "sdwaangfs",
+      "letters": "厶大禾生夫厶",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱夫厶",
+      "seat": "厶大禾生夫厶",
+      "svg": "syllables/厶大禾生夫厶.svg"
+    },
+    {
+      "roman": "sdwaangfl",
+      "letters": "厶大禾生夫力",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱夫力",
+      "seat": "厶大禾生夫力",
+      "svg": "syllables/厶大禾生夫力.svg"
+    },
+    {
+      "roman": "sdwaangsp",
+      "letters": "厶大禾生厶并",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱厶并",
+      "seat": "厶大禾生厶并",
+      "svg": "syllables/厶大禾生厶并.svg"
+    },
+    {
+      "roman": "sdwaangsk",
+      "letters": "厶大禾生厶臼",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱厶臼",
+      "seat": "厶大禾生厶臼",
+      "svg": "syllables/厶大禾生厶臼.svg"
+    },
+    {
+      "roman": "sdwaangsw",
+      "letters": "厶大禾生厶禾",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱厶禾",
+      "seat": "厶大禾生厶禾",
+      "svg": "syllables/厶大禾生厶禾.svg"
+    },
+    {
+      "roman": "sdwaangsl",
+      "letters": "厶大禾生厶力",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱厶力",
+      "seat": "厶大禾生厶力",
+      "svg": "syllables/厶大禾生厶力.svg"
+    },
+    {
+      "roman": "sdwaangsd",
+      "letters": "厶大禾生厶大",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱厶大",
+      "seat": "厶大禾生厶大",
+      "svg": "syllables/厶大禾生厶大.svg"
+    },
+    {
+      "roman": "sdwaangzb",
+      "letters": "厶大禾生止比",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱止比",
+      "seat": "厶大禾生止比",
+      "svg": "syllables/厶大禾生止比.svg"
+    },
+    {
+      "roman": "sdwaangft",
+      "letters": "厶大禾生夫天",
+      "shape": "ccc[vc]cc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿱夫天",
+      "seat": "厶大禾生夫天",
+      "svg": "syllables/厶大禾生夫天.svg"
+    },
+    {
+      "roman": "sdwaangstw",
+      "letters": "厶大禾生厶天禾",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳厶天禾",
+      "seat": "厶大禾生厶天禾",
+      "svg": "syllables/厶大禾生厶天禾.svg"
+    },
+    {
+      "roman": "sdwaangbfl",
+      "letters": "厶大禾生比夫力",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳比夫力",
+      "seat": "厶大禾生比夫力",
+      "svg": "syllables/厶大禾生比夫力.svg"
+    },
+    {
+      "roman": "sdwaangsdw",
+      "letters": "厶大禾生厶大禾",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳厶大禾",
+      "seat": "厶大禾生厶大禾",
+      "svg": "syllables/厶大禾生厶大禾.svg"
+    },
+    {
+      "roman": "sdwaangsfw",
+      "letters": "厶大禾生厶夫禾",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳厶夫禾",
+      "seat": "厶大禾生厶夫禾",
+      "svg": "syllables/厶大禾生厶夫禾.svg"
+    },
+    {
+      "roman": "sdwaangzzz",
+      "letters": "厶大禾生止止止",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳止止止",
+      "seat": "厶大禾生止止止",
+      "svg": "syllables/厶大禾生止止止.svg"
+    },
+    {
+      "roman": "sdwaangccc",
+      "letters": "厶大禾生此此此",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳此此此",
+      "seat": "厶大禾生此此此",
+      "svg": "syllables/厶大禾生此此此.svg"
+    },
+    {
+      "roman": "sdwaangkfl",
+      "letters": "厶大禾生臼夫力",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳臼夫力",
+      "seat": "厶大禾生臼夫力",
+      "svg": "syllables/厶大禾生臼夫力.svg"
+    },
+    {
+      "roman": "sdwaangpst",
+      "letters": "厶大禾生并厶天",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳并厶天",
+      "seat": "厶大禾生并厶天",
+      "svg": "syllables/厶大禾生并厶天.svg"
+    },
+    {
+      "roman": "sdwaangngst",
+      "letters": "厶大禾生乂厶天",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳乂厶天",
+      "seat": "厶大禾生乂厶天",
+      "svg": "syllables/厶大禾生乂厶天.svg"
+    },
+    {
+      "roman": "sdwaangflt",
+      "letters": "厶大禾生夫力天",
+      "shape": "ccc[vc]ccc",
+      "family": "cluster columns",
+      "ids": "⿲⿳厶大禾生⿳夫力天",
+      "seat": "厶大禾生夫力天",
+      "svg": "syllables/厶大禾生夫力天.svg"
+    }
+  ],
+  "missing_atoms": [
+    "𠂢",
+    "𠂤",
+    "𠂹",
+    "𠆢",
+    "𠔼",
+    "𠫓",
+    "𢆶",
+    "𦍌",
+    "𦣞",
+    "𫧇"
+  ],
+  "meta": {
+    "wrap_count": 435,
+    "wraps_with_atom": 425,
+    "phonetic_count": 350,
+    "phonetics_with_svg": 350
+  }
+}

@@ -23,7 +23,7 @@ Allocation order (packed):
 2. Tone variants
 3. Rare clusters and specials
 
-`𠄡` (`U+20121`) stays the real syllabic *ng*/*m* character — not remapped into PUA.
+Syllabic **m** = **五**, syllabic **ng** = **乂** (composed `⿱⺍…`). Legacy BMP/SPUA seats for `m\`` / `ng\`` / `爻…` remain as font-lookup aliases; identity for new text is the letter glyphs, not `𠄡`.
 
 ## Source of truth for the old map
 

@@ -42,7 +42,7 @@ INITIALS = [
     ("g", "丩"),
     ("k", "臼"),
     ("h", "亾"),
-    ("ng", "爻"),
+    ("ng", "乂"),
     ("gw", "古"),
     ("kw", "夸"),
     ("w", "禾"),
@@ -108,7 +108,7 @@ FINALS = [
     ("yut", "乙"),
 ]
 
-EXTRA_ATOMS = ["𠄡", "々", "ng", "𭕄"]
+EXTRA_ATOMS = ["五", "乂", "々", "𭕄"]
 
 
 def atom_path(char: str) -> Path:
@@ -120,10 +120,20 @@ def atom_path(char: str) -> Path:
         oe = ATOM_SRC / "oe.svg"
         if oe.exists():
             return oe
-    if char == "爻":
+    if char == "乂":
+        local = ATOMS_OUT / "乂.svg"
+        if local.exists():
+            return local
+        # Prefer dedicated 乂; fall back to legacy 爻 outline if needed.
+        yi = ATOM_SRC / "乂.svg"
+        if yi.exists():
+            return yi
         return ATOM_SRC / "爻.svg"
-    if char == "ng":
-        return ATOM_SRC / "ng.svg"
+    if char == "五":
+        local = ATOMS_OUT / "五.svg"
+        if local.exists():
+            return local
+        return ATOM_SRC / "五.svg"
     if char == "𭕄":
         p = ATOM_SRC / "𭕄.svg"
         if p.exists():
@@ -193,9 +203,13 @@ def generate_unaries() -> int:
         dest = SYL_OUT / f"{safe_filename(glyph_id)}.svg"
         write_svg(compose_unary(mark, kids), dest)
         n += 1
-    ng = ATOM_SRC / "ng.svg"
-    if ng.exists():
-        write_svg(compose_unary(mark, load_inner(ng)), SYL_OUT / "ng_tick.svg")
+    for g in ("五", "乂"):
+        try:
+            kids = load_atom(g)
+        except FileNotFoundError:
+            continue
+        dest = SYL_OUT / f"{safe_filename(g + '`')}.svg"
+        write_svg(compose_unary(mark, kids), dest)
         n += 1
     return n
 
@@ -208,8 +222,10 @@ def generate_classical() -> int:
             left = load_atom(ini)
         except FileNotFoundError:
             continue
-        if mode == "tb" and ini == "爻":
-            tb = ATOM_SRC / "爻_tb.svg"
+        if mode == "tb" and ini == "乂":
+            tb = ATOMS_OUT / "乂_tb.svg"
+            if not tb.exists():
+                tb = ATOM_SRC / "爻_tb.svg"
             if tb.exists():
                 left = load_inner(tb)
         for _, fin in FINALS:
@@ -258,6 +274,8 @@ def generate_extended_examples() -> int:
         ("厶臼頁", ["厶", "臼"], "頁", []),
         ("厶天乍", ["厶", "天"], "乍", []),
         ("厶亾禾生", ["厶", "亾", "禾"], "生", []),
+        ("五禾乍", ["五", "禾"], "乍", []),  # mwaa
+        ("止止止乍", ["止", "止", "止"], "乍", []),  # zzzaa
     ]
     for glyph_id, onset, nuc, coda in sandwiches:
         onset_atoms = [load_atom(c) for c in onset]
@@ -267,7 +285,7 @@ def generate_extended_examples() -> int:
         write_svg(compose_extended_v2(onset_atoms, nucleus, coda_atoms), dest)
         n += 1
 
-    # Remaining-axis c[v]c
+    # Remaining-axis c[v]c only (one V coda letter)
     remaining = [
         ("臼子厶", "臼", "子", "厶", "tb"),  # kis
         ("并乍厶", "并", "乍", "厶", "lr"),  # paas
@@ -280,14 +298,33 @@ def generate_extended_examples() -> int:
         )
         n += 1
 
-    # cc / ccc
+    # c[vc]c / c[v]cc → cluster columns (not remaining-axis)
+    columns = [
+        ("比彡厶", ["比"], "彡", ["厶"]),  # baams-like: c[vc]c
+        ("臼子厶天", ["臼"], "子", ["厶", "天"]),  # c[v]cc
+    ]
+    for glyph_id, onset, nuc, coda in columns:
+        onset_atoms = [load_atom(c) for c in onset]
+        dest = SYL_OUT / f"{safe_filename(glyph_id)}.svg"
+        write_svg(
+            compose_extended_v2(onset_atoms, load_atom(nuc), [load_atom(c) for c in coda]),
+            dest,
+        )
+        n += 1
+
+    # cc / ccc (incl. m-as-五 cluster)
     write_svg(compose_classical(load_atom("厶"), load_atom("天"), "tb"), SYL_OUT / "厶天.svg")
     write_svg(compose_classical(load_atom("夫"), load_atom("力"), "lr"), SYL_OUT / "夫力.svg")
+    write_svg(compose_classical(load_atom("厶"), load_atom("五"), "tb"), SYL_OUT / "厶五.svg")
     write_svg(
         compose_stack([load_atom("厶"), load_atom("大"), load_atom("禾")]),
         SYL_OUT / "厶大禾.svg",
     )
-    n += 3
+    write_svg(
+        compose_stack([load_atom("厶"), load_atom("五"), load_atom("禾")]),
+        SYL_OUT / "厶五禾.svg",
+    )
+    n += 5
     return n
 
 

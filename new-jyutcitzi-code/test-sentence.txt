@@ -208,7 +208,7 @@ cv / c[vc] follow the leading consonant’s IDC.
 c[v]c: compose c[v] first, attach coda on the remaining axis. (Not ⿲.)
 
 • kis1 (k 臼⿱) —— ⿰⿱臼子厶 · linear 臼子厶
-• paas1 (p 并⿰) —— ⿱⿰并乍厶 · linear 并乍厶
+• paas1 (p 并⿰) —— ⿰⿰并乍厶 · linear 并乍厶
 
 [v]c that is not a classical dual is always ⿰. No ⺍.
 
@@ -232,7 +232,7 @@ ccv / ccc-[v|vc]-ccc: onset stack is column one.
 
 • staa —— ⿰⿱厶天乍 · linear 厶天乍
 • shwaang (shw + aang) —— ⿰⿳厶亾禾生 · linear 厶亾禾生
-• shwaang alt (shw + aa + ng) —— ⿲⿳厶亾禾乍爻 · linear 厶亾禾乍爻
+• shwaang alt (shw + aa + ng) —— ⿲⿳厶亾禾乍乂 · linear 厶亾禾乍乂
 • structs sdwaks (sdw-ak-s) —— ⿲⿳厶大禾仄厶 · linear 厶大禾仄厶
 • structs sdwaks alt (sdw-a-ks) —— ⿲⿳厶大禾乍⿱臼厶 · linear 厶大禾乍臼厶
 
@@ -271,8 +271,9 @@ Already a block: no ⺍.
 • ⿱厶天  (cc)
 • ⿳厶大禾  (ccc)
 
-Syllabic nasal is its own character, not a unary letter.
-• ng / m —— 𠄡
+Syllabic nasals: m = 五, ng = 乂 (composed unary ⺍; linear bare).
+• m —— ⿱⺍五 · linear 五
+• ng —— ⿱⺍乂 · linear 乂
 
 ### Not admitted (this package: no wraps)
 

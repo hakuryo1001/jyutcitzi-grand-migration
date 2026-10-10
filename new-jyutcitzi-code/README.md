@@ -2,7 +2,7 @@
 
 New jyutcitzi pipeline: SPUA-B mapping, glyph compositor, SVG generation, font pack.
 
-Composed-mode IDS follows [`../README.md`](../README.md) (unary ⺍, remaining-axis `c[v]c`, short `/a/` = 下). Semanophore wraps are deferred. Legacy sources stay frozen under [`../old-code/jyutcitzi-code`](../old-code/jyutcitzi-code). Encoding docs live in [`../wiki`](../wiki).
+Composed-mode IDS follows [`../README.md`](../README.md) (unary ⺍, remaining-axis **only** exact `c[v]c`, short `/a/` = 下, syllabic **m**=五 / **ng**=乂, any ≤3-atom onset/coda cluster). Semanophore wraps are deferred. Legacy sources stay frozen under [`../old-code/jyutcitzi-code`](../old-code/jyutcitzi-code). Encoding docs live in [`../wiki`](../wiki).
 
 ## Layout
 

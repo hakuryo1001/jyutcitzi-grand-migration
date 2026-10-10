@@ -39,11 +39,11 @@ Prefer Unicode Ideographic Description Sequences over PUA for new text.
 | --- | --- | --- |
 | Unary `[v]` / `[vc]` / `[c]` | `⿱⺍X` | always ⿱; length-1 composed only |
 | Classical C+V / C+[vc] | `⿰` or `⿱` | per **onset** initial’s preferred operator |
-| `c[v]c` remaining-axis | e.g. `⿰⿱臼子厶` | compose `c[v]` first; coda on leftover axis |
+| `c[v]c` remaining-axis | e.g. `⿰⿱臼子厶` | **only** one onset + **V** nucleus + one coda letter |
 | `[v]c` / `[vc]c` | `⿰` **always** | nucleus \| coda; no ⺍ |
 | `cc` | leading IDC | |
 | `ccc` | `⿳` | vertical stack |
-| Cluster + nucleus (+ coda) | `⿰` / `⿲` | vertical stacks on the sides |
+| Cluster + nucleus (+ coda) | `⿰` / `⿲` | including `c[vc]c`, `c[v]cc`, onset ≥ `cc` |
 
 Zero-onset final+coda pairs (e.g. `了文`, `乍比`, `彡比`) **line up horizontally**. Do **not** reuse `INITIAL_MODE[coda]` — that legacy ad hoc rule incorrectly stacked the vowel on top of tb-preferring consonants.
 
@@ -63,7 +63,7 @@ Zero-onset final+coda pairs (e.g. `了文`, `乍比`, `彡比`) **line up horizo
 
 ```text
 ⿰⿱臼子厶
-⿱⿰并乍厶
+⿰⿰并乍厶
 ```
 
 Linear (`mode=letters`) is bare letter concatenation with no ⺍ and no IDC.

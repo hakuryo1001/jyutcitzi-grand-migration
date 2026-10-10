@@ -56,11 +56,26 @@ def load_maps(
             else:
                 by_id[gid] = int(hex_cp)
 
-    # Aliases: syllabic 𠄡 untoned sits outside PUA; ng_m / ng` seats for ticks.
-    if "ng`" in by_id and "五`" not in by_id:
-        by_id["五`"] = by_id["ng`"]
-    if "m`" in by_id and "五." not in by_id:
-        by_id["五."] = by_id["m`"]
+    # Aliases: new inventory uses 乂 / 五; legacy seats still keyed as 爻 / m` / ng`.
+    aliases: dict[str, int] = {}
+    for gid, cp in by_id.items():
+        if "爻" in gid:
+            alt = gid.replace("爻", "乂")
+            if alt not in by_id:
+                aliases[alt] = cp
+    by_id.update(aliases)
+    if "m`" in by_id and "五`" not in by_id:
+        by_id["五`"] = by_id["m`"]
+    if "ng`" in by_id and "乂`" not in by_id:
+        by_id["乂`"] = by_id["ng`"]
+    # Toned m` / ng` → 五`MARK / 乂`MARK
+    for gid, cp in list(by_id.items()):
+        if gid.startswith("m`") and len(gid) > 2:
+            alt = "五`" + gid[2:]
+            by_id.setdefault(alt, cp)
+        if gid.startswith("ng`") and len(gid) > 3:
+            alt = "乂`" + gid[3:]
+            by_id.setdefault(alt, cp)
 
     maps = GlyphMaps(by_id=by_id, base=int(data.get("base", "0x100000"), 16) if isinstance(data.get("base"), str) else data.get("base", 0x100000))
     if glyph_json is None and extra_json is None:

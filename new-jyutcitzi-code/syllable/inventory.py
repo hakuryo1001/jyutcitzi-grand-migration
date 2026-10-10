@@ -1,9 +1,18 @@
-"""Letter inventory: onsets, V/VC finals, tones, classical composition modes."""
+"""Letter inventory: onsets, V/VC finals, tones, classical composition modes.
+
+Clusters (onset/coda) are not enumerated. Any sequence of ≤3 consonant atoms from
+CONS_LETTERS is legal (including repeats: zzz, ccc, …), via longest-match tokenize.
+
+m glyphs:
+  - classical single onset m + final → 文 (ONSETS)
+  - single coda token m (VC nasal split) → 文
+  - syllabic body m → 五
+  - m inside any multi-atom onset/coda stack → 五
+"""
 
 from __future__ import annotations
 
-# Jyutping onset → letter glyph(s). Multi-letter clusters expand to stacks.
-# Digraphs (ng, gw, kw) and known clusters are matched longest-first.
+# Classical singles + digraph atoms + loan alias. Multi-letter stacks use tokenize().
 ONSETS: dict[str, list[str]] = {
     "b": ["比"],
     "p": ["并"],
@@ -20,78 +29,16 @@ ONSETS: dict[str, list[str]] = {
     "g": ["丩"],
     "k": ["臼"],
     "h": ["亾"],
-    "ng": ["爻"],
+    "ng": ["乂"],
     "gw": ["古"],
     "kw": ["夸"],
     "w": ["禾"],
-    # loan convenience clusters (English /r/ ≈ wl)
+    # English /r/ ≈ wl
     "wl": ["禾", "力"],
-    # two-consonant clusters
-    "st": ["厶", "天"],
-    "sg": ["厶", "丩"],
-    "sk": ["厶", "臼"],
-    "sb": ["厶", "比"],
-    "sj": ["厶", "央"],
-    "sw": ["厶", "禾"],
-    "sl": ["厶", "力"],
-    "sn": ["厶", "乃"],
-    "cw": ["此", "禾"],
-    "pj": ["并", "央"],
-    "sp": ["厶", "并"],
-    "sm": ["厶", "文"],
-    "sf": ["厶", "夫"],
-    "sd": ["厶", "大"],
-    "mw": ["文", "禾"],
-    "bl": ["比", "力"],
-    "pl": ["并", "力"],
-    "fl": ["夫", "力"],
-    "cl": ["此", "力"],
-    "gl": ["丩", "力"],
-    "kl": ["臼", "力"],
-    "sz": ["厶", "止"],
-    "lw": ["力", "禾"],
-    "bj": ["比", "央"],
-    "mj": ["文", "央"],
-    "fj": ["夫", "央"],
-    "dj": ["大", "央"],
-    "tj": ["天", "央"],
-    "zj": ["止", "央"],
-    "cj": ["此", "央"],
-    "gj": ["丩", "央"],
-    "kj": ["臼", "央"],
-    "sh": ["厶", "亾"],
-    "sgw": ["厶", "古"],
-    "skw": ["厶", "夸"],
-    "bw": ["比", "禾"],
-    "pw": ["并", "禾"],
-    "fw": ["夫", "禾"],
-    "dw": ["大", "禾"],
-    "tw": ["天", "禾"],
-    "nw": ["乃", "禾"],
-    "zw": ["止", "禾"],
-    "hw": ["亾", "禾"],
-    "ngw": ["爻", "禾"],
-    "hj": ["亾", "央"],
-    "nj": ["乃", "央"],
-    "lj": ["力", "央"],
-    "ngj": ["爻", "央"],
-    "zh": ["止", "亾"],
-    "ch": ["此", "亾"],
-    # three-consonant
-    "sbw": ["厶", "比", "禾"],
-    "spw": ["厶", "并", "禾"],
-    "smw": ["厶", "文", "禾"],
-    "sdw": ["厶", "大", "禾"],
-    "stw": ["厶", "天", "禾"],
-    "szw": ["厶", "止", "禾"],
-    "scw": ["厶", "此", "禾"],
-    "sjw": ["厶", "央", "禾"],
-    "shw": ["厶", "亾", "禾"],
-    "zhw": ["止", "亾", "禾"],
-    "chw": ["此", "亾", "禾"],
 }
 
-# Single-consonant letters usable in coda (and for letter-by-letter onset fallback).
+# Atomic roman → glyph (longest-first tokenize). Digraph atoms ng/gw/kw.
+# Default m is 文; multi-atom stacks remap m → 五 in _tokens_to_glyphs.
 CONS_LETTERS: dict[str, str] = {
     "b": "比",
     "p": "并",
@@ -108,35 +55,14 @@ CONS_LETTERS: dict[str, str] = {
     "g": "丩",
     "k": "臼",
     "h": "亾",
-    "ng": "爻",
+    "ng": "乂",
     "w": "禾",
     "gw": "古",
     "kw": "夸",
 }
 
-# Multi-letter coda clusters (romanization → letter list).
-CODA_CLUSTERS: dict[str, list[str]] = {
-    "sp": ["厶", "并"],
-    "sm": ["厶", "文"],
-    "st": ["厶", "天"],
-    "sk": ["厶", "臼"],
-    "zj": ["止", "央"],
-    "cj": ["此", "央"],
-    "sj": ["厶", "央"],
-    "zh": ["止", "亾"],
-    "ch": ["此", "亾"],
-    "sh": ["厶", "亾"],
-    "bl": ["比", "力"],
-    "pl": ["并", "力"],
-    "fl": ["夫", "力"],
-    "sl": ["厶", "力"],
-    "zl": ["止", "力"],
-    "wl": ["禾", "力"],
-    "fs": ["夫", "厶"],
-    "ks": ["臼", "厶"],
-    "nfs": ["乃", "夫", "厶"],
-    "ng": ["爻"],
-}
+SYLLABIC_M = "五"
+SYLLABIC_NG = "乂"
 
 # Classical / extended finals (romanization → letter).
 # Short /a/ is 下 (not 乍; 乍 is /aa/).
@@ -311,7 +237,8 @@ INITIAL_MODE: dict[str, str] = {
     "丩": "lr",
     "臼": "tb",
     "亾": "lr",
-    "爻": "tb",
+    "乂": "tb",
+    "五": "tb",
     "古": "lr",
     "夸": "lr",
     "禾": "tb",
@@ -325,72 +252,64 @@ IDC_THREE_LR = "⿲"
 # Unary composed-mode head (IDS character; picture may be 𭕄 / three_dots).
 UNARY_MARK = "⺍"
 
-# Syllabic nasal glyph (Unicode, not PUA).
-SYLLABIC_NG_M = "𠄡"
-
-# Longest onset keys for greedy match.
-_ONSET_KEYS = sorted(ONSETS.keys(), key=len, reverse=True)
-_CODA_KEYS = sorted(set(list(CODA_CLUSTERS.keys()) + list(CONS_LETTERS.keys())), key=len, reverse=True)
+# Longest consonant keys for greedy match (ng/gw/kw before n/g/k/w).
+_CONS_KEYS = sorted(CONS_LETTERS.keys(), key=len, reverse=True)
 _FINAL_KEYS = sorted(FINALS.keys(), key=len, reverse=True)
 
 
+def _tokenize(roman: str) -> list[str] | None:
+    """Greedy longest-match over CONS_LETTERS keys. Returns atom keys or None."""
+    tokens: list[str] = []
+    rest = roman
+    while rest:
+        matched = False
+        for key in _CONS_KEYS:
+            if rest.startswith(key):
+                tokens.append(key)
+                rest = rest[len(key) :]
+                matched = True
+                break
+        if not matched:
+            return None
+    return tokens
+
+
+def _tokens_to_glyphs(tokens: list[str]) -> list[str]:
+    """Map tokens to glyphs; m → 五 when the stack has 2+ atoms."""
+    use_wu = len(tokens) >= 2
+    out: list[str] = []
+    for t in tokens:
+        if t == "m" and use_wu:
+            out.append(SYLLABIC_M)
+        else:
+            out.append(CONS_LETTERS[t])
+    return out
+
+
 def onset_letters(roman: str) -> list[str] | None:
-    """Map onset romanization to letter list. Returns None if unparseable."""
+    """Map onset romanization to letter list (≤3 atoms). Returns None if unparseable."""
     if roman == "":
         return []
 
+    # Exact ONSETS entry (singles, digraph atoms, wl).
     if roman in ONSETS:
         return list(ONSETS[roman])
 
-    # Letter-by-letter fallback for unknown clusters (max 3).
-    letters: list[str] = []
-    rest = roman
-    while rest:
-        matched = False
-        for key in _ONSET_KEYS:
-            if rest.startswith(key) and key in ONSETS:
-                letters.extend(ONSETS[key])
-                rest = rest[len(key) :]
-                matched = True
-                break
-        if not matched:
-            for key in sorted(CONS_LETTERS.keys(), key=len, reverse=True):
-                if rest.startswith(key):
-                    letters.append(CONS_LETTERS[key])
-                    rest = rest[len(key) :]
-                    matched = True
-                    break
-        if not matched:
-            return None
-    if len(letters) > 3:
+    tokens = _tokenize(roman)
+    if tokens is None or not (1 <= len(tokens) <= 3):
         return None
-    return letters
+    return _tokens_to_glyphs(tokens)
 
 
 def coda_letters(roman: str) -> list[str] | None:
-    """Map coda romanization to letter list (≤3)."""
+    """Map coda romanization to letter list (≤3 atoms)."""
     if roman == "":
         return []
-    if roman in CODA_CLUSTERS:
-        return list(CODA_CLUSTERS[roman])
-    letters: list[str] = []
-    rest = roman
-    while rest:
-        matched = False
-        for key in _CODA_KEYS:
-            if rest.startswith(key):
-                if key in CODA_CLUSTERS:
-                    letters.extend(CODA_CLUSTERS[key])
-                else:
-                    letters.append(CONS_LETTERS[key])
-                rest = rest[len(key) :]
-                matched = True
-                break
-        if not matched:
-            return None
-    if len(letters) > 3:
+
+    tokens = _tokenize(roman)
+    if tokens is None or not (1 <= len(tokens) <= 3):
         return None
-    return letters
+    return _tokens_to_glyphs(tokens)
 
 
 def final_letter(roman: str) -> str | None:
