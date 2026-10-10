@@ -1,0 +1,14 @@
+{
+  "level": "L0",
+  "templates": {
+    "D-LR": {"slots": {}},
+    "D-TB": {"slots": {}},
+    "RA": {"slots": {}},
+    "CC": {"slots": {}},
+    "U": {"mark": [0, 0, 1, 0.3], "letter": [0, 0.3, 1, 0.7]},
+    "NC": {"slots": {}},
+    "CO": {"slots": {}}
+  },
+  "weightComp": {"model": "linear-in-scale", "k": 0.0},
+  "atomClassAdjust": {}
+}

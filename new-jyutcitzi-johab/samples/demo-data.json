@@ -1,0 +1,195 @@
+{
+  "slice_safe": [
+    {
+      "roman": "baa",
+      "johab": "􏀀‍􏀔",
+      "ids": "⿱比乍",
+      "letters": "比乍"
+    },
+    {
+      "roman": "paa",
+      "johab": "􏀁‍􏀔",
+      "ids": "⿰并乍",
+      "letters": "并乍"
+    },
+    {
+      "roman": "baai",
+      "johab": "􏀀‍􏀕",
+      "ids": "⿱比介",
+      "letters": "比介"
+    },
+    {
+      "roman": "paai",
+      "johab": "􏀁‍􏀕",
+      "ids": "⿰并介",
+      "letters": "并介"
+    }
+  ],
+  "sentence": "􏀀‍􏀔􏀁‍􏀔􏀀‍􏀕􏀁‍􏀕",
+  "wrapped": [
+    {
+      "roman": "baa",
+      "sem": "亻",
+      "johab": "􏀀‍􏀔‍亻",
+      "ids": "⿰亻⿱比乍"
+    },
+    {
+      "roman": "paa",
+      "sem": "艹",
+      "johab": "􏀁‍􏀔‍艹",
+      "ids": "⿱艹⿰并乍"
+    }
+  ],
+  "catalogue": [
+    {
+      "roman": "baa",
+      "gloss": "巴",
+      "note": "classical dual — slice+spike (比+乍)",
+      "letters": "比乍",
+      "ids": "⿱比乍",
+      "johab": "􏀀‍􏀔",
+      "family": "classical",
+      "in_slice": true
+    },
+    {
+      "roman": "paa",
+      "gloss": "怕",
+      "note": "classical dual — slice+spike (并+乍)",
+      "letters": "并乍",
+      "ids": "⿰并乍",
+      "johab": "􏀁‍􏀔",
+      "family": "classical",
+      "in_slice": true
+    },
+    {
+      "roman": "baai",
+      "gloss": "擺",
+      "note": "classical — slice (比+介)",
+      "letters": "比介",
+      "ids": "⿱比介",
+      "johab": "􏀀‍􏀕",
+      "family": "classical",
+      "in_slice": true
+    },
+    {
+      "roman": "paai",
+      "gloss": "派",
+      "note": "classical — slice (并+介)",
+      "letters": "并介",
+      "ids": "⿰并介",
+      "johab": "􏀁‍􏀕",
+      "family": "classical",
+      "in_slice": true
+    },
+    {
+      "roman": "kis",
+      "gloss": "kiss",
+      "note": "remaining-axis (needs fuller font)",
+      "letters": "臼子厶",
+      "ids": "⿰⿱臼子厶",
+      "johab": "􏀍‍􏀯‍􏀊",
+      "family": "remaining-axis",
+      "in_slice": false
+    },
+    {
+      "roman": "paas",
+      "gloss": "pass",
+      "note": "remaining-axis (并+乍+厶; coda 厶 not in slice)",
+      "letters": "并乍厶",
+      "ids": "⿰⿰并乍厶",
+      "johab": "􏀁‍􏀔‍􏀊",
+      "family": "remaining-axis",
+      "in_slice": false
+    },
+    {
+      "roman": "ei",
+      "gloss": "AI ei",
+      "note": "unary",
+      "letters": "丌",
+      "ids": "⿱⺍丌",
+      "johab": "􏁍‍􏀧",
+      "family": "unary",
+      "in_slice": false
+    },
+    {
+      "roman": "aai",
+      "gloss": "AI aai",
+      "note": "unary",
+      "letters": "介",
+      "ids": "⿱⺍介",
+      "johab": "􏁍‍􏀕",
+      "family": "unary",
+      "in_slice": false
+    },
+    {
+      "roman": "nei5",
+      "gloss": "你",
+      "note": "classical",
+      "letters": "乃丌",
+      "ids": "⿰乃丌˝",
+      "johab": "􏀆‍􏀧˝",
+      "family": "classical",
+      "in_slice": false
+    },
+    {
+      "roman": "hou2",
+      "gloss": "好",
+      "note": "classical",
+      "letters": "亾冇",
+      "ids": "⿰亾冇´",
+      "johab": "􏀎‍􏀹´",
+      "family": "classical",
+      "in_slice": false
+    },
+    {
+      "roman": "maa1",
+      "gloss": "嗎",
+      "note": "classical",
+      "letters": "文乍",
+      "ids": "⿱文乍¯",
+      "johab": "􏀂‍􏀔¯",
+      "family": "classical",
+      "in_slice": false
+    },
+    {
+      "roman": "mwui",
+      "gloss": "唔會",
+      "note": "cluster",
+      "letters": "五禾会",
+      "ids": "⿰⿱五禾会",
+      "johab": "􏀓‍􏀒‍􏀿",
+      "family": "cluster",
+      "in_slice": false
+    },
+    {
+      "roman": "sdwenfs",
+      "gloss": "strengths",
+      "note": "cluster — both parses in TSV",
+      "letters": "厶大禾円夫厶",
+      "ids": "⿲⿳厶大禾円⿱夫厶",
+      "johab": "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊",
+      "family": "cluster",
+      "in_slice": false
+    },
+    {
+      "roman": "sm",
+      "gloss": "sm",
+      "note": "co",
+      "letters": "厶五",
+      "ids": "⿱厶五",
+      "johab": "􏀊‍􏀓",
+      "family": "co",
+      "in_slice": false
+    },
+    {
+      "roman": "as",
+      "gloss": "as",
+      "note": "nucleus-coda",
+      "letters": "下厶",
+      "ids": "⿰下厶",
+      "johab": "􏀝‍􏀊",
+      "family": "nucleus-coda",
+      "in_slice": false
+    }
+  ]
+}

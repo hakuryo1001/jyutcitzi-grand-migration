@@ -1,0 +1,37 @@
+{
+  "id": "source-han-sans-bold",
+  "family": "Source Han Sans",
+  "weight": "Bold",
+  "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Bold/SourceHanSansHWHC-Bold.otf",
+  "backend": "outline",
+  "licence": "SIL OFL 1.1",
+  "redistributable": true,
+  "reference": false,
+  "transfer_from": "source-han-sans-regular",
+  "transfer_experiment": "E7",
+  "outlines_usable": true,
+  "sha256": "f2e0e470be30c92c1a468e8d74fd2590877bc5aedc0057a3d89c707d69b5ac68",
+  "measured_profile": {
+    "stem_h": null,
+    "stem_v": null,
+    "face_ratio": null,
+    "centre": null,
+    "baseline": null,
+    "contrast": null,
+    "note": "filled by lab after E1"
+  },
+  "glyph_count": 65535,
+  "flavor": "CFF",
+  "audit": {
+    "letters_missing": [],
+    "radicals_missing": [
+      "𠂹",
+      "𠔼",
+      "𢆶",
+      "𦣞",
+      "𫧇"
+    ],
+    "letters_missing_count": 0,
+    "radicals_missing_count": 5
+  }
+}

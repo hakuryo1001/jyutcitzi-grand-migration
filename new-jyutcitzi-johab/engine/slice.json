@@ -1,0 +1,38 @@
+{
+  "description": "P1 real-outline slice: restriction of the real pipeline",
+  "base": "source-han-sans-regular",
+  "consonants": [
+    "比",
+    "并"
+  ],
+  "finals": [
+    "乍",
+    "介"
+  ],
+  "semanophores": [
+    {
+      "char": "亻",
+      "cp": 20155,
+      "wrap": "s-left"
+    },
+    {
+      "char": "艹",
+      "cp": 33401,
+      "wrap": "s-top"
+    }
+  ],
+  "templates": [
+    "D-LR",
+    "D-TB",
+    "RA",
+    "CC"
+  ],
+  "wrap_classes": [
+    "full",
+    "s-left",
+    "s-top"
+  ],
+  "rules_level": "L0",
+  "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
+  "note": "Classical duals pick D-LR or D-TB from INITIAL_MODE (比=tb, 并=lr). RA is nested dual+coda-right."
+}

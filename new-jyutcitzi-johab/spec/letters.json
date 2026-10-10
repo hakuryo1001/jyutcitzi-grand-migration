@@ -1,0 +1,638 @@
+{
+  "letter_base": 1110016,
+  "joiner_prototype": "0x200d",
+  "letters": [
+    {
+      "atom": "比",
+      "role": "C",
+      "cp": 1110016,
+      "cp_hex": "0x10f000",
+      "name": "jcz.L.比",
+      "idc": "tb"
+    },
+    {
+      "atom": "并",
+      "role": "C",
+      "cp": 1110017,
+      "cp_hex": "0x10f001",
+      "name": "jcz.L.并",
+      "idc": "lr"
+    },
+    {
+      "atom": "文",
+      "role": "C",
+      "cp": 1110018,
+      "cp_hex": "0x10f002",
+      "name": "jcz.L.文",
+      "idc": "tb"
+    },
+    {
+      "atom": "夫",
+      "role": "C",
+      "cp": 1110019,
+      "cp_hex": "0x10f003",
+      "name": "jcz.L.夫",
+      "idc": "lr"
+    },
+    {
+      "atom": "大",
+      "role": "C",
+      "cp": 1110020,
+      "cp_hex": "0x10f004",
+      "name": "jcz.L.大",
+      "idc": "tb"
+    },
+    {
+      "atom": "天",
+      "role": "C",
+      "cp": 1110021,
+      "cp_hex": "0x10f005",
+      "name": "jcz.L.天",
+      "idc": "tb"
+    },
+    {
+      "atom": "乃",
+      "role": "C",
+      "cp": 1110022,
+      "cp_hex": "0x10f006",
+      "name": "jcz.L.乃",
+      "idc": "lr"
+    },
+    {
+      "atom": "力",
+      "role": "C",
+      "cp": 1110023,
+      "cp_hex": "0x10f007",
+      "name": "jcz.L.力",
+      "idc": "lr"
+    },
+    {
+      "atom": "止",
+      "role": "C",
+      "cp": 1110024,
+      "cp_hex": "0x10f008",
+      "name": "jcz.L.止",
+      "idc": "lr"
+    },
+    {
+      "atom": "此",
+      "role": "C",
+      "cp": 1110025,
+      "cp_hex": "0x10f009",
+      "name": "jcz.L.此",
+      "idc": "tb"
+    },
+    {
+      "atom": "厶",
+      "role": "C",
+      "cp": 1110026,
+      "cp_hex": "0x10f00a",
+      "name": "jcz.L.厶",
+      "idc": "tb"
+    },
+    {
+      "atom": "央",
+      "role": "C",
+      "cp": 1110027,
+      "cp_hex": "0x10f00b",
+      "name": "jcz.L.央",
+      "idc": "tb"
+    },
+    {
+      "atom": "丩",
+      "role": "C",
+      "cp": 1110028,
+      "cp_hex": "0x10f00c",
+      "name": "jcz.L.丩",
+      "idc": "lr"
+    },
+    {
+      "atom": "臼",
+      "role": "C",
+      "cp": 1110029,
+      "cp_hex": "0x10f00d",
+      "name": "jcz.L.臼",
+      "idc": "tb"
+    },
+    {
+      "atom": "亾",
+      "role": "C",
+      "cp": 1110030,
+      "cp_hex": "0x10f00e",
+      "name": "jcz.L.亾",
+      "idc": "lr"
+    },
+    {
+      "atom": "乂",
+      "role": "C",
+      "cp": 1110031,
+      "cp_hex": "0x10f00f",
+      "name": "jcz.L.乂",
+      "idc": "tb"
+    },
+    {
+      "atom": "古",
+      "role": "C",
+      "cp": 1110032,
+      "cp_hex": "0x10f010",
+      "name": "jcz.L.古",
+      "idc": "lr"
+    },
+    {
+      "atom": "夸",
+      "role": "C",
+      "cp": 1110033,
+      "cp_hex": "0x10f011",
+      "name": "jcz.L.夸",
+      "idc": "lr"
+    },
+    {
+      "atom": "禾",
+      "role": "C",
+      "cp": 1110034,
+      "cp_hex": "0x10f012",
+      "name": "jcz.L.禾",
+      "idc": "tb"
+    },
+    {
+      "atom": "五",
+      "role": "C",
+      "cp": 1110035,
+      "cp_hex": "0x10f013",
+      "name": "jcz.L.五",
+      "idc": "tb"
+    },
+    {
+      "atom": "乍",
+      "role": "F",
+      "cp": 1110036,
+      "cp_hex": "0x10f014",
+      "name": "jcz.L.乍",
+      "idc": null
+    },
+    {
+      "atom": "介",
+      "role": "F",
+      "cp": 1110037,
+      "cp_hex": "0x10f015",
+      "name": "jcz.L.介",
+      "idc": null
+    },
+    {
+      "atom": "丂",
+      "role": "F",
+      "cp": 1110038,
+      "cp_hex": "0x10f016",
+      "name": "jcz.L.丂",
+      "idc": null
+    },
+    {
+      "atom": "彡",
+      "role": "F",
+      "cp": 1110039,
+      "cp_hex": "0x10f017",
+      "name": "jcz.L.彡",
+      "idc": null
+    },
+    {
+      "atom": "万",
+      "role": "F",
+      "cp": 1110040,
+      "cp_hex": "0x10f018",
+      "name": "jcz.L.万",
+      "idc": null
+    },
+    {
+      "atom": "生",
+      "role": "F",
+      "cp": 1110041,
+      "cp_hex": "0x10f019",
+      "name": "jcz.L.生",
+      "idc": null
+    },
+    {
+      "atom": "甲",
+      "role": "F",
+      "cp": 1110042,
+      "cp_hex": "0x10f01a",
+      "name": "jcz.L.甲",
+      "idc": null
+    },
+    {
+      "atom": "压",
+      "role": "F",
+      "cp": 1110043,
+      "cp_hex": "0x10f01b",
+      "name": "jcz.L.压",
+      "idc": null
+    },
+    {
+      "atom": "百",
+      "role": "F",
+      "cp": 1110044,
+      "cp_hex": "0x10f01c",
+      "name": "jcz.L.百",
+      "idc": null
+    },
+    {
+      "atom": "下",
+      "role": "F",
+      "cp": 1110045,
+      "cp_hex": "0x10f01d",
+      "name": "jcz.L.下",
+      "idc": null
+    },
+    {
+      "atom": "兮",
+      "role": "F",
+      "cp": 1110046,
+      "cp_hex": "0x10f01e",
+      "name": "jcz.L.兮",
+      "idc": null
+    },
+    {
+      "atom": "久",
+      "role": "F",
+      "cp": 1110047,
+      "cp_hex": "0x10f01f",
+      "name": "jcz.L.久",
+      "idc": null
+    },
+    {
+      "atom": "今",
+      "role": "F",
+      "cp": 1110048,
+      "cp_hex": "0x10f020",
+      "name": "jcz.L.今",
+      "idc": null
+    },
+    {
+      "atom": "云",
+      "role": "F",
+      "cp": 1110049,
+      "cp_hex": "0x10f021",
+      "name": "jcz.L.云",
+      "idc": null
+    },
+    {
+      "atom": "亙",
+      "role": "F",
+      "cp": 1110050,
+      "cp_hex": "0x10f022",
+      "name": "jcz.L.亙",
+      "idc": null
+    },
+    {
+      "atom": "十",
+      "role": "F",
+      "cp": 1110051,
+      "cp_hex": "0x10f023",
+      "name": "jcz.L.十",
+      "idc": null
+    },
+    {
+      "atom": "乜",
+      "role": "F",
+      "cp": 1110052,
+      "cp_hex": "0x10f024",
+      "name": "jcz.L.乜",
+      "idc": null
+    },
+    {
+      "atom": "仄",
+      "role": "F",
+      "cp": 1110053,
+      "cp_hex": "0x10f025",
+      "name": "jcz.L.仄",
+      "idc": null
+    },
+    {
+      "atom": "旡",
+      "role": "F",
+      "cp": 1110054,
+      "cp_hex": "0x10f026",
+      "name": "jcz.L.旡",
+      "idc": null
+    },
+    {
+      "atom": "丌",
+      "role": "F",
+      "cp": 1110055,
+      "cp_hex": "0x10f027",
+      "name": "jcz.L.丌",
+      "idc": null
+    },
+    {
+      "atom": "了",
+      "role": "F",
+      "cp": 1110056,
+      "cp_hex": "0x10f028",
+      "name": "jcz.L.了",
+      "idc": null
+    },
+    {
+      "atom": "壬",
+      "role": "F",
+      "cp": 1110057,
+      "cp_hex": "0x10f029",
+      "name": "jcz.L.壬",
+      "idc": null
+    },
+    {
+      "atom": "円",
+      "role": "F",
+      "cp": 1110058,
+      "cp_hex": "0x10f02a",
+      "name": "jcz.L.円",
+      "idc": null
+    },
+    {
+      "atom": "正",
+      "role": "F",
+      "cp": 1110059,
+      "cp_hex": "0x10f02b",
+      "name": "jcz.L.正",
+      "idc": null
+    },
+    {
+      "atom": "夾",
+      "role": "F",
+      "cp": 1110060,
+      "cp_hex": "0x10f02c",
+      "name": "jcz.L.夾",
+      "idc": null
+    },
+    {
+      "atom": "叐",
+      "role": "F",
+      "cp": 1110061,
+      "cp_hex": "0x10f02d",
+      "name": "jcz.L.叐",
+      "idc": null
+    },
+    {
+      "atom": "尺",
+      "role": "F",
+      "cp": 1110062,
+      "cp_hex": "0x10f02e",
+      "name": "jcz.L.尺",
+      "idc": null
+    },
+    {
+      "atom": "子",
+      "role": "F",
+      "cp": 1110063,
+      "cp_hex": "0x10f02f",
+      "name": "jcz.L.子",
+      "idc": null
+    },
+    {
+      "atom": "么",
+      "role": "F",
+      "cp": 1110064,
+      "cp_hex": "0x10f030",
+      "name": "jcz.L.么",
+      "idc": null
+    },
+    {
+      "atom": "欠",
+      "role": "F",
+      "cp": 1110065,
+      "cp_hex": "0x10f031",
+      "name": "jcz.L.欠",
+      "idc": null
+    },
+    {
+      "atom": "千",
+      "role": "F",
+      "cp": 1110066,
+      "cp_hex": "0x10f032",
+      "name": "jcz.L.千",
+      "idc": null
+    },
+    {
+      "atom": "丁",
+      "role": "F",
+      "cp": 1110067,
+      "cp_hex": "0x10f033",
+      "name": "jcz.L.丁",
+      "idc": null
+    },
+    {
+      "atom": "頁",
+      "role": "F",
+      "cp": 1110068,
+      "cp_hex": "0x10f034",
+      "name": "jcz.L.頁",
+      "idc": null
+    },
+    {
+      "atom": "必",
+      "role": "F",
+      "cp": 1110069,
+      "cp_hex": "0x10f035",
+      "name": "jcz.L.必",
+      "idc": null
+    },
+    {
+      "atom": "夕",
+      "role": "F",
+      "cp": 1110070,
+      "cp_hex": "0x10f036",
+      "name": "jcz.L.夕",
+      "idc": null
+    },
+    {
+      "atom": "个",
+      "role": "F",
+      "cp": 1110071,
+      "cp_hex": "0x10f037",
+      "name": "jcz.L.个",
+      "idc": null
+    },
+    {
+      "atom": "丐",
+      "role": "F",
+      "cp": 1110072,
+      "cp_hex": "0x10f038",
+      "name": "jcz.L.丐",
+      "idc": null
+    },
+    {
+      "atom": "冇",
+      "role": "F",
+      "cp": 1110073,
+      "cp_hex": "0x10f039",
+      "name": "jcz.L.冇",
+      "idc": null
+    },
+    {
+      "atom": "干",
+      "role": "F",
+      "cp": 1110074,
+      "cp_hex": "0x10f03a",
+      "name": "jcz.L.干",
+      "idc": null
+    },
+    {
+      "atom": "王",
+      "role": "F",
+      "cp": 1110075,
+      "cp_hex": "0x10f03b",
+      "name": "jcz.L.王",
+      "idc": null
+    },
+    {
+      "atom": "匃",
+      "role": "F",
+      "cp": 1110076,
+      "cp_hex": "0x10f03c",
+      "name": "jcz.L.匃",
+      "idc": null
+    },
+    {
+      "atom": "乇",
+      "role": "F",
+      "cp": 1110077,
+      "cp_hex": "0x10f03d",
+      "name": "jcz.L.乇",
+      "idc": null
+    },
+    {
+      "atom": "乎",
+      "role": "F",
+      "cp": 1110078,
+      "cp_hex": "0x10f03e",
+      "name": "jcz.L.乎",
+      "idc": null
+    },
+    {
+      "atom": "会",
+      "role": "F",
+      "cp": 1110079,
+      "cp_hex": "0x10f03f",
+      "name": "jcz.L.会",
+      "idc": null
+    },
+    {
+      "atom": "本",
+      "role": "F",
+      "cp": 1110080,
+      "cp_hex": "0x10f040",
+      "name": "jcz.L.本",
+      "idc": null
+    },
+    {
+      "atom": "工",
+      "role": "F",
+      "cp": 1110081,
+      "cp_hex": "0x10f041",
+      "name": "jcz.L.工",
+      "idc": null
+    },
+    {
+      "atom": "末",
+      "role": "F",
+      "cp": 1110082,
+      "cp_hex": "0x10f042",
+      "name": "jcz.L.末",
+      "idc": null
+    },
+    {
+      "atom": "玉",
+      "role": "F",
+      "cp": 1110083,
+      "cp_hex": "0x10f043",
+      "name": "jcz.L.玉",
+      "idc": null
+    },
+    {
+      "atom": "居",
+      "role": "F",
+      "cp": 1110084,
+      "cp_hex": "0x10f044",
+      "name": "jcz.L.居",
+      "idc": null
+    },
+    {
+      "atom": "丈",
+      "role": "F",
+      "cp": 1110085,
+      "cp_hex": "0x10f045",
+      "name": "jcz.L.丈",
+      "idc": null
+    },
+    {
+      "atom": "勺",
+      "role": "F",
+      "cp": 1110086,
+      "cp_hex": "0x10f046",
+      "name": "jcz.L.勺",
+      "idc": null
+    },
+    {
+      "atom": "句",
+      "role": "F",
+      "cp": 1110087,
+      "cp_hex": "0x10f047",
+      "name": "jcz.L.句",
+      "idc": null
+    },
+    {
+      "atom": "卂",
+      "role": "F",
+      "cp": 1110088,
+      "cp_hex": "0x10f048",
+      "name": "jcz.L.卂",
+      "idc": null
+    },
+    {
+      "atom": "𥘅",
+      "role": "F",
+      "cp": 1110089,
+      "cp_hex": "0x10f049",
+      "name": "jcz.L.𥘅",
+      "idc": null
+    },
+    {
+      "atom": "仒",
+      "role": "F",
+      "cp": 1110090,
+      "cp_hex": "0x10f04a",
+      "name": "jcz.L.仒",
+      "idc": null
+    },
+    {
+      "atom": "元",
+      "role": "F",
+      "cp": 1110091,
+      "cp_hex": "0x10f04b",
+      "name": "jcz.L.元",
+      "idc": null
+    },
+    {
+      "atom": "乙",
+      "role": "F",
+      "cp": 1110092,
+      "cp_hex": "0x10f04c",
+      "name": "jcz.L.乙",
+      "idc": null
+    },
+    {
+      "atom": "⺍",
+      "role": "U",
+      "cp": 1110093,
+      "cp_hex": "0x10f04d",
+      "name": "jcz.L.⺍",
+      "idc": null
+    },
+    {
+      "atom": null,
+      "role": "J",
+      "cp": 1110094,
+      "cp_hex": "0x10f04e",
+      "name": "jcz.J.dedicated",
+      "note": "reserved dedicated joiner seat (D3 fallback)"
+    }
+  ]
+}

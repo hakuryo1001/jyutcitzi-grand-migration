@@ -1,0 +1,17 @@
+roman	letters	family	ids	johab	codepoints	gloss	note
+baa	比乍	classical	⿱比乍	􏀀‍􏀔	U+10F000 U+200D U+10F014	巴	classical dual — slice+spike (比+乍)
+paa	并乍	classical	⿰并乍	􏀁‍􏀔	U+10F001 U+200D U+10F014	怕	classical dual — slice+spike (并+乍)
+baai	比介	classical	⿱比介	􏀀‍􏀕	U+10F000 U+200D U+10F015	擺	classical — slice (比+介)
+paai	并介	classical	⿰并介	􏀁‍􏀕	U+10F001 U+200D U+10F015	派	classical — slice (并+介)
+kis	臼子厶	remaining-axis	⿰⿱臼子厶	􏀍‍􏀯‍􏀊	U+10F00D U+200D U+10F02F U+200D U+10F00A	kiss	remaining-axis (needs fuller font)
+paas	并乍厶	remaining-axis	⿰⿰并乍厶	􏀁‍􏀔‍􏀊	U+10F001 U+200D U+10F014 U+200D U+10F00A	pass	remaining-axis (并+乍+厶; coda 厶 not in slice)
+ei	丌	unary	⿱⺍丌	􏁍‍􏀧	U+10F04D U+200D U+10F027	AI ei	unary
+aai	介	unary	⿱⺍介	􏁍‍􏀕	U+10F04D U+200D U+10F015	AI aai	unary
+nei5	乃丌	classical	⿰乃丌˝	􏀆‍􏀧˝	U+10F006 U+200D U+10F027 U+02DD	你	classical
+hou2	亾冇	classical	⿰亾冇´	􏀎‍􏀹´	U+10F00E U+200D U+10F039 U+00B4	好	classical
+maa1	文乍	classical	⿱文乍¯	􏀂‍􏀔¯	U+10F002 U+200D U+10F014 U+00AF	嗎	classical
+mwui	五禾会	cluster	⿰⿱五禾会	􏀓‍􏀒‍􏀿	U+10F013 U+200D U+10F012 U+200D U+10F03F	唔會	cluster
+sdwenfs	厶大禾円夫厶	cluster	⿲⿳厶大禾円⿱夫厶	􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊	U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F02A U+200D U+10F003 U+200D U+10F00A	strengths	cluster — both parses in TSV
+sdwenfs/alt	厶大禾旡乃夫厶	cluster	⿲⿳厶大禾旡⿳乃夫厶	􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊	U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F026 U+200D U+10F006 U+200D U+10F003 U+200D U+10F00A	strengths	cluster — both parses in TSV
+sm	厶五	co	⿱厶五	􏀊‍􏀓	U+10F00A U+200D U+10F013	sm	co
+as	下厶	nucleus-coda	⿰下厶	􏀝‍􏀊	U+10F01D U+200D U+10F00A	as	nucleus-coda

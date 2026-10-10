@@ -1,0 +1,182 @@
+[
+  {
+    "syl": "baa",
+    "arm": "B0",
+    "path": "baa_B0.svg"
+  },
+  {
+    "syl": "baa",
+    "arm": "B1",
+    "path": "baa_B1.svg"
+  },
+  {
+    "syl": "baa",
+    "arm": "B2",
+    "path": "baa_B2.svg"
+  },
+  {
+    "syl": "baa",
+    "arm": "B1K",
+    "path": "baa_B1K.svg"
+  },
+  {
+    "syl": "paa",
+    "arm": "B0",
+    "path": "paa_B0.svg"
+  },
+  {
+    "syl": "paa",
+    "arm": "B1",
+    "path": "paa_B1.svg"
+  },
+  {
+    "syl": "paa",
+    "arm": "B2",
+    "path": "paa_B2.svg"
+  },
+  {
+    "syl": "paa",
+    "arm": "B1K",
+    "path": "paa_B1K.svg"
+  },
+  {
+    "syl": "kis",
+    "arm": "B0",
+    "path": "kis_B0.svg"
+  },
+  {
+    "syl": "kis",
+    "arm": "B1",
+    "path": "kis_B1.svg"
+  },
+  {
+    "syl": "kis",
+    "arm": "B2",
+    "path": "kis_B2.svg"
+  },
+  {
+    "syl": "kis",
+    "arm": "B1K",
+    "path": "kis_B1K.svg"
+  },
+  {
+    "syl": "paas",
+    "arm": "B0",
+    "path": "paas_B0.svg"
+  },
+  {
+    "syl": "paas",
+    "arm": "B1",
+    "path": "paas_B1.svg"
+  },
+  {
+    "syl": "paas",
+    "arm": "B2",
+    "path": "paas_B2.svg"
+  },
+  {
+    "syl": "paas",
+    "arm": "B1K",
+    "path": "paas_B1K.svg"
+  },
+  {
+    "syl": "ei",
+    "arm": "B0",
+    "path": "ei_B0.svg"
+  },
+  {
+    "syl": "ei",
+    "arm": "B1",
+    "path": "ei_B1.svg"
+  },
+  {
+    "syl": "ei",
+    "arm": "B2",
+    "path": "ei_B2.svg"
+  },
+  {
+    "syl": "ei",
+    "arm": "B1K",
+    "path": "ei_B1K.svg"
+  },
+  {
+    "syl": "sdwenfs",
+    "arm": "B0",
+    "path": "sdwenfs_B0.svg"
+  },
+  {
+    "syl": "sdwenfs",
+    "arm": "B1",
+    "path": "sdwenfs_B1.svg"
+  },
+  {
+    "syl": "sdwenfs",
+    "arm": "B2",
+    "path": "sdwenfs_B2.svg"
+  },
+  {
+    "syl": "sdwenfs",
+    "arm": "B1K",
+    "path": "sdwenfs_B1K.svg"
+  },
+  {
+    "syl": "mwui",
+    "arm": "B0",
+    "path": "mwui_B0.svg"
+  },
+  {
+    "syl": "mwui",
+    "arm": "B1",
+    "path": "mwui_B1.svg"
+  },
+  {
+    "syl": "mwui",
+    "arm": "B2",
+    "path": "mwui_B2.svg"
+  },
+  {
+    "syl": "mwui",
+    "arm": "B1K",
+    "path": "mwui_B1K.svg"
+  },
+  {
+    "syl": "sm",
+    "arm": "B0",
+    "path": "sm_B0.svg"
+  },
+  {
+    "syl": "sm",
+    "arm": "B1",
+    "path": "sm_B1.svg"
+  },
+  {
+    "syl": "sm",
+    "arm": "B2",
+    "path": "sm_B2.svg"
+  },
+  {
+    "syl": "sm",
+    "arm": "B1K",
+    "path": "sm_B1K.svg"
+  },
+  {
+    "syl": "as",
+    "arm": "B0",
+    "path": "as_B0.svg"
+  },
+  {
+    "syl": "as",
+    "arm": "B1",
+    "path": "as_B1.svg"
+  },
+  {
+    "syl": "as",
+    "arm": "B2",
+    "path": "as_B2.svg"
+  },
+  {
+    "syl": "as",
+    "arm": "B1K",
+    "path": "as_B1K.svg"
+  }
+]
