@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Jyutcitzi Johab — sample rendition</title>
+<title>Jyutcitzi Johab — full phonetic</title>
 <style>
   @font-face {
-    font-family: "JCZJohab";
+    font-family: "JCZJohabSans";
     src: url("../dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf") format("truetype");
     font-display: block;
   }
   @font-face {
-    font-family: "JCZSpike";
-    src: url("../engine/spike/JCZSpike.ttf") format("truetype");
+    font-family: "JCZJohabSerif";
+    src: url("../dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabPMing";
+    src: url("../dist/pmingliu/JyutcitziJohab-Regular.ttf") format("truetype");
     font-display: block;
   }
   :root {
@@ -34,7 +39,7 @@
       var(--bg);
     line-height: 1.45;
   }
-  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  main { max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   h1 {
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     font-weight: 600;
@@ -42,7 +47,7 @@
     margin: 0 0 0.35rem;
     color: var(--accent);
   }
-  .lede { color: var(--muted); margin: 0 0 1.75rem; max-width: 36em; }
+  .lede { color: var(--muted); margin: 0 0 1.75rem; max-width: 40em; }
   .controls {
     display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
     align-items: center; margin-bottom: 1.5rem;
@@ -61,114 +66,81 @@
     border-bottom: 1px solid var(--line); padding-bottom: 0.35rem;
   }
   .jcz {
-    font-size: 3.25rem;
-    line-height: 1.35;
-    font-feature-settings: "ccmp" 1;
-    letter-spacing: 0;
+    font-size: 3rem;
+    line-height: 1.4;
+    font-feature-settings: "ccmp" 1, "liga" 1, "rlig" 1;
+    font-variant-ligatures: common-ligatures;
+    font-family: "JCZJohabSans", sans-serif;
   }
-  .jcz.real { font-family: "JCZJohab", "Source Han Sans HC", "Noto Sans CJK TC", sans-serif; }
-  .jcz.spike { font-family: "JCZSpike", "Source Han Sans HC", sans-serif; }
   .row {
     display: grid;
-    grid-template-columns: 7rem 1fr;
+    grid-template-columns: 9rem 1fr;
     gap: 0.5rem 1rem;
-    padding: 0.85rem 0;
+    padding: 0.75rem 0;
     border-bottom: 1px solid var(--line);
     align-items: center;
   }
-  .meta { font-size: 0.85rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .meta { font-size: 0.82rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
   .meta strong { color: var(--ink); font-family: inherit; font-weight: 600; }
-  .banner {
-    background: var(--card); border: 1px solid var(--line);
-    padding: 1rem 1.15rem; border-radius: 4px; margin-bottom: 1rem;
-  }
-  .banner .jcz { font-size: 4rem; }
   .note { font-size: 0.9rem; color: var(--muted); }
   img.sheet { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
   a { color: var(--accent); }
-  .files { font-size: 0.9rem; }
-  .files code { font-size: 0.85em; background: #eee; padding: 0.1em 0.35em; border-radius: 2px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Jyutcitzi Johab</h1>
   <p class="lede">
-    Sample text shaped by the stand-alone johab font (letters + ZWJ → one square).
-    Letter art is taken from <strong>Source Han Sans</strong> (pan-CJK), placed into L0 slots.
-    Only 比 并 乍 介 (+ 亻 艹 wraps) are in this slice build so far.
+    Full phonetic inventory (20 consonants + 57 finals + ⺍), L0 composition via ZWJ + <code>ccmp</code>.
+    Semanophores limited to 亻 / 艹. Switch face: Source Han Sans, Source Han Serif, or PMingLiU.
   </p>
 
-  <p class="note">Static preview:
-    <a href="rendition-real.png">rendition-real.png</a> ·
-    <a href="rendition-hbview.png">rendition-hbview.png</a>
+  <p class="note">Static:
+    <a href="rendition-hbview.png">rendition-hbview.png</a> ·
+    <a href="cmp-three-faces.png">cmp-three-faces.png</a> ·
+    <a href="sample-johab-paste.txt">paste</a> ·
+    <a href="examples.tsv">examples.tsv</a>
   </p>
 
   <div class="controls">
-    <label>Font
-      <select id="fontPick">
-        <option value="real" selected>Real (Source Han outlines)</option>
-        <option value="spike">Spike (geometric dummies — engine only)</option>
+    <label>Face
+      <select id="facePick">
+        <option value="JCZJohabSans" selected>Source Han Sans</option>
+        <option value="JCZJohabSerif">Source Han Serif</option>
+        <option value="JCZJohabPMing">PMingLiU</option>
       </select>
     </label>
     <label>Size
       <select id="sizePick">
-        <option>48</option>
-        <option selected>52</option>
+        <option>40</option>
+        <option selected>48</option>
         <option>64</option>
         <option>80</option>
       </select>
     </label>
-    <button type="button" id="reload">Reload samples</button>
+    <button type="button" id="reload">Reload</button>
   </div>
 
-  <p class="files note">
-    Text files:
-    <a href="sample-johab.txt"><code>sample-johab.txt</code></a>
-    · <a href="sample-johab-paste.txt"><code>sample-johab-paste.txt</code></a>
-    · <a href="examples.tsv"><code>examples.tsv</code></a>
-  </p>
+  <div id="sections"></div>
 
   <section>
-    <h2>Slice-safe line</h2>
-    <p class="note">Romanization <strong>baa paa baai paai</strong> — only letters in the slice font. Should compose into four squares.</p>
-    <div class="banner">
-      <div id="sentence" class="jcz real"></div>
-      <div class="meta" id="sentenceMeta"></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Wrapped</h2>
-    <div id="wrapped"></div>
-  </section>
-
-  <section>
-    <h2>Catalogue</h2>
-    <p class="note">Rows marked “in slice” compose here. Others need the full font (show as side-by-side letters or tofu until then).</p>
-    <div id="catalogue"></div>
-  </section>
-
-  <section>
-    <h2>Renditions</h2>
-    <p class="note">Real Source Han outlines (HarfBuzz). Spike geometric sheet kept for engine debugging only.</p>
-    <img class="sheet" src="rendition-hbview.png" alt="Johab real-outline rendition"/>
-    <p class="note" style="margin-top:1rem">Engine spike (dummies):</p>
-    <img class="sheet" src="../engine/spike/contact_sheet.png" alt="JCZ spike contact sheet"/>
+    <h2>HarfBuzz strip</h2>
+    <img class="sheet" src="rendition-hbview.png" alt="HarfBuzz johab rendition"/>
   </section>
 </main>
 <script>
 async function main() {
   const data = await (await fetch("demo-data.json")).json();
-  const fontPick = document.getElementById("fontPick");
+  const facePick = document.getElementById("facePick");
   const sizePick = document.getElementById("sizePick");
+  const FAM_ORDER = ["unary", "classical", "remaining-axis", "nucleus-coda", "co", "cluster", "wrap"];
 
-  function applyFont() {
-    const cls = fontPick.value === "spike" ? "spike" : "real";
+  function applyFace() {
+    const fam = facePick.value;
+    const size = sizePick.value + "px";
     document.querySelectorAll(".jcz").forEach((el) => {
-      el.classList.remove("spike", "real", "slice");
-      el.classList.add(cls);
-      el.style.fontSize = sizePick.value + "px";
+      el.style.fontFamily = `"${fam}", sans-serif`;
+      el.style.fontSize = size;
     });
   }
 
@@ -176,47 +148,38 @@ async function main() {
     return [...s].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase()).join(" ");
   }
 
-  document.getElementById("sentence").textContent = data.sentence;
-  document.getElementById("sentenceMeta").textContent =
-    data.slice_safe.map((x) => x.roman + "→" + x.ids).join("  ·  ") + "\n" + cps(data.sentence);
-
-  const wrapRoot = document.getElementById("wrapped");
-  wrapRoot.innerHTML = "";
-  for (const w of data.wrapped) {
-    const row = document.createElement("div");
-    row.className = "row";
-    row.innerHTML =
-      `<div class="meta"><strong>${w.roman}</strong> + ${w.sem}<br>${w.ids}</div>` +
-      `<div><div class="jcz real"></div><div class="meta"></div></div>`;
-    row.querySelector(".jcz").textContent = w.johab;
-    row.querySelectorAll(".meta")[1].textContent = cps(w.johab);
-    wrapRoot.appendChild(row);
+  const root = document.getElementById("sections");
+  root.innerHTML = "";
+  const by = data.by_family || {};
+  for (const fam of FAM_ORDER) {
+    const cases = by[fam];
+    if (!cases || !cases.length) continue;
+    const sec = document.createElement("section");
+    const h = document.createElement("h2");
+    h.textContent = fam;
+    sec.appendChild(h);
+    for (const c of cases) {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML =
+        `<div class="meta"><strong>${c.roman}</strong><br>${c.template} · ${c.ids}</div>` +
+        `<div><div class="jcz"></div><div class="meta"></div></div>`;
+      row.querySelector(".jcz").textContent = c.johab;
+      row.querySelectorAll(".meta")[1].textContent = (c.letters || "") + " · " + cps(c.johab);
+      sec.appendChild(row);
+    }
+    root.appendChild(sec);
   }
 
-  const cat = document.getElementById("catalogue");
-  cat.innerHTML = "";
-  for (const c of data.catalogue) {
-    const row = document.createElement("div");
-    row.className = "row";
-    const badge = c.in_slice ? "in slice" : "needs full font";
-    row.innerHTML =
-      `<div class="meta"><strong>${c.roman}</strong> ${c.gloss}<br>${c.family} · ${badge}<br>${c.ids}</div>` +
-      `<div><div class="jcz real"></div><div class="meta"></div></div>`;
-    row.querySelector(".jcz").textContent = c.johab;
-    row.querySelectorAll(".meta")[1].textContent = c.letters + " · " + cps(c.johab);
-    cat.appendChild(row);
-  }
-
-  applyFont();
-  fontPick.onchange = applyFont;
-  sizePick.onchange = applyFont;
+  applyFace();
+  facePick.onchange = applyFace;
+  sizePick.onchange = applyFace;
   document.getElementById("reload").onclick = () => location.reload();
 }
 main().catch((e) => {
   document.body.insertAdjacentHTML("afterbegin",
-    `<p style="padding:1rem;color:#a00">Failed to load demo-data.json. Serve this folder over HTTP
-    (e.g. <code>python3 -m http.server</code> from <code>new-jyutcitzi-johab/</code>), then open
-    <code>/samples/</code>.</p>`);
+    `<p style="padding:1rem;color:#a00">Serve over HTTP from <code>new-jyutcitzi-johab/</code>:
+    <code>python3 -m http.server 8766</code> then open <code>/samples/</code>.</p>`);
   console.error(e);
 });
 </script>

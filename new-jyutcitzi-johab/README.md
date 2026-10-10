@@ -9,7 +9,7 @@ Stand-alone TrueType Jyutcitzi fonts: SPUA-B letters, slot variants, semanophore
 | G0 | P0 budget / GSUB dry-run | **PASS** (k=1..3; see dist/budget_report.json) |
 | G1 | P1a spike engines | **PASS** HarfBuzz; other engines pending (`engine/results/`) |
 | G2 | P2 lab holdout | pending |
-| G3 | P3/P4 glyph + WOFF2 | slice built (65 glyphs); full variants pending lab |
+| G3 | P3/P4 glyph + WOFF2 | **PASS** full phonetic (~4592 glyphs) × Sans / Serif / PMingLiU |
 | G5 | P5 verification | pending |
 
 ## Layout
@@ -19,7 +19,8 @@ Stand-alone TrueType Jyutcitzi fonts: SPUA-B letters, slot variants, semanophore
 | `jczspec/` | Fresh parser / IDS / johab encoder (ruleset as source of truth) |
 | `spec/` | letters, slots, wrapslots, bases, defects |
 | `engine/spike/` | Delivered Phase-1 spike (day-one G1) |
-| `engine/slice.json` | Restriction of the real pipeline for P1 |
+| `engine/full.json` | Full phonetic inventory + narrow 亻/艹 wraps |
+| `engine/slice.json` | Small smoke restriction (P1) |
 | `lab/` | Compose, backends, review UI server |
 | `build/` | Variant generation, FEA, UFO, compile |
 | `dist/<family>-<weight>/` | TTF + WOFF2 + manifest |
@@ -57,29 +58,35 @@ python3 build/compile.py --slice engine/slice.json --base source-han-sans-regula
 python3 lab/server.py
 ```
 
-## Reference base
+## Fonts (full phonetic)
 
-Source Han Sans Regular — letter outlines from the full pan-CJK `SourceHanSansHWHC-Regular.otf`.
+| Face | Path | Family name |
+| --- | --- | --- |
+| Source Han Sans | `dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab Sans |
+| Source Han Serif | `dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab Serif |
+| PMingLiU | `dist/pmingliu/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab PMingLiU |
+
+Templates: U, D-LR/D-TB (`INITIAL_MODE`), nested RA, NC, CO, CC. Semanophores: 亻 / 艹 only.
 
 ## Sample text and demo page
 
 | File | What |
 | --- | --- |
-| [samples/sample-johab.txt](samples/sample-johab.txt) | Annotated johab UTF-8 examples |
-| [samples/sample-johab-paste.txt](samples/sample-johab-paste.txt) | Paste-only lines (no comments) |
-| [samples/examples.tsv](samples/examples.tsv) | roman / IDS / johab / codepoints |
-| [samples/index.html](samples/index.html) | Live rendition (slice + spike fonts) |
+| [samples/sample-johab.txt](samples/sample-johab.txt) | Annotated weird-case corpus |
+| [samples/sample-johab-paste.txt](samples/sample-johab-paste.txt) | Paste-only johab lines |
+| [samples/examples.tsv](samples/examples.tsv) | roman / IDS / johab / family |
+| [samples/index.html](samples/index.html) | Live demo (Sans / Serif / PMingLiU) |
+| [samples/cmp-three-faces.png](samples/cmp-three-faces.png) | Three-face strip |
 
 ```bash
 cd new-jyutcitzi-johab
 source .venv/bin/activate
-PYTHONPATH=. python3 build/compile_real.py   # Source Han outlines → JyutcitziJohab-Regular.ttf
+PYTHONPATH=. python3 build/compile_real.py          # all three faces
+PYTHONPATH=. python3 samples/build_samples.py
+PYTHONPATH=. python3 tests/shaping/test_full.py
 python3 -m http.server 8766
 # open http://127.0.0.1:8766/samples/
-# static previews: samples/rendition-real.png , samples/rendition-hbview.png
 ```
-
-Slice-safe line that composes today: **baa paa baai paai** (比乍 并乍 比介 并介). Other syllables need the full font.
 
 ## What still needs you
 
