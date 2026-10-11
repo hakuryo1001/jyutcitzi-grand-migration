@@ -6,7 +6,7 @@ There are **no** middle-dot delimiters in candidates. The retired precomposed-se
 
 File stems use the `jcz_` prefix (`jcz_johab`, `jcz_johab_ids`, `jcz_core.lettered`) so they do not overwrite a classical install that already has `jyutcitzi_web`, `jyutcitzi_font`, or `jyutcitzi_core.lettered`.
 
-Johab monosyllables offer composed (SPUA + ZWJ) and linear (SPUA, no joiner) candidates. Pair with a current **Jyutcitzi Johab** face (classical dual single-glyph caches) so the composed pick shows Hangul-like squares.
+Johab monosyllables offer composed (closed-set algebraic seat + Mn tone, or letters+ZWJ for extended) and linear (SPUA, no joiner) candidates. Pair with a current **Jyutcitzi Johab** face so the composed pick shows Hangul-like squares.
 
 ## Schemas
 

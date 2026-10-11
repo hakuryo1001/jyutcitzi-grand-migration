@@ -3,6 +3,16 @@
   "joiner_live": "0x200d",
   "joiner_prototype": "0x200d",
   "joiner_dedicated": "0x10f056",
+  "tones_live": [
+    "0x315",
+    "0x301",
+    "0x300",
+    "0x308",
+    "0x30b",
+    "0x3099",
+    "0x304",
+    "0x30e"
+  ],
   "letters": [
     {
       "atom": "比",
@@ -699,6 +709,80 @@
       "cp_hex": "0x10f056",
       "name": "jcz.J.dedicated",
       "note": "reserved dedicated joiner seat; live text uses ZWJ"
+    }
+  ],
+  "tone_marks": [
+    {
+      "atom": "̕",
+      "role": "T",
+      "cp": 789,
+      "cp_hex": "0x315",
+      "name": "jcz.T.0315",
+      "draw": "'",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "́",
+      "role": "T",
+      "cp": 769,
+      "cp_hex": "0x301",
+      "name": "jcz.T.0301",
+      "draw": "´",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "̀",
+      "role": "T",
+      "cp": 768,
+      "cp_hex": "0x300",
+      "name": "jcz.T.0300",
+      "draw": "`",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "̈",
+      "role": "T",
+      "cp": 776,
+      "cp_hex": "0x308",
+      "name": "jcz.T.0308",
+      "draw": "\"",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "̋",
+      "role": "T",
+      "cp": 779,
+      "cp_hex": "0x30b",
+      "name": "jcz.T.030B",
+      "draw": "˝",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "゙",
+      "role": "T",
+      "cp": 12441,
+      "cp_hex": "0x3099",
+      "name": "jcz.T.3099",
+      "draw": "ﾞ",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "̄",
+      "role": "T",
+      "cp": 772,
+      "cp_hex": "0x304",
+      "name": "jcz.T.0304",
+      "draw": "¯",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "̎",
+      "role": "T",
+      "cp": 782,
+      "cp_hex": "0x30e",
+      "name": "jcz.T.030E",
+      "draw": "⁼",
+      "note": "live combining tone mark (Mn)"
     }
   ]
 }

@@ -14,9 +14,12 @@ SPEC = REPO / "spec"
 
 def cmd_write_letters(_: argparse.Namespace) -> int:
     from .johab import write_letters_json
+    from .syllable_seat import write_indexes
 
     path = write_letters_json(SPEC / "letters.json")
+    idx = write_indexes(SPEC / "seat_indexes.json")
     print(f"wrote {path}")
+    print(f"wrote {idx}")
     return 0
 
 

@@ -31,67 +31,67 @@
     "tones": [
       {
         "digit": "1",
-        "atom": "'",
+        "atom": "̕",
         "roman": "1",
         "role": "T",
-        "cp": 1110100,
-        "char": "􏁔"
+        "cp": 789,
+        "char": "̕"
       },
       {
         "digit": "2",
-        "atom": "´",
+        "atom": "́",
         "roman": "2",
         "role": "T",
-        "cp": 1110095,
-        "char": "􏁏"
+        "cp": 769,
+        "char": "́"
       },
       {
         "digit": "3",
-        "atom": "`",
+        "atom": "̀",
         "roman": "3",
         "role": "T",
-        "cp": 1110096,
-        "char": "􏁐"
+        "cp": 768,
+        "char": "̀"
       },
       {
         "digit": "4",
-        "atom": "\"",
+        "atom": "̈",
         "roman": "4",
         "role": "T",
-        "cp": 1110101,
-        "char": "􏁕"
+        "cp": 776,
+        "char": "̈"
       },
       {
         "digit": "5",
-        "atom": "˝",
+        "atom": "̋",
         "roman": "5",
         "role": "T",
-        "cp": 1110098,
-        "char": "􏁒"
+        "cp": 779,
+        "char": "̋"
       },
       {
         "digit": "6",
-        "atom": "ﾞ",
+        "atom": "゙",
         "roman": "6",
         "role": "T",
-        "cp": 1110099,
-        "char": "􏁓"
+        "cp": 12441,
+        "char": "゙"
       },
       {
         "digit": "7",
-        "atom": "¯",
+        "atom": "̄",
         "roman": "7",
         "role": "T",
-        "cp": 1110094,
-        "char": "􏁎"
+        "cp": 772,
+        "char": "̄"
       },
       {
         "digit": "8",
-        "atom": "⁼",
+        "atom": "̎",
         "roman": "8",
         "role": "T",
-        "cp": 1110097,
-        "char": "􏁑"
+        "cp": 782,
+        "char": "̎"
       }
     ],
     "consonants": [

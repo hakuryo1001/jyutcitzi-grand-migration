@@ -193,35 +193,59 @@ VC_SPLIT: dict[str, tuple[str, str]] = {
 # eoi is V (句); eon/eot are VC. Bare "eo" is not a V atom — skip those splits.
 _SKIP_SPLIT_V = frozenset({"eo"})
 
-# Fixed johab SPUA seat order for the eight tone atoms (do not reorder).
-TONE_ATOMS: tuple[str, ...] = ("¯", "´", "`", "⁼", "˝", "ﾞ", "'", '"')
+# Legacy spacing / PUA tone identities (stable SPUA seat order — do not reorder).
+LEGACY_TONE_ATOMS: tuple[str, ...] = ("¯", "´", "`", "⁼", "˝", "ﾞ", "'", '"')
 
-# Default digit → mark: apostrophe / quote for tones 1 and 4.
-# Digits 7/8 select the macron / superscript-equals alternates.
+# Live combining tone marks (Mn / Mc). Drawn with LEGACY_TONE_ATOMS art.
+# Digits 1..8 → U+0315, U+0301, U+0300, U+0308, U+030B, U+3099, U+0304, U+030E.
+TONE_ATOMS: tuple[str, ...] = (
+    "\u0315",  # 1 combining comma above right
+    "\u0301",  # 2 acute
+    "\u0300",  # 3 grave
+    "\u0308",  # 4 diaeresis
+    "\u030b",  # 5 double acute
+    "\u3099",  # 6 combining voiced sound mark
+    "\u0304",  # 7 macron
+    "\u030e",  # 8 combining double vertical line above
+)
+
+# Mn mark → legacy drawing atom (glyph art / SVG names).
+TONE_DRAW_ATOM: dict[str, str] = {
+    "\u0315": "'",
+    "\u0301": "´",
+    "\u0300": "`",
+    "\u0308": '"',
+    "\u030b": "˝",
+    "\u3099": "ﾞ",
+    "\u0304": "¯",
+    "\u030e": "⁼",
+}
+TONE_MN_FROM_LEGACY: dict[str, str] = {v: k for k, v in TONE_DRAW_ATOM.items()}
+
+# Default digit → Mn mark.
 TONES_DEFAULT: dict[str, str] = {
-    "1": "'",
-    "2": "´",
-    "3": "`",
-    "4": '"',
-    "5": "˝",
-    "6": "ﾞ",
-    "7": "¯",
-    "8": "⁼",
+    "1": "\u0315",
+    "2": "\u0301",
+    "3": "\u0300",
+    "4": "\u0308",
+    "5": "\u030b",
+    "6": "\u3099",
+    "7": "\u0304",
+    "8": "\u030e",
 }
 
-# Alternate digit → mark (¯ / ⁼ for tones 1 and 4).
+# Alternate digit → mark (swap 1/4 with 7/8 carriers).
 TONES_ALTERNATE: dict[str, str] = {
-    "1": "¯",
-    "2": "´",
-    "3": "`",
-    "4": "⁼",
-    "5": "˝",
-    "6": "ﾞ",
-    "7": "'",
-    "8": '"',
+    "1": "\u0304",
+    "2": "\u0301",
+    "3": "\u0300",
+    "4": "\u030e",
+    "5": "\u030b",
+    "6": "\u3099",
+    "7": "\u0315",
+    "8": "\u0308",
 }
 
-# Back-compat names: "horizontal" was the old ¯/⁼ default; live default is '/".
 TONES_HORIZONTAL = TONES_DEFAULT
 TONES_VERTICAL = TONES_ALTERNATE
 
@@ -349,13 +373,24 @@ CONSONANT_ATOMS: tuple[str, ...] = (
     "厶", "央", "丩", "臼", "亾", "乂", "古", "夸", "禾", "五",
 )
 FINAL_ATOMS: tuple[str, ...] = tuple(dict.fromkeys(FINALS.values()))
-ALL_ATOMS: tuple[str, ...] = CONSONANT_ATOMS + FINAL_ATOMS + (UNARY_MARK,) + TONE_ATOMS
+# Seat offset order keeps LEGACY_TONE_ATOMS so dedicated-joiner cp stays put.
+ALL_ATOMS: tuple[str, ...] = (
+    CONSONANT_ATOMS + FINAL_ATOMS + (UNARY_MARK,) + LEGACY_TONE_ATOMS
+)
 ROLE: dict[str, str] = {
     **{a: "C" for a in CONSONANT_ATOMS},
     **{a: "F" for a in FINAL_ATOMS},
     UNARY_MARK: "U",
+    **{a: "T" for a in LEGACY_TONE_ATOMS},
     **{a: "T" for a in TONE_ATOMS},
 }
+
+
+def tone_draw_atom(mark: str) -> str:
+    """Glyph-art identity for a live Mn mark or legacy tone atom."""
+    if mark in TONE_DRAW_ATOM:
+        return TONE_DRAW_ATOM[mark]
+    return mark
 
 
 def tokenize_cons(roman: str) -> list[str] | None:

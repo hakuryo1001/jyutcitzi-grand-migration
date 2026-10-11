@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Jyutcitzi Johab — atomic editor</title>
+<style>
+  @font-face {
+    font-family: "JCZJohabSans";
+    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf") format("truetype");
+    font-display: block;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f6f4ef;
+    color: #1a1a1a;
+    line-height: 1.45;
+  }
+  main { max-width: 48rem; margin: 0 auto; padding: 1.25rem; }
+  h1 { font-size: 1.35rem; color: #0b3d2e; margin: 0 0 0.35rem; }
+  .lede { color: #5a5a5a; font-size: 0.92rem; margin: 0 0 1rem; }
+  #editor {
+    min-height: 8rem;
+    padding: 0.85rem 1rem;
+    background: #fffef9;
+    border: 1px solid #d8d4c8;
+    border-radius: 8px;
+    font-family: "JCZJohabSans", "Source Han Sans TC", sans-serif;
+    font-size: 2rem;
+    line-height: 1.6;
+    outline: none;
+  }
+  #editor:focus { border-color: #0b3d2e; box-shadow: 0 0 0 2px rgba(11,61,46,0.15); }
+  .atom {
+    display: inline-block;
+    /* Atomic unit: contenteditable=false so the caret cannot enter. */
+    user-select: all;
+    -webkit-user-select: all;
+    vertical-align: bottom;
+    white-space: pre;
+  }
+  .atom.selected { outline: 2px solid #0b3d2e; outline-offset: 1px; background: #e8f0ec; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+  button, select {
+    font: inherit;
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid #c8c4b8;
+    background: #fff;
+    cursor: pointer;
+  }
+  button.primary { background: #0b3d2e; color: #fff; border-color: #0b3d2e; }
+  #status { font-size: 0.85rem; color: #5a5a5a; white-space: pre-wrap; }
+  a { color: #0b3d2e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Atomic square editor</h1>
+  <p class="lede">
+    Document stores the <strong>decomposed</strong> spelling (letters + ZWJ + Mn tone).
+    Each square is one non-editable span: arrows, Backspace, Delete, and copy move by square.
+    <a href="index.html">Explorer</a>
+  </p>
+  <div class="toolbar">
+    <button type="button" id="btnLoad" class="primary">Load sample squares</button>
+    <button type="button" id="btnCopy">Copy decomposed</button>
+    <button type="button" id="btnClear">Clear</button>
+    <select id="face">
+      <option value="JCZJohabSans">Sans</option>
+      <option value="JCZJohabSerif">Serif</option>
+      <option value="JCZJohabPMing">PMingLiU</option>
+    </select>
+  </div>
+  <div id="editor" contenteditable="true" spellcheck="false" role="textbox" aria-label="Jyutcitzi editor"></div>
+  <p id="status"></p>
+</main>
+<script>
+/**
+ * Segment johab decomposed text into atomic squares.
+ * A new square starts at a letter that is not preceded by ZWJ.
+ * Trailing Mn marks stick to the preceding square.
+ */
+const ZWJ = "\u200D";
+const MN = new Set([
+  "\u0315", "\u0301", "\u0300", "\u0308", "\u030B", "\u3099", "\u0304", "\u030E",
+]);
+
+function isLetter(ch) {
+  if (!ch) return false;
+  const cp = ch.codePointAt(0);
+  return (cp >= 0x10F000 && cp <= 0x10FFFF) || (cp >= 0x4E00 && cp <= 0x9FFF);
+}
+
+function segmentSquares(text) {
+  const units = [];
+  let i = 0;
+  const chars = [...text];
+  while (i < chars.length) {
+    const ch = chars[i];
+    if (ch === " " || ch === "\n" || ch === "\t") {
+      units.push({ type: "ws", text: ch });
+      i++;
+      continue;
+    }
+    // Start of a square: letter (or unary) not glued by a preceding ZWJ in this walk.
+    if (isLetter(ch) || ch === "\u2E8D") {
+      let buf = ch;
+      i++;
+      while (i < chars.length) {
+        if (chars[i] === ZWJ && i + 1 < chars.length && isLetter(chars[i + 1])) {
+          buf += chars[i] + chars[i + 1];
+          i += 2;
+          continue;
+        }
+        if (MN.has(chars[i])) {
+          buf += chars[i];
+          i++;
+          continue;
+        }
+        break;
+      }
+      units.push({ type: "square", text: buf });
+      continue;
+    }
+    // Algebraic seat (closed set) + optional Mn — treat as one unit if pasted.
+    const cp = ch.codePointAt(0);
+    if (cp >= 0x109000 && cp < 0x10F000) {
+      let buf = ch;
+      i++;
+      if (i < chars.length && MN.has(chars[i])) {
+        buf += chars[i];
+        i++;
+      }
+      units.push({ type: "square", text: buf });
+      continue;
+    }
+    units.push({ type: "other", text: ch });
+    i++;
+  }
+  return units;
+}
+
+function render(text) {
+  const ed = document.getElementById("editor");
+  ed.innerHTML = "";
+  for (const u of segmentSquares(text)) {
+    if (u.type === "square") {
+      const span = document.createElement("span");
+      span.className = "atom";
+      span.contentEditable = "false";
+      span.dataset.spelling = u.text;
+      span.textContent = u.text;
+      ed.appendChild(span);
+    } else {
+      ed.appendChild(document.createTextNode(u.text));
+    }
+  }
+  updateStatus();
+}
+
+function decomposedFromDom() {
+  const ed = document.getElementById("editor");
+  let out = "";
+  for (const node of ed.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) out += node.textContent;
+    else if (node.classList && node.classList.contains("atom")) {
+      out += node.dataset.spelling || node.textContent;
+    }
+  }
+  return out;
+}
+
+function updateStatus() {
+  const t = decomposedFromDom();
+  const units = segmentSquares(t).filter((u) => u.type === "square");
+  document.getElementById("status").textContent =
+    `squares=${units.length}\ndecomposed=${[...t].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase()).join(" ")}`;
+}
+
+async function loadSamples() {
+  const res = await fetch("demo-data.json");
+  const data = await res.json();
+  const rows = (data.curated || data.rows || []).slice(0, 12);
+  const text = rows.map((r) => r.johab).filter(Boolean).join("");
+  render(text || "");
+}
+
+document.getElementById("btnLoad").onclick = () => loadSamples().catch(console.error);
+document.getElementById("btnClear").onclick = () => { render(""); };
+document.getElementById("btnCopy").onclick = async () => {
+  const t = decomposedFromDom();
+  await navigator.clipboard.writeText(t);
+  updateStatus();
+};
+document.getElementById("face").onchange = (e) => {
+  document.getElementById("editor").style.fontFamily =
+    `"${e.target.value}", "Source Han Sans TC", sans-serif`;
+};
+
+document.getElementById("editor").addEventListener("keydown", (ev) => {
+  // Backspace / Delete: remove the adjacent atomic span as one unit.
+  const sel = window.getSelection();
+  if (!sel || !sel.isCollapsed) return;
+  const ed = document.getElementById("editor");
+  if (ev.key === "Backspace" || ev.key === "Delete") {
+    const node = sel.anchorNode;
+    let target = null;
+    if (ev.key === "Backspace") {
+      if (node === ed && sel.anchorOffset > 0) {
+        const prev = ed.childNodes[sel.anchorOffset - 1];
+        if (prev && prev.classList && prev.classList.contains("atom")) target = prev;
+      } else if (node.nodeType === Node.TEXT_NODE && sel.anchorOffset === 0) {
+        const prev = node.previousSibling;
+        if (prev && prev.classList && prev.classList.contains("atom")) target = prev;
+      } else if (node.classList && node.classList.contains("atom")) {
+        target = node;
+      }
+    } else {
+      if (node === ed) {
+        const next = ed.childNodes[sel.anchorOffset];
+        if (next && next.classList && next.classList.contains("atom")) target = next;
+      } else if (node.nodeType === Node.TEXT_NODE && sel.anchorOffset === node.textContent.length) {
+        const next = node.nextSibling;
+        if (next && next.classList && next.classList.contains("atom")) target = next;
+      }
+    }
+    if (target) {
+      ev.preventDefault();
+      target.remove();
+      updateStatus();
+    }
+  }
+});
+
+document.getElementById("editor").addEventListener("copy", (ev) => {
+  const t = decomposedFromDom();
+  ev.clipboardData.setData("text/plain", t);
+  ev.preventDefault();
+});
+
+document.getElementById("editor").addEventListener("paste", (ev) => {
+  ev.preventDefault();
+  const paste = (ev.clipboardData || window.clipboardData).getData("text");
+  const cur = decomposedFromDom();
+  render(cur + paste);
+});
+
+loadSamples().catch(() => {
+  document.getElementById("status").textContent =
+    "Could not load demo-data.json — serve from repo root over HTTP.";
+});
+</script>
+</body>
+</html>

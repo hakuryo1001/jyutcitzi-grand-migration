@@ -1,6 +1,6 @@
 # Rime schema
 # encoding: utf-8
-# Jyutcitzi johab schema — candidates are SPUA-B letters + ZWJ for the stand-alone font.
+# Jyutcitzi johab schema — closed-set seats (+ Mn tone) or SPUA-B letters + ZWJ.
 # Requires the johab font. IDS schema remains as interchange.
 
 schema:

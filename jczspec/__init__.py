@@ -10,12 +10,22 @@ from .johab import (
     dedicated_joiner_cp,
 )
 from .families import classify_family, enumerate_shapes
+from .syllable_seat import (
+    compose,
+    decompose,
+    to_johab_commit,
+    is_closed_set,
+)
 __all__ = [
     "SyllableParse",
     "parse_syllable",
     "to_ids",
     "to_johab",
     "to_johab_linear",
+    "to_johab_commit",
+    "compose",
+    "decompose",
+    "is_closed_set",
     "JCZ_JOINER",
     "JCZ_JOINER_ZWJ",
     "letter_cp",

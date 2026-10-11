@@ -83,19 +83,29 @@ def main() -> int:
                 shape_ok = len(names) == 1 and names[0].startswith("jcz.pre.")
             elif tmpl in ("D-TB", "D-LR") and has_tone:
                 shape_ok = (
-                    any(n.startswith("jcz.v.") and ".T.mk." in n for n in names)
+                    any(n.startswith("jcz.v.") and ".tf" in n for n in names)
+                    and any(".T.mk." in n or n.startswith("jcz.L.u0") for n in names)
                     and all(
-                        n.startswith("jcz.v.") or n == "jcz.J" or n.startswith("jcz.pre.")
+                        n.startswith("jcz.v.")
+                        or n == "jcz.J"
+                        or n.startswith("jcz.pre.")
+                        or n.startswith("jcz.L.")
                         for n in names
                     )
                 )
             else:
                 shape_ok = composed and all(
-                    n.startswith("jcz.v.") or n == "jcz.J" or n.startswith("jcz.s.")
+                    n.startswith("jcz.v.")
+                    or n == "jcz.J"
+                    or n.startswith("jcz.s.")
+                    or n.startswith("jcz.L.")
                     for n in names
                 )
                 if has_tone:
-                    shape_ok = shape_ok and any(".T.mk." in n for n in names)
+                    shape_ok = shape_ok and (
+                        any(".T.mk." in n for n in names)
+                        or any(".tf" in n for n in names)
+                    )
             ok = shape_ok and not has_cell and got_tmpl == tmpl
             status = "PASS" if ok else "FAIL"
             if not ok:

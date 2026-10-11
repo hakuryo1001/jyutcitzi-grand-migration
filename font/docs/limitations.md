@@ -36,9 +36,11 @@ letter + joiner + Han radical stay in one shaping run.
 
 ## Editing
 
-- Cursor and backspace step **letter by letter** until Unicode defines block segmentation.
-- Selection rectangles look off (zero-advance overlay overhang). Accept and document.
-- Live text uses the dedicated SPUA joiner; ZWJ-stripping editors no longer break new commits. Old ZWJ text still shapes via cmap alias.
+- **Closed-set seats** (classical duals, `c[v]c`, unary, nucleus+one coda): the IME commits one SPUA-B seat plus an optional Mn tone mark. That is one grapheme cluster in unmodified apps (TextEdit, Notes, browsers).
+- **Extended and wrapped** squares stay letters + ZWJ (+ Mn). Cursor and backspace still step letter by letter in apps we do not control.
+- Our web editor ([`samples/editor.html`](../samples/editor.html)) treats every square as one atomic unit and stores/copies the **decomposed** spelling.
+- Live joiner is ZWJ (`U+200D`). Tone carriers are combining marks (`U+0315` etc.), not ASCII `'` / `"`.
+- Selection rectangles can look off on overlay chains (zero-advance glyphs). Accept and document.
 
 ## Size
 

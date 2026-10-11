@@ -4,14 +4,19 @@ Schemas under [`rime/`](../rime/):
 
 | Schema | `schema_id` | Output |
 | --- | --- | --- |
-| 粵切字 (Johab 組字版) | `jcz_johab` | Composed (SPUA + ZWJ) and linear (SPUA, no joiner) candidates |
+| 粵切字 (Johab 組字版) | `jcz_johab` | Closed-set seat (+ Mn tone) or letters+ZWJ; plus linear candidates |
 | 粵切字 (IDS 互通版) | `jcz_johab_ids` | Ideographic Description Sequences |
 
 Dual orthographic parses (e.g. `sdwenfs`) appear as separate candidates. No middle-dot delimiters.
 
 Stems use the `jcz_` prefix (`jcz_johab`, `jcz_johab_ids`, `jcz_core.lettered`) so they do not collide with a classical install’s `jyutcitzi_web`, `jyutcitzi_font`, or `jyutcitzi_core.lettered`.
 
-Default `jcz_johab` monosyllables offer **two** candidates per Jyutping code: **composed** (SPUA letters + ZWJ, higher weight — Hangul-like square with the johab font; side-by-side letters without it) and **linear** (same letters, no joiner — always uncomposed). Phrases and lettered tables stay composed-only. IDS schema is unchanged. The font still maps the reserved dedicated joiner seat as a cmap alias.
+Default `jcz_johab` monosyllables offer **two** candidates per Jyutping code:
+
+- **Composed** (higher weight): closed-set shapes commit an algebraic SPUA-B seat plus optional Mn tone (one grapheme cluster). Extended shapes commit letters + ZWJ + Mn.
+- **Linear**: same letters, no joiner — always uncomposed.
+
+Phrases and lettered tables stay composed-only. IDS schema is unchanged. Interchange / export uses `decompose` (letters + ZWJ), not seats.
 
 ## Install
 
@@ -33,4 +38,4 @@ Encoder: [`jczspec`](../jczspec/). Legacy Jyutping sources: [`old-code/jyutcitzi
 
 ## Typing notes
 
-Same tone keys as before (`v`/`x`/`q`). Digits **1/4** commit default marks apostrophe/quote; digits **7/8** select ¯/⁼. On the johab schema, `QWERAS` insert SPUA-B seats for ¯ ´ grave ⁼ ˝ ﾞ. IDS schema inserts Unicode marks. Speller delimiter apostrophe separates syllables (distinct from the tone-1 SPUA seat). `R` → `々`. Semanophore attach in the IME is not in this version.
+Same tone keys as before (`v`/`x`/`q`). Digits **1–8** commit combining marks (U+0315, U+0301, …). `R` → `々`. Semanophore attach in the IME is not in this version.

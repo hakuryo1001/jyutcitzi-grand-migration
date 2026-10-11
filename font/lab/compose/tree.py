@@ -9,6 +9,21 @@ from jczspec.families import classify_family, slots_for_template, template_for
 from jczspec.inventory import INITIAL_MODE, UNARY_MARK
 from jczspec.parse import SyllableParse
 
+# Keep in sync with font/build/tone_fit.py (lab must not import font.build).
+FIT_SCALE = 0.81
+FIT_BOX = (0.0, 1.0 - FIT_SCALE, FIT_SCALE, FIT_SCALE)
+_TONE_SIDE = 1.0 - FIT_SCALE - 0.04
+TONE_BOX = (1.0 - _TONE_SIDE, 0.0, _TONE_SIDE, _TONE_SIDE)
+
+
+def _nest(
+    outer: tuple[float, float, float, float],
+    inner: tuple[float, float, float, float],
+) -> tuple[float, float, float, float]:
+    ox, oy, ow, oh = outer
+    ix, iy, iw, ih = inner
+    return (ox + ix * ow, oy + iy * oh, iw * ow, ih * oh)
+
 
 @dataclass
 class BoxNode:
@@ -26,11 +41,18 @@ class BoxTree:
     wrap: str | None = None
     wrap_inner: tuple[float, float, float, float] | None = None
     semanophore: str | None = None
+    tone: str | None = None
+    fit_box: tuple[float, float, float, float] | None = None
+    tone_box: tuple[float, float, float, float] | None = None
 
 
 def compose(parse: SyllableParse, rules: dict | None = None,
             wrap: str | None = None, semanophore: str | None = None) -> BoxTree:
-    """Compose a box tree. rules may override L0 boxes (L1+)."""
+    """Compose a box tree. rules may override L0 boxes (L1+).
+
+    When the parse carries a tone, phonetic slots are nested into FIT_BOX and a
+    tone node is appended at TONE_BOX.
+    """
     rules = rules or {}
     fam = classify_family(parse)
     tmpl = template_for(parse)
@@ -48,12 +70,16 @@ def compose(parse: SyllableParse, rules: dict | None = None,
     )
     # L0 overrides from rules
     l0 = rules.get("templates", {}).get(tmpl, {})
+    toned = bool(parse.tone)
+    root = FIT_BOX if toned else (0.0, 0.0, 1.0, 1.0)
     nodes: list[BoxNode] = []
     if fam == "unary":
         atom = parse.nucleus or (parse.onset[0] if parse.onset else "")
+        mk = tuple(l0.get("mark", [0, 0, 1, 0.3]))
+        lt = tuple(l0.get("letter", [0, 0.3, 1, 0.7]))
         nodes = [
-            BoxNode("unary_mark", UNARY_MARK, tuple(l0.get("mark", [0, 0, 1, 0.3]))),  # type: ignore
-            BoxNode("unary_letter", atom, tuple(l0.get("letter", [0, 0.3, 1, 0.7]))),  # type: ignore
+            BoxNode("unary_mark", UNARY_MARK, _nest(root, mk)),  # type: ignore
+            BoxNode("unary_letter", atom, _nest(root, lt)),  # type: ignore
         ]
     else:
         # assign atoms to slots in order
@@ -74,7 +100,10 @@ def compose(parse: SyllableParse, rules: dict | None = None,
                 if coda_i < len(parse.coda):
                     atom = parse.coda[coda_i]
                     coda_i += 1
-            nodes.append(BoxNode(s.role, atom, box))  # type: ignore
+            nodes.append(BoxNode(s.role, atom, _nest(root, box)))  # type: ignore
+
+    if toned:
+        nodes.append(BoxNode("tone", parse.tone, TONE_BOX))
 
     INNER = {
         "s-left": (0.35, 0.0, 0.65, 1.0),
@@ -88,6 +117,9 @@ def compose(parse: SyllableParse, rules: dict | None = None,
         wrap=wrap,
         wrap_inner=INNER.get(wrap or "full"),
         semanophore=semanophore,
+        tone=parse.tone or None,
+        fit_box=FIT_BOX if toned else None,
+        tone_box=TONE_BOX if toned else None,
     )
 
 

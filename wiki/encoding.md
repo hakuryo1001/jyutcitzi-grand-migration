@@ -34,10 +34,13 @@ Example — English *strengths* → `sdwenfs`:
 | Surface | Mode | Form for `baa1` |
 | --- | --- | --- |
 | IDS (interchange) | `ids` | IDC sequence for 比+乍, plus Unicode tone mark |
-| Johab text (IME / font) | `johab` | SPUA-B(比) + J + SPUA-B(乍) + J + SPUA-B(') |
-| Linear letters | (bare) | 比乍 + Unicode tone (no unary mark, no IDC, no J) |
+| Johab decomposed | `johab` spelling | SPUA-B(比) + ZWJ + SPUA-B(乍) + Mn(tone 1) |
+| Johab IME commit (closed set) | `johab` seat | one algebraic SPUA-B seat + Mn(tone 1) |
+| Linear letters | (bare) | SPUA letters + Mn tone (no joiner) |
 
-Default tone digits 1/4 use `'` / `"`; digits 7/8 select ¯ / ⁼. Suzhou numerals 〡–〦 are not used.
+Decomposed johab is interchange (export, search, tokenizer input). Closed-set seats are a local alias under `compose` / `decompose` ([`spec/seat_indexes.json`](../spec/seat_indexes.json)); copy out of our web surface yields the decomposed form. Extended and wrapped squares are never seated.
+
+Live tones are eight combining marks (Mn), not ASCII `'` / `"` and not SPUA tone seats. Digits 1–8 map to U+0315, U+0301, U+0300, U+0308, U+030B, U+3099, U+0304, U+030E. Suzhou numerals 〡–〦 are not used.
 
 **Do not** use the legacy middle-dot “web” orthography.
 

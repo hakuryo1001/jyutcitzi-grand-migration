@@ -1,4 +1,4 @@
-"""SPUA-B letter seats and johab text encoding (letters + joiner)."""
+"""SPUA-B letter seats and johab text encoding (letters + joiner + Mn tone)."""
 
 from __future__ import annotations
 
@@ -9,8 +9,11 @@ from .inventory import (
     ALL_ATOMS,
     CONSONANT_ATOMS,
     FINAL_ATOMS,
+    LEGACY_TONE_ATOMS,
     ROLE,
     TONE_ATOMS,
+    TONE_DRAW_ATOM,
+    TONE_MN_FROM_LEGACY,
     UNARY_MARK,
 )
 from .parse import SyllableParse
@@ -24,8 +27,8 @@ JCZ_JOINER_CP = JCZ_JOINER_ZWJ_CP
 JCZ_JOINER_PROTOTYPE = JCZ_JOINER_ZWJ
 
 LETTER_BASE = 0x10F000
-# Layout: consonants, finals, unary, tones, reserved dedicated joiner seat.
-DEDICATED_JOINER_OFFSET = len(ALL_ATOMS)  # one past last letter/tone
+# Layout: consonants, finals, unary, legacy tones, reserved dedicated joiner seat.
+DEDICATED_JOINER_OFFSET = len(ALL_ATOMS)  # one past last letter/legacy-tone
 
 
 def _seat_table() -> dict[str, int]:
@@ -39,7 +42,7 @@ def _seat_table() -> dict[str, int]:
         cp += 1
     table[UNARY_MARK] = cp
     cp += 1
-    for a in TONE_ATOMS:
+    for a in LEGACY_TONE_ATOMS:
         table[a] = cp
         cp += 1
     table["__DEDICATED_JOINER__"] = LETTER_BASE + DEDICATED_JOINER_OFFSET
@@ -57,10 +60,16 @@ def seats() -> dict[str, int]:
 
 
 def letter_cp(atom: str) -> int:
+    """SPUA seat for a letter / unary / legacy tone atom."""
+    if atom in TONE_DRAW_ATOM:
+        # Live Mn mark: no SPUA seat; callers should use ord(atom).
+        raise KeyError(f"Mn tone mark {atom!r} has no SPUA seat; use the codepoint")
     return seats()[atom]
 
 
 def letter_char(atom: str) -> str:
+    if atom in TONE_ATOMS or atom in TONE_DRAW_ATOM:
+        return atom if atom in TONE_ATOMS else TONE_MN_FROM_LEGACY.get(atom, atom)
     return chr(letter_cp(atom))
 
 
@@ -68,12 +77,12 @@ def dedicated_joiner_cp() -> int:
     return seats()["__DEDICATED_JOINER__"]
 
 
-def _block_atoms(
+def _phonetic_atoms(
     parse: SyllableParse,
     *,
     wrapped_semanophore: str | None = None,
 ) -> list[str]:
-    """Phonetic atoms (+ optional tone mark atom) for a block; no joiner."""
+    """Phonetic atoms for a block (no tone)."""
     fam_needs_unary = (
         parse.is_syllabic
         or (not parse.onset and parse.nucleus and not parse.coda)
@@ -87,11 +96,33 @@ def _block_atoms(
         if parse.nucleus:
             items.append(parse.nucleus)
         items.extend(parse.coda)
-    if parse.tone:
-        items.append(parse.tone)
     if wrapped_semanophore:
         items.append(wrapped_semanophore)
     return items
+
+
+def _block_atoms(
+    parse: SyllableParse,
+    *,
+    wrapped_semanophore: str | None = None,
+) -> list[str]:
+    """Phonetic atoms (+ optional tone mark atom) for a block; no joiner."""
+    items = _phonetic_atoms(parse, wrapped_semanophore=wrapped_semanophore)
+    if parse.tone:
+        items.append(parse.tone)
+    return items
+
+
+def _encode_atom(atom: str, *, wrapped_semanophore: str | None) -> str:
+    if wrapped_semanophore and atom == wrapped_semanophore:
+        return atom
+    if atom in TONE_ATOMS:
+        return atom
+    if atom in TONE_MN_FROM_LEGACY:
+        return TONE_MN_FROM_LEGACY[atom]
+    if atom in LEGACY_TONE_ATOMS:
+        return TONE_MN_FROM_LEGACY.get(atom, atom)
+    return letter_char(atom)
 
 
 def to_johab(
@@ -100,21 +131,23 @@ def to_johab(
     wrapped_semanophore: str | None = None,
     use_dedicated_joiner: bool = False,
 ) -> str:
-    """Encode a block as SPUA-B letters joined by J; optional J + semanophore.
+    """Encode a block as SPUA-B letters joined by J, then optional Mn tone.
 
-    Live default joiner is ZWJ. Pass use_dedicated_joiner=True for the reserved
-    SPUA seat (font cmap alias / legacy experiments).
+    Live default joiner is ZWJ. Tone is a combining mark appended with no joiner.
+    Pass use_dedicated_joiner=True for the reserved SPUA seat (font cmap alias).
     """
     j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER_ZWJ
-    atoms = _block_atoms(parse, wrapped_semanophore=wrapped_semanophore)
-    # Semanophore stays as the raw Han char (not a letter seat).
-    chars: list[str] = []
-    for a in atoms:
-        if wrapped_semanophore and a == wrapped_semanophore:
-            chars.append(a)
-        else:
-            chars.append(letter_char(a))
-    return j.join(chars)
+    phon = _phonetic_atoms(parse, wrapped_semanophore=wrapped_semanophore)
+    chars = [
+        _encode_atom(a, wrapped_semanophore=wrapped_semanophore) for a in phon
+    ]
+    text = j.join(chars)
+    if parse.tone:
+        tone = parse.tone
+        if tone in LEGACY_TONE_ATOMS:
+            tone = TONE_MN_FROM_LEGACY[tone]
+        text += tone
+    return text
 
 
 def to_johab_linear(
@@ -122,14 +155,25 @@ def to_johab_linear(
     *,
     wrapped_semanophore: str | None = None,
 ) -> str:
-    """SPUA-B letters (+ tone) with no joiner — always-uncomposed commit form."""
+    """SPUA-B letters (+ Mn tone) with no joiner — always-uncomposed commit form."""
     chars: list[str] = []
     for a in _block_atoms(parse, wrapped_semanophore=wrapped_semanophore):
-        if wrapped_semanophore and a == wrapped_semanophore:
-            chars.append(a)
-        else:
-            chars.append(letter_char(a))
+        chars.append(_encode_atom(a, wrapped_semanophore=wrapped_semanophore))
     return "".join(chars)
+
+
+def to_johab_spelling(
+    parse: SyllableParse,
+    *,
+    wrapped_semanophore: str | None = None,
+    use_dedicated_joiner: bool = False,
+) -> str:
+    """Decomposed interchange form (alias of to_johab)."""
+    return to_johab(
+        parse,
+        wrapped_semanophore=wrapped_semanophore,
+        use_dedicated_joiner=use_dedicated_joiner,
+    )
 
 
 def letters_json_payload() -> dict:
@@ -162,12 +206,26 @@ def letters_json_payload() -> dict:
     for r in rows:
         if r["atom"] in INITIAL_MODE:
             r["idc"] = INITIAL_MODE[r["atom"]]
+    tone_rows = [
+        {
+            "atom": mn,
+            "role": "T",
+            "cp": ord(mn),
+            "cp_hex": hex(ord(mn)),
+            "name": f"jcz.T.{ord(mn):04X}",
+            "draw": TONE_DRAW_ATOM[mn],
+            "note": "live combining tone mark (Mn)",
+        }
+        for mn in TONE_ATOMS
+    ]
     return {
         "letter_base": LETTER_BASE,
         "joiner_live": hex(JCZ_JOINER_ZWJ_CP),
         "joiner_prototype": hex(JCZ_JOINER_ZWJ_CP),
         "joiner_dedicated": hex(dedicated_joiner_cp()),
+        "tones_live": [hex(ord(m)) for m in TONE_ATOMS],
         "letters": rows,
+        "tone_marks": tone_rows,
     }
 
 

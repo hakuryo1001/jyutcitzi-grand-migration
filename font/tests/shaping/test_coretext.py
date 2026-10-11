@@ -53,9 +53,9 @@ def check_tone_ink(font_path: Path) -> list[str]:
         if g.xMin < 400:
             fails.append(f"{name}: xMin={g.xMin} not top-right")
     for atom in TONE_ATOMS:
-        name = font.getBestCmap().get(letter_cp(atom))
+        name = font.getBestCmap().get(ord(atom))
         if not name:
-            fails.append(f"missing cmap for tone {atom!r}")
+            fails.append(f"missing cmap for tone {atom!r} U+{ord(atom):04X}")
             continue
         g = glyf[name]
         if g.numberOfContours <= 0:

@@ -111,7 +111,7 @@ def encode_one(syl: str, mode: str, dual: bool = False) -> list[str]:
         return ["々"]
     try:
         if mode == "johab":
-            outs = encode_syllable_johab(syl, dual=dual)
+            outs = encode_syllable_johab(syl, dual=dual, commit=True)
         elif mode == "johab_linear":
             outs = encode_syllable_johab_linear(syl, dual=dual)
         else:
@@ -261,21 +261,12 @@ def gen_monosyllables(mode: str) -> list[tuple[str, str, str]]:
                 linear_w="8000.0",
             )
 
-    # Repeat glyph (tone marks match TONES_DEFAULT: '/" for 1/4)
-    for tone, mark in (
-        ("", ""),
-        ("1", "'"),
-        ("2", "´"),
-        ("3", "`"),
-        ("4", '"'),
-        ("5", "˝"),
-        ("6", "ﾞ"),
-        ("7", "¯"),
-        ("8", "⁼"),
-    ):
-        text = "々" + mark
-        code = f"R{tone}"
-        rows.append((text, code if tone else "R", "20000.0"))
+    # Repeat glyph + live Mn tone marks (TONES_DEFAULT)
+    from jczspec.inventory import TONES_DEFAULT
+
+    rows.append(("々", "R", "20000.0"))
+    for digit, mark in TONES_DEFAULT.items():
+        rows.append(("々" + mark, f"R{digit}", "20000.0"))
 
     # Famous dual-parse demo keys
     for code in ("sdwenfs", "sdwaks", "sdwak"):

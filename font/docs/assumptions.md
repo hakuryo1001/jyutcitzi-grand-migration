@@ -4,7 +4,8 @@ Record every assumption made while building. Disagreements between the fresh enc
 
 ## Seats
 
-- Letter block starts at `U+10F000`. Consonants C, finals F, unary mark ⺍, eight tone marks (role T), then a reserved dedicated-joiner seat.
+- Letter block starts at `U+10F000`. Consonants C, finals F, unary mark ⺍, legacy tone seats (aliases), then a reserved dedicated-joiner seat.
+- Closed-set syllable seats start at `U+109000` (see `spec/seat_indexes.json`).
 - Live joiner is ZWJ (`JCZ_JOINER` / `U+200D`). The reserved dedicated SPUA-B seat remains a cmap alias only.
 
 ## Orthography defaults (section 10 of the architecture memo)
@@ -14,7 +15,7 @@ Record every assumption made while building. Disagreements between the fresh enc
 - **C** Wrap slots derived from `data/semanophores/all.json` (11 slots).
 - **D** `kw` / `gw` are whole-slot letters only (entire onset or coda); stacks spell `g`/`k` + `w`.
 - **E** Clumsy initials (比, 此, 臼, 乂) tested in the lab; roles never change.
-- **F** Tones are johab components (role T): SPUA-B seats, ZWJ-joined after the phonetic letters, composed into a top-right slot. Default digits 1/4 map to `'/`"`; digits 7/8 select ¯/⁼. Suzhou numerals 〡–〦 are not used.
+- **F** Tones are combining marks (Mn): U+0315 / U+0301 / U+0300 / U+0308 / U+030B / U+3099 / U+0304 / U+030E. Appended after the phonetic with no joiner. The phonetic shrinks into a FIT box; the mark sits in a disjoint TONE box. Legacy SPUA tone seats remain cmap aliases.
 - **G** Vertical writing, bold weight, Gothic style out of scope for v1.
 
 ## Differential test log

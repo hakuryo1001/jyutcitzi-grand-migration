@@ -127,8 +127,8 @@ def inventory_payload() -> dict:
             "atom": atom,
             "roman": digit,
             "role": "T",
-            "cp": letter_cp(atom),
-            "char": chr(letter_cp(atom)),
+            "cp": ord(atom),
+            "char": atom,
         })
     return {
         "joiner": JCZ_JOINER,
