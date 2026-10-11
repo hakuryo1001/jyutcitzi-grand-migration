@@ -44,7 +44,7 @@ Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8
 python rime/tools/build_dicts.py
 ```
 
-Writes `rime/jyutcitzi_ids*.dict.yaml` and `rime/jyutcitzi_johab*.dict.yaml` (plus `jyutcitzi_core.lettered.dict.yaml`). Sources: frozen `old-code/jyutcitzi-code/rime/src` + `jczspec`.
+Writes `rime/jcz_johab_ids*.dict.yaml` and `rime/jcz_johab*.dict.yaml` (plus `jcz_core.lettered.dict.yaml`). Sources: frozen `old-code/jyutcitzi-code/rime/src` + `jczspec`. The `jcz_` prefix avoids colliding with classical `jyutcitzi_web` / `jyutcitzi_font` installs.
 
 ## Encoder tests
 

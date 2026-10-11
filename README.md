@@ -64,7 +64,7 @@ Non-classical, extended jyutcitzi writes foreign loanwords whose phonology does 
 
 A block admits only one final glyph. Two finals cannot be mashed into one square; a vowel that follows a previous vowel starts a new block.
 
-Onset and coda may each be a consonant cluster of up to three stacked letters (as in *structs* → `sdwaks` → `sdw / a / ks`). The maximal shape is therefore `ccc-[vc]-ccc`. That is inelegant, but it avoids an ad hoc extra restriction. The system is an abugida under strong pressure to decay into an alphabet; `ccc-[vc]-ccc` may well give way in the long run.
+Onset and coda may each be a consonant cluster of up to three stacked letters (as in *structs* → `sdwaks` → `sdw / a / ks`). The maximal shape is therefore `ccc-[vc]-ccc`. That is inelegant, but it avoids an ad hoc extra restriction. The system is an abugida under strong pressure to decay into an alphabet; `ccc-[vc]-ccc` may well give way in the long run. **`gw` / `kw`** (古 / 夸) are whole-slot letters only — the entire onset or the entire coda — never stack atoms beside other consonants (`sgw` → 厶丩禾).
 
 Where a word can be spelled either `ccc-[vc]-cc` or `ccc-[v]-ccc`, both parses are valid. That freedom is meant to deepen the orthography.
 
@@ -250,7 +250,6 @@ This is the same three-way as Modes, read as history. Jyutcitzi is expected to l
 ## Open questions
 
 - Clumsy initials that may need simplified consonant forms: b比⿱, c此⿱, k臼⿱, ng乂⿱.
-- How **kw** and **gw** should be treated.
 
 
 

@@ -18,7 +18,7 @@ Foreign / loanword phonology needs consonant clusters. Finals split into:
 Rules:
 
 1. A block admits **only one** final glyph. A vowel after a previous vowel starts a **new** block.
-2. Onset and coda may each stack up to **three** consonant letters.
+2. Onset and coda may each stack up to **three** consonant letters. **`gw` / `kw`** (古 / 夸) count as whole-slot letters only — never as stack atoms — so `sgw` is 厶丩禾, not 厶古.
 3. Maximal shape: `ccc-[vc]-ccc` (or `ccc-[v]-ccc`).
 4. Where both `ccc-[vc]-cc` and `ccc-[v]-ccc` parse, **both are valid**.
 
@@ -33,9 +33,11 @@ Example — English *strengths* → `sdwenfs`:
 
 | Surface | Mode | Form for `baa1` |
 | --- | --- | --- |
-| IDS (interchange) | `ids` | IDC sequence for 比+乍, plus tone mark |
-| Johab text (IME / font) | `johab` | SPUA-B(比) + ZWJ + SPUA-B(乍) + tone mark |
-| Linear letters | (bare) | 比乍 + tone (no unary mark, no IDC) |
+| IDS (interchange) | `ids` | IDC sequence for 比+乍, plus Unicode tone mark |
+| Johab text (IME / font) | `johab` | SPUA-B(比) + J + SPUA-B(乍) + J + SPUA-B(') |
+| Linear letters | (bare) | 比乍 + Unicode tone (no unary mark, no IDC, no J) |
+
+Default tone digits 1/4 use `'` / `"`; digits 7/8 select ¯ / ⁼. Suzhou numerals 〡–〦 are not used.
 
 **Do not** use the legacy middle-dot “web” orthography.
 

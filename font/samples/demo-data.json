@@ -28,6 +28,72 @@
       "cp": 1110093,
       "char": "􏁍"
     },
+    "tones": [
+      {
+        "digit": "1",
+        "atom": "'",
+        "roman": "1",
+        "role": "T",
+        "cp": 1110100,
+        "char": "􏁔"
+      },
+      {
+        "digit": "2",
+        "atom": "´",
+        "roman": "2",
+        "role": "T",
+        "cp": 1110095,
+        "char": "􏁏"
+      },
+      {
+        "digit": "3",
+        "atom": "`",
+        "roman": "3",
+        "role": "T",
+        "cp": 1110096,
+        "char": "􏁐"
+      },
+      {
+        "digit": "4",
+        "atom": "\"",
+        "roman": "4",
+        "role": "T",
+        "cp": 1110101,
+        "char": "􏁕"
+      },
+      {
+        "digit": "5",
+        "atom": "˝",
+        "roman": "5",
+        "role": "T",
+        "cp": 1110098,
+        "char": "􏁒"
+      },
+      {
+        "digit": "6",
+        "atom": "ﾞ",
+        "roman": "6",
+        "role": "T",
+        "cp": 1110099,
+        "char": "􏁓"
+      },
+      {
+        "digit": "7",
+        "atom": "¯",
+        "roman": "7",
+        "role": "T",
+        "cp": 1110094,
+        "char": "􏁎"
+      },
+      {
+        "digit": "8",
+        "atom": "⁼",
+        "roman": "8",
+        "role": "T",
+        "cp": 1110097,
+        "char": "􏁑"
+      }
+    ],
     "consonants": [
       {
         "atom": "比",

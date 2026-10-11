@@ -38,12 +38,12 @@ jczspec.rime_encode ──► transliterate
 
 ## Johab text encoding
 
-- Letter atoms and the unary mark ⺍ sit in SPUA-B starting at **`U+10F000`** (`jczspec.johab.LETTER_BASE`). See [`spec/letters.json`](../spec/letters.json).
-- Within a block, letters are joined by **ZWJ** (`U+200D`) — the prototype joiner. A dedicated SPUA-B joiner seat is reserved but not the default.
-- Tone marks append after the johab sequence (`¯´\`⁼˝ﾞ`).
-- Optional narrow semanophore wraps (亻, 艹 in the full inventory) append after another joiner.
+- Letter atoms, unary mark ⺍, and eight tone marks (role T) sit in SPUA-B starting at **`U+10F000`** (`jczspec.johab.LETTER_BASE`). See [`spec/letters.json`](../spec/letters.json).
+- Within a block, live text joins letters (and tone) with **ZWJ** (`U+200D`). A reserved dedicated SPUA-B joiner seat remains a font cmap alias. RIME also offers a **linear** candidate (same letters, no joiner).
+- Tone is a johab component: joined after the phonetic letters, composed into the top-right slot.
+- Optional narrow semanophore wraps (亻, 艹 in the full inventory) append after another joiner (after tone when present).
 
-Example: `baa1` → letter(比) + ZWJ + letter(乍) + `¯`.
+Example: `baa1` → letter(比) + J + letter(乍) + J + letter('). Digits 7/8 select alternate marks ¯ / ⁼.
 
 ## Font templates
 

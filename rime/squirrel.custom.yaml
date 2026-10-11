@@ -1,4 +1,5 @@
 patch:
-  style/font_face: "Jyutcitzi Johab Sans, Source Han Serif TC, PMingLiU"
-  style/label_font_face: "Jyutcitzi Johab Sans, Source Han Serif TC, PMingLiU"
-  style/comment_font_face: "Jyutcitzi Johab Sans, Source Han Serif TC, PMingLiU"
+  # Johab first; Honzi fallback matched to the Sans host metrics.
+  style/font_face: "Jyutcitzi Johab Sans, Source Han Sans HC, Source Han Sans TC, PMingLiU"
+  style/label_font_face: "Jyutcitzi Johab Sans, Source Han Sans HC, Source Han Sans TC, PMingLiU"
+  style/comment_font_face: "Jyutcitzi Johab Sans, Source Han Sans HC, Source Han Sans TC, PMingLiU"

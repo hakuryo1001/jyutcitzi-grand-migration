@@ -4,7 +4,7 @@
 # Replaces the old "web" schema. No middle-dot (·) delimiters.
 
 schema:
-  schema_id: jyutcitzi_ids
+  schema_id: jcz_johab_ids
   name: 粵切字 (IDS 互通版)
   version: "3"
 
@@ -25,7 +25,7 @@ engine:
     - script_translator
 
 translator:
-  dictionary: jyutcitzi_ids
+  dictionary: jcz_johab_ids
   spelling_hints: 8
   preedit_format:
     - xform/([aeioumngptkR])vv/$1⁴/

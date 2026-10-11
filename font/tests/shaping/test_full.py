@@ -25,6 +25,7 @@ FONTS = [
 CASES = [
     ("unary ei", "ei", 0, "U"),
     ("classical TB baa", "baa", 0, "D-TB"),
+    ("classical TB baa1", "baa1", 0, "D-TB"),
     ("classical LR paa", "paa", 0, "D-LR"),
     ("RA kis", "kis", 0, "RA"),
     ("RA paas", "paas", 0, "RA"),
@@ -71,13 +72,38 @@ def main() -> int:
             got_tmpl = template_for(p)
             text = to_johab(p)
             names = shape_names(fp, text)
-            has_cell = bool(names) and names[-1] == "jcz.cell"
-            composed = any(n.startswith("jcz.v.") for n in names)
-            ok = has_cell and composed and got_tmpl == tmpl
+            composed = any(
+                n.startswith("jcz.v.") or n.startswith("jcz.pre.") for n in names
+            )
+            has_cell = any(n == "jcz.cell" for n in names)
+            # Classical duals → single-glyph cache (toneless); toneful duals overlay + T.mk.
+            # Extended → overlay (no leftover linear).
+            has_tone = bool(p.tone)
+            if tmpl in ("D-TB", "D-LR") and not has_tone:
+                shape_ok = len(names) == 1 and names[0].startswith("jcz.pre.")
+            elif tmpl in ("D-TB", "D-LR") and has_tone:
+                shape_ok = (
+                    any(n.startswith("jcz.v.") and ".T.mk." in n for n in names)
+                    and all(
+                        n.startswith("jcz.v.") or n == "jcz.J" or n.startswith("jcz.pre.")
+                        for n in names
+                    )
+                )
+            else:
+                shape_ok = composed and all(
+                    n.startswith("jcz.v.") or n == "jcz.J" or n.startswith("jcz.s.")
+                    for n in names
+                )
+                if has_tone:
+                    shape_ok = shape_ok and any(".T.mk." in n for n in names)
+            ok = shape_ok and not has_cell and got_tmpl == tmpl
             status = "PASS" if ok else "FAIL"
             if not ok:
                 fails += 1
-            print(f"{status} {label} tmpl={got_tmpl} (want {tmpl}) glyphs={len(names)} cell={has_cell}")
+            print(
+                f"{status} {label} tmpl={got_tmpl} (want {tmpl}) "
+                f"glyphs={len(names)} composed={composed}"
+            )
             if not ok:
                 print("   ", names[:10])
     print(f"failures: {fails}")

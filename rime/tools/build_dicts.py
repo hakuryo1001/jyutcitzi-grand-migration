@@ -16,7 +16,11 @@ RIME_OUT = Path(__file__).resolve().parents[1]
 SRC = REPO / "old-code/jyutcitzi-code/rime/src"
 
 from jczspec.inventory import FINALS, ONSETS  # noqa: E402
-from jczspec.rime_encode import encode_syllable_ids, encode_syllable_johab  # noqa: E402
+from jczspec.rime_encode import (  # noqa: E402
+    encode_syllable_ids,
+    encode_syllable_johab,
+    encode_syllable_johab_linear,
+)
 
 TONES = ["", "1", "2", "3", "4", "5", "6", "7", "8"]
 
@@ -108,11 +112,49 @@ def encode_one(syl: str, mode: str, dual: bool = False) -> list[str]:
     try:
         if mode == "johab":
             outs = encode_syllable_johab(syl, dual=dual)
+        elif mode == "johab_linear":
+            outs = encode_syllable_johab_linear(syl, dual=dual)
         else:
             outs = encode_syllable_ids(syl, dual=dual)
     except Exception:
         return []
     return [o.replace("·", "") for o in outs if o]
+
+
+def _mono_weights(tone: str, *, composed: bool) -> str:
+    """Composed monosyllables stay higher weight than linear twins."""
+    if composed:
+        return "25000.0" if not tone else "20000.0"
+    return "15000.0" if not tone else "12000.0"
+
+
+def _append_mono(
+    rows: list[tuple[str, str, str]],
+    code: str,
+    mode: str,
+    *,
+    dual: bool,
+    weight_code: str | None = None,
+    composed_w: str | None = None,
+    linear_w: str | None = None,
+    tone: str = "",
+) -> None:
+    """Append composed (+ linear for johab) candidates for one syllable code."""
+    code_out = weight_code if weight_code is not None else code
+    texts = encode_one(code, mode, dual=dual)
+    if composed_w is None:
+        composed_w = _mono_weights(tone, composed=True)
+    for text in texts:
+        rows.append((text, code_out, composed_w))
+    if mode != "johab":
+        return
+    if linear_w is None:
+        linear_w = _mono_weights(tone, composed=False)
+    linear_texts = encode_one(code, "johab_linear", dual=dual)
+    composed_set = set(texts)
+    for text in linear_texts:
+        if text and text not in composed_set:
+            rows.append((text, code_out, linear_w))
 
 
 def write_header(path: Path, name: str, imports: list[str] | None = None) -> None:
@@ -161,44 +203,75 @@ def gen_monosyllables(mode: str) -> list[tuple[str, str, str]]:
     # Classical C + V (+ tone)
     for onset, final, tone in itertools.product(CLASSICAL_ONSETS, CLASSICAL_FINALS, TONES):
         code = f"{onset}{final}{tone}"
-        for text in encode_one(code, mode, dual=True):
-            w = "25000.0" if not tone else "20000.0"
-            rows.append((text, code if tone else f"{onset}{final}", w))
+        _append_mono(
+            rows,
+            code,
+            mode,
+            dual=True,
+            weight_code=code if tone else f"{onset}{final}",
+            tone=tone,
+        )
 
     # Zero-onset finals
     for final, tone in itertools.product(CLASSICAL_FINALS, TONES):
         code = f"{final}{tone}"
-        for text in encode_one(code, mode, dual=False):
-            w = "25000.0" if not tone else "20000.0"
-            rows.append((text, code if tone else final, w))
+        _append_mono(
+            rows,
+            code,
+            mode,
+            dual=False,
+            weight_code=code if tone else final,
+            tone=tone,
+        )
 
     # Syllabic ng / m
     for syl in ("ng", "m"):
         for tone in TONES:
             code = f"{syl}{tone}"
-            for text in encode_one(code, mode, dual=False):
-                rows.append((text, code if tone else syl, "20000.0"))
+            _append_mono(
+                rows,
+                code,
+                mode,
+                dual=False,
+                weight_code=code if tone else syl,
+                composed_w="20000.0",
+                linear_w="12000.0",
+            )
 
     # Extended onsets × classical finals (toneless + toneful for short list)
     for onset, final in itertools.product(EXT_ONSETS, CLASSICAL_FINALS):
         code = f"{onset}{final}"
-        for text in encode_one(code, mode, dual=True):
-            rows.append((text, code, "15000.0"))
+        _append_mono(
+            rows,
+            code,
+            mode,
+            dual=True,
+            composed_w="15000.0",
+            linear_w="10000.0",
+        )
         # tones 1–6 only to limit size
         for tone in ("1", "2", "3", "4", "5", "6"):
             code_t = f"{onset}{final}{tone}"
-            for text in encode_one(code_t, mode, dual=False):
-                rows.append((text, code_t, "12000.0"))
+            _append_mono(
+                rows,
+                code_t,
+                mode,
+                dual=False,
+                composed_w="12000.0",
+                linear_w="8000.0",
+            )
 
-    # Repeat glyph
+    # Repeat glyph (tone marks match TONES_DEFAULT: '/" for 1/4)
     for tone, mark in (
         ("", ""),
-        ("1", "¯"),
+        ("1", "'"),
         ("2", "´"),
         ("3", "`"),
-        ("4", "⁼"),
+        ("4", '"'),
         ("5", "˝"),
         ("6", "ﾞ"),
+        ("7", "¯"),
+        ("8", "⁼"),
     ):
         text = "々" + mark
         code = f"R{tone}"
@@ -206,10 +279,17 @@ def gen_monosyllables(mode: str) -> list[tuple[str, str, str]]:
 
     # Famous dual-parse demo keys
     for code in ("sdwenfs", "sdwaks", "sdwak"):
-        for text in encode_one(code, mode, dual=True):
-            rows.append((text, code, "30000.0"))
+        _append_mono(
+            rows,
+            code,
+            mode,
+            dual=True,
+            composed_w="30000.0",
+            linear_w="18000.0",
+        )
 
     return rows
+
 
 
 def encode_jyutping_seq(src: str, mode: str, with_tones: bool, cache: dict) -> str | None:
@@ -331,19 +411,22 @@ def gen_phrases(mode: str) -> list[tuple[str, str, str]]:
 
 
 def build_mode(mode: str) -> None:
-    tag = {"ids": "ids", "johab": "johab"}.get(mode, mode)
-    print(f"== building {tag} ==")
+    # Stems use jcz_ so they do not collide with classical jyutcitzi_web / jyutcitzi_font.
+    stem = {"ids": "jcz_johab_ids", "johab": "jcz_johab"}.get(mode)
+    if stem is None:
+        raise ValueError(f"unknown mode {mode!r}; use 'ids' or 'johab'")
+    print(f"== building {stem} ==")
 
-    mono_path = RIME_OUT / f"jyutcitzi_{tag}.dict.yaml"
+    mono_path = RIME_OUT / f"{stem}.dict.yaml"
     write_header(
         mono_path,
-        f"jyutcitzi_{tag}",
+        stem,
         imports=[
-            "jyutcitzi_core.lettered",
-            f"jyutcitzi_{tag}.lettered",
-            f"jyutcitzi_{tag}.compound",
-            f"jyutcitzi_{tag}.jyutcit_phrases",
-            f"jyutcitzi_{tag}.phrase",
+            "jcz_core.lettered",
+            f"{stem}.lettered",
+            f"{stem}.compound",
+            f"{stem}.jyutcit_phrases",
+            f"{stem}.phrase",
             "jyut6ping3",
             "jyut6ping3.phrase",
         ],
@@ -351,29 +434,29 @@ def build_mode(mode: str) -> None:
     n = append_entries(mono_path, gen_monosyllables(mode))
     print(f"  monosyllables appended: {n}")
 
-    lettered_path = RIME_OUT / f"jyutcitzi_{tag}.lettered.dict.yaml"
-    write_header(lettered_path, f"jyutcitzi_{tag}.lettered")
+    lettered_path = RIME_OUT / f"{stem}.lettered.dict.yaml"
+    write_header(lettered_path, f"{stem}.lettered")
     lettered_rows, core_rows = gen_lettered(mode)
     print(f"  lettered: {append_entries(lettered_path, lettered_rows)}")
 
     if mode == "ids":
-        # core lettered once
-        core_path = RIME_OUT / "jyutcitzi_core.lettered.dict.yaml"
-        write_header(core_path, "jyutcitzi_core.lettered")
+        # core lettered once (jcz_ prefix: classical install keeps jyutcitzi_core.lettered)
+        core_path = RIME_OUT / "jcz_core.lettered.dict.yaml"
+        write_header(core_path, "jcz_core.lettered")
         print(f"  core.lettered: {append_entries(core_path, core_rows)}")
 
-    compound_path = RIME_OUT / f"jyutcitzi_{tag}.compound.dict.yaml"
-    write_header(compound_path, f"jyutcitzi_{tag}.compound")
+    compound_path = RIME_OUT / f"{stem}.compound.dict.yaml"
+    write_header(compound_path, f"{stem}.compound")
     print("  compounds (may take a while)…")
     print(f"  compound: {append_entries(compound_path, gen_compounds(mode))}")
 
-    phrases_path = RIME_OUT / f"jyutcitzi_{tag}.jyutcit_phrases.dict.yaml"
-    write_header(phrases_path, f"jyutcitzi_{tag}.jyutcit_phrases")
+    phrases_path = RIME_OUT / f"{stem}.jyutcit_phrases.dict.yaml"
+    write_header(phrases_path, f"{stem}.jyutcit_phrases")
     print(f"  jyutcit_phrases: {append_entries(phrases_path, gen_phrases(mode))}")
 
     # Empty phrase table (rime-cantonese phrase import covers most)
-    phrase_path = RIME_OUT / f"jyutcitzi_{tag}.phrase.dict.yaml"
-    write_header(phrase_path, f"jyutcitzi_{tag}.phrase")
+    phrase_path = RIME_OUT / f"{stem}.phrase.dict.yaml"
+    write_header(phrase_path, f"{stem}.phrase")
     print("  phrase: header only")
 
 

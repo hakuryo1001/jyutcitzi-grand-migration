@@ -4,7 +4,7 @@ Starts after the atom set freezes. Evidence from P1a joiner tests and `spec/lett
 
 ## Contents (planned)
 
-1. Repertoire (~80 letters + unary mark ⺍) — see `spec/letters.json`
+1. Repertoire (~80 letters + unary mark ⺍ + eight tone marks) — see `spec/letters.json`
 2. Joiner semantics — ZWJ prototype vs dedicated SPUA-B (P1a evidence in `engine/results/`)
 3. Properties: script, general category, line-break, grapheme-cluster rule
 4. Evidence of use: corpus, font, shaping document, IME

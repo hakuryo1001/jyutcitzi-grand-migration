@@ -225,7 +225,7 @@ def transliterate(
     use_repeat_char: bool = False,
     initial_r_block: str = "r",
     v_block: str = "v",
-    tone_config: str = "horizontal",
+    tone_config: str = "default",
     use_schwa_char: bool = False,
     algorithm: str = "PyCantonese",
     sep_eng_words: bool = True,
@@ -234,11 +234,13 @@ def transliterate(
     assert orthography in {"jcz_only", "honzi_jcz"}
     assert initial_r_block in {"r", "wl", "w"}
     assert v_block in {"v", "f"}
-    assert tone_config in {"horizontal", "vertical"}
+    assert tone_config in {"horizontal", "vertical", "default"}
     assert algorithm in {"PyCantonese", "ToJyutping"}
     # initial_r_block / v_block / use_schwa_char kept for CLI compatibility; unused by jczspec.
 
-    vertical = tone_config == "vertical"
+    # Default and classical "vertical" aesthetic: '/" for 1/4.
+    # "horizontal" selects alternate ¯/⁼ for 1/4 (inventory vertical_tones=True).
+    vertical = tone_config == "horizontal"
 
     _, _, wordsegment, _, _ = _lazy_nlp()
     con_cmu = sqlite3.connect(str(CMUDICT))
@@ -339,9 +341,9 @@ if __name__ == "__main__":
         "-t",
         "--tone_config",
         dest="tone_config",
-        help="horizontal or vertical ticks for tones 1 and 4",
+        help="default: '/\" for tones 1/4; 'horizontal' selects ¯/⁼ for 1/4 instead",
         metavar="DIRECTION",
-        default="horizontal",
+        default="default",
     )
     parser.add_argument(
         "--use_repeat_char",

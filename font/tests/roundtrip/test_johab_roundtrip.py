@@ -11,9 +11,11 @@ REPO = PKG.parent
 sys.path.insert(0, str(PKG))
 
 from jczspec import parse_syllable, to_ids, to_johab, JCZ_JOINER
-from jczspec.johab import seats
+from jczspec.johab import dedicated_joiner_cp, seats
 
-CASES = ["kis", "paas", "baa", "ei", "aai", "mwui", "m", "sdwenfs", "sm", "zzz"]
+CASES = [
+    "kis", "paas", "baa", "baa1", "ei", "aai", "mwui", "m", "sdwenfs", "sm", "zzz",
+]
 
 
 def main() -> int:
@@ -23,12 +25,10 @@ def main() -> int:
         for p in parse_syllable(syl):
             j = to_johab(p)
             ids = to_ids(p)
-            # strip tone marks for letter recovery
-            body = j
-            for t in "¯´`⁼˝ﾞ'\"":
-                body = body.replace(t, "")
+            # Live joiner is ZWJ; normalize any dedicated seat to the same split.
             atoms = []
-            for ch in body.split(JCZ_JOINER):
+            ded = chr(dedicated_joiner_cp())
+            for ch in j.replace(ded, JCZ_JOINER).split(JCZ_JOINER):
                 if not ch:
                     continue
                 cp = ord(ch)
@@ -37,7 +37,7 @@ def main() -> int:
                 else:
                     # semanophore or unknown
                     atoms.append(ch)
-            # expected atoms from parse
+            # expected atoms from parse (tone is a johab component when present)
             fam_unary = (
                 p.is_syllabic
                 or (not p.onset and p.nucleus and not p.coda)
@@ -47,6 +47,8 @@ def main() -> int:
                 expect = ["⺍", p.nucleus or p.onset[0]]
             else:
                 expect = list(p.onset) + ([p.nucleus] if p.nucleus else []) + list(p.coda)
+            if p.tone:
+                expect.append(p.tone)
             ok = atoms == expect
             fails += not ok
             print(("PASS" if ok else "FAIL"), syl, p.letters, ids, atoms)

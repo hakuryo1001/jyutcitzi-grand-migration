@@ -5,16 +5,27 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .inventory import ALL_ATOMS, CONSONANT_ATOMS, FINAL_ATOMS, ROLE, UNARY_MARK
+from .inventory import (
+    ALL_ATOMS,
+    CONSONANT_ATOMS,
+    FINAL_ATOMS,
+    ROLE,
+    TONE_ATOMS,
+    UNARY_MARK,
+)
 from .parse import SyllableParse
 
-# Prototype joiner (D3). Dedicated SPUA-B joiner is a build switch.
-JCZ_JOINER = "\u200d"
-JCZ_JOINER_CP = 0x200D
+# Live joiner for RIME / transliterate / samples (invisible in linear fallback).
+JCZ_JOINER_ZWJ = "\u200d"
+JCZ_JOINER_ZWJ_CP = 0x200D
+JCZ_JOINER = JCZ_JOINER_ZWJ
+JCZ_JOINER_CP = JCZ_JOINER_ZWJ_CP
+# Back-compat alias.
+JCZ_JOINER_PROTOTYPE = JCZ_JOINER_ZWJ
 
 LETTER_BASE = 0x10F000
-# Layout: consonants, finals, unary mark, reserved dedicated joiner seat.
-DEDICATED_JOINER_OFFSET = len(ALL_ATOMS)  # one past last letter
+# Layout: consonants, finals, unary, tones, reserved dedicated joiner seat.
+DEDICATED_JOINER_OFFSET = len(ALL_ATOMS)  # one past last letter/tone
 
 
 def _seat_table() -> dict[str, int]:
@@ -28,6 +39,9 @@ def _seat_table() -> dict[str, int]:
         cp += 1
     table[UNARY_MARK] = cp
     cp += 1
+    for a in TONE_ATOMS:
+        table[a] = cp
+        cp += 1
     table["__DEDICATED_JOINER__"] = LETTER_BASE + DEDICATED_JOINER_OFFSET
     return table
 
@@ -54,15 +68,12 @@ def dedicated_joiner_cp() -> int:
     return seats()["__DEDICATED_JOINER__"]
 
 
-def to_johab(
+def _block_atoms(
     parse: SyllableParse,
     *,
     wrapped_semanophore: str | None = None,
-    use_dedicated_joiner: bool = False,
-) -> str:
-    """Encode a block as SPUA-B letters joined by J; optional J + semanophore."""
-    j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER
-    items: list[str] = []
+) -> list[str]:
+    """Phonetic atoms (+ optional tone mark atom) for a block; no joiner."""
     fam_needs_unary = (
         parse.is_syllabic
         or (not parse.onset and parse.nucleus and not parse.coda)
@@ -76,13 +87,49 @@ def to_johab(
         if parse.nucleus:
             items.append(parse.nucleus)
         items.extend(parse.coda)
-    chars = [letter_char(a) for a in items]
-    text = j.join(chars)
-    if wrapped_semanophore:
-        text = text + j + wrapped_semanophore
     if parse.tone:
-        text = text + parse.tone
-    return text
+        items.append(parse.tone)
+    if wrapped_semanophore:
+        items.append(wrapped_semanophore)
+    return items
+
+
+def to_johab(
+    parse: SyllableParse,
+    *,
+    wrapped_semanophore: str | None = None,
+    use_dedicated_joiner: bool = False,
+) -> str:
+    """Encode a block as SPUA-B letters joined by J; optional J + semanophore.
+
+    Live default joiner is ZWJ. Pass use_dedicated_joiner=True for the reserved
+    SPUA seat (font cmap alias / legacy experiments).
+    """
+    j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER_ZWJ
+    atoms = _block_atoms(parse, wrapped_semanophore=wrapped_semanophore)
+    # Semanophore stays as the raw Han char (not a letter seat).
+    chars: list[str] = []
+    for a in atoms:
+        if wrapped_semanophore and a == wrapped_semanophore:
+            chars.append(a)
+        else:
+            chars.append(letter_char(a))
+    return j.join(chars)
+
+
+def to_johab_linear(
+    parse: SyllableParse,
+    *,
+    wrapped_semanophore: str | None = None,
+) -> str:
+    """SPUA-B letters (+ tone) with no joiner — always-uncomposed commit form."""
+    chars: list[str] = []
+    for a in _block_atoms(parse, wrapped_semanophore=wrapped_semanophore):
+        if wrapped_semanophore and a == wrapped_semanophore:
+            chars.append(a)
+        else:
+            chars.append(letter_char(a))
+    return "".join(chars)
 
 
 def letters_json_payload() -> dict:
@@ -96,7 +143,7 @@ def letters_json_payload() -> dict:
                     "cp": cp,
                     "cp_hex": hex(cp),
                     "name": "jcz.J.dedicated",
-                    "note": "reserved dedicated joiner seat (D3 fallback)",
+                    "note": "reserved dedicated joiner seat; live text uses ZWJ",
                 }
             )
             continue
@@ -110,7 +157,6 @@ def letters_json_payload() -> dict:
                 "idc": None,
             }
         )
-    # attach classical IDC for consonants
     from .inventory import INITIAL_MODE
 
     for r in rows:
@@ -118,7 +164,9 @@ def letters_json_payload() -> dict:
             r["idc"] = INITIAL_MODE[r["atom"]]
     return {
         "letter_base": LETTER_BASE,
-        "joiner_prototype": hex(JCZ_JOINER_CP),
+        "joiner_live": hex(JCZ_JOINER_ZWJ_CP),
+        "joiner_prototype": hex(JCZ_JOINER_ZWJ_CP),
+        "joiner_dedicated": hex(dedicated_joiner_cp()),
         "letters": rows,
     }
 

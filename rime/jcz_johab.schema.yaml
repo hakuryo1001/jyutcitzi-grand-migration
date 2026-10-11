@@ -4,7 +4,7 @@
 # Requires the johab font. IDS schema remains as interchange.
 
 schema:
-  schema_id: jyutcitzi_johab
+  schema_id: jcz_johab
   name: 粵切字 (Johab 組字版)
   version: "3"
 
@@ -25,7 +25,7 @@ engine:
     - script_translator
 
 translator:
-  dictionary: jyutcitzi_johab
+  dictionary: jcz_johab
   spelling_hints: 8
   preedit_format:
     - xform/([aeioumngptkR])vv/$1⁴/
@@ -40,12 +40,12 @@ translator:
 punctuator:
   import_preset: default
   half_shape: &symtable
-    "Q" : ¯
-    "W" : ´
-    "E" : "`"
-    "A" : ⁼
-    "S" : ˝
-    "D" : ﾞ
+    "Q" : 􏁎
+    "W" : 􏁏
+    "E" : 􏁐
+    "A" : 􏁑
+    "S" : 􏁒
+    "D" : 􏁓
     "R" : 々
   full_shape: *symtable
 

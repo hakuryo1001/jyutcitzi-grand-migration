@@ -16,7 +16,7 @@ Those ranges collide with goetsu-siauzy private-use glyphs. Jyutcitzi must reloc
 | Range | Role |
 | --- | --- |
 | `U+10F000+` (SPUA-B letters) | Johab letter atoms + unary mark (see [`spec/letters.json`](../spec/letters.json)) |
-| `U+200D` (ZWJ) | Prototype joiner inside a johab block |
+| `U+200D` (ZWJ) | Live joiner inside a johab block |
 
 Precomposed syllable seats at `U+100000+` from the retired SVG pipeline are **not** used by the johab font or RIME.
 

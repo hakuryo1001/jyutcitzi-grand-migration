@@ -333,6 +333,19 @@
         </div>
         <div class="letters" id="vcLetters"></div>
       </div>
+
+      <div class="panel">
+        <h2>Tone · johab component after letters</h2>
+        <div class="toolbar">
+          <button type="button" class="ghost" id="tAll">All</button>
+          <button type="button" class="ghost" id="tNone">None</button>
+        </div>
+        <div class="letters" id="toneLetters"></div>
+        <p class="note" style="margin:0.55rem 0 0">
+          Tick any of 1–8 (product × each). None selected = toneless.
+          Joined with J and composed top-right.
+        </p>
+      </div>
     </div>
   </div>
 </main>
@@ -354,6 +367,9 @@ async function main() {
   const selectedC = new Set(inv.consonants.map((c) => c.atom));
   const selectedV = new Set(inv.finals_v.map((f) => f.atom));
   const selectedVC = new Set(); // start with V only to keep first paint light
+  const tones = inv.tones || [];
+  // Tone atoms currently included in the product. Empty = toneless only.
+  const selectedTones = new Set();
   let page = 0;
   let product = [];
 
@@ -393,12 +409,18 @@ async function main() {
     const cons = document.getElementById("consLetters");
     const v = document.getElementById("vLetters");
     const vc = document.getElementById("vcLetters");
+    const toneHost = document.getElementById("toneLetters");
     cons.innerHTML = "";
     v.innerHTML = "";
     vc.innerHTML = "";
+    toneHost.innerHTML = "";
     inv.consonants.forEach((r) => mkLetterToggle(r, selectedC, cons));
     inv.finals_v.forEach((r) => mkLetterToggle(r, selectedV, v));
     inv.finals_vc.forEach((r) => mkLetterToggle(r, selectedVC, vc));
+
+    tones.forEach((t) =>
+      mkLetterToggle({ atom: t.atom, roman: t.digit }, selectedTones, toneHost),
+    );
   }
 
   function renderSlots() {
@@ -486,60 +508,81 @@ async function main() {
     product = [];
     if (!info.ok) return info;
 
+    function toneVariants() {
+      if (selectedTones.size === 0) return [null];
+      return tones.filter((t) => selectedTones.has(t.atom));
+    }
+
+    function pushRow(atoms, letters, johabParts, label) {
+      for (const tone of toneVariants()) {
+        const parts = johabParts.slice();
+        let a = atoms;
+        let lettersOut = letters;
+        let labs = label;
+        if (tone) {
+          parts.push(tone.char);
+          a = atoms.concat([tone.atom]);
+          lettersOut = letters + tone.atom;
+          labs = label + tone.digit;
+        }
+        product.push({
+          atoms: a,
+          letters: lettersOut,
+          johab: parts.join(J),
+          label: labs,
+        });
+      }
+    }
+
     if (!nuc && on === 1 && co === 0) {
       // unary consonant
       for (const c of cons) {
-        product.push({
-          atoms: [inv.unary_mark.atom, c.atom],
-          letters: inv.unary_mark.atom + c.atom,
-          johab: inv.unary_mark.char + J + c.char,
-          label: c.roman,
-        });
+        pushRow(
+          [inv.unary_mark.atom, c.atom],
+          inv.unary_mark.atom + c.atom,
+          [inv.unary_mark.char, c.char],
+          c.roman,
+        );
       }
       return info;
     }
     if (!nuc && on >= 2 && co === 0) {
       const cols = Array.from({ length: on }, () => cons);
       for (const combo of cartesian(cols)) {
-        product.push({
-          atoms: combo.map((x) => x.atom),
-          letters: combo.map((x) => x.atom).join(""),
-          johab: combo.map((x) => x.char).join(J),
-          label: combo.map((x) => x.roman).join(""),
-        });
+        pushRow(
+          combo.map((x) => x.atom),
+          combo.map((x) => x.atom).join(""),
+          combo.map((x) => x.char),
+          combo.map((x) => x.roman).join(""),
+        );
       }
       return info;
     }
     if (nuc && on === 0 && co === 0) {
       for (const f of fins) {
-        product.push({
-          atoms: [inv.unary_mark.atom, f.atom],
-          letters: inv.unary_mark.atom + f.atom,
-          johab: inv.unary_mark.char + J + f.char,
-          label: f.roman,
-        });
+        pushRow(
+          [inv.unary_mark.atom, f.atom],
+          inv.unary_mark.atom + f.atom,
+          [inv.unary_mark.char, f.char],
+          f.roman,
+        );
       }
       return info;
     }
     if (nuc && on === 1 && co === 0) {
       for (const c of cons) for (const f of fins) {
-        product.push({
-          atoms: [c.atom, f.atom],
-          letters: c.atom + f.atom,
-          johab: c.char + J + f.char,
-          label: c.roman + f.roman,
-        });
+        pushRow([c.atom, f.atom], c.atom + f.atom, [c.char, f.char], c.roman + f.roman);
       }
       return info;
     }
     if (nuc && on === 1 && co === 1) {
       for (const c of cons) for (const f of fins) for (const d of cons) {
-        product.push({
-          atoms: [c.atom, f.atom, d.atom],
-          letters: c.atom + f.atom + d.atom,
-          johab: c.char + J + f.char + J + d.char,
-          label: c.roman + f.roman + d.roman,
-        });
+        pushRow(
+          [c.atom, f.atom, d.atom],
+          c.atom + f.atom + d.atom,
+          [c.char, f.char, d.char],
+          c.roman + f.roman + d.roman,
+        );
       }
       return info;
     }
@@ -548,12 +591,12 @@ async function main() {
       for (const f of fins) {
         for (const combo of cartesian(codaCols)) {
           const atoms = [f.atom, ...combo.map((x) => x.atom)];
-          product.push({
+          pushRow(
             atoms,
-            letters: atoms.join(""),
-            johab: [f.char, ...combo.map((x) => x.char)].join(J),
-            label: f.roman + combo.map((x) => x.roman).join(""),
-          });
+            atoms.join(""),
+            [f.char, ...combo.map((x) => x.char)],
+            f.roman + combo.map((x) => x.roman).join(""),
+          );
         }
       }
       return info;
@@ -567,12 +610,12 @@ async function main() {
         for (const f of fins) {
           for (const coda of codaCombos) {
             const atoms = [...oc.map((x) => x.atom), f.atom, ...coda.map((x) => x.atom)];
-            product.push({
+            pushRow(
               atoms,
-              letters: atoms.join(""),
-              johab: [...oc.map((x) => x.char), f.char, ...coda.map((x) => x.char)].join(J),
-              label: oc.map((x) => x.roman).join("") + f.roman + coda.map((x) => x.roman).join(""),
-            });
+              atoms.join(""),
+              [...oc.map((x) => x.char), f.char, ...coda.map((x) => x.char)],
+              oc.map((x) => x.roman).join("") + f.roman + coda.map((x) => x.roman).join(""),
+            );
           }
         }
       }
@@ -665,6 +708,10 @@ async function main() {
     setGroup(selectedVC, inv.finals_vc.map((f) => f.atom), true);
   document.getElementById("vcNone").onclick = () =>
     setGroup(selectedVC, [], false);
+  document.getElementById("tAll").onclick = () =>
+    setGroup(selectedTones, tones.map((t) => t.atom), true);
+  document.getElementById("tNone").onclick = () =>
+    setGroup(selectedTones, [], false);
   document.getElementById("prevPage").onclick = () => {
     if (page > 0) { page--; renderGrid(); applyFace(); }
   };

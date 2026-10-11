@@ -4,7 +4,19 @@
 
 This font contains **no ordinary hanzi** beyond the semanophore base glyphs (radicals
 at their Unicode codepoints). Mixed Cantonese text depends on the application's
-font fallback for 漢字. Appearance of mixed lines therefore varies by OS and app.
+font fallback for 漢字.
+
+Vertical metrics are copied from the letter host so JCZ and Honzi share one
+ideographic line box. Use a **matched** fallback (same family class as the johab
+face):
+
+| Johab face | Matched Honzi fallback |
+| --- | --- |
+| Jyutcitzi Johab Sans | Source Han Sans (HK/TC) |
+| Jyutcitzi Johab Serif | Source Han Serif TC |
+| Jyutcitzi Johab PMingLiU | PMingLiU |
+
+A mismatched stack (e.g. Sans johab + Serif Honzi) still works but can look uneven.
 
 ## Semanophore base glyphs
 
@@ -26,7 +38,7 @@ letter + joiner + Han radical stay in one shaping run.
 
 - Cursor and backspace step **letter by letter** until Unicode defines block segmentation.
 - Selection rectangles look off (zero-advance overlay overhang). Accept and document.
-- Systems that strip ZWJ break composed text; dedicated-joiner switch exists (D3).
+- Live text uses the dedicated SPUA joiner; ZWJ-stripping editors no longer break new commits. Old ZWJ text still shapes via cmap alias.
 
 ## Size
 

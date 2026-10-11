@@ -1,6 +1,8 @@
 {
   "letter_base": 1110016,
+  "joiner_live": "0x200d",
   "joiner_prototype": "0x200d",
+  "joiner_dedicated": "0x10f056",
   "letters": [
     {
       "atom": "比",
@@ -627,12 +629,76 @@
       "idc": null
     },
     {
-      "atom": null,
-      "role": "J",
+      "atom": "¯",
+      "role": "T",
       "cp": 1110094,
       "cp_hex": "0x10f04e",
+      "name": "jcz.L.¯",
+      "idc": null
+    },
+    {
+      "atom": "´",
+      "role": "T",
+      "cp": 1110095,
+      "cp_hex": "0x10f04f",
+      "name": "jcz.L.´",
+      "idc": null
+    },
+    {
+      "atom": "`",
+      "role": "T",
+      "cp": 1110096,
+      "cp_hex": "0x10f050",
+      "name": "jcz.L.`",
+      "idc": null
+    },
+    {
+      "atom": "⁼",
+      "role": "T",
+      "cp": 1110097,
+      "cp_hex": "0x10f051",
+      "name": "jcz.L.⁼",
+      "idc": null
+    },
+    {
+      "atom": "˝",
+      "role": "T",
+      "cp": 1110098,
+      "cp_hex": "0x10f052",
+      "name": "jcz.L.˝",
+      "idc": null
+    },
+    {
+      "atom": "ﾞ",
+      "role": "T",
+      "cp": 1110099,
+      "cp_hex": "0x10f053",
+      "name": "jcz.L.ﾞ",
+      "idc": null
+    },
+    {
+      "atom": "'",
+      "role": "T",
+      "cp": 1110100,
+      "cp_hex": "0x10f054",
+      "name": "jcz.L.'",
+      "idc": null
+    },
+    {
+      "atom": "\"",
+      "role": "T",
+      "cp": 1110101,
+      "cp_hex": "0x10f055",
+      "name": "jcz.L.\"",
+      "idc": null
+    },
+    {
+      "atom": null,
+      "role": "J",
+      "cp": 1110102,
+      "cp_hex": "0x10f056",
       "name": "jcz.J.dedicated",
-      "note": "reserved dedicated joiner seat (D3 fallback)"
+      "note": "reserved dedicated joiner seat; live text uses ZWJ"
     }
   ]
 }

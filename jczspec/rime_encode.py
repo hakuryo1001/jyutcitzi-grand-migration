@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .parse import parse_syllable
-from .johab import to_johab
+from .johab import to_johab, to_johab_linear
 from .ids import to_ids
 
 
@@ -15,6 +15,18 @@ def encode_syllable_johab(
 ) -> list[str]:
     return [
         to_johab(p)
+        for p in parse_syllable(syllable, dual=dual, vertical_tones=vertical_tones)
+    ]
+
+
+def encode_syllable_johab_linear(
+    syllable: str,
+    *,
+    dual: bool = True,
+    vertical_tones: bool = False,
+) -> list[str]:
+    return [
+        to_johab_linear(p)
         for p in parse_syllable(syllable, dual=dual, vertical_tones=vertical_tones)
     ]
 
@@ -38,13 +50,17 @@ def encode_syllable(
     dual: bool = True,
     vertical_tones: bool = False,
 ) -> list[str]:
-    """mode: 'ids' | 'johab'."""
+    """mode: 'ids' | 'johab' | 'johab_linear'."""
     if mode == "johab":
         return encode_syllable_johab(
+            syllable, dual=dual, vertical_tones=vertical_tones
+        )
+    if mode == "johab_linear":
+        return encode_syllable_johab_linear(
             syllable, dual=dual, vertical_tones=vertical_tones
         )
     if mode == "ids":
         return encode_syllable_ids(
             syllable, dual=dual, vertical_tones=vertical_tones
         )
-    raise ValueError(f"unknown mode {mode!r}; use 'ids' or 'johab'")
+    raise ValueError(f"unknown mode {mode!r}; use 'ids', 'johab', or 'johab_linear'")

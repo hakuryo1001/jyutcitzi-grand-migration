@@ -17,12 +17,13 @@ from jczspec.inventory import (
     CONS_LETTERS,
     FINALS,
     INITIAL_MODE,
+    TONES_HORIZONTAL,
     UNARY_MARK,
     V_FINALS,
     CONSONANT_ATOMS,
     FINAL_ATOMS,
 )
-from jczspec.johab import letter_cp, JCZ_JOINER
+from jczspec.johab import letter_cp, JCZ_JOINER, JCZ_JOINER_ZWJ
 
 # Curated strip for examples/ paste files (not the explorer grid).
 ROMANS = [
@@ -119,6 +120,16 @@ def inventory_payload() -> dict:
             "char": chr(letter_cp(atom)),
         }
         finals_v.append(row)
+    tones = []
+    for digit, atom in TONES_HORIZONTAL.items():
+        tones.append({
+            "digit": digit,
+            "atom": atom,
+            "roman": digit,
+            "role": "T",
+            "cp": letter_cp(atom),
+            "char": chr(letter_cp(atom)),
+        })
     return {
         "joiner": JCZ_JOINER,
         "unary_mark": {
@@ -128,6 +139,7 @@ def inventory_payload() -> dict:
             "cp": letter_cp(UNARY_MARK),
             "char": chr(letter_cp(UNARY_MARK)),
         },
+        "tones": tones,
         "consonants": consonants,
         "finals_v": finals_v,
         "finals_vc": finals_vc,

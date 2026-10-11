@@ -2,9 +2,9 @@
 """Phase 1 engine spike for the Jyutcitzi johab-style font.
 
 Builds JCZSpike.ttf with dummy geometric outlines. It proves, with real GSUB:
-  * a joiner (U+200D) between letters marks one composed block
+  * a joiner (dedicated SPUA-B; ZWJ alias) between letters marks one composed block
   * letters are swapped for pre-placed zero-advance slot variants that overlay
-  * a final blank glyph (jcz.cell) carries the 1000-unit cell advance
+  * the last slot variant carries the 1000-unit cell advance (no jcz.cell insert)
   * a following semanophore changes the variant class (wrap), via look-ahead
   * no joiner -> plain linear letters (fallback)
 Real letters, rules and templates replace the dummies later; the mechanism stays.
@@ -89,10 +89,10 @@ def wrap_box(b, r):
     return (r0 + u0 * (r1 - r0), s0 + v0 * (s1 - s0), r0 + u1 * (r1 - r0), s0 + v1 * (s1 - s0))
 
 
-def main(out='JCZSpike.ttf', use_dedicated_joiner=False):
-    glyphs, adv, order = {}, {}, ['.notdef', 'jcz.J', 'jcz.cell']
+def main(out='JCZSpike.ttf', use_dedicated_joiner=True):
+    glyphs, adv, order = {}, {}, ['.notdef', 'jcz.J']
     j_cp = DEDICATED_JOINER if use_dedicated_joiner else JOINER
-    cmap = {j_cp: 'jcz.J'}
+    cmap = {j_cp: 'jcz.J', JOINER: 'jcz.J', DEDICATED_JOINER: 'jcz.J'}
 
     def add(name, shape=None, box=None, advance=0):
         pen = TTGlyphPen(None)
@@ -105,7 +105,6 @@ def main(out='JCZSpike.ttf', use_dedicated_joiner=False):
 
     add('.notdef', 'ring', (0, 0, 1, 1), 1000)
     add('jcz.J')                       # invisible, zero advance; stays in the output
-    add('jcz.cell', advance=1000)      # invisible, carries the cell advance
 
     for n, (cp, role, shape) in LETTERS.items():     # linear letters, half-em
         add(n, shape, (0, 0, .5, 1), 500)
@@ -129,24 +128,27 @@ def main(out='JCZSpike.ttf', use_dedicated_joiner=False):
     for t, items in TEMPLATES.items():
         for w, rect in WRAP_RECT.items():
             for i, (role, slot, box) in enumerate(items):
+                last = i == len(items) - 1
                 vnames = []
                 for a in atoms[role]:
                     vn = '%s.%s.%s.%s' % (a, t, slot, w)
-                    add(vn, shape_of[a], wrap_box(box, rect), 0)
+                    # Last unwrapped slot carries the cell advance.
+                    adv_v = 1000 if (w == 'full' and last) else 0
+                    add(vn, shape_of[a], wrap_box(box, rect), adv_v)
                     vnames.append(vn)
                 fea.append('@V_%s_%s_%s = [%s];' % (t, slot, w, ' '.join(vnames)))
                 fea.append('lookup SUB_%s_%s_%s { sub @%s by @V_%s_%s_%s; } SUB_%s_%s_%s;' %
                            (t, slot, w, role, t, slot, w, t, slot, w))
-                if w == 'full' and i == len(items) - 1:   # unwrapped block ends: add the cell
-                    body = ' '.join('sub %s by %s jcz.cell;' % (a, v)
+                if w == 'full' and last:
+                    body = ' '.join('sub %s by %s;' % (a, v)
                                     for a, v in zip(atoms[role], vnames))
                     fea.append('lookup SUBC_%s_%s { %s } SUBC_%s_%s;' % (t, slot, body, t, slot))
     for w, box in SEM_BOX.items():
         body = []
         for n in sem_class[w]:
             vn = '%s.%s' % (n, w)
-            add(vn, SEMS[n][2], box, 0)
-            body.append('sub %s by %s jcz.cell;' % (n, vn))
+            add(vn, SEMS[n][2], box, 1000)  # wrap chain ends on sem variant
+            body.append('sub %s by %s;' % (n, vn))
         fea.append('lookup SEMV_%s { %s } SEMV_%s;' % (w, ' '.join(body), w))
     fea.append('')
 
@@ -193,7 +195,8 @@ def main(out='JCZSpike.ttf', use_dedicated_joiner=False):
 
 
 if __name__ == '__main__':
-    args = [a for a in sys.argv[1:] if a != '--dedicated-joiner']
-    dedicated = '--dedicated-joiner' in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a not in ('--dedicated-joiner', '--zwj-joiner')]
+    # Default: dedicated SPUA joiner. Pass --zwj-joiner for the old prototype.
+    dedicated = '--zwj-joiner' not in sys.argv[1:]
     out = args[0] if args else 'JCZSpike.ttf'
     main(out, use_dedicated_joiner=dedicated)

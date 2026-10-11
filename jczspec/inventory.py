@@ -5,7 +5,7 @@ Fresh copy for jczspec — do not import the old syllable package.
 
 from __future__ import annotations
 
-# Classical singles + digraph atoms + loan alias. Multi-letter stacks use tokenize().
+# Classical singles + whole-slot digraphs (gw/kw) + loan alias. Stacks use tokenize().
 ONSETS: dict[str, list[str]] = {
     "b": ["比"],
     "p": ["并"],
@@ -30,7 +30,7 @@ ONSETS: dict[str, list[str]] = {
     "wl": ["禾", "力"],
 }
 
-# Atomic roman → glyph (longest-first tokenize). Digraph atoms ng/gw/kw.
+# Atomic roman → glyph. Digraph atoms: ng (stack); gw/kw (whole onset/coda only).
 # Default m is 文; multi-atom stacks remap m → 五 in _tokens_to_glyphs.
 CONS_LETTERS: dict[str, str] = {
     "b": "比",
@@ -53,6 +53,9 @@ CONS_LETTERS: dict[str, str] = {
     "gw": "古",
     "kw": "夸",
 }
+
+# gw/kw are whole-slot letters only — not stack atoms (weight-2 digraphs).
+_WHOLE_SLOT_CONS = frozenset({"gw", "kw"})
 
 SYLLABIC_M = "五"
 SYLLABIC_NG = "乂"
@@ -190,8 +193,24 @@ VC_SPLIT: dict[str, tuple[str, str]] = {
 # eoi is V (句); eon/eot are VC. Bare "eo" is not a V atom — skip those splits.
 _SKIP_SPLIT_V = frozenset({"eo"})
 
-# Tone digit → mark (horizontal default).
-TONES_HORIZONTAL: dict[str, str] = {
+# Fixed johab SPUA seat order for the eight tone atoms (do not reorder).
+TONE_ATOMS: tuple[str, ...] = ("¯", "´", "`", "⁼", "˝", "ﾞ", "'", '"')
+
+# Default digit → mark: apostrophe / quote for tones 1 and 4.
+# Digits 7/8 select the macron / superscript-equals alternates.
+TONES_DEFAULT: dict[str, str] = {
+    "1": "'",
+    "2": "´",
+    "3": "`",
+    "4": '"',
+    "5": "˝",
+    "6": "ﾞ",
+    "7": "¯",
+    "8": "⁼",
+}
+
+# Alternate digit → mark (¯ / ⁼ for tones 1 and 4).
+TONES_ALTERNATE: dict[str, str] = {
     "1": "¯",
     "2": "´",
     "3": "`",
@@ -202,16 +221,9 @@ TONES_HORIZONTAL: dict[str, str] = {
     "8": '"',
 }
 
-TONES_VERTICAL: dict[str, str] = {
-    "1": "'",
-    "2": "´",
-    "3": "`",
-    "4": '"',
-    "5": "˝",
-    "6": "ﾞ",
-    "7": "¯",
-    "8": "⁼",
-}
+# Back-compat names: "horizontal" was the old ¯/⁼ default; live default is '/".
+TONES_HORIZONTAL = TONES_DEFAULT
+TONES_VERTICAL = TONES_ALTERNATE
 
 # Classical dual preferred IDC for each initial letter.
 INITIAL_MODE: dict[str, str] = {
@@ -245,13 +257,17 @@ IDC_THREE_LR = "⿲"
 # Unary composed-mode head (IDS character; picture may be 𭕄 / three_dots).
 UNARY_MARK = "⺍"
 
-# Longest consonant keys for greedy match (ng/gw/kw before n/g/k/w).
-_CONS_KEYS = sorted(CONS_LETTERS.keys(), key=len, reverse=True)
+# Longest consonant keys for stack match (ng before n; gw/kw excluded).
+_CONS_KEYS = sorted(
+    (k for k in CONS_LETTERS if k not in _WHOLE_SLOT_CONS),
+    key=len,
+    reverse=True,
+)
 _FINAL_KEYS = sorted(FINALS.keys(), key=len, reverse=True)
 
 
 def _tokenize(roman: str) -> list[str] | None:
-    """Greedy longest-match over CONS_LETTERS keys. Returns atom keys or None."""
+    """Greedy longest-match over stack alphabet keys. Returns atom keys or None."""
     tokens: list[str] = []
     rest = roman
     while rest:
@@ -284,7 +300,7 @@ def onset_letters(roman: str) -> list[str] | None:
     if roman == "":
         return []
 
-    # Exact ONSETS entry (singles, digraph atoms, wl).
+    # Exact ONSETS entry (singles, whole-slot gw/kw, wl).
     if roman in ONSETS:
         return list(ONSETS[roman])
 
@@ -299,6 +315,10 @@ def coda_letters(roman: str) -> list[str] | None:
     if roman == "":
         return []
 
+    # Whole-slot digraphs (same as exact ONSETS for onset).
+    if roman in _WHOLE_SLOT_CONS:
+        return [CONS_LETTERS[roman]]
+
     tokens = _tokenize(roman)
     if tokens is None or not (1 <= len(tokens) <= 3):
         return None
@@ -310,9 +330,15 @@ def final_letter(roman: str) -> str | None:
 
 
 def tone_mark(digit: str | None, vertical: bool = False) -> str:
+    """Map Jyutping tone digit to a mark atom.
+
+    Default (vertical=False): ' \" for 1/4; ¯ ⁼ on digits 7/8.
+    Alternate (vertical=True): ¯ ⁼ for 1/4; ' \" on digits 7/8.
+    Suzhou/Hangzhou numerals are not used.
+    """
     if not digit:
         return ""
-    table = TONES_VERTICAL if vertical else TONES_HORIZONTAL
+    table = TONES_ALTERNATE if vertical else TONES_DEFAULT
     return table.get(digit, "")
 
 
@@ -323,11 +349,12 @@ CONSONANT_ATOMS: tuple[str, ...] = (
     "厶", "央", "丩", "臼", "亾", "乂", "古", "夸", "禾", "五",
 )
 FINAL_ATOMS: tuple[str, ...] = tuple(dict.fromkeys(FINALS.values()))
-ALL_ATOMS: tuple[str, ...] = CONSONANT_ATOMS + FINAL_ATOMS + (UNARY_MARK,)
+ALL_ATOMS: tuple[str, ...] = CONSONANT_ATOMS + FINAL_ATOMS + (UNARY_MARK,) + TONE_ATOMS
 ROLE: dict[str, str] = {
     **{a: "C" for a in CONSONANT_ATOMS},
     **{a: "F" for a in FINAL_ATOMS},
     UNARY_MARK: "U",
+    **{a: "T" for a in TONE_ATOMS},
 }
 
 

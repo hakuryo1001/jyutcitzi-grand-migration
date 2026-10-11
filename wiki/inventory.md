@@ -26,7 +26,7 @@
 | m (syllabic) | 五 | composable; unary `⿱⺍五` |
 | ng (syllabic) | 乂 | unary `⿱⺍乂` (no separate glyph) |
 
-Loan / extended clusters are **not** listed. Any onset or coda of up to **three** consonant atoms from the alphabet below is legal (including repeats such as `zzz`, `ccc`), via longest-match romanization (`ng`/`gw`/`kw` before single letters). Alias `wl` → 禾力 (English *r*). Bare Mandarin extras (ㄖ, 圭, 亇, ㄦ, 止 as *-i*) are **not** in the inventory.
+Loan / extended clusters are **not** listed. Any onset or coda of up to **three** consonant atoms from the stack alphabet is legal (including repeats such as `zzz`, `ccc`), via longest-match romanization (`ng` before `n`). **`gw` / `kw`** (古 / 夸) are whole-slot letters only: they may be the entire onset or the entire coda, never stack atoms beside other consonants (`sgw` → 厶丩禾, not 厶古). Alias `wl` → 禾力 (English *r*). Bare Mandarin extras (ㄖ, 圭, 亇, ㄦ, 止 as *-i*) are **not** in the inventory.
 
 | Context | Glyph for `m` |
 | --- | --- |
