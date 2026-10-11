@@ -1,24 +1,827 @@
 {
   "faces": [
     {
-      "id": "sans",
-      "label": "Source Han Sans",
+      "id": "source-han-sans-regular",
+      "label": "Jyutcitzi Johab Sans",
       "family_css": "JCZJohabSans",
-      "url": "../dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf"
+      "url": "../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf"
     },
     {
-      "id": "serif",
-      "label": "Source Han Serif",
+      "id": "source-han-serif-regular",
+      "label": "Jyutcitzi Johab Serif",
       "family_css": "JCZJohabSerif",
-      "url": "../dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf"
+      "url": "../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf"
     },
     {
       "id": "pmingliu",
-      "label": "PMingLiU",
+      "label": "Jyutcitzi Johab PMingLiU",
       "family_css": "JCZJohabPMing",
-      "url": "../dist/pmingliu/JyutcitziJohab-Regular.ttf"
+      "url": "../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf"
     }
   ],
+  "inventory": {
+    "joiner": "‍",
+    "unary_mark": {
+      "atom": "⺍",
+      "roman": "U",
+      "role": "U",
+      "cp": 1110093,
+      "char": "􏁍"
+    },
+    "consonants": [
+      {
+        "atom": "比",
+        "roman": "b",
+        "role": "C",
+        "cp": 1110016,
+        "mode": "tb",
+        "char": "􏀀"
+      },
+      {
+        "atom": "并",
+        "roman": "p",
+        "role": "C",
+        "cp": 1110017,
+        "mode": "lr",
+        "char": "􏀁"
+      },
+      {
+        "atom": "文",
+        "roman": "m",
+        "role": "C",
+        "cp": 1110018,
+        "mode": "tb",
+        "char": "􏀂"
+      },
+      {
+        "atom": "夫",
+        "roman": "f",
+        "role": "C",
+        "cp": 1110019,
+        "mode": "lr",
+        "char": "􏀃"
+      },
+      {
+        "atom": "大",
+        "roman": "d",
+        "role": "C",
+        "cp": 1110020,
+        "mode": "tb",
+        "char": "􏀄"
+      },
+      {
+        "atom": "天",
+        "roman": "t",
+        "role": "C",
+        "cp": 1110021,
+        "mode": "tb",
+        "char": "􏀅"
+      },
+      {
+        "atom": "乃",
+        "roman": "n",
+        "role": "C",
+        "cp": 1110022,
+        "mode": "lr",
+        "char": "􏀆"
+      },
+      {
+        "atom": "力",
+        "roman": "l",
+        "role": "C",
+        "cp": 1110023,
+        "mode": "lr",
+        "char": "􏀇"
+      },
+      {
+        "atom": "止",
+        "roman": "z",
+        "role": "C",
+        "cp": 1110024,
+        "mode": "lr",
+        "char": "􏀈"
+      },
+      {
+        "atom": "此",
+        "roman": "c",
+        "role": "C",
+        "cp": 1110025,
+        "mode": "tb",
+        "char": "􏀉"
+      },
+      {
+        "atom": "厶",
+        "roman": "s",
+        "role": "C",
+        "cp": 1110026,
+        "mode": "tb",
+        "char": "􏀊"
+      },
+      {
+        "atom": "央",
+        "roman": "j",
+        "role": "C",
+        "cp": 1110027,
+        "mode": "tb",
+        "char": "􏀋"
+      },
+      {
+        "atom": "丩",
+        "roman": "g",
+        "role": "C",
+        "cp": 1110028,
+        "mode": "lr",
+        "char": "􏀌"
+      },
+      {
+        "atom": "臼",
+        "roman": "k",
+        "role": "C",
+        "cp": 1110029,
+        "mode": "tb",
+        "char": "􏀍"
+      },
+      {
+        "atom": "亾",
+        "roman": "h",
+        "role": "C",
+        "cp": 1110030,
+        "mode": "lr",
+        "char": "􏀎"
+      },
+      {
+        "atom": "乂",
+        "roman": "ng",
+        "role": "C",
+        "cp": 1110031,
+        "mode": "tb",
+        "char": "􏀏"
+      },
+      {
+        "atom": "古",
+        "roman": "gw",
+        "role": "C",
+        "cp": 1110032,
+        "mode": "lr",
+        "char": "􏀐"
+      },
+      {
+        "atom": "夸",
+        "roman": "kw",
+        "role": "C",
+        "cp": 1110033,
+        "mode": "lr",
+        "char": "􏀑"
+      },
+      {
+        "atom": "禾",
+        "roman": "w",
+        "role": "C",
+        "cp": 1110034,
+        "mode": "tb",
+        "char": "􏀒"
+      },
+      {
+        "atom": "五",
+        "roman": "m*",
+        "role": "C",
+        "cp": 1110035,
+        "mode": "tb",
+        "char": "􏀓"
+      }
+    ],
+    "finals_v": [
+      {
+        "atom": "乍",
+        "roman": "aa",
+        "romans": [
+          "aa"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110036,
+        "char": "􏀔"
+      },
+      {
+        "atom": "介",
+        "roman": "aai",
+        "romans": [
+          "aai"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110037,
+        "char": "􏀕"
+      },
+      {
+        "atom": "丂",
+        "roman": "aau",
+        "romans": [
+          "aau"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110038,
+        "char": "􏀖"
+      },
+      {
+        "atom": "下",
+        "roman": "a",
+        "romans": [
+          "a"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110045,
+        "char": "􏀝"
+      },
+      {
+        "atom": "兮",
+        "roman": "ai",
+        "romans": [
+          "ai"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110046,
+        "char": "􏀞"
+      },
+      {
+        "atom": "久",
+        "roman": "au",
+        "romans": [
+          "au"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110047,
+        "char": "􏀟"
+      },
+      {
+        "atom": "旡",
+        "roman": "e",
+        "romans": [
+          "e"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110054,
+        "char": "􏀦"
+      },
+      {
+        "atom": "丌",
+        "roman": "ei",
+        "romans": [
+          "ei"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110055,
+        "char": "􏀧"
+      },
+      {
+        "atom": "了",
+        "roman": "eu",
+        "romans": [
+          "eu"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110056,
+        "char": "􏀨"
+      },
+      {
+        "atom": "子",
+        "roman": "i",
+        "romans": [
+          "i"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110063,
+        "char": "􏀯"
+      },
+      {
+        "atom": "么",
+        "roman": "iu",
+        "romans": [
+          "iu"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110064,
+        "char": "􏀰"
+      },
+      {
+        "atom": "个",
+        "roman": "o",
+        "romans": [
+          "o"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110071,
+        "char": "􏀷"
+      },
+      {
+        "atom": "丐",
+        "roman": "oi",
+        "romans": [
+          "oi"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110072,
+        "char": "􏀸"
+      },
+      {
+        "atom": "冇",
+        "roman": "ou",
+        "romans": [
+          "ou"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110073,
+        "char": "􏀹"
+      },
+      {
+        "atom": "乎",
+        "roman": "u",
+        "romans": [
+          "u"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110078,
+        "char": "􏀾"
+      },
+      {
+        "atom": "会",
+        "roman": "ui",
+        "romans": [
+          "ui"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110079,
+        "char": "􏀿"
+      },
+      {
+        "atom": "居",
+        "roman": "oe",
+        "romans": [
+          "oe"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110084,
+        "char": "􏁄"
+      },
+      {
+        "atom": "句",
+        "roman": "eoi",
+        "romans": [
+          "eoi"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110087,
+        "char": "􏁇"
+      },
+      {
+        "atom": "仒",
+        "roman": "yu",
+        "romans": [
+          "yu"
+        ],
+        "role": "F",
+        "kind": "V",
+        "cp": 1110090,
+        "char": "􏁊"
+      }
+    ],
+    "finals_vc": [
+      {
+        "atom": "彡",
+        "roman": "aam",
+        "romans": [
+          "aam"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110039,
+        "char": "􏀗"
+      },
+      {
+        "atom": "万",
+        "roman": "aan",
+        "romans": [
+          "aan"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110040,
+        "char": "􏀘"
+      },
+      {
+        "atom": "生",
+        "roman": "aang",
+        "romans": [
+          "aang"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110041,
+        "char": "􏀙"
+      },
+      {
+        "atom": "甲",
+        "roman": "aap",
+        "romans": [
+          "aap"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110042,
+        "char": "􏀚"
+      },
+      {
+        "atom": "压",
+        "roman": "aat",
+        "romans": [
+          "aat"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110043,
+        "char": "􏀛"
+      },
+      {
+        "atom": "百",
+        "roman": "aak",
+        "romans": [
+          "aak"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110044,
+        "char": "􏀜"
+      },
+      {
+        "atom": "今",
+        "roman": "am",
+        "romans": [
+          "am"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110048,
+        "char": "􏀠"
+      },
+      {
+        "atom": "云",
+        "roman": "an",
+        "romans": [
+          "an"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110049,
+        "char": "􏀡"
+      },
+      {
+        "atom": "亙",
+        "roman": "ang",
+        "romans": [
+          "ang"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110050,
+        "char": "􏀢"
+      },
+      {
+        "atom": "十",
+        "roman": "ap",
+        "romans": [
+          "ap"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110051,
+        "char": "􏀣"
+      },
+      {
+        "atom": "乜",
+        "roman": "at",
+        "romans": [
+          "at"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110052,
+        "char": "􏀤"
+      },
+      {
+        "atom": "仄",
+        "roman": "ak",
+        "romans": [
+          "ak"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110053,
+        "char": "􏀥"
+      },
+      {
+        "atom": "壬",
+        "roman": "em",
+        "romans": [
+          "em"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110057,
+        "char": "􏀩"
+      },
+      {
+        "atom": "円",
+        "roman": "en",
+        "romans": [
+          "en"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110058,
+        "char": "􏀪"
+      },
+      {
+        "atom": "正",
+        "roman": "eng",
+        "romans": [
+          "eng"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110059,
+        "char": "􏀫"
+      },
+      {
+        "atom": "夾",
+        "roman": "ep",
+        "romans": [
+          "ep"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110060,
+        "char": "􏀬"
+      },
+      {
+        "atom": "叐",
+        "roman": "et",
+        "romans": [
+          "et"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110061,
+        "char": "􏀭"
+      },
+      {
+        "atom": "尺",
+        "roman": "ek",
+        "romans": [
+          "ek"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110062,
+        "char": "􏀮"
+      },
+      {
+        "atom": "欠",
+        "roman": "im",
+        "romans": [
+          "im"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110065,
+        "char": "􏀱"
+      },
+      {
+        "atom": "千",
+        "roman": "in",
+        "romans": [
+          "in"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110066,
+        "char": "􏀲"
+      },
+      {
+        "atom": "丁",
+        "roman": "ing",
+        "romans": [
+          "ing"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110067,
+        "char": "􏀳"
+      },
+      {
+        "atom": "頁",
+        "roman": "ip",
+        "romans": [
+          "ip"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110068,
+        "char": "􏀴"
+      },
+      {
+        "atom": "必",
+        "roman": "it",
+        "romans": [
+          "it"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110069,
+        "char": "􏀵"
+      },
+      {
+        "atom": "夕",
+        "roman": "ik",
+        "romans": [
+          "ik"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110070,
+        "char": "􏀶"
+      },
+      {
+        "atom": "干",
+        "roman": "on",
+        "romans": [
+          "on"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110074,
+        "char": "􏀺"
+      },
+      {
+        "atom": "王",
+        "roman": "ong",
+        "romans": [
+          "ong"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110075,
+        "char": "􏀻"
+      },
+      {
+        "atom": "匃",
+        "roman": "ot",
+        "romans": [
+          "ot"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110076,
+        "char": "􏀼"
+      },
+      {
+        "atom": "乇",
+        "roman": "ok",
+        "romans": [
+          "ok"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110077,
+        "char": "􏀽"
+      },
+      {
+        "atom": "本",
+        "roman": "un",
+        "romans": [
+          "un"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110080,
+        "char": "􏁀"
+      },
+      {
+        "atom": "工",
+        "roman": "ung",
+        "romans": [
+          "ung"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110081,
+        "char": "􏁁"
+      },
+      {
+        "atom": "末",
+        "roman": "ut",
+        "romans": [
+          "ut"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110082,
+        "char": "􏁂"
+      },
+      {
+        "atom": "玉",
+        "roman": "uk",
+        "romans": [
+          "uk"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110083,
+        "char": "􏁃"
+      },
+      {
+        "atom": "丈",
+        "roman": "oeng",
+        "romans": [
+          "oeng"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110085,
+        "char": "􏁅"
+      },
+      {
+        "atom": "勺",
+        "roman": "oek",
+        "romans": [
+          "oek"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110086,
+        "char": "􏁆"
+      },
+      {
+        "atom": "卂",
+        "roman": "eon",
+        "romans": [
+          "eon"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110088,
+        "char": "􏁈"
+      },
+      {
+        "atom": "𥘅",
+        "roman": "eot",
+        "romans": [
+          "eot"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110089,
+        "char": "􏁉"
+      },
+      {
+        "atom": "元",
+        "roman": "yun",
+        "romans": [
+          "yun"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110091,
+        "char": "􏁋"
+      },
+      {
+        "atom": "乙",
+        "roman": "yut",
+        "romans": [
+          "yut"
+        ],
+        "role": "F",
+        "kind": "VC",
+        "cp": 1110092,
+        "char": "􏁌"
+      }
+    ]
+  },
   "cases": [
     {
       "roman": "aa",
@@ -168,7 +971,7 @@
       "base_roman": "paas",
       "family": "remaining-axis",
       "template": "RA",
-      "ids": "⿰⿰并乍厶",
+      "ids": "⿲并乍厶",
       "letters": "并乍厶",
       "johab": "􏀁‍􏀔‍􏀊",
       "codepoints": "U+10F001 U+200D U+10F014 U+200D U+10F00A",
@@ -606,7 +1409,7 @@
         "base_roman": "paas",
         "family": "remaining-axis",
         "template": "RA",
-        "ids": "⿰⿰并乍厶",
+        "ids": "⿲并乍厶",
         "letters": "并乍厶",
         "johab": "􏀁‍􏀔‍􏀊",
         "codepoints": "U+10F001 U+200D U+10F014 U+200D U+10F00A",
@@ -740,5 +1543,6 @@
         "wrap": "亻"
       }
     ]
-  }
+  },
+  "page_size": 200
 }

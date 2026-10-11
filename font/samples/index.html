@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Jyutcitzi Johab — full phonetic</title>
+<title>Jyutcitzi Johab — explorer</title>
 <style>
   @font-face {
     font-family: "JCZJohabSans";
-    src: url("../dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf") format("truetype");
+    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf") format("truetype");
     font-display: block;
   }
   @font-face {
     font-family: "JCZJohabSerif";
-    src: url("../dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf") format("truetype");
+    src: url("../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf") format("truetype");
     font-display: block;
   }
   @font-face {
     font-family: "JCZJohabPMing";
-    src: url("../dist/pmingliu/JyutcitziJohab-Regular.ttf") format("truetype");
+    src: url("../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf") format("truetype");
     font-display: block;
   }
   :root {
@@ -27,6 +27,7 @@
     --bg: #f6f4ef;
     --card: #fffef9;
     --accent: #0b3d2e;
+    --tick: #1a4d3a;
   }
   * { box-sizing: border-box; }
   body {
@@ -39,102 +40,237 @@
       var(--bg);
     line-height: 1.45;
   }
-  main { max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
   h1 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 0.35rem;
     color: var(--accent);
   }
-  .lede { color: var(--muted); margin: 0 0 1.75rem; max-width: 40em; }
-  .controls {
-    display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
-    align-items: center; margin-bottom: 1.5rem;
-    padding: 0.85rem 1rem; background: var(--card);
-    border: 1px solid var(--line); border-radius: 4px;
+  .lede { color: var(--muted); margin: 0 0 1.25rem; max-width: 48em; font-size: 0.95rem; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.85rem;
   }
-  .controls label { font-size: 0.95rem; color: var(--muted); }
+  .panel h2 {
+    font-size: 0.95rem;
+    margin: 0 0 0.65rem;
+    color: var(--accent);
+    border: 0;
+    padding: 0;
+  }
+  .row-controls {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+    align-items: center;
+  }
+  .row-controls label { font-size: 0.9rem; color: var(--muted); }
   select, button {
     font: inherit; padding: 0.35rem 0.6rem;
     border: 1px solid #bbb; border-radius: 3px; background: #fff;
   }
-  button { cursor: pointer; background: var(--accent); color: #fff; border-color: var(--accent); }
-  section { margin: 2rem 0; }
-  h2 {
-    font-size: 1.15rem; margin: 0 0 0.75rem;
-    border-bottom: 1px solid var(--line); padding-bottom: 0.35rem;
+  button {
+    cursor: pointer; background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  button.ghost {
+    background: #fff; color: var(--accent);
+  }
+  .slots {
+    display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+  }
+  .slot {
+    display: inline-flex; flex-direction: column; align-items: center;
+    gap: 0.2rem; min-width: 3.2rem;
+    padding: 0.4rem 0.45rem;
+    border: 1px solid #c8c8c8; border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+  }
+  .slot.on { border-color: var(--tick); background: #eef6f1; }
+  .slot .lab { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .slot .chk { font-size: 1.1rem; }
+  .slot.nuc { border-style: dashed; }
+  .sep {
+    color: var(--muted); font-size: 0.85rem; padding: 0 0.15rem;
+  }
+  .letters {
+    display: flex; flex-wrap: wrap; gap: 0.3rem;
+  }
+  .letters label {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    font-size: 0.82rem; padding: 0.2rem 0.4rem;
+    border: 1px solid #ddd; border-radius: 3px; background: #fff;
+    cursor: pointer;
+  }
+  .letters label.on { border-color: var(--tick); background: #eef6f1; }
+  .letters .atom { font-size: 1.05rem; }
+  .letters .rom { color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+    margin: 0.5rem 0 0.25rem;
+  }
+  .toolbar .meta { font-size: 0.85rem; color: var(--muted); margin-left: auto; }
+  .strip {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+  .strip .cell {
+    text-align: center; min-width: 3.5rem;
+  }
+  .strip .jcz { font-size: 2.4rem; line-height: 1.2; }
+  .strip .cap { font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 0.55rem;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    padding: 0.45rem 0.4rem 0.55rem;
+    text-align: center;
+  }
+  .card .jcz {
+    font-size: 2.6rem;
+    line-height: 1.25;
+    font-feature-settings: "ccmp" 1, "liga" 1, "rlig" 1;
+    font-variant-ligatures: common-ligatures;
+  }
+  .card .cap {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: ui-monospace, Menlo, monospace;
+    margin-top: 0.2rem;
+    word-break: break-all;
   }
   .jcz {
-    font-size: 3rem;
-    line-height: 1.4;
     font-feature-settings: "ccmp" 1, "liga" 1, "rlig" 1;
     font-variant-ligatures: common-ligatures;
     font-family: "JCZJohabSans", sans-serif;
   }
-  .row {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 0.5rem 1rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--line);
-    align-items: center;
+  .pager {
+    display: flex; gap: 0.6rem; align-items: center; margin-top: 1rem;
   }
-  .meta { font-size: 0.82rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
-  .meta strong { color: var(--ink); font-family: inherit; font-weight: 600; }
-  .note { font-size: 0.9rem; color: var(--muted); }
-  img.sheet { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  .note { font-size: 0.85rem; color: var(--muted); }
   a { color: var(--accent); }
+  .warn { color: #8a3b12; font-size: 0.85rem; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Jyutcitzi Johab</h1>
+  <h1>Jyutcitzi Johab explorer</h1>
   <p class="lede">
-    Full phonetic inventory (20 consonants + 57 finals + ⺍), L0 composition via ZWJ + <code>ccmp</code>.
-    Semanophores limited to 亻 / 艹. Switch face: Source Han Sans, Source Han Serif, or PMingLiU.
+    Tick onset / nucleus / coda slots, then tick the letters that fill them.
+    The grid is every combination for that shape. Layout fixes apply to the whole inventory —
+    use this page to walk every letter, not a short sample list.
   </p>
-
-  <p class="note">Static:
+  <p class="note">
+    Static:
     <a href="rendition-hbview.png">rendition-hbview.png</a> ·
-    <a href="cmp-three-faces.png">cmp-three-faces.png</a> ·
-    <a href="../../examples/johab-paste.txt">paste</a> ·
-    <a href="../../examples/johab.tsv">johab.tsv</a> ·
+    <a href="../../examples/johab-paste.txt">curated paste</a> ·
     <a href="../../examples/">examples/</a>
   </p>
 
-  <div class="controls">
-    <label>Face
-      <select id="facePick">
-        <option value="JCZJohabSans" selected>Source Han Sans</option>
-        <option value="JCZJohabSerif">Source Han Serif</option>
-        <option value="JCZJohabPMing">PMingLiU</option>
-      </select>
-    </label>
-    <label>Size
-      <select id="sizePick">
-        <option>40</option>
-        <option selected>48</option>
-        <option>64</option>
-        <option>80</option>
-      </select>
-    </label>
-    <button type="button" id="reload">Reload</button>
+  <div class="panel">
+    <div class="row-controls">
+      <label>Face
+        <select id="facePick">
+          <option value="JCZJohabSans" selected>Source Han Sans</option>
+          <option value="JCZJohabSerif">Source Han Serif</option>
+          <option value="JCZJohabPMing">PMingLiU</option>
+        </select>
+      </label>
+      <label>Size
+        <select id="sizePick">
+          <option>36</option>
+          <option selected>48</option>
+          <option>64</option>
+          <option>80</option>
+        </select>
+      </label>
+    </div>
   </div>
 
-  <div id="sections"></div>
+  <div class="panel">
+    <h2>Slots · [c][c][c][v/vc][c][c][c]</h2>
+    <div class="slots" id="slotRow"></div>
+    <p class="note" style="margin:0.65rem 0 0">
+      Unticked boxes inside onset or coda collapse (no holes).
+      No nucleus + one consonant → unary. Nucleus on → vowel / VC from the final ticks.
+    </p>
+  </div>
 
-  <section>
-    <h2>HarfBuzz strip</h2>
-    <img class="sheet" src="rendition-hbview.png" alt="HarfBuzz johab rendition"/>
-  </section>
+  <div class="panel">
+    <h2>Consonants · fill every ticked [c]</h2>
+    <div class="toolbar">
+      <button type="button" class="ghost" id="cAll">All</button>
+      <button type="button" class="ghost" id="cNone">None</button>
+    </div>
+    <div class="letters" id="consLetters"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Finals V · fill [v/vc]</h2>
+    <div class="toolbar">
+      <button type="button" class="ghost" id="vAll">All</button>
+      <button type="button" class="ghost" id="vNone">None</button>
+    </div>
+    <div class="letters" id="vLetters"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Finals VC · fill [v/vc]</h2>
+    <div class="toolbar">
+      <button type="button" class="ghost" id="vcAll">All</button>
+      <button type="button" class="ghost" id="vcNone">None</button>
+    </div>
+    <div class="letters" id="vcLetters"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Bare letters</h2>
+    <div class="strip" id="bareStrip"></div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <strong id="shapeLabel">—</strong>
+      <span class="meta" id="countLabel"></span>
+    </div>
+    <p class="warn" id="shapeWarn" hidden></p>
+    <div class="grid" id="grid"></div>
+    <div class="pager">
+      <button type="button" class="ghost" id="prevPage">Prev</button>
+      <span class="note" id="pageLabel"></span>
+      <button type="button" class="ghost" id="nextPage">Next</button>
+    </div>
+  </div>
 </main>
 <script>
 async function main() {
   const data = await (await fetch("demo-data.json")).json();
+  const inv = data.inventory;
+  const J = inv.joiner;
+  const pageSize = data.page_size || 200;
+
   const facePick = document.getElementById("facePick");
   const sizePick = document.getElementById("sizePick");
-  const FAM_ORDER = ["unary", "classical", "remaining-axis", "nucleus-coda", "co", "cluster", "wrap"];
+  const slotRow = document.getElementById("slotRow");
+  const grid = document.getElementById("grid");
+  const bareStrip = document.getElementById("bareStrip");
+
+  // Default: classical dual — onset0 + nucleus
+  const slots = [true, false, false, true, false, false, false];
+  const selectedC = new Set(inv.consonants.map((c) => c.atom));
+  const selectedV = new Set(inv.finals_v.map((f) => f.atom));
+  const selectedVC = new Set(); // start with V only to keep first paint light
+  let page = 0;
+  let product = [];
 
   function applyFace() {
     const fam = facePick.value;
@@ -145,42 +281,323 @@ async function main() {
     });
   }
 
-  function cps(s) {
-    return [...s].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase()).join(" ");
+  function mkLetterToggle(row, set, host) {
+    const lab = document.createElement("label");
+    const inp = document.createElement("input");
+    inp.type = "checkbox";
+    inp.checked = set.has(row.atom);
+    const atom = document.createElement("span");
+    atom.className = "atom";
+    atom.textContent = row.atom;
+    const rom = document.createElement("span");
+    rom.className = "rom";
+    rom.textContent = row.roman;
+    lab.append(inp, atom, rom);
+    if (inp.checked) lab.classList.add("on");
+    inp.onchange = () => {
+      if (inp.checked) set.add(row.atom);
+      else set.delete(row.atom);
+      lab.classList.toggle("on", inp.checked);
+      page = 0;
+      render();
+    };
+    host.appendChild(lab);
   }
 
-  const root = document.getElementById("sections");
-  root.innerHTML = "";
-  const by = data.by_family || {};
-  for (const fam of FAM_ORDER) {
-    const cases = by[fam];
-    if (!cases || !cases.length) continue;
-    const sec = document.createElement("section");
-    const h = document.createElement("h2");
-    h.textContent = fam;
-    sec.appendChild(h);
-    for (const c of cases) {
-      const row = document.createElement("div");
-      row.className = "row";
-      row.innerHTML =
-        `<div class="meta"><strong>${c.roman}</strong><br>${c.template} · ${c.ids}</div>` +
-        `<div><div class="jcz"></div><div class="meta"></div></div>`;
-      row.querySelector(".jcz").textContent = c.johab;
-      row.querySelectorAll(".meta")[1].textContent = (c.letters || "") + " · " + cps(c.johab);
-      sec.appendChild(row);
+  function fillLetterGroups() {
+    const cons = document.getElementById("consLetters");
+    const v = document.getElementById("vLetters");
+    const vc = document.getElementById("vcLetters");
+    cons.innerHTML = "";
+    v.innerHTML = "";
+    vc.innerHTML = "";
+    inv.consonants.forEach((r) => mkLetterToggle(r, selectedC, cons));
+    inv.finals_v.forEach((r) => mkLetterToggle(r, selectedV, v));
+    inv.finals_vc.forEach((r) => mkLetterToggle(r, selectedVC, vc));
+  }
+
+  function renderSlots() {
+    slotRow.innerHTML = "";
+    const labels = ["c", "c", "c", "v/vc", "c", "c", "c"];
+    labels.forEach((lab, i) => {
+      if (i === 3) {
+        const sep = document.createElement("span");
+        sep.className = "sep";
+        sep.textContent = "·";
+        slotRow.appendChild(sep);
+      }
+      const el = document.createElement("div");
+      el.className = "slot" + (slots[i] ? " on" : "") + (i === 3 ? " nuc" : "");
+      el.innerHTML = `<span class="chk">${slots[i] ? "☑" : "☐"}</span><span class="lab">[${lab}]</span>`;
+      el.onclick = () => {
+        slots[i] = !slots[i];
+        page = 0;
+        render();
+      };
+      slotRow.appendChild(el);
+      if (i === 3) {
+        const sep2 = document.createElement("span");
+        sep2.className = "sep";
+        sep2.textContent = "·";
+        slotRow.appendChild(sep2);
+      }
+    });
+  }
+
+  function onsetCount() {
+    return [0, 1, 2].filter((i) => slots[i]).length;
+  }
+  function codaCount() {
+    return [4, 5, 6].filter((i) => slots[i]).length;
+  }
+  function hasNucleus() {
+    return slots[3];
+  }
+
+  function shapeInfo() {
+    const on = onsetCount();
+    const co = codaCount();
+    const nuc = hasNucleus();
+    if (!nuc && on === 0 && co === 0) return { ok: false, label: "empty", warn: "Tick at least one slot." };
+    if (!nuc && on === 1 && co === 0) return { ok: true, label: "unary (mark + letter)", fam: "unary", tmpl: "U" };
+    if (!nuc && on >= 2 && co === 0) return { ok: true, label: `CO stack h=${on}`, fam: "co", tmpl: "CO" };
+    if (!nuc && on === 0 && co >= 1) return { ok: false, label: "coda-only", warn: "Coda without nucleus is not a shaped family." };
+    if (!nuc && on >= 1 && co >= 1) return { ok: false, label: "onset+coda, no nucleus", warn: "Not in the 35 shapes; font will not compose." };
+    if (nuc && on === 0 && co === 0) return { ok: true, label: "unary nucleus", fam: "unary", tmpl: "U" };
+    if (nuc && on === 1 && co === 0) return { ok: true, label: "classical dual", fam: "classical", tmpl: "D-*" };
+    if (nuc && on === 1 && co === 1) return { ok: true, label: "remaining-axis", fam: "remaining-axis", tmpl: "RA" };
+    if (nuc && on === 0 && co >= 1) return { ok: true, label: `nucleus-coda c${co}`, fam: "nucleus-coda", tmpl: "NC" };
+    if (nuc && on >= 1) return { ok: true, label: `cluster o${on}c${co}`, fam: "cluster", tmpl: "CC" };
+    return { ok: false, label: "?", warn: "Unsupported mask." };
+  }
+
+  function cartesian(arrays) {
+    if (!arrays.length) return [[]];
+    return arrays.reduce((acc, arr) => {
+      const next = [];
+      for (const a of acc) for (const b of arr) next.push(a.concat([b]));
+      return next;
+    }, [[]]);
+  }
+
+  function selectedFinals() {
+    const out = [];
+    for (const f of inv.finals_v) if (selectedV.has(f.atom)) out.push(f);
+    for (const f of inv.finals_vc) if (selectedVC.has(f.atom)) out.push(f);
+    return out;
+  }
+
+  function selectedCons() {
+    return inv.consonants.filter((c) => selectedC.has(c.atom));
+  }
+
+  function buildProduct() {
+    const info = shapeInfo();
+    const cons = selectedCons();
+    const fins = selectedFinals();
+    const on = onsetCount();
+    const co = codaCount();
+    const nuc = hasNucleus();
+    product = [];
+    if (!info.ok) return info;
+
+    if (!nuc && on === 1 && co === 0) {
+      // unary consonant
+      for (const c of cons) {
+        product.push({
+          atoms: [inv.unary_mark.atom, c.atom],
+          letters: inv.unary_mark.atom + c.atom,
+          johab: inv.unary_mark.char + J + c.char,
+          label: c.roman,
+        });
+      }
+      return info;
     }
-    root.appendChild(sec);
+    if (!nuc && on >= 2 && co === 0) {
+      const cols = Array.from({ length: on }, () => cons);
+      for (const combo of cartesian(cols)) {
+        product.push({
+          atoms: combo.map((x) => x.atom),
+          letters: combo.map((x) => x.atom).join(""),
+          johab: combo.map((x) => x.char).join(J),
+          label: combo.map((x) => x.roman).join(""),
+        });
+      }
+      return info;
+    }
+    if (nuc && on === 0 && co === 0) {
+      for (const f of fins) {
+        product.push({
+          atoms: [inv.unary_mark.atom, f.atom],
+          letters: inv.unary_mark.atom + f.atom,
+          johab: inv.unary_mark.char + J + f.char,
+          label: f.roman,
+        });
+      }
+      return info;
+    }
+    if (nuc && on === 1 && co === 0) {
+      for (const c of cons) for (const f of fins) {
+        product.push({
+          atoms: [c.atom, f.atom],
+          letters: c.atom + f.atom,
+          johab: c.char + J + f.char,
+          label: c.roman + f.roman,
+        });
+      }
+      return info;
+    }
+    if (nuc && on === 1 && co === 1) {
+      for (const c of cons) for (const f of fins) for (const d of cons) {
+        product.push({
+          atoms: [c.atom, f.atom, d.atom],
+          letters: c.atom + f.atom + d.atom,
+          johab: c.char + J + f.char + J + d.char,
+          label: c.roman + f.roman + d.roman,
+        });
+      }
+      return info;
+    }
+    if (nuc && on === 0 && co >= 1) {
+      const codaCols = Array.from({ length: co }, () => cons);
+      for (const f of fins) {
+        for (const combo of cartesian(codaCols)) {
+          const atoms = [f.atom, ...combo.map((x) => x.atom)];
+          product.push({
+            atoms,
+            letters: atoms.join(""),
+            johab: [f.char, ...combo.map((x) => x.char)].join(J),
+            label: f.roman + combo.map((x) => x.roman).join(""),
+          });
+        }
+      }
+      return info;
+    }
+    if (nuc && on >= 1) {
+      const onCols = Array.from({ length: on }, () => cons);
+      const coCols = Array.from({ length: co }, () => cons);
+      const onsetCombos = on === 0 ? [[]] : cartesian(onCols);
+      const codaCombos = co === 0 ? [[]] : cartesian(coCols);
+      for (const oc of onsetCombos) {
+        for (const f of fins) {
+          for (const coda of codaCombos) {
+            const atoms = [...oc.map((x) => x.atom), f.atom, ...coda.map((x) => x.atom)];
+            product.push({
+              atoms,
+              letters: atoms.join(""),
+              johab: [...oc.map((x) => x.char), f.char, ...coda.map((x) => x.char)].join(J),
+              label: oc.map((x) => x.roman).join("") + f.roman + coda.map((x) => x.roman).join(""),
+            });
+          }
+        }
+      }
+      return info;
+    }
+    return info;
   }
 
-  applyFace();
+  function renderBare() {
+    bareStrip.innerHTML = "";
+    const items = [];
+    if (hasNucleus() && onsetCount() === 0 && codaCount() === 0) {
+      items.push(inv.unary_mark);
+    }
+    if ((!hasNucleus() && onsetCount() === 1) || (hasNucleus() && onsetCount() === 0 && codaCount() === 0)) {
+      /* unary mark shown above when needed */
+      if (!hasNucleus() && onsetCount() === 1) items.push(inv.unary_mark);
+    }
+    for (const c of selectedCons()) items.push(c);
+    for (const f of selectedFinals()) items.push(f);
+    // de-dupe by atom
+    const seen = new Set();
+    for (const it of items) {
+      if (seen.has(it.atom)) continue;
+      seen.add(it.atom);
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.innerHTML = `<div class="jcz"></div><div class="cap"></div>`;
+      cell.querySelector(".jcz").textContent = it.char;
+      cell.querySelector(".cap").textContent = `${it.atom} ${it.roman || ""}`;
+      bareStrip.appendChild(cell);
+    }
+  }
+
+  function renderGrid() {
+    const info = buildProduct();
+    document.getElementById("shapeLabel").textContent = info.label;
+    const warn = document.getElementById("shapeWarn");
+    if (info.warn) {
+      warn.hidden = false;
+      warn.textContent = info.warn;
+    } else {
+      warn.hidden = true;
+    }
+    const total = product.length;
+    const pages = Math.max(1, Math.ceil(total / pageSize));
+    if (page >= pages) page = pages - 1;
+    const start = page * pageSize;
+    const slice = product.slice(start, start + pageSize);
+    document.getElementById("countLabel").textContent =
+      `${total} combination${total === 1 ? "" : "s"}` +
+      (total > pageSize ? ` · page ${page + 1}/${pages}` : "");
+    document.getElementById("pageLabel").textContent =
+      total ? `${start + 1}–${start + slice.length} of ${total}` : "0";
+    grid.innerHTML = "";
+    for (const row of slice) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="jcz"></div><div class="cap"></div>`;
+      card.querySelector(".jcz").textContent = row.johab;
+      card.querySelector(".cap").textContent = `${row.letters} · ${row.label}`;
+      grid.appendChild(card);
+    }
+  }
+
+  function render() {
+    renderSlots();
+    renderBare();
+    renderGrid();
+    applyFace();
+  }
+
+  function setGroup(set, atoms, on) {
+    set.clear();
+    if (on) atoms.forEach((a) => set.add(a));
+    fillLetterGroups();
+    page = 0;
+    render();
+  }
+
+  document.getElementById("cAll").onclick = () =>
+    setGroup(selectedC, inv.consonants.map((c) => c.atom), true);
+  document.getElementById("cNone").onclick = () =>
+    setGroup(selectedC, [], false);
+  document.getElementById("vAll").onclick = () =>
+    setGroup(selectedV, inv.finals_v.map((f) => f.atom), true);
+  document.getElementById("vNone").onclick = () =>
+    setGroup(selectedV, [], false);
+  document.getElementById("vcAll").onclick = () =>
+    setGroup(selectedVC, inv.finals_vc.map((f) => f.atom), true);
+  document.getElementById("vcNone").onclick = () =>
+    setGroup(selectedVC, [], false);
+  document.getElementById("prevPage").onclick = () => {
+    if (page > 0) { page--; renderGrid(); applyFace(); }
+  };
+  document.getElementById("nextPage").onclick = () => {
+    const pages = Math.max(1, Math.ceil(product.length / pageSize));
+    if (page < pages - 1) { page++; renderGrid(); applyFace(); }
+  };
   facePick.onchange = applyFace;
   sizePick.onchange = applyFace;
-  document.getElementById("reload").onclick = () => location.reload();
+
+  fillLetterGroups();
+  render();
 }
+
 main().catch((e) => {
   document.body.insertAdjacentHTML("afterbegin",
-    `<p style="padding:1rem;color:#a00">Serve over HTTP from <code>font/</code>:
-    <code>python3 -m http.server 8766</code> then open <code>/samples/</code>.</p>`);
+    `<p style="padding:1rem;color:#a00">Serve over HTTP from repo root:
+    <code>python3 -m http.server 8766</code> then open <code>/font/samples/</code>.</p>`);
   console.error(e);
 });
 </script>

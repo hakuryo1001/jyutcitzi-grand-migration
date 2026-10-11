@@ -55,9 +55,9 @@ PYTHONPATH=font python font/tests/shaping/test_full.py
 
 | Face | Path | Family name |
 | --- | --- | --- |
-| Source Han Sans | `dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab Sans |
-| Source Han Serif | `dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab Serif |
-| PMingLiU | `dist/pmingliu/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab PMingLiU |
+| Source Han Sans | `dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf` | Jyutcitzi Johab Sans |
+| Source Han Serif | `dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf` | Jyutcitzi Johab Serif |
+| PMingLiU | `dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf` | Jyutcitzi Johab PMingLiU |
 
 Templates: U, D-LR/D-TB, nested RA, NC, CO, CC. Semanophores: 亻 / 艹 only.
 

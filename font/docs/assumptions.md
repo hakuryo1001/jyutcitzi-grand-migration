@@ -9,7 +9,7 @@ Record every assumption made while building. Disagreements between the fresh enc
 
 ## Orthography defaults (section 10 of the architecture memo)
 
-- **A** Remaining-axis: coda always on the right (follow examples kis, paas).
+- **A** Remaining-axis: coda always on the right (`kis` → `⿰⿱…`, left-right `paas` → `⿲…`).
 - **B** Onset stacks vertical in column templates; no-nucleus `cc` follows the leading letter's IDC.
 - **C** Wrap slots derived from `data/semanophores/all.json` (11 slots).
 - **D** `kw` / `gw` treated as ordinary initials.

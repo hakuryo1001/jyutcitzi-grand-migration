@@ -7,9 +7,9 @@ HTML / PNG / RTF demos for the johab fonts. **Example texts** live under
 
 | Face | TTF | CSS / family |
 | --- | --- | --- |
-| Source Han Sans | `../dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab Sans |
-| Source Han Serif | `../dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab Serif |
-| PMingLiU | `../dist/pmingliu/JyutcitziJohab-Regular.ttf` | Jyutcitzi Johab PMingLiU |
+| Source Han Sans | `../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf` | Jyutcitzi Johab Sans |
+| Source Han Serif | `../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf` | Jyutcitzi Johab Serif |
+| PMingLiU | `../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf` | Jyutcitzi Johab PMingLiU |
 
 ## Preview
 
@@ -29,8 +29,8 @@ PYTHONPATH=font python font/samples/build_samples.py
 
 | File | Role |
 | --- | --- |
-| `index.html` | Face switcher + family sections |
-| `demo-data.json` | Demo payload (generated; faces + cases) |
+| `index.html` | Slot / letter explorer (all combinations) |
+| `demo-data.json` | Explorer payload (inventory + curated cases) |
 | `cmp-three-faces.png` | Sans / Serif / PMingLiU strip |
 | `rendition-hbview.png` | HarfBuzz Sans render |
 | `*.rtf`, `_cmp_*`, `_hb*` | TextEdit / scratch comparisons |
