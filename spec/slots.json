@@ -567,7 +567,216 @@
         0.3333333333333333,
         1.0
       ],
-      "shape": "c[vc]ccc"
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.3333333333333333,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.5
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.5,
+        0.6666666666666666,
+        0.5
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "cc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.0,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "cc[vc]ccc"
     },
     {
       "template": "CC",
@@ -586,6 +795,19 @@
       "template": "CC",
       "role": "coda",
       "index": 0,
+      "height": 1,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "ccc[vc]c"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
       "height": 2,
       "box": [
         0.6666666666666666,
@@ -651,27 +873,40 @@
       "template": "CC",
       "role": "onset",
       "index": 0,
-      "height": 2,
+      "height": 3,
       "box": [
         0.0,
         0.0,
         0.3333333333333333,
-        0.5
+        0.3333333333333333
       ],
-      "shape": "cc[vc]ccc"
+      "shape": "ccc[vc]ccc"
     },
     {
       "template": "CC",
       "role": "onset",
       "index": 1,
-      "height": 2,
+      "height": 3,
       "box": [
         0.0,
-        0.5,
         0.3333333333333333,
-        0.5
+        0.3333333333333333,
+        0.3333333333333333
       ],
-      "shape": "cc[vc]ccc"
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.0,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "ccc[vc]ccc"
     },
     {
       "template": "CC",
@@ -684,47 +919,23 @@
         0.3333333333333333,
         1.0
       ],
-      "shape": "ccc[vc]c"
+      "shape": "c[vc]c",
+      "onset_mode": "lr"
     },
     {
       "template": "CC",
-      "role": "onset",
+      "role": "coda",
       "index": 0,
-      "height": 3,
+      "height": 1,
       "box": [
-        0.0,
-        0.0,
-        0.3333333333333333,
-        0.3333333333333333
-      ],
-      "shape": "ccc[vc]ccc"
-    },
-    {
-      "template": "CC",
-      "role": "onset",
-      "index": 1,
-      "height": 3,
-      "box": [
-        0.0,
-        0.3333333333333333,
-        0.3333333333333333,
-        0.3333333333333333
-      ],
-      "shape": "ccc[vc]ccc"
-    },
-    {
-      "template": "CC",
-      "role": "onset",
-      "index": 2,
-      "height": 3,
-      "box": [
-        0.0,
         0.6666666666666666,
+        0.0,
         0.3333333333333333,
-        0.3333333333333333
+        1.0
       ],
-      "shape": "ccc[vc]ccc"
+      "shape": "c[vc]c",
+      "onset_mode": "tb"
     }
   ],
-  "slot_count": 34
+  "slot_count": 49
 }

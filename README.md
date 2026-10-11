@@ -88,17 +88,19 @@ Excluded: `vv` (two standalone glyphs, not one block), empty, two finals in one 
 | ------------------- | -------------------------------------------------------------- | ------------------------------------------------- | --------------- |
 | **Unary**           | `[v]`, `[vc]`, `[c]`                                           | always `⿱⺍X`                                      | `⺍` over letter |
 | **Classical dual**  | `c[v]`, `c[vc]` (no coda)                                      | leading consonant’s IDC                           | `⿰` or `⿱`      |
-| **Remaining-axis**  | **only** `c[v]c`                                               | compose `c[v]` by IDC, then always `⿰` with coda  | `kis` → `⿰⿱臼子厶`; `paas` → `⿰⿰并乍厶` |
+| **Remaining-axis**  | **only** `c[v]c`                                               | compose `c[v]` by IDC; tb nests then `⿰` with coda; lr uses `⿲` | `kis` → `⿰⿱臼子厶`; `paas` → `⿲并乍厶` |
 | **Nucleus ‖ coda**  | `[v]c…`, `[vc]c…` (empty onset)                                | always horizontal; coda may be a vertical stack   | `⿰` / `⿰(核⿱…)`  |
-| **Cluster columns** | onset ≥ `cc`, or onset+nucleus+coda that is not remaining-axis | columns: onset stack | nucleus | coda stack       | `⿲⿳…核⿳…`        |
+| **Cluster columns** | onset ≥ `cc`, or onset+nucleus+coda that is not remaining-axis | onset cluster → columns; lone onset keeps its IDC with the nucleus, coda stack on the right | tb `⿰(⿱c v, ⿳…)`; lr `⿲…` |
 
 
-`cc` uses the leading IDC; `ccc` is `⿳`. Semanophore wrap is orthogonal: one wrap after any finished phonetic.
+`cc` uses the leading IDC; `ccc` is `⿳`. Semanophore wrap is orthogonal: one wrap after any finished phonetic. A lone onset always keeps its own IDC with the nucleus; only an onset cluster, or an lr initial, uses equal columns.
 
 **c[v]c** examples (*kiss* `kis1`, *pass* `paas1`), where the table has no natural `[vc]` atom:
 
 - `kis1` → `⿰(⿱(臼子)厶)` (k is 臼⿱, so 臼 and 子 stack, then 厶 stands in a last column)
-- `pass` → `⿰(⿰(并乍)厶)` (p is 并⿰, so 并 and 乍 sit side by side, then 厶 sits next to it)
+- `paas` → `⿲并乍厶` (p is 并⿰, so three equal columns)
+
+**Lone-onset clusters** (e.g. `c[v]ccc`): tb initial → `⿰⿱文乍⿳文文文`; lr initial → `⿲并乍⿳并并并`.
 
 
 
@@ -139,7 +141,7 @@ Excluded: `vv` (two standalone glyphs, not one block), empty, two finals in one 
          ⿰ or ⿲ across columns
 ```
 
-Special cases peel off before that picture: unary `⺍`, classical dual (no third column), and remaining-axis `c[v]c` (not a plain `⿲`).
+Special cases peel off before that picture: unary `⺍`, classical dual (no third column), remaining-axis `c[v]c`, and lone tb onset + coda stack (`⿰` of a nested dual, not a plain `⿲`).
 
 ## Syllabic m (五) and ng (乂)
 

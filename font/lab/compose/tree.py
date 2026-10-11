@@ -34,14 +34,17 @@ def compose(parse: SyllableParse, rules: dict | None = None,
     rules = rules or {}
     fam = classify_family(parse)
     tmpl = template_for(parse)
+    onset_mode = "lr"
+    if parse.onset:
+        onset_mode = INITIAL_MODE.get(parse.onset[0], "lr")
     if fam == "classical" and parse.onset:
-        mode = INITIAL_MODE.get(parse.onset[0], "lr")
-        tmpl = "D-TB" if mode == "tb" else "D-LR"
+        tmpl = "D-TB" if onset_mode == "tb" else "D-LR"
     slots = slots_for_template(
         tmpl,
         onset_n=max(len(parse.onset), 1 if fam == "unary" and parse.onset else 0),
         coda_n=len(parse.coda),
         nucleus=bool(parse.nucleus) or fam == "unary",
+        onset_mode=onset_mode,
     )
     # L0 overrides from rules
     l0 = rules.get("templates", {}).get(tmpl, {})

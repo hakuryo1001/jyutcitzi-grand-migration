@@ -48,11 +48,11 @@ Legacy **爻** / **𠄡** identities remain only in [`data/legacy-pua/`](../data
 | /o/ | o个 | oi丐 | ou冇 | | on干 | ong王 | | ot匃 | ok乇 |
 | /u/ | u乎 | ui会 | | | un本 | ung工 | | ut末 | uk玉 |
 | /oe/ | oe\*居 | | | | | oeng丈 | | | oek勺 |
-| /eo/ | | eoi句 | | | eon卂 | | | oet𥘅 | |
+| /eo/ | | eoi句 | | | eon卂 | | | oet朮 | |
 | /yu/ | yu仒 | | | | yun元 | | | yut乙 | |
 
 - **V atoms**: 乍 下 介 丂 兮 久 旡 丌 了 子 么 个 丐 冇 乎 会 居 句 仒
-- **VC atoms**: 彡 万 生 甲 压 百 今 云 亙 十 乜 仄 壬 円 正 夾 叐 尺 欠 千 丁 頁 必 夕 干 王 匃 乇 本 工 末 玉 丈 勺 卂 𥘅 元 乙
+- **VC atoms**: 彡 万 生 甲 压 百 今 云 亙 十 乜 仄 壬 円 正 夾 叐 尺 欠 千 丁 頁 必 夕 干 王 匃 乇 本 工 末 玉 丈 勺 卂 朮 元 乙
 
 In extended blocks the nucleus is **exactly one** of these letters — never two finals mashed together.
 

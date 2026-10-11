@@ -1,4 +1,4 @@
-# Jyutcitzi johab samples (full phonetic)
+# Jyutcitzi johab samples (curated strip)
 
 # aa	family=unary	template=U	ids=⿱⺍乍
 􏁍‍􏀔
@@ -39,7 +39,7 @@
 # paai	family=classical	template=D-LR	ids=⿰并介
 􏀁‍􏀕
 
-# paas	family=remaining-axis	template=RA	ids=⿰⿰并乍厶
+# paas	family=remaining-axis	template=RA	ids=⿲并乍厶
 􏀁‍􏀔‍􏀊
 
 # ei	family=unary	template=U	ids=⿱⺍丌

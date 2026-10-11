@@ -34,7 +34,7 @@ PYTHONPATH=font python font/tests/shaping/test_full.py
 PYTHONPATH=font python font/tests/roundtrip/test_johab_roundtrip.py
 ```
 
-Outputs under `font/dist/<base>/JyutcitziJohab-Regular.ttf` (gitignored).
+Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored).
 
 Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/`.
 

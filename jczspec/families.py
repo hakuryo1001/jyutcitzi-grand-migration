@@ -108,8 +108,19 @@ class Slot:
     box: tuple[float, float, float, float]  # x,y,w,h in unit square
 
 
-def slots_for_template(template: str, onset_n: int = 1, coda_n: int = 0, nucleus: bool = True) -> list[Slot]:
-    """L0 equal-split slots for a template. Origin top-left, y down."""
+def slots_for_template(
+    template: str,
+    onset_n: int = 1,
+    coda_n: int = 0,
+    nucleus: bool = True,
+    *,
+    onset_mode: str = "lr",
+) -> list[Slot]:
+    """L0 equal-split slots for a template. Origin top-left, y down.
+
+    For CC with a lone onset, ``onset_mode="tb"`` nests the classical dual in the
+    left 2/3 (same proportions as remaining-axis); ``"lr"`` keeps equal columns.
+    """
     slots: list[Slot] = []
     if template == "U":
         slots.append(Slot("U", "unary_mark", 0, 1, (0.0, 0.0, 1.0, 0.3)))
@@ -143,7 +154,15 @@ def slots_for_template(template: str, onset_n: int = 1, coda_n: int = 0, nucleus
         for i in range(h):
             slots.append(Slot("CO", "onset", i, h, (0.0, i / h, 1.0, 1 / h)))
         return slots
-    # CC: columns onset | nucleus | coda, empty sides collapse
+    # CC: columns onset | nucleus | coda, empty sides collapse.
+    # Lone tb onset: nest dual in left 2/3 (RA-compatible), coda stack in right 1/3.
+    if template == "CC" and onset_n == 1 and nucleus and coda_n and onset_mode == "tb":
+        slots.append(Slot("CC", "onset", 0, 1, (0.0, 0.0, 2 / 3, 0.5)))
+        slots.append(Slot("CC", "nucleus", 0, 1, (0.0, 0.5, 2 / 3, 0.5)))
+        h = coda_n
+        for i in range(h):
+            slots.append(Slot("CC", "coda", i, h, (2 / 3, i / h, 1 / 3, 1 / h)))
+        return slots
     cols = []
     if onset_n:
         cols.append("onset")
@@ -186,6 +205,23 @@ def enumerate_all_slots() -> list[dict]:
                         "height": s.height,
                         "box": list(s.box),
                         "shape": sh.label,
+                    }
+            continue
+        if tmpl == "CC" and sh.onset_n == 1 and sh.coda_n >= 1 and sh.nucleus != "none":
+            # Record both lone-onset modes so boxes do not overwrite each other.
+            for mode in ("lr", "tb"):
+                for s in slots_for_template(
+                    tmpl, sh.onset_n, sh.coda_n, True, onset_mode=mode
+                ):
+                    key = (s.template, s.role, s.index, s.height, mode, tuple(s.box))
+                    seen[key] = {
+                        "template": s.template,
+                        "role": s.role,
+                        "index": s.index,
+                        "height": s.height,
+                        "box": list(s.box),
+                        "shape": sh.label,
+                        "onset_mode": mode,
                     }
             continue
         for s in slots_for_template(tmpl, sh.onset_n, sh.coda_n, sh.nucleus != "none"):

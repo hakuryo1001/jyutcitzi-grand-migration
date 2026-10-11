@@ -113,7 +113,7 @@ FINALS: dict[str, str] = {
     "oek": "勺",
     "eoi": "句",
     "eon": "卂",
-    "eot": "𥘅",
+    "eot": "朮",
     "yu": "仒",
     "yun": "元",
     "yut": "乙",

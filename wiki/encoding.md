@@ -45,12 +45,12 @@ Example — English *strengths* → `sdwenfs`:
 | --- | --- | --- |
 | Unary `[v]` / `[vc]` / `[c]` | unary mark over letter | always top-bottom; length-1 composed only |
 | Classical C+V / C+[vc] | onset’s preferred IDC | |
-| `c[v]c` remaining-axis | nest classical dual, then left-right with coda | **only** one onset + **V** nucleus + one coda letter |
+| `c[v]c` remaining-axis | tb: nest dual then `⿰` with coda; lr: three equal columns `⿲` | **only** one onset + **V** nucleus + one coda letter |
 | `[v]c` / `[vc]c` | always left-right | nucleus then coda; no unary mark |
 | `cc` / `ccc` | leading IDC / three-stack | |
-| Cluster + nucleus (+ coda) | two- or three-column | including `c[vc]c`, `c[v]cc`, onset ≥ `cc` |
+| Cluster + nucleus (+ coda) | onset ≥ `cc`: columns; lone onset keeps its IDC with the nucleus, coda stack on the right | tb → `⿰(⿱c v, coda…)`; lr → `⿲ c v coda…` |
 
-Remaining-axis examples: `kis` and `paas` nest the dual then put the coda on the right (not a plain three-column).
+A lone onset always keeps its own IDC with the nucleus; only an onset cluster, or an lr initial, uses equal columns. Remaining-axis examples: `kis` → `⿰⿱臼子厶`; `paas` → `⿲并乍厶`.
 
 Encoder: [`jczspec`](../jczspec/) (`parse_syllable`, `to_ids`, `to_johab`).
 

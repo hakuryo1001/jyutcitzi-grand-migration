@@ -9,18 +9,8 @@ from .inventory import (
     IDC_THREE_TB,
     INITIAL_MODE,
     UNARY_MARK,
-    v_letters,
 )
 from .parse import SyllableParse
-
-_V_LETTERS = None
-
-
-def _v():
-    global _V_LETTERS
-    if _V_LETTERS is None:
-        _V_LETTERS = v_letters()
-    return _V_LETTERS
 
 
 def _stack_ids(parts: list[str]) -> str:
@@ -72,11 +62,16 @@ def to_ids(parse: SyllableParse) -> str:
         return _cc_ids(onset) + tone
     if len(onset) == 1 and nuc and not coda:
         return _classical_ids(onset[0], nuc) + tone
-    if len(onset) == 1 and nuc in _v() and len(coda) == 1:
-        inner = _classical_ids(onset[0], nuc)
-        return f"{IDC_LR}{inner}{coda[0]}{tone}"
     if not onset and nuc and coda:
         return f"{IDC_LR}{nuc}{_stack_ids(coda)}{tone}"
+    # Lone onset keeps its own IDC with the nucleus; coda stack sits to the right.
+    # tb → nested dual + coda; lr → three equal columns (covers remaining-axis and longer codas).
+    if len(onset) == 1 and nuc and coda:
+        mode = INITIAL_MODE.get(onset[0], "lr")
+        if mode == "tb":
+            inner = _classical_ids(onset[0], nuc)
+            return f"{IDC_LR}{inner}{_stack_ids(coda)}{tone}"
+        return f"{IDC_THREE_LR}{onset[0]}{nuc}{_stack_ids(coda)}{tone}"
     if onset and nuc:
         left = _stack_ids(onset) if len(onset) > 1 else onset[0]
         if coda:

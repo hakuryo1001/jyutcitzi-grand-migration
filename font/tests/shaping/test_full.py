@@ -16,9 +16,9 @@ from jczspec import parse_syllable, to_johab
 from jczspec.families import template_for
 
 FONTS = [
-    PKG / "dist" / "source-han-sans-regular" / "JyutcitziJohab-Regular.ttf",
-    PKG / "dist" / "source-han-serif-regular" / "JyutcitziJohab-Regular.ttf",
-    PKG / "dist" / "pmingliu" / "JyutcitziJohab-Regular.ttf",
+    PKG / "dist" / "source-han-sans-regular" / "JyutcitziJohabSans-Regular.ttf",
+    PKG / "dist" / "source-han-serif-regular" / "JyutcitziJohabSerif-Regular.ttf",
+    PKG / "dist" / "pmingliu" / "JyutcitziJohabPmingliu-Regular.ttf",
 ]
 
 # (label, roman, parse_index, expect_template_prefix)

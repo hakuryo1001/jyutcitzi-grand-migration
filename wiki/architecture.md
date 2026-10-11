@@ -31,7 +31,7 @@ README ruleset ──► jczspec.inventory / parse / ids / johab
 data/semanophores/all.json ──► jczspec.cli enumerate-wraps ──► spec/wrapslots.json
 jczspec.cli write-letters / enumerate-slots ──► spec/letters.json, slots.json
 spec/ + font/bases/*.json + font/rules/<base>/ ──► font/build/*.py
-font/build/compile_real.py ──► font/dist/<base>/JyutcitziJohab-Regular.ttf
+font/build/compile_real.py ──► font/dist/<base>/JyutcitziJohab*-Regular.ttf
 jczspec.rime_encode ──► rime/tools/build_dicts.py ──► rime/jyutcitzi_{johab,ids}*.yaml
 jczspec.rime_encode ──► transliterate
 ```

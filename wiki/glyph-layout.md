@@ -13,16 +13,16 @@ Composed phonetics follow the spatial cases in the ruleset / [encoding.md](encod
 | Remaining-axis `c[v]c` | classical dual, then always left-right with coda | RA |
 | Nucleus then coda | always horizontal | NC |
 | Consonant-only | vertical stacks | CO |
-| Cluster columns | onset stack / nucleus / coda stack | CC |
+| Cluster columns | onset stack / nucleus / coda stack; lone tb onset nests dual in left 2/3 | CC |
 
-Examples: `kis` and `paas` use RA; `sdwenfs` uses CC.
+Examples: `kis` and `paas` use RA; `sdwenfs` uses CC; lone tb `c[v]ccc` is `⿰(⿱…, ⿳…)` not a plain `⿲`.
 
 ## How the font draws
 
 1. [`jczspec`](../jczspec/) decides the template / family for a parse.
 2. [`font/build/gen_variants.py`](../font/build/gen_variants.py) enumerates slot-variant glyphs (letter × template × slot × wrap).
 3. [`font/build/make_fea.py`](../font/build/make_fea.py) emits `ccmp` lookups that substitute ZWJ-joined letter sequences into those variants (and a cell glyph).
-4. [`font/build/compile_real.py`](../font/build/compile_real.py) pulls outlines from host OTF/TTF + SVG specials, writes [`font/dist/<base>/JyutcitziJohab-Regular.ttf`](../font/dist/).
+4. [`font/build/compile_real.py`](../font/build/compile_real.py) pulls outlines from host OTF/TTF + SVG specials, writes [`font/dist/<base>/JyutcitziJohab*-Regular.ttf`](../font/dist/).
 
 Per-base affine / override rules: [`font/rules/<base>/`](../font/rules/).
 
