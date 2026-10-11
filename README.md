@@ -256,17 +256,27 @@ This is the same three-way as Modes, read as history. Jyutcitzi is expected to l
 
 Architecture and encoding live in the in-repo wiki: **[wiki/Home.md](wiki/Home.md)**.
 
-Johab (stand-alone OpenType composition) lives under **[new-jyutcitzi-johab/](new-jyutcitzi-johab/)**.
+| Package | Role |
+| --- | --- |
+| [`jczspec/`](jczspec/) | Shared Jyutping → IDS / johab encoder |
+| [`spec/`](spec/) | Letters, slots, wrapslots contract |
+| [`font/`](font/) | Johab OpenType fonts (Sans / Serif / PMingLiU) |
+| [`rime/`](rime/) | IME schemas (johab + IDS) |
+| [`transliterate/`](transliterate/) | Honzi/Latin → jyutcitzi CLI |
+| [`examples/`](examples/) | Human-facing sample texts (johab, transliterate, shape matrix) |
+| [`data/semanophores/`](data/semanophores/) | Combining radical lists |
+| [`data/legacy-pua/`](data/legacy-pua/) | Old→retired-seat map for a future migrator |
+| [`old-code/`](old-code/) | Frozen predecessors (git submodules) |
 
-The new pipeline lives under **[new-jyutcitzi-code/](new-jyutcitzi-code/)** (`maps/`, `layout/`, `glyphs/`, `fonts/`, `syllable/`).
-
-IME: **[new-jyutcitzi-RIME/](new-jyutcitzi-RIME/)** (IDS + SPUA-B). Transliterate: **[new-jyutcitzi-transliterate/](new-jyutcitzi-transliterate/)**. Three-way Goetsu / old JCZ / new JCZ glyph viewer: **[new-goetsu-siauzy-jyutcitzi-differentiator/](new-goetsu-siauzy-jyutcitzi-differentiator/)**. Document rewriting and IME semanophore attach remain deferred — see [wiki/later.md](wiki/later.md). Middle-dot web orthography is retired.
+Document rewriting and IME semanophore attach remain deferred — see [wiki/later.md](wiki/later.md). Middle-dot web orthography is retired. Precomposed-syllable seats and the old SVG pipeline are gone.
 
 Clone with `--recurse-submodules` (or run `git submodule update --init` after clone) so the frozen `old-code/jyutcitzi-*` trees are present.
 
 ```bash
-cd new-jyutcitzi-code
-python3 tools/build_maps.py && python3 tools/generate_glyphs.py && python3 tools/build_font.py
-cd ../new-jyutcitzi-RIME && python3 tools/build_dicts.py
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[font]"
+python -m jczspec.cli write-letters
+PYTHONPATH=font python font/build/compile_real.py
+python rime/tools/build_dicts.py
 ```
 

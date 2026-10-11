@@ -1,0 +1,8467 @@
+{
+  "description": "Frozen oracle from the retired syllable encoder (semanophore-kage fork) before tree deletion.",
+  "source": "retired-syllable-encoder",
+  "fixed_and_shape_cases": [
+    {
+      "syllable": "kis",
+      "parses": [
+        {
+          "onset": [
+            "臼"
+          ],
+          "nucleus": "子",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "臼子厶",
+          "tone": "",
+          "ids": "⿰⿱臼子厶"
+        }
+      ]
+    },
+    {
+      "syllable": "paas",
+      "parses": [
+        {
+          "onset": [
+            "并"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "并乍厶",
+          "tone": "",
+          "ids": "⿰⿰并乍厶"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwenfs",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "円",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾円夫厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾円⿱夫厶"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "旡",
+          "coda": [
+            "乃",
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾旡乃夫厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾旡⿳乃夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "ei",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "丌",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "丌",
+          "tone": "",
+          "ids": "⿱⺍丌"
+        }
+      ]
+    },
+    {
+      "syllable": "aai",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "介",
+          "tone": "",
+          "ids": "⿱⺍介"
+        }
+      ]
+    },
+    {
+      "syllable": "mwui",
+      "parses": [
+        {
+          "onset": [
+            "五",
+            "禾"
+          ],
+          "nucleus": "会",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "五禾会",
+          "tone": "",
+          "ids": "⿰⿱五禾会"
+        }
+      ]
+    },
+    {
+      "syllable": "baa",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比乍",
+          "tone": "",
+          "ids": "⿱比乍"
+        }
+      ]
+    },
+    {
+      "syllable": "m",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "五",
+          "coda": [],
+          "is_syllabic": true,
+          "letters": "五",
+          "tone": "",
+          "ids": "⿱⺍五"
+        }
+      ]
+    },
+    {
+      "syllable": "ng",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "乂",
+          "coda": [],
+          "is_syllabic": true,
+          "letters": "乂",
+          "tone": "",
+          "ids": "⿱⺍乂"
+        }
+      ]
+    },
+    {
+      "syllable": "sam",
+      "parses": [
+        {
+          "onset": [
+            "厶"
+          ],
+          "nucleus": "今",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶今",
+          "tone": "",
+          "ids": "⿱厶今"
+        },
+        {
+          "onset": [
+            "厶"
+          ],
+          "nucleus": "下",
+          "coda": [
+            "文"
+          ],
+          "is_syllabic": false,
+          "letters": "厶下文",
+          "tone": "",
+          "ids": "⿰⿱厶下文"
+        }
+      ]
+    },
+    {
+      "syllable": "sm",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "五"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶五",
+          "tone": "",
+          "ids": "⿱厶五"
+        }
+      ]
+    },
+    {
+      "syllable": "zzz",
+      "parses": [
+        {
+          "onset": [
+            "止",
+            "止",
+            "止"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "止止止",
+          "tone": "",
+          "ids": "⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "aa",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "乍",
+          "tone": "",
+          "ids": "⿱⺍乍"
+        }
+      ]
+    },
+    {
+      "syllable": "aam",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "彡",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "彡",
+          "tone": "",
+          "ids": "⿱⺍彡"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "文"
+          ],
+          "is_syllabic": false,
+          "letters": "乍文",
+          "tone": "",
+          "ids": "⿰乍文"
+        }
+      ]
+    },
+    {
+      "syllable": "s",
+      "parses": [
+        {
+          "onset": [
+            "厶"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶",
+          "tone": "",
+          "ids": "⿱⺍厶"
+        }
+      ]
+    },
+    {
+      "syllable": "baam",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "彡",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比彡",
+          "tone": "",
+          "ids": "⿱比彡"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "文"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍文",
+          "tone": "",
+          "ids": "⿰⿱比乍文"
+        }
+      ]
+    },
+    {
+      "syllable": "as",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "下",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "下厶",
+          "tone": "",
+          "ids": "⿰下厶"
+        }
+      ]
+    },
+    {
+      "syllable": "ams",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "今",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "今厶",
+          "tone": "",
+          "ids": "⿰今厶"
+        },
+        {
+          "onset": [],
+          "nucleus": "下",
+          "coda": [
+            "五",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "下五厶",
+          "tone": "",
+          "ids": "⿰下⿱五厶"
+        }
+      ]
+    },
+    {
+      "syllable": "sdaa",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大"
+          ],
+          "nucleus": "乍",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大乍",
+          "tone": "",
+          "ids": "⿰⿱厶大乍"
+        }
+      ]
+    }
+  ],
+  "all_txt_cases": [
+    {
+      "syllable": "b",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比",
+          "tone": "",
+          "ids": "⿱⺍比"
+        }
+      ]
+    },
+    {
+      "syllable": "p",
+      "parses": [
+        {
+          "onset": [
+            "并"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "并",
+          "tone": "",
+          "ids": "⿱⺍并"
+        }
+      ]
+    },
+    {
+      "syllable": "f",
+      "parses": [
+        {
+          "onset": [
+            "夫"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "夫",
+          "tone": "",
+          "ids": "⿱⺍夫"
+        }
+      ]
+    },
+    {
+      "syllable": "d",
+      "parses": [
+        {
+          "onset": [
+            "大"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "大",
+          "tone": "",
+          "ids": "⿱⺍大"
+        }
+      ]
+    },
+    {
+      "syllable": "t",
+      "parses": [
+        {
+          "onset": [
+            "天"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "天",
+          "tone": "",
+          "ids": "⿱⺍天"
+        }
+      ]
+    },
+    {
+      "syllable": "n",
+      "parses": [
+        {
+          "onset": [
+            "乃"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "乃",
+          "tone": "",
+          "ids": "⿱⺍乃"
+        }
+      ]
+    },
+    {
+      "syllable": "l",
+      "parses": [
+        {
+          "onset": [
+            "力"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "力",
+          "tone": "",
+          "ids": "⿱⺍力"
+        }
+      ]
+    },
+    {
+      "syllable": "z",
+      "parses": [
+        {
+          "onset": [
+            "止"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "止",
+          "tone": "",
+          "ids": "⿱⺍止"
+        }
+      ]
+    },
+    {
+      "syllable": "c",
+      "parses": [
+        {
+          "onset": [
+            "此"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "此",
+          "tone": "",
+          "ids": "⿱⺍此"
+        }
+      ]
+    },
+    {
+      "syllable": "s",
+      "parses": [
+        {
+          "onset": [
+            "厶"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶",
+          "tone": "",
+          "ids": "⿱⺍厶"
+        }
+      ]
+    },
+    {
+      "syllable": "st",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天",
+          "tone": "",
+          "ids": "⿱厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "sf",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "夫"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶夫",
+          "tone": "",
+          "ids": "⿱厶夫"
+        }
+      ]
+    },
+    {
+      "syllable": "sp",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "并"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶并",
+          "tone": "",
+          "ids": "⿱厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "sk",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "臼"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶臼",
+          "tone": "",
+          "ids": "⿱厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "sw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "禾"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶禾",
+          "tone": "",
+          "ids": "⿱厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "力"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶力",
+          "tone": "",
+          "ids": "⿱厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "sd",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大",
+          "tone": "",
+          "ids": "⿱厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "zb",
+      "parses": [
+        {
+          "onset": [
+            "止",
+            "比"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "止比",
+          "tone": "",
+          "ids": "⿰止比"
+        }
+      ]
+    },
+    {
+      "syllable": "ft",
+      "parses": [
+        {
+          "onset": [
+            "夫",
+            "天"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "夫天",
+          "tone": "",
+          "ids": "⿰夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "fs",
+      "parses": [
+        {
+          "onset": [
+            "夫",
+            "厶"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "夫厶",
+          "tone": "",
+          "ids": "⿰夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "sdw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾",
+          "tone": "",
+          "ids": "⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "stw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天禾",
+          "tone": "",
+          "ids": "⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sfw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶夫禾",
+          "tone": "",
+          "ids": "⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "zbw",
+      "parses": [
+        {
+          "onset": [
+            "止",
+            "比",
+            "禾"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "止比禾",
+          "tone": "",
+          "ids": "⿳止比禾"
+        }
+      ]
+    },
+    {
+      "syllable": "zzz",
+      "parses": [
+        {
+          "onset": [
+            "止",
+            "止",
+            "止"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "止止止",
+          "tone": "",
+          "ids": "⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "ccc",
+      "parses": [
+        {
+          "onset": [
+            "此",
+            "此",
+            "此"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "此此此",
+          "tone": "",
+          "ids": "⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "sss",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "厶",
+            "厶"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶厶厶",
+          "tone": "",
+          "ids": "⿳厶厶厶"
+        }
+      ]
+    },
+    {
+      "syllable": "ttt",
+      "parses": [
+        {
+          "onset": [
+            "天",
+            "天",
+            "天"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "天天天",
+          "tone": "",
+          "ids": "⿳天天天"
+        }
+      ]
+    },
+    {
+      "syllable": "kkk",
+      "parses": [
+        {
+          "onset": [
+            "臼",
+            "臼",
+            "臼"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "臼臼臼",
+          "tone": "",
+          "ids": "⿳臼臼臼"
+        }
+      ]
+    },
+    {
+      "syllable": "sdl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "力"
+          ],
+          "nucleus": "",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大力",
+          "tone": "",
+          "ids": "⿳厶大力"
+        }
+      ]
+    },
+    {
+      "syllable": "aai",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "介",
+          "tone": "",
+          "ids": "⿱⺍介"
+        }
+      ]
+    },
+    {
+      "syllable": "aau",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "丂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "丂",
+          "tone": "",
+          "ids": "⿱⺍丂"
+        }
+      ]
+    },
+    {
+      "syllable": "eoi",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "句",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "句",
+          "tone": "",
+          "ids": "⿱⺍句"
+        }
+      ]
+    },
+    {
+      "syllable": "aa",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "乍",
+          "tone": "",
+          "ids": "⿱⺍乍"
+        }
+      ]
+    },
+    {
+      "syllable": "ai",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "兮",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "兮",
+          "tone": "",
+          "ids": "⿱⺍兮"
+        }
+      ]
+    },
+    {
+      "syllable": "au",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "久",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "久",
+          "tone": "",
+          "ids": "⿱⺍久"
+        }
+      ]
+    },
+    {
+      "syllable": "ei",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "丌",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "丌",
+          "tone": "",
+          "ids": "⿱⺍丌"
+        }
+      ]
+    },
+    {
+      "syllable": "eu",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "了",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "了",
+          "tone": "",
+          "ids": "⿱⺍了"
+        }
+      ]
+    },
+    {
+      "syllable": "iu",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "么",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "么",
+          "tone": "",
+          "ids": "⿱⺍么"
+        }
+      ]
+    },
+    {
+      "syllable": "oe",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "居",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "居",
+          "tone": "",
+          "ids": "⿱⺍居"
+        }
+      ]
+    },
+    {
+      "syllable": "aaib",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "介比",
+          "tone": "",
+          "ids": "⿰介比"
+        }
+      ]
+    },
+    {
+      "syllable": "aaip",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "介并",
+          "tone": "",
+          "ids": "⿰介并"
+        }
+      ]
+    },
+    {
+      "syllable": "aaif",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "介夫",
+          "tone": "",
+          "ids": "⿰介夫"
+        }
+      ]
+    },
+    {
+      "syllable": "aaid",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "介大",
+          "tone": "",
+          "ids": "⿰介大"
+        }
+      ]
+    },
+    {
+      "syllable": "aait",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "介天",
+          "tone": "",
+          "ids": "⿰介天"
+        }
+      ]
+    },
+    {
+      "syllable": "aain",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "介乃",
+          "tone": "",
+          "ids": "⿰介乃"
+        }
+      ]
+    },
+    {
+      "syllable": "aail",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "介力",
+          "tone": "",
+          "ids": "⿰介力"
+        }
+      ]
+    },
+    {
+      "syllable": "aaiz",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "介止",
+          "tone": "",
+          "ids": "⿰介止"
+        }
+      ]
+    },
+    {
+      "syllable": "aaic",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "介此",
+          "tone": "",
+          "ids": "⿰介此"
+        }
+      ]
+    },
+    {
+      "syllable": "aais",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶",
+          "tone": "",
+          "ids": "⿰介厶"
+        }
+      ]
+    },
+    {
+      "syllable": "aaist",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶天",
+          "tone": "",
+          "ids": "⿰介⿱厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "aaifs",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "介夫厶",
+          "tone": "",
+          "ids": "⿰介⿱夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "aaifl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "介夫力",
+          "tone": "",
+          "ids": "⿰介⿱夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "aaisp",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶并",
+          "tone": "",
+          "ids": "⿰介⿱厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "aaisk",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶臼",
+          "tone": "",
+          "ids": "⿰介⿱厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "aaisw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶禾",
+          "tone": "",
+          "ids": "⿰介⿱厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aaisl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶力",
+          "tone": "",
+          "ids": "⿰介⿱厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "aaisd",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶大",
+          "tone": "",
+          "ids": "⿰介⿱厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "aaizb",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "介止比",
+          "tone": "",
+          "ids": "⿰介⿱止比"
+        }
+      ]
+    },
+    {
+      "syllable": "aaift",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "介夫天",
+          "tone": "",
+          "ids": "⿰介⿱夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "aaistw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶天禾",
+          "tone": "",
+          "ids": "⿰介⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aaibfl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "介比夫力",
+          "tone": "",
+          "ids": "⿰介⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "aaisdw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶大禾",
+          "tone": "",
+          "ids": "⿰介⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aaisfw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "介厶夫禾",
+          "tone": "",
+          "ids": "⿰介⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aaizzz",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "介止止止",
+          "tone": "",
+          "ids": "⿰介⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "aaiccc",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "介此此此",
+          "tone": "",
+          "ids": "⿰介⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "aaikfl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "介臼夫力",
+          "tone": "",
+          "ids": "⿰介⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "aaipst",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "介并厶天",
+          "tone": "",
+          "ids": "⿰介⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "aaingst",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "介乂厶天",
+          "tone": "",
+          "ids": "⿰介⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "aaiflt",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "介夫力天",
+          "tone": "",
+          "ids": "⿰介⿳夫力天"
+        }
+      ]
+    },
+    {
+      "syllable": "baai",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比介",
+          "tone": "",
+          "ids": "⿱比介"
+        }
+      ]
+    },
+    {
+      "syllable": "baau",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "丂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比丂",
+          "tone": "",
+          "ids": "⿱比丂"
+        }
+      ]
+    },
+    {
+      "syllable": "beoi",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "句",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比句",
+          "tone": "",
+          "ids": "⿱比句"
+        }
+      ]
+    },
+    {
+      "syllable": "baa",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比乍",
+          "tone": "",
+          "ids": "⿱比乍"
+        }
+      ]
+    },
+    {
+      "syllable": "bai",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "兮",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比兮",
+          "tone": "",
+          "ids": "⿱比兮"
+        }
+      ]
+    },
+    {
+      "syllable": "bau",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "久",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比久",
+          "tone": "",
+          "ids": "⿱比久"
+        }
+      ]
+    },
+    {
+      "syllable": "bei",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "丌",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比丌",
+          "tone": "",
+          "ids": "⿱比丌"
+        }
+      ]
+    },
+    {
+      "syllable": "beu",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "了",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比了",
+          "tone": "",
+          "ids": "⿱比了"
+        }
+      ]
+    },
+    {
+      "syllable": "biu",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "么",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比么",
+          "tone": "",
+          "ids": "⿱比么"
+        }
+      ]
+    },
+    {
+      "syllable": "boe",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "居",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比居",
+          "tone": "",
+          "ids": "⿱比居"
+        }
+      ]
+    },
+    {
+      "syllable": "baaib",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "比介比",
+          "tone": "",
+          "ids": "⿰⿱比介比"
+        }
+      ]
+    },
+    {
+      "syllable": "baaip",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "比介并",
+          "tone": "",
+          "ids": "⿰⿱比介并"
+        }
+      ]
+    },
+    {
+      "syllable": "baaif",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "比介夫",
+          "tone": "",
+          "ids": "⿰⿱比介夫"
+        }
+      ]
+    },
+    {
+      "syllable": "baaid",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "比介大",
+          "tone": "",
+          "ids": "⿰⿱比介大"
+        }
+      ]
+    },
+    {
+      "syllable": "baait",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比介天",
+          "tone": "",
+          "ids": "⿰⿱比介天"
+        }
+      ]
+    },
+    {
+      "syllable": "baain",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "比介乃",
+          "tone": "",
+          "ids": "⿰⿱比介乃"
+        }
+      ]
+    },
+    {
+      "syllable": "baail",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比介力",
+          "tone": "",
+          "ids": "⿰⿱比介力"
+        }
+      ]
+    },
+    {
+      "syllable": "baaiz",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "比介止",
+          "tone": "",
+          "ids": "⿰⿱比介止"
+        }
+      ]
+    },
+    {
+      "syllable": "baaic",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "比介此",
+          "tone": "",
+          "ids": "⿰⿱比介此"
+        }
+      ]
+    },
+    {
+      "syllable": "baais",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶",
+          "tone": "",
+          "ids": "⿰⿱比介厶"
+        }
+      ]
+    },
+    {
+      "syllable": "baaist",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶天",
+          "tone": "",
+          "ids": "⿲比介⿱厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "baaifs",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "比介夫厶",
+          "tone": "",
+          "ids": "⿲比介⿱夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "baaifl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比介夫力",
+          "tone": "",
+          "ids": "⿲比介⿱夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "baaisp",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶并",
+          "tone": "",
+          "ids": "⿲比介⿱厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "baaisk",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶臼",
+          "tone": "",
+          "ids": "⿲比介⿱厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "baaisw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶禾",
+          "tone": "",
+          "ids": "⿲比介⿱厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baaisl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶力",
+          "tone": "",
+          "ids": "⿲比介⿱厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "baaisd",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶大",
+          "tone": "",
+          "ids": "⿲比介⿱厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "baaizb",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "比介止比",
+          "tone": "",
+          "ids": "⿲比介⿱止比"
+        }
+      ]
+    },
+    {
+      "syllable": "baaift",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比介夫天",
+          "tone": "",
+          "ids": "⿲比介⿱夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "baaistw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶天禾",
+          "tone": "",
+          "ids": "⿲比介⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baaibfl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比介比夫力",
+          "tone": "",
+          "ids": "⿲比介⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "baaisdw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶大禾",
+          "tone": "",
+          "ids": "⿲比介⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baaisfw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比介厶夫禾",
+          "tone": "",
+          "ids": "⿲比介⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baaizzz",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "比介止止止",
+          "tone": "",
+          "ids": "⿲比介⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "baaiccc",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "比介此此此",
+          "tone": "",
+          "ids": "⿲比介⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "baaikfl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比介臼夫力",
+          "tone": "",
+          "ids": "⿲比介⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "baaipst",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比介并厶天",
+          "tone": "",
+          "ids": "⿲比介⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "baaingst",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比介乂厶天",
+          "tone": "",
+          "ids": "⿲比介⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "baaiflt",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比介夫力天",
+          "tone": "",
+          "ids": "⿲比介⿳夫力天"
+        }
+      ]
+    },
+    {
+      "syllable": "staai",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天介",
+          "tone": "",
+          "ids": "⿰⿱厶天介"
+        }
+      ]
+    },
+    {
+      "syllable": "staau",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "丂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天丂",
+          "tone": "",
+          "ids": "⿰⿱厶天丂"
+        }
+      ]
+    },
+    {
+      "syllable": "steoi",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "句",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天句",
+          "tone": "",
+          "ids": "⿰⿱厶天句"
+        }
+      ]
+    },
+    {
+      "syllable": "staa",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天乍",
+          "tone": "",
+          "ids": "⿰⿱厶天乍"
+        }
+      ]
+    },
+    {
+      "syllable": "stai",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "兮",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天兮",
+          "tone": "",
+          "ids": "⿰⿱厶天兮"
+        }
+      ]
+    },
+    {
+      "syllable": "stau",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "久",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天久",
+          "tone": "",
+          "ids": "⿰⿱厶天久"
+        }
+      ]
+    },
+    {
+      "syllable": "stei",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "丌",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天丌",
+          "tone": "",
+          "ids": "⿰⿱厶天丌"
+        }
+      ]
+    },
+    {
+      "syllable": "steu",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "了",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天了",
+          "tone": "",
+          "ids": "⿰⿱厶天了"
+        }
+      ]
+    },
+    {
+      "syllable": "stiu",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "么",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天么",
+          "tone": "",
+          "ids": "⿰⿱厶天么"
+        }
+      ]
+    },
+    {
+      "syllable": "stoe",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "居",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天居",
+          "tone": "",
+          "ids": "⿰⿱厶天居"
+        }
+      ]
+    },
+    {
+      "syllable": "staaib",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介比",
+          "tone": "",
+          "ids": "⿲⿱厶天介比"
+        }
+      ]
+    },
+    {
+      "syllable": "staaip",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介并",
+          "tone": "",
+          "ids": "⿲⿱厶天介并"
+        }
+      ]
+    },
+    {
+      "syllable": "staaif",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介夫",
+          "tone": "",
+          "ids": "⿲⿱厶天介夫"
+        }
+      ]
+    },
+    {
+      "syllable": "staaid",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介大",
+          "tone": "",
+          "ids": "⿲⿱厶天介大"
+        }
+      ]
+    },
+    {
+      "syllable": "staait",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介天",
+          "tone": "",
+          "ids": "⿲⿱厶天介天"
+        }
+      ]
+    },
+    {
+      "syllable": "staain",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介乃",
+          "tone": "",
+          "ids": "⿲⿱厶天介乃"
+        }
+      ]
+    },
+    {
+      "syllable": "staail",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介力",
+          "tone": "",
+          "ids": "⿲⿱厶天介力"
+        }
+      ]
+    },
+    {
+      "syllable": "staaiz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介止",
+          "tone": "",
+          "ids": "⿲⿱厶天介止"
+        }
+      ]
+    },
+    {
+      "syllable": "staaic",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介此",
+          "tone": "",
+          "ids": "⿲⿱厶天介此"
+        }
+      ]
+    },
+    {
+      "syllable": "staais",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶",
+          "tone": "",
+          "ids": "⿲⿱厶天介厶"
+        }
+      ]
+    },
+    {
+      "syllable": "staaist",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶天",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "staaifs",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介夫厶",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "staaifl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介夫力",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "staaisp",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶并",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "staaisk",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶臼",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "staaisw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶禾",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staaisl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶力",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "staaisd",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶大",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "staaizb",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介止比",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱止比"
+        }
+      ]
+    },
+    {
+      "syllable": "staaift",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介夫天",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿱夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "staaistw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶天禾",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staaibfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介比夫力",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "staaisdw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶大禾",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staaisfw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介厶夫禾",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staaizzz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介止止止",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "staaiccc",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介此此此",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "staaikfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介臼夫力",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "staaipst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介并厶天",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "staaingst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介乂厶天",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "staaiflt",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天介夫力天",
+          "tone": "",
+          "ids": "⿲⿱厶天介⿳夫力天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaai",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾介",
+          "tone": "",
+          "ids": "⿰⿳厶大禾介"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaau",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "丂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾丂",
+          "tone": "",
+          "ids": "⿰⿳厶大禾丂"
+        }
+      ]
+    },
+    {
+      "syllable": "sdweoi",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "句",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾句",
+          "tone": "",
+          "ids": "⿰⿳厶大禾句"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaa",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾乍",
+          "tone": "",
+          "ids": "⿰⿳厶大禾乍"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwai",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "兮",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾兮",
+          "tone": "",
+          "ids": "⿰⿳厶大禾兮"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwau",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "久",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾久",
+          "tone": "",
+          "ids": "⿰⿳厶大禾久"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwei",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "丌",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾丌",
+          "tone": "",
+          "ids": "⿰⿳厶大禾丌"
+        }
+      ]
+    },
+    {
+      "syllable": "sdweu",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "了",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾了",
+          "tone": "",
+          "ids": "⿰⿳厶大禾了"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwiu",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "么",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾么",
+          "tone": "",
+          "ids": "⿰⿳厶大禾么"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwoe",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "居",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾居",
+          "tone": "",
+          "ids": "⿰⿳厶大禾居"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaib",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介比",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介比"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaip",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介并",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介并"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaif",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介夫",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介夫"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaid",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介大",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介大"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaait",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaain",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介乃",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介乃"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaail",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaiz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介止",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介止"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaic",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介此",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介此"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaais",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介厶"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaist",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaifs",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介夫厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaifl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介夫力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaisp",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶并",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaisk",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶臼",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaisw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaisl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaisd",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶大",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaizb",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介止比",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱止比"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaift",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介夫天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿱夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaistw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶天禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaibfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介比夫力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaisdw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶大禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaisfw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介厶夫禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaizzz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介止止止",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaiccc",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介此此此",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaikfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介臼夫力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaipst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介并厶天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaingst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介乂厶天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaaiflt",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "介",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾介夫力天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾介⿳夫力天"
+        }
+      ]
+    },
+    {
+      "syllable": "aang",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "生",
+          "tone": "",
+          "ids": "⿱⺍生"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂",
+          "tone": "",
+          "ids": "⿰乍乂"
+        }
+      ]
+    },
+    {
+      "syllable": "oeng",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "丈",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "丈",
+          "tone": "",
+          "ids": "⿱⺍丈"
+        },
+        {
+          "onset": [],
+          "nucleus": "居",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "居乂",
+          "tone": "",
+          "ids": "⿰居乂"
+        }
+      ]
+    },
+    {
+      "syllable": "aak",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "百",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "百",
+          "tone": "",
+          "ids": "⿱⺍百"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "乍臼",
+          "tone": "",
+          "ids": "⿰乍臼"
+        }
+      ]
+    },
+    {
+      "syllable": "aam",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "彡",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "彡",
+          "tone": "",
+          "ids": "⿱⺍彡"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "文"
+          ],
+          "is_syllabic": false,
+          "letters": "乍文",
+          "tone": "",
+          "ids": "⿰乍文"
+        }
+      ]
+    },
+    {
+      "syllable": "aan",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "万",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "万",
+          "tone": "",
+          "ids": "⿱⺍万"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乃",
+          "tone": "",
+          "ids": "⿰乍乃"
+        }
+      ]
+    },
+    {
+      "syllable": "aap",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "甲",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "甲",
+          "tone": "",
+          "ids": "⿱⺍甲"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "乍并",
+          "tone": "",
+          "ids": "⿰乍并"
+        }
+      ]
+    },
+    {
+      "syllable": "aat",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "压",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "压",
+          "tone": "",
+          "ids": "⿱⺍压"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "乍天",
+          "tone": "",
+          "ids": "⿰乍天"
+        }
+      ]
+    },
+    {
+      "syllable": "ang",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "亙",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "亙",
+          "tone": "",
+          "ids": "⿱⺍亙"
+        },
+        {
+          "onset": [],
+          "nucleus": "下",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "下乂",
+          "tone": "",
+          "ids": "⿰下乂"
+        }
+      ]
+    },
+    {
+      "syllable": "eng",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "正",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "正",
+          "tone": "",
+          "ids": "⿱⺍正"
+        },
+        {
+          "onset": [],
+          "nucleus": "旡",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "旡乂",
+          "tone": "",
+          "ids": "⿰旡乂"
+        }
+      ]
+    },
+    {
+      "syllable": "eon",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "卂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "卂",
+          "tone": "",
+          "ids": "⿱⺍卂"
+        }
+      ]
+    },
+    {
+      "syllable": "aangb",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "生比",
+          "tone": "",
+          "ids": "⿰生比"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂比",
+          "tone": "",
+          "ids": "⿰乍⿱乂比"
+        }
+      ]
+    },
+    {
+      "syllable": "aangp",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "生并",
+          "tone": "",
+          "ids": "⿰生并"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂并",
+          "tone": "",
+          "ids": "⿰乍⿱乂并"
+        }
+      ]
+    },
+    {
+      "syllable": "aangf",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "生夫",
+          "tone": "",
+          "ids": "⿰生夫"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂夫",
+          "tone": "",
+          "ids": "⿰乍⿱乂夫"
+        }
+      ]
+    },
+    {
+      "syllable": "aangd",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "生大",
+          "tone": "",
+          "ids": "⿰生大"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂大",
+          "tone": "",
+          "ids": "⿰乍⿱乂大"
+        }
+      ]
+    },
+    {
+      "syllable": "aangt",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "生天",
+          "tone": "",
+          "ids": "⿰生天"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂天",
+          "tone": "",
+          "ids": "⿰乍⿱乂天"
+        }
+      ]
+    },
+    {
+      "syllable": "aangn",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "生乃",
+          "tone": "",
+          "ids": "⿰生乃"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂乃",
+          "tone": "",
+          "ids": "⿰乍⿱乂乃"
+        }
+      ]
+    },
+    {
+      "syllable": "aangl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "生力",
+          "tone": "",
+          "ids": "⿰生力"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂力",
+          "tone": "",
+          "ids": "⿰乍⿱乂力"
+        }
+      ]
+    },
+    {
+      "syllable": "aangz",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "生止",
+          "tone": "",
+          "ids": "⿰生止"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂止",
+          "tone": "",
+          "ids": "⿰乍⿱乂止"
+        }
+      ]
+    },
+    {
+      "syllable": "aangc",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "生此",
+          "tone": "",
+          "ids": "⿰生此"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂此",
+          "tone": "",
+          "ids": "⿰乍⿱乂此"
+        }
+      ]
+    },
+    {
+      "syllable": "aangs",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶",
+          "tone": "",
+          "ids": "⿰生厶"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂厶",
+          "tone": "",
+          "ids": "⿰乍⿱乂厶"
+        }
+      ]
+    },
+    {
+      "syllable": "aangst",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶天",
+          "tone": "",
+          "ids": "⿰生⿱厶天"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂厶天",
+          "tone": "",
+          "ids": "⿰乍⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "aangfs",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "生夫厶",
+          "tone": "",
+          "ids": "⿰生⿱夫厶"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂夫厶",
+          "tone": "",
+          "ids": "⿰乍⿳乂夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "aangfl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "生夫力",
+          "tone": "",
+          "ids": "⿰生⿱夫力"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂夫力",
+          "tone": "",
+          "ids": "⿰乍⿳乂夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "aangsp",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶并",
+          "tone": "",
+          "ids": "⿰生⿱厶并"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂厶并",
+          "tone": "",
+          "ids": "⿰乍⿳乂厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "aangsk",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶臼",
+          "tone": "",
+          "ids": "⿰生⿱厶臼"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂厶臼",
+          "tone": "",
+          "ids": "⿰乍⿳乂厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "aangsw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶禾",
+          "tone": "",
+          "ids": "⿰生⿱厶禾"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂厶禾",
+          "tone": "",
+          "ids": "⿰乍⿳乂厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aangsl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶力",
+          "tone": "",
+          "ids": "⿰生⿱厶力"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂厶力",
+          "tone": "",
+          "ids": "⿰乍⿳乂厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "aangsd",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶大",
+          "tone": "",
+          "ids": "⿰生⿱厶大"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂厶大",
+          "tone": "",
+          "ids": "⿰乍⿳乂厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "aangzb",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "生止比",
+          "tone": "",
+          "ids": "⿰生⿱止比"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂止比",
+          "tone": "",
+          "ids": "⿰乍⿳乂止比"
+        }
+      ]
+    },
+    {
+      "syllable": "aangft",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "生夫天",
+          "tone": "",
+          "ids": "⿰生⿱夫天"
+        },
+        {
+          "onset": [],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "乍乂夫天",
+          "tone": "",
+          "ids": "⿰乍⿳乂夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "aangstw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶天禾",
+          "tone": "",
+          "ids": "⿰生⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aangbfl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "生比夫力",
+          "tone": "",
+          "ids": "⿰生⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "aangsdw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶大禾",
+          "tone": "",
+          "ids": "⿰生⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aangsfw",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "生厶夫禾",
+          "tone": "",
+          "ids": "⿰生⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "aangzzz",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "生止止止",
+          "tone": "",
+          "ids": "⿰生⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "aangccc",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "生此此此",
+          "tone": "",
+          "ids": "⿰生⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "aangkfl",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "生臼夫力",
+          "tone": "",
+          "ids": "⿰生⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "aangpst",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "生并厶天",
+          "tone": "",
+          "ids": "⿰生⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "aangngst",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "生乂厶天",
+          "tone": "",
+          "ids": "⿰生⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "aangflt",
+      "parses": [
+        {
+          "onset": [],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "生夫力天",
+          "tone": "",
+          "ids": "⿰生⿳夫力天"
+        }
+      ]
+    },
+    {
+      "syllable": "baang",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比生",
+          "tone": "",
+          "ids": "⿱比生"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂",
+          "tone": "",
+          "ids": "⿰⿱比乍乂"
+        }
+      ]
+    },
+    {
+      "syllable": "boeng",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "丈",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比丈",
+          "tone": "",
+          "ids": "⿱比丈"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "居",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "比居乂",
+          "tone": "",
+          "ids": "⿰⿱比居乂"
+        }
+      ]
+    },
+    {
+      "syllable": "baak",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "百",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比百",
+          "tone": "",
+          "ids": "⿱比百"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍臼",
+          "tone": "",
+          "ids": "⿰⿱比乍臼"
+        }
+      ]
+    },
+    {
+      "syllable": "baam",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "彡",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比彡",
+          "tone": "",
+          "ids": "⿱比彡"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "文"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍文",
+          "tone": "",
+          "ids": "⿰⿱比乍文"
+        }
+      ]
+    },
+    {
+      "syllable": "baan",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "万",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比万",
+          "tone": "",
+          "ids": "⿱比万"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乃",
+          "tone": "",
+          "ids": "⿰⿱比乍乃"
+        }
+      ]
+    },
+    {
+      "syllable": "baap",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "甲",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比甲",
+          "tone": "",
+          "ids": "⿱比甲"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍并",
+          "tone": "",
+          "ids": "⿰⿱比乍并"
+        }
+      ]
+    },
+    {
+      "syllable": "baat",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "压",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比压",
+          "tone": "",
+          "ids": "⿱比压"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍天",
+          "tone": "",
+          "ids": "⿰⿱比乍天"
+        }
+      ]
+    },
+    {
+      "syllable": "bang",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "亙",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比亙",
+          "tone": "",
+          "ids": "⿱比亙"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "下",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "比下乂",
+          "tone": "",
+          "ids": "⿰⿱比下乂"
+        }
+      ]
+    },
+    {
+      "syllable": "beng",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "正",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比正",
+          "tone": "",
+          "ids": "⿱比正"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "旡",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "比旡乂",
+          "tone": "",
+          "ids": "⿰⿱比旡乂"
+        }
+      ]
+    },
+    {
+      "syllable": "beon",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "卂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "比卂",
+          "tone": "",
+          "ids": "⿱比卂"
+        }
+      ]
+    },
+    {
+      "syllable": "baangb",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "比生比",
+          "tone": "",
+          "ids": "⿲比生比"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂比",
+          "tone": "",
+          "ids": "⿲比乍⿱乂比"
+        }
+      ]
+    },
+    {
+      "syllable": "baangp",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "比生并",
+          "tone": "",
+          "ids": "⿲比生并"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂并",
+          "tone": "",
+          "ids": "⿲比乍⿱乂并"
+        }
+      ]
+    },
+    {
+      "syllable": "baangf",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "比生夫",
+          "tone": "",
+          "ids": "⿲比生夫"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂夫",
+          "tone": "",
+          "ids": "⿲比乍⿱乂夫"
+        }
+      ]
+    },
+    {
+      "syllable": "baangd",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "比生大",
+          "tone": "",
+          "ids": "⿲比生大"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂大",
+          "tone": "",
+          "ids": "⿲比乍⿱乂大"
+        }
+      ]
+    },
+    {
+      "syllable": "baangt",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比生天",
+          "tone": "",
+          "ids": "⿲比生天"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂天",
+          "tone": "",
+          "ids": "⿲比乍⿱乂天"
+        }
+      ]
+    },
+    {
+      "syllable": "baangn",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "比生乃",
+          "tone": "",
+          "ids": "⿲比生乃"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂乃",
+          "tone": "",
+          "ids": "⿲比乍⿱乂乃"
+        }
+      ]
+    },
+    {
+      "syllable": "baangl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比生力",
+          "tone": "",
+          "ids": "⿲比生力"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂力",
+          "tone": "",
+          "ids": "⿲比乍⿱乂力"
+        }
+      ]
+    },
+    {
+      "syllable": "baangz",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "比生止",
+          "tone": "",
+          "ids": "⿲比生止"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂止",
+          "tone": "",
+          "ids": "⿲比乍⿱乂止"
+        }
+      ]
+    },
+    {
+      "syllable": "baangc",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "比生此",
+          "tone": "",
+          "ids": "⿲比生此"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂此",
+          "tone": "",
+          "ids": "⿲比乍⿱乂此"
+        }
+      ]
+    },
+    {
+      "syllable": "baangs",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶",
+          "tone": "",
+          "ids": "⿲比生厶"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂厶",
+          "tone": "",
+          "ids": "⿲比乍⿱乂厶"
+        }
+      ]
+    },
+    {
+      "syllable": "baangst",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶天",
+          "tone": "",
+          "ids": "⿲比生⿱厶天"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂厶天",
+          "tone": "",
+          "ids": "⿲比乍⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "baangfs",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "比生夫厶",
+          "tone": "",
+          "ids": "⿲比生⿱夫厶"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂夫厶",
+          "tone": "",
+          "ids": "⿲比乍⿳乂夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "baangfl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比生夫力",
+          "tone": "",
+          "ids": "⿲比生⿱夫力"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂夫力",
+          "tone": "",
+          "ids": "⿲比乍⿳乂夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "baangsp",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶并",
+          "tone": "",
+          "ids": "⿲比生⿱厶并"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂厶并",
+          "tone": "",
+          "ids": "⿲比乍⿳乂厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "baangsk",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶臼",
+          "tone": "",
+          "ids": "⿲比生⿱厶臼"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂厶臼",
+          "tone": "",
+          "ids": "⿲比乍⿳乂厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "baangsw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶禾",
+          "tone": "",
+          "ids": "⿲比生⿱厶禾"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂厶禾",
+          "tone": "",
+          "ids": "⿲比乍⿳乂厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baangsl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶力",
+          "tone": "",
+          "ids": "⿲比生⿱厶力"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂厶力",
+          "tone": "",
+          "ids": "⿲比乍⿳乂厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "baangsd",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶大",
+          "tone": "",
+          "ids": "⿲比生⿱厶大"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂厶大",
+          "tone": "",
+          "ids": "⿲比乍⿳乂厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "baangzb",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "比生止比",
+          "tone": "",
+          "ids": "⿲比生⿱止比"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂止比",
+          "tone": "",
+          "ids": "⿲比乍⿳乂止比"
+        }
+      ]
+    },
+    {
+      "syllable": "baangft",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比生夫天",
+          "tone": "",
+          "ids": "⿲比生⿱夫天"
+        },
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比乍乂夫天",
+          "tone": "",
+          "ids": "⿲比乍⿳乂夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "baangstw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶天禾",
+          "tone": "",
+          "ids": "⿲比生⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baangbfl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比生比夫力",
+          "tone": "",
+          "ids": "⿲比生⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "baangsdw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶大禾",
+          "tone": "",
+          "ids": "⿲比生⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baangsfw",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "比生厶夫禾",
+          "tone": "",
+          "ids": "⿲比生⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "baangzzz",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "比生止止止",
+          "tone": "",
+          "ids": "⿲比生⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "baangccc",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "比生此此此",
+          "tone": "",
+          "ids": "⿲比生⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "baangkfl",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "比生臼夫力",
+          "tone": "",
+          "ids": "⿲比生⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "baangpst",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比生并厶天",
+          "tone": "",
+          "ids": "⿲比生⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "baangngst",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比生乂厶天",
+          "tone": "",
+          "ids": "⿲比生⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "baangflt",
+      "parses": [
+        {
+          "onset": [
+            "比"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "比生夫力天",
+          "tone": "",
+          "ids": "⿲比生⿳夫力天"
+        }
+      ]
+    },
+    {
+      "syllable": "staang",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天生",
+          "tone": "",
+          "ids": "⿰⿱厶天生"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂",
+          "tone": "",
+          "ids": "⿲⿱厶天乍乂"
+        }
+      ]
+    },
+    {
+      "syllable": "stoeng",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "丈",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天丈",
+          "tone": "",
+          "ids": "⿰⿱厶天丈"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "居",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天居乂",
+          "tone": "",
+          "ids": "⿲⿱厶天居乂"
+        }
+      ]
+    },
+    {
+      "syllable": "staak",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "百",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天百",
+          "tone": "",
+          "ids": "⿰⿱厶天百"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍臼",
+          "tone": "",
+          "ids": "⿲⿱厶天乍臼"
+        }
+      ]
+    },
+    {
+      "syllable": "staam",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "彡",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天彡",
+          "tone": "",
+          "ids": "⿰⿱厶天彡"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "文"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍文",
+          "tone": "",
+          "ids": "⿲⿱厶天乍文"
+        }
+      ]
+    },
+    {
+      "syllable": "staan",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "万",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天万",
+          "tone": "",
+          "ids": "⿰⿱厶天万"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乃",
+          "tone": "",
+          "ids": "⿲⿱厶天乍乃"
+        }
+      ]
+    },
+    {
+      "syllable": "staap",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "甲",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天甲",
+          "tone": "",
+          "ids": "⿰⿱厶天甲"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍并",
+          "tone": "",
+          "ids": "⿲⿱厶天乍并"
+        }
+      ]
+    },
+    {
+      "syllable": "staat",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "压",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天压",
+          "tone": "",
+          "ids": "⿰⿱厶天压"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍天",
+          "tone": "",
+          "ids": "⿲⿱厶天乍天"
+        }
+      ]
+    },
+    {
+      "syllable": "stang",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "亙",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天亙",
+          "tone": "",
+          "ids": "⿰⿱厶天亙"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "下",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天下乂",
+          "tone": "",
+          "ids": "⿲⿱厶天下乂"
+        }
+      ]
+    },
+    {
+      "syllable": "steng",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "正",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天正",
+          "tone": "",
+          "ids": "⿰⿱厶天正"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "旡",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天旡乂",
+          "tone": "",
+          "ids": "⿲⿱厶天旡乂"
+        }
+      ]
+    },
+    {
+      "syllable": "steon",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "卂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶天卂",
+          "tone": "",
+          "ids": "⿰⿱厶天卂"
+        }
+      ]
+    },
+    {
+      "syllable": "staangb",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生比",
+          "tone": "",
+          "ids": "⿲⿱厶天生比"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂比",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂比"
+        }
+      ]
+    },
+    {
+      "syllable": "staangp",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生并",
+          "tone": "",
+          "ids": "⿲⿱厶天生并"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂并",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂并"
+        }
+      ]
+    },
+    {
+      "syllable": "staangf",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生夫",
+          "tone": "",
+          "ids": "⿲⿱厶天生夫"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂夫",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂夫"
+        }
+      ]
+    },
+    {
+      "syllable": "staangd",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生大",
+          "tone": "",
+          "ids": "⿲⿱厶天生大"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂大",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂大"
+        }
+      ]
+    },
+    {
+      "syllable": "staangt",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生天",
+          "tone": "",
+          "ids": "⿲⿱厶天生天"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂天",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂天"
+        }
+      ]
+    },
+    {
+      "syllable": "staangn",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生乃",
+          "tone": "",
+          "ids": "⿲⿱厶天生乃"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂乃",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂乃"
+        }
+      ]
+    },
+    {
+      "syllable": "staangl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生力",
+          "tone": "",
+          "ids": "⿲⿱厶天生力"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂力",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂力"
+        }
+      ]
+    },
+    {
+      "syllable": "staangz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生止",
+          "tone": "",
+          "ids": "⿲⿱厶天生止"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂止",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂止"
+        }
+      ]
+    },
+    {
+      "syllable": "staangc",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生此",
+          "tone": "",
+          "ids": "⿲⿱厶天生此"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂此",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂此"
+        }
+      ]
+    },
+    {
+      "syllable": "staangs",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶",
+          "tone": "",
+          "ids": "⿲⿱厶天生厶"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂厶",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿱乂厶"
+        }
+      ]
+    },
+    {
+      "syllable": "staangst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶天",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱厶天"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂厶天",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "staangfs",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生夫厶",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱夫厶"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂夫厶",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "staangfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生夫力",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱夫力"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂夫力",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "staangsp",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶并",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱厶并"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂厶并",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "staangsk",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶臼",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱厶臼"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂厶臼",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "staangsw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶禾",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱厶禾"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂厶禾",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staangsl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶力",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱厶力"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂厶力",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "staangsd",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶大",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱厶大"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂厶大",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "staangzb",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生止比",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱止比"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂止比",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂止比"
+        }
+      ]
+    },
+    {
+      "syllable": "staangft",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生夫天",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿱夫天"
+        },
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天乍乂夫天",
+          "tone": "",
+          "ids": "⿲⿱厶天乍⿳乂夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "staangstw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶天禾",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staangbfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生比夫力",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "staangsdw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶大禾",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staangsfw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生厶夫禾",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "staangzzz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生止止止",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "staangccc",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生此此此",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "staangkfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生臼夫力",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "staangpst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生并厶天",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "staangngst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生乂厶天",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "staangflt",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "天"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶天生夫力天",
+          "tone": "",
+          "ids": "⿲⿱厶天生⿳夫力天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaang",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾生",
+          "tone": "",
+          "ids": "⿰⿳厶大禾生"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍乂"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwoeng",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "丈",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾丈",
+          "tone": "",
+          "ids": "⿰⿳厶大禾丈"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "居",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾居乂",
+          "tone": "",
+          "ids": "⿲⿳厶大禾居乂"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaak",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "百",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾百",
+          "tone": "",
+          "ids": "⿰⿳厶大禾百"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍臼",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍臼"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaam",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "彡",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾彡",
+          "tone": "",
+          "ids": "⿰⿳厶大禾彡"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "文"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍文",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍文"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaan",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "万",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾万",
+          "tone": "",
+          "ids": "⿰⿳厶大禾万"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乃",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍乃"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaap",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "甲",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾甲",
+          "tone": "",
+          "ids": "⿰⿳厶大禾甲"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍并",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍并"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaat",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "压",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾压",
+          "tone": "",
+          "ids": "⿰⿳厶大禾压"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwang",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "亙",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾亙",
+          "tone": "",
+          "ids": "⿰⿳厶大禾亙"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "下",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾下乂",
+          "tone": "",
+          "ids": "⿲⿳厶大禾下乂"
+        }
+      ]
+    },
+    {
+      "syllable": "sdweng",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "正",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾正",
+          "tone": "",
+          "ids": "⿰⿳厶大禾正"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "旡",
+          "coda": [
+            "乂"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾旡乂",
+          "tone": "",
+          "ids": "⿲⿳厶大禾旡乂"
+        }
+      ]
+    },
+    {
+      "syllable": "sdweon",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "卂",
+          "coda": [],
+          "is_syllabic": false,
+          "letters": "厶大禾卂",
+          "tone": "",
+          "ids": "⿰⿳厶大禾卂"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangb",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生比",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生比"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂比",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂比"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangp",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生并",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生并"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂并",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂并"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangf",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生夫",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生夫"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂夫",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂夫"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangd",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生大",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生大"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂大",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂大"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangt",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生天"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangn",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生乃",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生乃"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "乃"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂乃",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂乃"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生力"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生止",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生止"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂止",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂止"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangc",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生此",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生此"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂此",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂此"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangs",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生厶"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿱乂厶"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱厶天"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂厶天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangfs",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生夫厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱夫厶"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "厶"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂夫厶",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂夫厶"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生夫力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱夫力"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂夫力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangsp",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶并",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱厶并"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "并"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂厶并",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂厶并"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangsk",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶臼",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱厶臼"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "臼"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂厶臼",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂厶臼"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangsw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱厶禾"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂厶禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂厶禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangsl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱厶力"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂厶力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂厶力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangsd",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶大",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱厶大"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "厶",
+            "大"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂厶大",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂厶大"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangzb",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生止比",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱止比"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "止",
+            "比"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂止比",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂止比"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangft",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生夫天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿱夫天"
+        },
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "乍",
+          "coda": [
+            "乂",
+            "夫",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾乍乂夫天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾乍⿳乂夫天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangstw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "天",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶天禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳厶天禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangbfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "比",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生比夫力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳比夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangsdw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶大禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳厶大禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangsfw",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "厶",
+            "夫",
+            "禾"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生厶夫禾",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳厶夫禾"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangzzz",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "止",
+            "止",
+            "止"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生止止止",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳止止止"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangccc",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "此",
+            "此",
+            "此"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生此此此",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳此此此"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangkfl",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "臼",
+            "夫",
+            "力"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生臼夫力",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳臼夫力"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangpst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "并",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生并厶天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳并厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangngst",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "乂",
+            "厶",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生乂厶天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳乂厶天"
+        }
+      ]
+    },
+    {
+      "syllable": "sdwaangflt",
+      "parses": [
+        {
+          "onset": [
+            "厶",
+            "大",
+            "禾"
+          ],
+          "nucleus": "生",
+          "coda": [
+            "夫",
+            "力",
+            "天"
+          ],
+          "is_syllabic": false,
+          "letters": "厶大禾生夫力天",
+          "tone": "",
+          "ids": "⿲⿳厶大禾生⿳夫力天"
+        }
+      ]
+    }
+  ]
+}

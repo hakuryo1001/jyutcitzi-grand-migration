@@ -1,7 +1,0 @@
-vendor/glyphwiki/dump_newest_only.txt
-vendor/glyphwiki/dump.tar.gz
-vendor/glyphwiki/dump_all_versions.txt
-vendor/glyphs/
-__pycache__/
-*.pyc
-fonts/_remapped_tmp.ttf

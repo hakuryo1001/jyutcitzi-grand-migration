@@ -1,38 +1,61 @@
 # Build
 
-## Font / maps / glyphs
-
-From [`new-jyutcitzi-code/`](../new-jyutcitzi-code/):
+## Setup
 
 ```bash
-cd new-jyutcitzi-code
-python3 tools/build_maps.py
-python3 tools/generate_glyphs.py
-python3 tools/build_font.py
-python3 tools/test_syllable.py
+git submodule update --init   # old-code trees
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[font]"
+# optional NLP deps for full transliterate:
+# pip install -r transliterate/requirements.txt
 ```
 
-Requirements: Python 3, `fonttools`, FontForge CLI (`brew install fontforge`).
+Prefer Python 3.12 if 3.14 wheels misbehave.
 
-Outputs (under `new-jyutcitzi-code/`):
+## Spec contract
 
-- `maps/glyph-id.json`, `maps/old-to-new.tsv`, `maps/conflicts.json`
-- `glyphs/atoms/`, `glyphs/syllables/`
-- `fonts/JyutcitziSPUAB-Regular.ttf` — SPUA-B cmap
-- `syllable/` — shared Jyutping → IDS / SPUA-B encoder (no middle-dot delimiters)
+```bash
+python -m jczspec.cli write-letters
+python -m jczspec.cli enumerate-slots
+python -m jczspec.cli enumerate-wraps
+```
+
+Writes [`spec/letters.json`](../spec/letters.json), [`spec/slots.json`](../spec/slots.json), [`spec/wrapslots.json`](../spec/wrapslots.json).
+
+## Fonts
+
+```bash
+PYTHONPATH=font python font/build/audit_bases.py
+PYTHONPATH=font python font/build/budget.py
+PYTHONPATH=font python font/build/compile_real.py          # Sans + Serif + PMingLiU
+PYTHONPATH=font python font/samples/build_samples.py   # → examples/johab* + samples/demo-data.json
+PYTHONPATH=font python font/tests/shaping/test_full.py
+PYTHONPATH=font python font/tests/roundtrip/test_johab_roundtrip.py
+```
+
+Outputs under `font/dist/<base>/JyutcitziJohab-Regular.ttf` (gitignored).
+
+Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/`.
 
 ## RIME dictionaries
 
 ```bash
-cd new-jyutcitzi-RIME
-python3 tools/build_dicts.py
+python rime/tools/build_dicts.py
 ```
 
-Writes `jyutcitzi_ids*.dict.yaml` and `jyutcitzi_font*.dict.yaml` (plus `jyutcitzi_core.lettered.dict.yaml`).
+Writes `rime/jyutcitzi_ids*.dict.yaml` and `rime/jyutcitzi_johab*.dict.yaml` (plus `jyutcitzi_core.lettered.dict.yaml`). Sources: frozen `old-code/jyutcitzi-code/rime/src` + `jczspec`.
 
-## Transliterate smoke test
+## Encoder tests
 
 ```bash
-cd new-jyutcitzi-transliterate
-python3 tests/test_smoke.py
+python jczspec/tests/test_legacy_oracle.py
+python transliterate/tests/test_smoke.py
+```
+
+## Lab / spike (optional)
+
+```bash
+cd font/engine/spike && python build_spike.py && python test_shaping.py
+PYTHONPATH=font python font/lab/server.py
 ```

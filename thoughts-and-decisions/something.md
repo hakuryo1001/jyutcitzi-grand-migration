@@ -25,7 +25,7 @@ The careful default is already chosen: **IDS in, compositor out, PUA only for a 
 ## How to tread
 
 **1. Freeze the stored form before you freeze the drawings.**  
-Input should emit IDS (or Jyutping that the encoder turns into IDS). Do not emit a new PUA codepoint every time someone types `sdwenfs` + 艹. The font schema (`jyutcitzi_font`) is for classical / productive syllables that already have seats. Free wraps do not get seats.
+Input should emit IDS (or Jyutping that the encoder turns into IDS/johab). Do not emit a new PUA codepoint every time someone types `sdwenfs` + 艹. The johab schema commits letter atoms + ZWJ; free wraps do not get precomposed seats.
 
 **2. Treat “renderable” as a product requirement with a fallback, not as “the TTF contains it.”**  
 For the infinite set we need *a* compositor everywhere we promise a square: IME candidates, this repo’s glyph viewer, a browser/app path that parses IDS and calls the same `layout/` rules. If the compositor is missing, showing raw IDS is correct. Showing tofu, or a different square from an old PUA font, is not.

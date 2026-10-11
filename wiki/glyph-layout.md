@@ -1,48 +1,33 @@
-# Glyph layout
+# Glyph layout (johab)
+
+The live compositor is **OpenType `ccmp`**, not the retired SVG layout engine.
 
 ## Geometry
 
 Composed phonetics follow the spatial cases in the ruleset / [encoding.md](encoding.md):
 
-| Case | Layout |
-| --- | --- |
-| Classical dual | 50/50 `⿰` or `⿱` per onset initial |
-| Unary | `⿱` head (𭕄 picture for IDS ⺍) over the letter |
-| `c[v]c` | **remaining-axis** (`compose_remaining_axis`): classical dual by onset IDC, then always `⿰` with coda (`kis` → `⿰⿱…`; `paas` → `⿰⿰…`) |
-| `[v]c` | always horizontal `⿰` |
-| `cc` / `ccc` | leading IDC / vertical stack |
-| Cluster + nucleus (+ coda) | equal-width columns (`⿲`) with vertical stacks on the sides |
+| Case | Layout | Template |
+| --- | --- | --- |
+| Unary | unary mark over the letter | U |
+| Classical dual | half/half by onset’s preferred IDC | D-LR / D-TB |
+| Remaining-axis `c[v]c` | classical dual, then always left-right with coda | RA |
+| Nucleus then coda | always horizontal | NC |
+| Consonant-only | vertical stacks | CO |
+| Cluster columns | onset stack / nucleus / coda stack | CC |
 
-Classical C+V uses the **onset** initial’s preferred `⿰` or `⿱` (see [inventory.md](inventory.md)).
+Examples: `kis` and `paas` use RA; `sdwenfs` uses CC.
 
-Zero-onset **`[v]-c` / `[vc]-c`** always use **`⿰`**. Never apply the coda’s classical `⿱` preference; that was a legacy bug in old `vows_cons` generation.
+## How the font draws
 
-## Relation to the old compositor
+1. [`jczspec`](../jczspec/) decides the template / family for a parse.
+2. [`font/build/gen_variants.py`](../font/build/gen_variants.py) enumerates slot-variant glyphs (letter × template × slot × wrap).
+3. [`font/build/make_fea.py`](../font/build/make_fea.py) emits `ccmp` lookups that substitute ZWJ-joined letter sequences into those variants (and a cell glyph).
+4. [`font/build/compile_real.py`](../font/build/compile_real.py) pulls outlines from host OTF/TTF + SVG specials, writes [`font/dist/<base>/JyutcitziJohab-Regular.ttf`](../font/dist/).
 
-[`old-code/jyutcitzi-code/font/make_chars.py`](../old-code/jyutcitzi-code/font/make_chars.py) and `make_chars_fonts.py` already:
+Per-base affine / override rules: [`font/rules/<base>/`](../font/rules/).
 
-- `merge_two(..., 'lr'|'tb')` — 50/50 splits for classical duals
-- `merge_three(..., 'tbr'|'lrb')` — remaining-axis CVC
-- `merge_three_cons_vow` — three consonants beside a vowel
+Lab backends under [`font/lab/`](../font/lab/) (affine, offset, kage placeholder, and so on) are for experiment and ranking — not the shipped font.
 
-The new layout engine in [`new-jyutcitzi-code/layout/`](../new-jyutcitzi-code/layout/) generalises that into:
+## Ordinary hanzi
 
-- `stack_vertical(parts)` — equal-height bands for onset/coda
-- `compose_classical(initial, final, mode)` — old `⿰`/`⿱` duals
-- `compose_remaining_axis(initial, nucleus, coda, mode)` — `c[v]c`
-- `compose_extended_v2(onset, nucleus, coda)` — cluster columns only
-- `compose_unary(mark, letter)` — ⿱⺍X
-
-Atom outlines are sourced from
-
-`old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/chars/*.svg`
-
-(and copied under `new-jyutcitzi-code/glyphs/atoms/` during generation). Short-*a* **下** is extracted from Source Han Serif into `glyphs/atoms/下.svg`.
-
-## Determinism
-
-Same structure (same ordered letter list + layout kind) → same SVG. Filenames use glyph_id so the font packer and the map stay aligned.
-
-## Semanophore wraps
-
-Library helpers `wrap_lr` / `wrap_tb` exist but are **not** mass-exported. See [later.md](later.md).
+Stand-alone johab fonts contain Jyutcitzi only. Ordinary hanzi come from another font by fallback. Integrated host+Jyutcitzi fonts are deferred — see [later.md](later.md) and [`font/docs/later.md`](../font/docs/later.md).

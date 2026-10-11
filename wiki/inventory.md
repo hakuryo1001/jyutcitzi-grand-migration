@@ -35,7 +35,7 @@ Loan / extended clusters are **not** listed. Any onset or coda of up to **three*
 | Syllabic body `m` | **五** |
 | Inside a multi-atom stack (`sm`, `mw`, `smw`, …) | **五** |
 
-Legacy **爻** / **𠄡** seats remain in maps as aliases for **乂** / **五**.
+Legacy **爻** / **𠄡** identities remain only in [`data/legacy-pua/`](../data/legacy-pua/) as historical aliases for **乂** / **五**.
 
 ## Finals
 

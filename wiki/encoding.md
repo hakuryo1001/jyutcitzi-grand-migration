@@ -4,7 +4,7 @@
 
 Classical syllables are **duals**: one initial letter + one final letter.
 
-Initials carry a preferred composition operator (`⿰` left–right or `⿱` top–bottom) used when stacking with a final. See [inventory.md](inventory.md).
+Initials carry a preferred composition operator (left-right or top-bottom IDC) used when stacking with a final. See [inventory.md](inventory.md).
 
 Short `/a/` is **下**; `/aa/` remains **乍**.
 
@@ -29,45 +29,31 @@ Example — English *strengths* → `sdwenfs`:
 | `sdw-en-fs` | onset / VC / coda | 厶大禾 / 円 / 夫厶 |
 | `sdw-e-nfs` | onset / V / coda | 厶大禾 / 旡 / 乃夫厶 |
 
-## Composed IDS (default interchange)
+## Surfaces
 
-Prefer Unicode Ideographic Description Sequences over PUA for new text.
-
-**Do not** use the legacy middle-dot (`·`) “web” orthography to separate letters or syllables.
-
-| Structure | IDS | Notes |
+| Surface | Mode | Form for `baa1` |
 | --- | --- | --- |
-| Unary `[v]` / `[vc]` / `[c]` | `⿱⺍X` | always ⿱; length-1 composed only |
-| Classical C+V / C+[vc] | `⿰` or `⿱` | per **onset** initial’s preferred operator |
-| `c[v]c` remaining-axis | e.g. `⿰⿱臼子厶` | **only** one onset + **V** nucleus + one coda letter |
-| `[v]c` / `[vc]c` | `⿰` **always** | nucleus \| coda; no ⺍ |
-| `cc` | leading IDC | |
-| `ccc` | `⿳` | vertical stack |
-| Cluster + nucleus (+ coda) | `⿰` / `⿲` | including `c[vc]c`, `c[v]cc`, onset ≥ `cc` |
+| IDS (interchange) | `ids` | IDC sequence for 比+乍, plus tone mark |
+| Johab text (IME / font) | `johab` | SPUA-B(比) + ZWJ + SPUA-B(乍) + tone mark |
+| Linear letters | (bare) | 比乍 + tone (no unary mark, no IDC) |
 
-Zero-onset final+coda pairs (e.g. `了文`, `乍比`, `彡比`) **line up horizontally**. Do **not** reuse `INITIAL_MODE[coda]` — that legacy ad hoc rule incorrectly stacked the vowel on top of tb-preferring consonants.
+**Do not** use the legacy middle-dot “web” orthography.
 
-`sdw-en-fs`:
+## Composed IDS
 
-```text
-⿲⿳厶大禾円⿱夫厶
-```
+| Structure | IDS pattern | Notes |
+| --- | --- | --- |
+| Unary `[v]` / `[vc]` / `[c]` | unary mark over letter | always top-bottom; length-1 composed only |
+| Classical C+V / C+[vc] | onset’s preferred IDC | |
+| `c[v]c` remaining-axis | nest classical dual, then left-right with coda | **only** one onset + **V** nucleus + one coda letter |
+| `[v]c` / `[vc]c` | always left-right | nucleus then coda; no unary mark |
+| `cc` / `ccc` | leading IDC / three-stack | |
+| Cluster + nucleus (+ coda) | two- or three-column | including `c[vc]c`, `c[v]cc`, onset ≥ `cc` |
 
-`sdw-e-nfs`:
+Remaining-axis examples: `kis` and `paas` nest the dual then put the coda on the right (not a plain three-column).
 
-```text
-⿲⿳厶大禾旡⿳乃夫厶
-```
-
-`kis` / `paas` (remaining-axis, not ⿲):
-
-```text
-⿰⿱臼子厶
-⿰⿰并乍厶
-```
-
-Linear (`mode=letters`) is bare letter concatenation with no ⺍ and no IDC.
+Encoder: [`jczspec`](../jczspec/) (`parse_syllable`, `to_ids`, `to_johab`).
 
 ## Semanophores
 
-Deferred. A finished phonetic may later take **one** semanophore wrap. Not implemented in `new-jyutcitzi-code` yet. See [later.md](later.md) and the ruleset.
+A finished phonetic may take **one** wrap (IDC + radical). Radical lists live in [`data/semanophores/`](../data/semanophores/). The full johab inventory currently ships narrow wraps 亻 / 艹 only. IME attach of arbitrary wraps remains deferred — see [later.md](later.md).

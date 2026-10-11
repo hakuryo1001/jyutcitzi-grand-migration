@@ -8,5 +8,6 @@ __pycache__/
 dist/
 build/
 *.pe
-new-jyutcitzi-code/fonts/_remapped_tmp.ttf
+*.ufo/
+font/lab/experiments/E1/results/*.svg
 old-code/jyutcitzi-transliterate.local-wip/

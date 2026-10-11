@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Jyutcitzi Johab — full phonetic</title>
+<style>
+  @font-face {
+    font-family: "JCZJohabSans";
+    src: url("../dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabSerif";
+    src: url("../dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabPMing";
+    src: url("../dist/pmingliu/JyutcitziJohab-Regular.ttf") format("truetype");
+    font-display: block;
+  }
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --line: #e2e2e2;
+    --bg: #f6f4ef;
+    --card: #fffef9;
+    --accent: #0b3d2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 10% 0%, #e8efe8 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 10%, #efe8df 0%, transparent 40%),
+      var(--bg);
+    line-height: 1.45;
+  }
+  main { max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.35rem;
+    color: var(--accent);
+  }
+  .lede { color: var(--muted); margin: 0 0 1.75rem; max-width: 40em; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+    align-items: center; margin-bottom: 1.5rem;
+    padding: 0.85rem 1rem; background: var(--card);
+    border: 1px solid var(--line); border-radius: 4px;
+  }
+  .controls label { font-size: 0.95rem; color: var(--muted); }
+  select, button {
+    font: inherit; padding: 0.35rem 0.6rem;
+    border: 1px solid #bbb; border-radius: 3px; background: #fff;
+  }
+  button { cursor: pointer; background: var(--accent); color: #fff; border-color: var(--accent); }
+  section { margin: 2rem 0; }
+  h2 {
+    font-size: 1.15rem; margin: 0 0 0.75rem;
+    border-bottom: 1px solid var(--line); padding-bottom: 0.35rem;
+  }
+  .jcz {
+    font-size: 3rem;
+    line-height: 1.4;
+    font-feature-settings: "ccmp" 1, "liga" 1, "rlig" 1;
+    font-variant-ligatures: common-ligatures;
+    font-family: "JCZJohabSans", sans-serif;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  .meta { font-size: 0.82rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .meta strong { color: var(--ink); font-family: inherit; font-weight: 600; }
+  .note { font-size: 0.9rem; color: var(--muted); }
+  img.sheet { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jyutcitzi Johab</h1>
+  <p class="lede">
+    Full phonetic inventory (20 consonants + 57 finals + ⺍), L0 composition via ZWJ + <code>ccmp</code>.
+    Semanophores limited to 亻 / 艹. Switch face: Source Han Sans, Source Han Serif, or PMingLiU.
+  </p>
+
+  <p class="note">Static:
+    <a href="rendition-hbview.png">rendition-hbview.png</a> ·
+    <a href="cmp-three-faces.png">cmp-three-faces.png</a> ·
+    <a href="../../examples/johab-paste.txt">paste</a> ·
+    <a href="../../examples/johab.tsv">johab.tsv</a> ·
+    <a href="../../examples/">examples/</a>
+  </p>
+
+  <div class="controls">
+    <label>Face
+      <select id="facePick">
+        <option value="JCZJohabSans" selected>Source Han Sans</option>
+        <option value="JCZJohabSerif">Source Han Serif</option>
+        <option value="JCZJohabPMing">PMingLiU</option>
+      </select>
+    </label>
+    <label>Size
+      <select id="sizePick">
+        <option>40</option>
+        <option selected>48</option>
+        <option>64</option>
+        <option>80</option>
+      </select>
+    </label>
+    <button type="button" id="reload">Reload</button>
+  </div>
+
+  <div id="sections"></div>
+
+  <section>
+    <h2>HarfBuzz strip</h2>
+    <img class="sheet" src="rendition-hbview.png" alt="HarfBuzz johab rendition"/>
+  </section>
+</main>
+<script>
+async function main() {
+  const data = await (await fetch("demo-data.json")).json();
+  const facePick = document.getElementById("facePick");
+  const sizePick = document.getElementById("sizePick");
+  const FAM_ORDER = ["unary", "classical", "remaining-axis", "nucleus-coda", "co", "cluster", "wrap"];
+
+  function applyFace() {
+    const fam = facePick.value;
+    const size = sizePick.value + "px";
+    document.querySelectorAll(".jcz").forEach((el) => {
+      el.style.fontFamily = `"${fam}", sans-serif`;
+      el.style.fontSize = size;
+    });
+  }
+
+  function cps(s) {
+    return [...s].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase()).join(" ");
+  }
+
+  const root = document.getElementById("sections");
+  root.innerHTML = "";
+  const by = data.by_family || {};
+  for (const fam of FAM_ORDER) {
+    const cases = by[fam];
+    if (!cases || !cases.length) continue;
+    const sec = document.createElement("section");
+    const h = document.createElement("h2");
+    h.textContent = fam;
+    sec.appendChild(h);
+    for (const c of cases) {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML =
+        `<div class="meta"><strong>${c.roman}</strong><br>${c.template} · ${c.ids}</div>` +
+        `<div><div class="jcz"></div><div class="meta"></div></div>`;
+      row.querySelector(".jcz").textContent = c.johab;
+      row.querySelectorAll(".meta")[1].textContent = (c.letters || "") + " · " + cps(c.johab);
+      sec.appendChild(row);
+    }
+    root.appendChild(sec);
+  }
+
+  applyFace();
+  facePick.onchange = applyFace;
+  sizePick.onchange = applyFace;
+  document.getElementById("reload").onclick = () => location.reload();
+}
+main().catch((e) => {
+  document.body.insertAdjacentHTML("afterbegin",
+    `<p style="padding:1rem;color:#a00">Serve over HTTP from <code>font/</code>:
+    <code>python3 -m http.server 8766</code> then open <code>/samples/</code>.</p>`);
+  console.error(e);
+});
+</script>
+</body>
+</html>
