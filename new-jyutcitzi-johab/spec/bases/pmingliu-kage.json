@@ -1,0 +1,23 @@
+{
+  "id": "pmingliu-kage",
+  "family": "PMingLiU-style (GlyphWiki/KAGE)",
+  "weight": "Regular",
+  "letter_source": null,
+  "letter_source_note": "Letters and radicals from GlyphWiki via KAGE; no PMingLiU outlines.",
+  "sha256": null,
+  "outlines_usable": true,
+  "backend": "KAGE",
+  "licence": "GlyphWiki terms (see docs/licensing.md)",
+  "redistributable": null,
+  "reference": false,
+  "measured_profile": {
+    "note": "filled by lab after E1"
+  },
+  "audit": {
+    "letters_missing": [],
+    "radicals_missing": [],
+    "letters_missing_count": 0,
+    "radicals_missing_count": 0,
+    "note": "coverage via GlyphWiki; no host cmap audit"
+  }
+}

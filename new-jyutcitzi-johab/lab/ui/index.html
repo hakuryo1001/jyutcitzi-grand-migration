@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>JCZ Lab</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+#preview { border: 1px solid #ccc; display: inline-block; }
+.row { margin: 0.5rem 0; }
+</style>
+</head>
+<body>
+<h1>Jyutcitzi lab</h1>
+<p>Preview through the shipping backend (server-rendered SVG).</p>
+<div class="row">
+  <label>Syllable <input id="q" value="kis"/></label>
+  <label>Backend
+    <select id="backend">
+      <option>B0</option><option>B1</option><option>B2</option><option>B1K</option>
+    </select>
+  </label>
+  <label>Wrap
+    <select id="wrap">
+      <option value="">(none)</option>
+      <option>s-left</option><option>s-top</option>
+    </select>
+  </label>
+  <button id="go">Compose</button>
+</div>
+<div id="meta"></div>
+<div id="preview"></div>
+<script>
+async function go() {
+  const q = document.getElementById("q").value;
+  const backend = document.getElementById("backend").value;
+  const wrap = document.getElementById("wrap").value;
+  const u = new URL("/api/compose", location.origin);
+  u.searchParams.set("q", q);
+  u.searchParams.set("backend", backend);
+  if (wrap) u.searchParams.set("wrap", wrap);
+  if (wrap === "s-left") u.searchParams.set("sem", "亻");
+  if (wrap === "s-top") u.searchParams.set("sem", "艹");
+  const r = await fetch(u); const j = await r.json();
+  document.getElementById("meta").textContent =
+    `${j.backend} · ${j.tree.family} · ${j.tree.template} · ${j.ids}`;
+  document.getElementById("preview").innerHTML = j.svg;
+}
+document.getElementById("go").onclick = go;
+go();
+</script>
+</body>
+</html>

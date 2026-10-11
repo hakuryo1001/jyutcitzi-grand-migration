@@ -256,6 +256,8 @@ This is the same three-way as Modes, read as history. Jyutcitzi is expected to l
 
 Architecture and encoding live in the in-repo wiki: **[wiki/Home.md](wiki/Home.md)**.
 
+Johab (stand-alone OpenType composition) lives under **[new-jyutcitzi-johab/](new-jyutcitzi-johab/)**.
+
 The new pipeline lives under **[new-jyutcitzi-code/](new-jyutcitzi-code/)** (`maps/`, `layout/`, `glyphs/`, `fonts/`, `syllable/`).
 
 IME: **[new-jyutcitzi-RIME/](new-jyutcitzi-RIME/)** (IDS + SPUA-B). Transliterate: **[new-jyutcitzi-transliterate/](new-jyutcitzi-transliterate/)**. Three-way Goetsu / old JCZ / new JCZ glyph viewer: **[new-goetsu-siauzy-jyutcitzi-differentiator/](new-goetsu-siauzy-jyutcitzi-differentiator/)**. Document rewriting and IME semanophore attach remain deferred — see [wiki/later.md](wiki/later.md). Middle-dot web orthography is retired.

@@ -18,9 +18,12 @@ RIME_OUT = Path(__file__).resolve().parents[1]
 SRC = REPO / "old-code/jyutcitzi-code/rime/src"
 
 sys.path.insert(0, str(CODE))
+JOHAB = REPO / "new-jyutcitzi-johab"
+sys.path.insert(0, str(JOHAB))
 
 from syllable import encode_syllable, load_maps  # noqa: E402
 from syllable.inventory import FINALS, ONSETS  # noqa: E402
+from jczspec.rime_encode import encode_syllable_johab  # noqa: E402
 
 TONES = ["", "1", "2", "3", "4", "5", "6", "7", "8"]
 
@@ -110,7 +113,10 @@ def encode_one(syl: str, mode: str, maps, dual: bool = False) -> list[str]:
     if syl == "[repeat]":
         return ["々"]
     try:
-        outs = encode_syllable(syl, mode=mode, maps=maps, dual=dual)
+        if mode == "johab":
+            outs = encode_syllable_johab(syl, dual=dual)
+        else:
+            outs = encode_syllable(syl, mode=mode, maps=maps, dual=dual)
     except Exception:
         return []
     return [o.replace("·", "") for o in outs if o]
@@ -332,7 +338,7 @@ def gen_phrases(mode: str, maps) -> list[tuple[str, str, str]]:
 
 
 def build_mode(mode: str, maps) -> None:
-    tag = "font" if mode == "font" else "ids"
+    tag = {"font": "font", "ids": "ids", "johab": "johab"}.get(mode, mode)
     print(f"== building {tag} ==")
 
     mono_path = RIME_OUT / f"jyutcitzi_{tag}.dict.yaml"
@@ -357,7 +363,7 @@ def build_mode(mode: str, maps) -> None:
     lettered_rows, core_rows = gen_lettered(mode, maps)
     print(f"  lettered: {append_entries(lettered_path, lettered_rows)}")
 
-    if mode == "ids":
+    if mode in ("ids",):
         # core lettered once
         core_path = RIME_OUT / "jyutcitzi_core.lettered.dict.yaml"
         write_header(core_path, "jyutcitzi_core.lettered")
@@ -383,6 +389,7 @@ def main() -> None:
     # ids first so core.lettered is written
     build_mode("ids", maps)
     build_mode("font", maps)
+    build_mode("johab", maps)
     # sanity: no middle dots in any generated yaml
     bad = []
     for p in RIME_OUT.glob("*.dict.yaml"):

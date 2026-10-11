@@ -1,0 +1,133 @@
+{
+  "description": "Full phonetic johab inventory; narrow semanophores (亻/艹) only",
+  "consonants": [
+    "比",
+    "并",
+    "文",
+    "夫",
+    "大",
+    "天",
+    "乃",
+    "力",
+    "止",
+    "此",
+    "厶",
+    "央",
+    "丩",
+    "臼",
+    "亾",
+    "乂",
+    "古",
+    "夸",
+    "禾",
+    "五"
+  ],
+  "finals": [
+    "乍",
+    "介",
+    "丂",
+    "彡",
+    "万",
+    "生",
+    "甲",
+    "压",
+    "百",
+    "下",
+    "兮",
+    "久",
+    "今",
+    "云",
+    "亙",
+    "十",
+    "乜",
+    "仄",
+    "旡",
+    "丌",
+    "了",
+    "壬",
+    "円",
+    "正",
+    "夾",
+    "叐",
+    "尺",
+    "子",
+    "么",
+    "欠",
+    "千",
+    "丁",
+    "頁",
+    "必",
+    "夕",
+    "个",
+    "丐",
+    "冇",
+    "干",
+    "王",
+    "匃",
+    "乇",
+    "乎",
+    "会",
+    "本",
+    "工",
+    "末",
+    "玉",
+    "居",
+    "丈",
+    "勺",
+    "句",
+    "卂",
+    "𥘅",
+    "仒",
+    "元",
+    "乙"
+  ],
+  "unary_mark": "⺍",
+  "semanophores": [
+    {
+      "char": "亻",
+      "cp": 20155,
+      "wrap": "s-left"
+    },
+    {
+      "char": "艹",
+      "cp": 33401,
+      "wrap": "s-top"
+    }
+  ],
+  "templates": [
+    "U",
+    "D-LR",
+    "D-TB",
+    "RA",
+    "NC",
+    "CO",
+    "CC"
+  ],
+  "wrap_classes": [
+    "full",
+    "s-left",
+    "s-top"
+  ],
+  "rules_level": "L0",
+  "bases": {
+    "source-han-sans-regular": {
+      "family": "Jyutcitzi Johab Sans",
+      "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
+      "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/chars",
+      "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/special"
+    },
+    "source-han-serif-regular": {
+      "family": "Jyutcitzi Johab Serif",
+      "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/SourceHanSerifTW-Regular.otf",
+      "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/chars",
+      "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/special",
+      "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf"
+    },
+    "pmingliu": {
+      "family": "Jyutcitzi Johab PMingLiU",
+      "letter_source": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/PMingLiU-Regular.ttf",
+      "chars_dir": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/chars",
+      "special_dir": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/special"
+    }
+  }
+}

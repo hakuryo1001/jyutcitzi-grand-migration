@@ -1,0 +1,744 @@
+{
+  "faces": [
+    {
+      "id": "sans",
+      "label": "Source Han Sans",
+      "family_css": "JCZJohabSans",
+      "url": "../dist/source-han-sans-regular/JyutcitziJohab-Regular.ttf"
+    },
+    {
+      "id": "serif",
+      "label": "Source Han Serif",
+      "family_css": "JCZJohabSerif",
+      "url": "../dist/source-han-serif-regular/JyutcitziJohab-Regular.ttf"
+    },
+    {
+      "id": "pmingliu",
+      "label": "PMingLiU",
+      "family_css": "JCZJohabPMing",
+      "url": "../dist/pmingliu/JyutcitziJohab-Regular.ttf"
+    }
+  ],
+  "cases": [
+    {
+      "roman": "aa",
+      "base_roman": "aa",
+      "family": "unary",
+      "template": "U",
+      "ids": "⿱⺍乍",
+      "letters": "乍",
+      "johab": "􏁍‍􏀔",
+      "codepoints": "U+10F04D U+200D U+10F014",
+      "wrap": null
+    },
+    {
+      "roman": "aam",
+      "base_roman": "aam",
+      "family": "unary",
+      "template": "U",
+      "ids": "⿱⺍彡",
+      "letters": "彡",
+      "johab": "􏁍‍􏀗",
+      "codepoints": "U+10F04D U+200D U+10F017",
+      "wrap": null
+    },
+    {
+      "roman": "aam/alt",
+      "base_roman": "aam",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "ids": "⿰乍文",
+      "letters": "乍文",
+      "johab": "􏀔‍􏀂",
+      "codepoints": "U+10F014 U+200D U+10F002",
+      "wrap": null
+    },
+    {
+      "roman": "aai",
+      "base_roman": "aai",
+      "family": "unary",
+      "template": "U",
+      "ids": "⿱⺍介",
+      "letters": "介",
+      "johab": "􏁍‍􏀕",
+      "codepoints": "U+10F04D U+200D U+10F015",
+      "wrap": null
+    },
+    {
+      "roman": "ams",
+      "base_roman": "ams",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "ids": "⿰今厶",
+      "letters": "今厶",
+      "johab": "􏀠‍􏀊",
+      "codepoints": "U+10F020 U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "ams/alt",
+      "base_roman": "ams",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "ids": "⿰下⿱五厶",
+      "letters": "下五厶",
+      "johab": "􏀝‍􏀓‍􏀊",
+      "codepoints": "U+10F01D U+200D U+10F013 U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "as",
+      "base_roman": "as",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "ids": "⿰下厶",
+      "letters": "下厶",
+      "johab": "􏀝‍􏀊",
+      "codepoints": "U+10F01D U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "baa",
+      "base_roman": "baa",
+      "family": "classical",
+      "template": "D-TB",
+      "ids": "⿱比乍",
+      "letters": "比乍",
+      "johab": "􏀀‍􏀔",
+      "codepoints": "U+10F000 U+200D U+10F014",
+      "wrap": null
+    },
+    {
+      "roman": "baai",
+      "base_roman": "baai",
+      "family": "classical",
+      "template": "D-TB",
+      "ids": "⿱比介",
+      "letters": "比介",
+      "johab": "􏀀‍􏀕",
+      "codepoints": "U+10F000 U+200D U+10F015",
+      "wrap": null
+    },
+    {
+      "roman": "baam",
+      "base_roman": "baam",
+      "family": "classical",
+      "template": "D-TB",
+      "ids": "⿱比彡",
+      "letters": "比彡",
+      "johab": "􏀀‍􏀗",
+      "codepoints": "U+10F000 U+200D U+10F017",
+      "wrap": null
+    },
+    {
+      "roman": "baam/alt",
+      "base_roman": "baam",
+      "family": "remaining-axis",
+      "template": "RA",
+      "ids": "⿰⿱比乍文",
+      "letters": "比乍文",
+      "johab": "􏀀‍􏀔‍􏀂",
+      "codepoints": "U+10F000 U+200D U+10F014 U+200D U+10F002",
+      "wrap": null
+    },
+    {
+      "roman": "paa",
+      "base_roman": "paa",
+      "family": "classical",
+      "template": "D-LR",
+      "ids": "⿰并乍",
+      "letters": "并乍",
+      "johab": "􏀁‍􏀔",
+      "codepoints": "U+10F001 U+200D U+10F014",
+      "wrap": null
+    },
+    {
+      "roman": "paai",
+      "base_roman": "paai",
+      "family": "classical",
+      "template": "D-LR",
+      "ids": "⿰并介",
+      "letters": "并介",
+      "johab": "􏀁‍􏀕",
+      "codepoints": "U+10F001 U+200D U+10F015",
+      "wrap": null
+    },
+    {
+      "roman": "paas",
+      "base_roman": "paas",
+      "family": "remaining-axis",
+      "template": "RA",
+      "ids": "⿰⿰并乍厶",
+      "letters": "并乍厶",
+      "johab": "􏀁‍􏀔‍􏀊",
+      "codepoints": "U+10F001 U+200D U+10F014 U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "ei",
+      "base_roman": "ei",
+      "family": "unary",
+      "template": "U",
+      "ids": "⿱⺍丌",
+      "letters": "丌",
+      "johab": "􏁍‍􏀧",
+      "codepoints": "U+10F04D U+200D U+10F027",
+      "wrap": null
+    },
+    {
+      "roman": "kis",
+      "base_roman": "kis",
+      "family": "remaining-axis",
+      "template": "RA",
+      "ids": "⿰⿱臼子厶",
+      "letters": "臼子厶",
+      "johab": "􏀍‍􏀯‍􏀊",
+      "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "m",
+      "base_roman": "m",
+      "family": "unary",
+      "template": "U",
+      "ids": "⿱⺍五",
+      "letters": "五",
+      "johab": "􏁍‍􏀓",
+      "codepoints": "U+10F04D U+200D U+10F013",
+      "wrap": null
+    },
+    {
+      "roman": "maa",
+      "base_roman": "maa",
+      "family": "classical",
+      "template": "D-TB",
+      "ids": "⿱文乍",
+      "letters": "文乍",
+      "johab": "􏀂‍􏀔",
+      "codepoints": "U+10F002 U+200D U+10F014",
+      "wrap": null
+    },
+    {
+      "roman": "mwui",
+      "base_roman": "mwui",
+      "family": "cluster",
+      "template": "CC",
+      "ids": "⿰⿱五禾会",
+      "letters": "五禾会",
+      "johab": "􏀓‍􏀒‍􏀿",
+      "codepoints": "U+10F013 U+200D U+10F012 U+200D U+10F03F",
+      "wrap": null
+    },
+    {
+      "roman": "nei",
+      "base_roman": "nei",
+      "family": "classical",
+      "template": "D-LR",
+      "ids": "⿰乃丌",
+      "letters": "乃丌",
+      "johab": "􏀆‍􏀧",
+      "codepoints": "U+10F006 U+200D U+10F027",
+      "wrap": null
+    },
+    {
+      "roman": "ng",
+      "base_roman": "ng",
+      "family": "unary",
+      "template": "U",
+      "ids": "⿱⺍乂",
+      "letters": "乂",
+      "johab": "􏁍‍􏀏",
+      "codepoints": "U+10F04D U+200D U+10F00F",
+      "wrap": null
+    },
+    {
+      "roman": "s",
+      "base_roman": "s",
+      "family": "unary",
+      "template": "U",
+      "ids": "⿱⺍厶",
+      "letters": "厶",
+      "johab": "􏁍‍􏀊",
+      "codepoints": "U+10F04D U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "sam",
+      "base_roman": "sam",
+      "family": "classical",
+      "template": "D-TB",
+      "ids": "⿱厶今",
+      "letters": "厶今",
+      "johab": "􏀊‍􏀠",
+      "codepoints": "U+10F00A U+200D U+10F020",
+      "wrap": null
+    },
+    {
+      "roman": "sam/alt",
+      "base_roman": "sam",
+      "family": "remaining-axis",
+      "template": "RA",
+      "ids": "⿰⿱厶下文",
+      "letters": "厶下文",
+      "johab": "􏀊‍􏀝‍􏀂",
+      "codepoints": "U+10F00A U+200D U+10F01D U+200D U+10F002",
+      "wrap": null
+    },
+    {
+      "roman": "sdaa",
+      "base_roman": "sdaa",
+      "family": "cluster",
+      "template": "CC",
+      "ids": "⿰⿱厶大乍",
+      "letters": "厶大乍",
+      "johab": "􏀊‍􏀄‍􏀔",
+      "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F014",
+      "wrap": null
+    },
+    {
+      "roman": "sdwenfs",
+      "base_roman": "sdwenfs",
+      "family": "cluster",
+      "template": "CC",
+      "ids": "⿲⿳厶大禾円⿱夫厶",
+      "letters": "厶大禾円夫厶",
+      "johab": "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊",
+      "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F02A U+200D U+10F003 U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "sdwenfs/alt",
+      "base_roman": "sdwenfs",
+      "family": "cluster",
+      "template": "CC",
+      "ids": "⿲⿳厶大禾旡⿳乃夫厶",
+      "letters": "厶大禾旡乃夫厶",
+      "johab": "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊",
+      "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F026 U+200D U+10F006 U+200D U+10F003 U+200D U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "sm",
+      "base_roman": "sm",
+      "family": "co",
+      "template": "CO",
+      "ids": "⿱厶五",
+      "letters": "厶五",
+      "johab": "􏀊‍􏀓",
+      "codepoints": "U+10F00A U+200D U+10F013",
+      "wrap": null
+    },
+    {
+      "roman": "zzz",
+      "base_roman": "zzz",
+      "family": "co",
+      "template": "CO",
+      "ids": "⿳止止止",
+      "letters": "止止止",
+      "johab": "􏀈‍􏀈‍􏀈",
+      "codepoints": "U+10F008 U+200D U+10F008 U+200D U+10F008",
+      "wrap": null
+    },
+    {
+      "roman": "baa+亻",
+      "base_roman": "baa",
+      "family": "wrap",
+      "template": "D-TB",
+      "ids": "⿱比乍",
+      "letters": "比乍",
+      "johab": "􏀀‍􏀔‍亻",
+      "codepoints": "U+10F000 U+200D U+10F014 U+200D U+4EBB",
+      "wrap": "亻"
+    },
+    {
+      "roman": "kis+艹",
+      "base_roman": "kis",
+      "family": "wrap",
+      "template": "RA",
+      "ids": "⿰⿱臼子厶",
+      "letters": "臼子厶",
+      "johab": "􏀍‍􏀯‍􏀊‍艹",
+      "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A U+200D U+8279",
+      "wrap": "艹"
+    },
+    {
+      "roman": "paa+亻",
+      "base_roman": "paa",
+      "family": "wrap",
+      "template": "D-LR",
+      "ids": "⿰并乍",
+      "letters": "并乍",
+      "johab": "􏀁‍􏀔‍亻",
+      "codepoints": "U+10F001 U+200D U+10F014 U+200D U+4EBB",
+      "wrap": "亻"
+    }
+  ],
+  "by_family": {
+    "unary": [
+      {
+        "roman": "aa",
+        "base_roman": "aa",
+        "family": "unary",
+        "template": "U",
+        "ids": "⿱⺍乍",
+        "letters": "乍",
+        "johab": "􏁍‍􏀔",
+        "codepoints": "U+10F04D U+200D U+10F014",
+        "wrap": null
+      },
+      {
+        "roman": "aam",
+        "base_roman": "aam",
+        "family": "unary",
+        "template": "U",
+        "ids": "⿱⺍彡",
+        "letters": "彡",
+        "johab": "􏁍‍􏀗",
+        "codepoints": "U+10F04D U+200D U+10F017",
+        "wrap": null
+      },
+      {
+        "roman": "aai",
+        "base_roman": "aai",
+        "family": "unary",
+        "template": "U",
+        "ids": "⿱⺍介",
+        "letters": "介",
+        "johab": "􏁍‍􏀕",
+        "codepoints": "U+10F04D U+200D U+10F015",
+        "wrap": null
+      },
+      {
+        "roman": "ei",
+        "base_roman": "ei",
+        "family": "unary",
+        "template": "U",
+        "ids": "⿱⺍丌",
+        "letters": "丌",
+        "johab": "􏁍‍􏀧",
+        "codepoints": "U+10F04D U+200D U+10F027",
+        "wrap": null
+      },
+      {
+        "roman": "m",
+        "base_roman": "m",
+        "family": "unary",
+        "template": "U",
+        "ids": "⿱⺍五",
+        "letters": "五",
+        "johab": "􏁍‍􏀓",
+        "codepoints": "U+10F04D U+200D U+10F013",
+        "wrap": null
+      },
+      {
+        "roman": "ng",
+        "base_roman": "ng",
+        "family": "unary",
+        "template": "U",
+        "ids": "⿱⺍乂",
+        "letters": "乂",
+        "johab": "􏁍‍􏀏",
+        "codepoints": "U+10F04D U+200D U+10F00F",
+        "wrap": null
+      },
+      {
+        "roman": "s",
+        "base_roman": "s",
+        "family": "unary",
+        "template": "U",
+        "ids": "⿱⺍厶",
+        "letters": "厶",
+        "johab": "􏁍‍􏀊",
+        "codepoints": "U+10F04D U+200D U+10F00A",
+        "wrap": null
+      }
+    ],
+    "nucleus-coda": [
+      {
+        "roman": "aam/alt",
+        "base_roman": "aam",
+        "family": "nucleus-coda",
+        "template": "NC",
+        "ids": "⿰乍文",
+        "letters": "乍文",
+        "johab": "􏀔‍􏀂",
+        "codepoints": "U+10F014 U+200D U+10F002",
+        "wrap": null
+      },
+      {
+        "roman": "ams",
+        "base_roman": "ams",
+        "family": "nucleus-coda",
+        "template": "NC",
+        "ids": "⿰今厶",
+        "letters": "今厶",
+        "johab": "􏀠‍􏀊",
+        "codepoints": "U+10F020 U+200D U+10F00A",
+        "wrap": null
+      },
+      {
+        "roman": "ams/alt",
+        "base_roman": "ams",
+        "family": "nucleus-coda",
+        "template": "NC",
+        "ids": "⿰下⿱五厶",
+        "letters": "下五厶",
+        "johab": "􏀝‍􏀓‍􏀊",
+        "codepoints": "U+10F01D U+200D U+10F013 U+200D U+10F00A",
+        "wrap": null
+      },
+      {
+        "roman": "as",
+        "base_roman": "as",
+        "family": "nucleus-coda",
+        "template": "NC",
+        "ids": "⿰下厶",
+        "letters": "下厶",
+        "johab": "􏀝‍􏀊",
+        "codepoints": "U+10F01D U+200D U+10F00A",
+        "wrap": null
+      }
+    ],
+    "classical": [
+      {
+        "roman": "baa",
+        "base_roman": "baa",
+        "family": "classical",
+        "template": "D-TB",
+        "ids": "⿱比乍",
+        "letters": "比乍",
+        "johab": "􏀀‍􏀔",
+        "codepoints": "U+10F000 U+200D U+10F014",
+        "wrap": null
+      },
+      {
+        "roman": "baai",
+        "base_roman": "baai",
+        "family": "classical",
+        "template": "D-TB",
+        "ids": "⿱比介",
+        "letters": "比介",
+        "johab": "􏀀‍􏀕",
+        "codepoints": "U+10F000 U+200D U+10F015",
+        "wrap": null
+      },
+      {
+        "roman": "baam",
+        "base_roman": "baam",
+        "family": "classical",
+        "template": "D-TB",
+        "ids": "⿱比彡",
+        "letters": "比彡",
+        "johab": "􏀀‍􏀗",
+        "codepoints": "U+10F000 U+200D U+10F017",
+        "wrap": null
+      },
+      {
+        "roman": "paa",
+        "base_roman": "paa",
+        "family": "classical",
+        "template": "D-LR",
+        "ids": "⿰并乍",
+        "letters": "并乍",
+        "johab": "􏀁‍􏀔",
+        "codepoints": "U+10F001 U+200D U+10F014",
+        "wrap": null
+      },
+      {
+        "roman": "paai",
+        "base_roman": "paai",
+        "family": "classical",
+        "template": "D-LR",
+        "ids": "⿰并介",
+        "letters": "并介",
+        "johab": "􏀁‍􏀕",
+        "codepoints": "U+10F001 U+200D U+10F015",
+        "wrap": null
+      },
+      {
+        "roman": "maa",
+        "base_roman": "maa",
+        "family": "classical",
+        "template": "D-TB",
+        "ids": "⿱文乍",
+        "letters": "文乍",
+        "johab": "􏀂‍􏀔",
+        "codepoints": "U+10F002 U+200D U+10F014",
+        "wrap": null
+      },
+      {
+        "roman": "nei",
+        "base_roman": "nei",
+        "family": "classical",
+        "template": "D-LR",
+        "ids": "⿰乃丌",
+        "letters": "乃丌",
+        "johab": "􏀆‍􏀧",
+        "codepoints": "U+10F006 U+200D U+10F027",
+        "wrap": null
+      },
+      {
+        "roman": "sam",
+        "base_roman": "sam",
+        "family": "classical",
+        "template": "D-TB",
+        "ids": "⿱厶今",
+        "letters": "厶今",
+        "johab": "􏀊‍􏀠",
+        "codepoints": "U+10F00A U+200D U+10F020",
+        "wrap": null
+      }
+    ],
+    "remaining-axis": [
+      {
+        "roman": "baam/alt",
+        "base_roman": "baam",
+        "family": "remaining-axis",
+        "template": "RA",
+        "ids": "⿰⿱比乍文",
+        "letters": "比乍文",
+        "johab": "􏀀‍􏀔‍􏀂",
+        "codepoints": "U+10F000 U+200D U+10F014 U+200D U+10F002",
+        "wrap": null
+      },
+      {
+        "roman": "paas",
+        "base_roman": "paas",
+        "family": "remaining-axis",
+        "template": "RA",
+        "ids": "⿰⿰并乍厶",
+        "letters": "并乍厶",
+        "johab": "􏀁‍􏀔‍􏀊",
+        "codepoints": "U+10F001 U+200D U+10F014 U+200D U+10F00A",
+        "wrap": null
+      },
+      {
+        "roman": "kis",
+        "base_roman": "kis",
+        "family": "remaining-axis",
+        "template": "RA",
+        "ids": "⿰⿱臼子厶",
+        "letters": "臼子厶",
+        "johab": "􏀍‍􏀯‍􏀊",
+        "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A",
+        "wrap": null
+      },
+      {
+        "roman": "sam/alt",
+        "base_roman": "sam",
+        "family": "remaining-axis",
+        "template": "RA",
+        "ids": "⿰⿱厶下文",
+        "letters": "厶下文",
+        "johab": "􏀊‍􏀝‍􏀂",
+        "codepoints": "U+10F00A U+200D U+10F01D U+200D U+10F002",
+        "wrap": null
+      }
+    ],
+    "cluster": [
+      {
+        "roman": "mwui",
+        "base_roman": "mwui",
+        "family": "cluster",
+        "template": "CC",
+        "ids": "⿰⿱五禾会",
+        "letters": "五禾会",
+        "johab": "􏀓‍􏀒‍􏀿",
+        "codepoints": "U+10F013 U+200D U+10F012 U+200D U+10F03F",
+        "wrap": null
+      },
+      {
+        "roman": "sdaa",
+        "base_roman": "sdaa",
+        "family": "cluster",
+        "template": "CC",
+        "ids": "⿰⿱厶大乍",
+        "letters": "厶大乍",
+        "johab": "􏀊‍􏀄‍􏀔",
+        "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F014",
+        "wrap": null
+      },
+      {
+        "roman": "sdwenfs",
+        "base_roman": "sdwenfs",
+        "family": "cluster",
+        "template": "CC",
+        "ids": "⿲⿳厶大禾円⿱夫厶",
+        "letters": "厶大禾円夫厶",
+        "johab": "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊",
+        "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F02A U+200D U+10F003 U+200D U+10F00A",
+        "wrap": null
+      },
+      {
+        "roman": "sdwenfs/alt",
+        "base_roman": "sdwenfs",
+        "family": "cluster",
+        "template": "CC",
+        "ids": "⿲⿳厶大禾旡⿳乃夫厶",
+        "letters": "厶大禾旡乃夫厶",
+        "johab": "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊",
+        "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F026 U+200D U+10F006 U+200D U+10F003 U+200D U+10F00A",
+        "wrap": null
+      }
+    ],
+    "co": [
+      {
+        "roman": "sm",
+        "base_roman": "sm",
+        "family": "co",
+        "template": "CO",
+        "ids": "⿱厶五",
+        "letters": "厶五",
+        "johab": "􏀊‍􏀓",
+        "codepoints": "U+10F00A U+200D U+10F013",
+        "wrap": null
+      },
+      {
+        "roman": "zzz",
+        "base_roman": "zzz",
+        "family": "co",
+        "template": "CO",
+        "ids": "⿳止止止",
+        "letters": "止止止",
+        "johab": "􏀈‍􏀈‍􏀈",
+        "codepoints": "U+10F008 U+200D U+10F008 U+200D U+10F008",
+        "wrap": null
+      }
+    ],
+    "wrap": [
+      {
+        "roman": "baa+亻",
+        "base_roman": "baa",
+        "family": "wrap",
+        "template": "D-TB",
+        "ids": "⿱比乍",
+        "letters": "比乍",
+        "johab": "􏀀‍􏀔‍亻",
+        "codepoints": "U+10F000 U+200D U+10F014 U+200D U+4EBB",
+        "wrap": "亻"
+      },
+      {
+        "roman": "kis+艹",
+        "base_roman": "kis",
+        "family": "wrap",
+        "template": "RA",
+        "ids": "⿰⿱臼子厶",
+        "letters": "臼子厶",
+        "johab": "􏀍‍􏀯‍􏀊‍艹",
+        "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A U+200D U+8279",
+        "wrap": "艹"
+      },
+      {
+        "roman": "paa+亻",
+        "base_roman": "paa",
+        "family": "wrap",
+        "template": "D-LR",
+        "ids": "⿰并乍",
+        "letters": "并乍",
+        "johab": "􏀁‍􏀔‍亻",
+        "codepoints": "U+10F001 U+200D U+10F014 U+200D U+4EBB",
+        "wrap": "亻"
+      }
+    ]
+  }
+}
