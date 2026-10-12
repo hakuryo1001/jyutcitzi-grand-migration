@@ -748,5 +748,20 @@
       "radicals_overrides": {},
       "subclasses": []
     }
-  ]
+  ],
+  "vs_base": "0xfe00",
+  "wrap_vs_index": {
+    "s-left": 0,
+    "s-right": 1,
+    "s-top": 1,
+    "s-bottom": 1,
+    "s-surrounding": 0,
+    "s-cap": 0,
+    "s-cup": 0,
+    "s-left-parentheses": 0,
+    "s-top-left-cover": 1,
+    "s-top-right-cover": 0,
+    "s-bottom-left-support": 2
+  },
+  "note_vs": "Per radical: first wrap in WRAP_ORDER is bare codepoint; later wraps append VS1, VS2, … (U+FE00+). RIME lists every (radical, wrap)."
 }

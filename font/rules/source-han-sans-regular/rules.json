@@ -1,5 +1,9 @@
 {
   "level": "L0",
+  "cell": {
+    "frame": "ideo",
+    "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em."
+  },
   "templates": {
     "D-LR": {"slots": {}},
     "D-TB": {"slots": {}},

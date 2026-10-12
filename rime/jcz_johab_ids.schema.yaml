@@ -23,6 +23,8 @@ engine:
   translators:
     - punct_translator
     - script_translator
+  filters:
+    - lua_filter@jcz_wrap_filter
 
 translator:
   dictionary: jcz_johab_ids

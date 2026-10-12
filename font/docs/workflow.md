@@ -20,7 +20,9 @@
 
 ### Tune a look
 
-Change a number in `font/rules/<base>/rules.json` or `data/semanophores/layout.json` — never FEA or glyph-drawing code. Regenerate `wiki/geometry.md` via `python -m jczspec.cli write-geometry` and rebuild.
+Fast loop: `PYTHONPATH=font python font/lab/server.py` → edit FIT/TONE/cell in the browser → **Build slice** (scratch TTF under `font/lab/scratch/`) → eyeball against 漢 → **Apply to repo** when happy.
+
+Then change lands in `font/rules/<base>/rules.json` or `data/semanophores/layout.json` — never FEA or glyph-drawing code. Regenerate `wiki/geometry.md` via `python -m jczspec.cli write-geometry` and run the full rebuild + oracle + sheet.
 
 ### Add an inner sub-class
 

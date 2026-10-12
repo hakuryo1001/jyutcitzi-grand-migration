@@ -4,49 +4,303 @@
 <meta charset="utf-8"/>
 <title>JCZ Lab</title>
 <style>
-body { font-family: system-ui, sans-serif; margin: 1.5rem; }
-#preview { border: 1px solid #ccc; display: inline-block; }
-.row { margin: 0.5rem 0; }
+  :root {
+    --bg: #1a1b1e;
+    --panel: #24262b;
+    --ink: #e8e6e3;
+    --muted: #9a9690;
+    --accent: #c4a35a;
+    --line: #3a3d44;
+    --guide: #5b9fd4;
+    --tone: #d46b6b;
+    --fit: #6bd49a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", "Source Sans 3", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 100vh;
+  }
+  aside {
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    padding: 1rem 1.1rem;
+    overflow-y: auto;
+  }
+  main { padding: 1.2rem 1.5rem; overflow-y: auto; }
+  h1 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.75rem; letter-spacing: 0.02em; }
+  h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 1.1rem 0 0.4rem; }
+  label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+  select, textarea, input, button {
+    width: 100%;
+    font: inherit;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 0.4rem 0.5rem;
+  }
+  textarea { min-height: 7rem; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
+  button {
+    cursor: pointer;
+    background: var(--accent);
+    color: #1a1b1e;
+    border: none;
+    font-weight: 600;
+    margin-top: 0.45rem;
+  }
+  button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+  .num { font-variant-numeric: tabular-nums; }
+  #status { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; min-height: 1.2em; }
+  #status.err { color: #e88; }
+  #status.ok { color: var(--fit); }
+  .preview-wrap {
+    position: relative;
+    background: #0e0f11;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.5rem 1.25rem 2rem;
+    min-height: 220px;
+  }
+  .line {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.15em;
+    font-size: 96px;
+    line-height: 1;
+    position: relative;
+    margin: 0.6rem 0 1.4rem;
+    font-family: "LabJohab", "Jyutcitzi Johab Sans", serif;
+  }
+  .line .honzi {
+    font-family: "HostHonzi", "Source Han Sans HC", "Songti TC", serif;
+  }
+  .guides {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+  .guides .baseline {
+    position: absolute;
+    left: 0; right: 0;
+    border-top: 1px solid var(--tone);
+    opacity: 0.7;
+  }
+  .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .box-editor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
+  .box-editor input { padding: 0.25rem; font-size: 0.75rem; }
+  .hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; }
+  #svg-preview { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }
+  #svg-preview svg { background: #fff; border-radius: 4px; }
 </style>
 </head>
 <body>
-<h1>Jyutcitzi lab</h1>
-<p>Preview through the shipping backend (server-rendered SVG).</p>
-<div class="row">
-  <label>Syllable <input id="q" value="kis"/></label>
-  <label>Backend
-    <select id="backend">
-      <option>B0</option><option>B1</option><option>B2</option><option>B1K</option>
-    </select>
-  </label>
-  <label>Wrap
-    <select id="wrap">
-      <option value="">(none)</option>
-      <option>s-left</option><option>s-top</option>
-    </select>
-  </label>
-  <button id="go">Compose</button>
-</div>
-<div id="meta"></div>
-<div id="preview"></div>
+<aside>
+  <h1>Jyutcitzi lab</h1>
+  <label for="base">Base</label>
+  <select id="base"></select>
+
+  <h2>Samples</h2>
+  <textarea id="samples" spellcheck="false"></textarea>
+  <p class="hint">One line per row. Tokens: <code>baa1</code>, <code>maa1+女</code>, <code>漢</code>.</p>
+
+  <h2>Cell / tone</h2>
+  <label>frame</label>
+  <select id="cell_frame">
+    <option value="ideo">ideo (host ink)</option>
+    <option value="em">em (typo asc..desc)</option>
+  </select>
+  <label style="margin-top:0.5rem">FIT [x y w h]</label>
+  <div class="box-editor" id="fit_box"></div>
+  <label style="margin-top:0.5rem">TONE [x y w h]</label>
+  <div class="box-editor" id="tone_box"></div>
+  <label style="margin-top:0.5rem">gap</label>
+  <input id="gap" class="num" type="number" step="0.01" min="0" max="0.5"/>
+
+  <h2>Actions</h2>
+  <button id="build">Build slice + preview</button>
+  <button id="apply" class="secondary">Apply to repo</button>
+  <div id="status"></div>
+</aside>
+<main>
+  <div class="meta" id="meta">Load a base, edit numbers, build a scratch slice (&lt;5s goal).</div>
+  <div class="preview-wrap" id="preview">
+    <div class="guides"><div class="baseline" style="bottom: 1.6rem"></div></div>
+  </div>
+  <div id="svg-preview"></div>
+</main>
 <script>
-async function go() {
-  const q = document.getElementById("q").value;
-  const backend = document.getElementById("backend").value;
-  const wrap = document.getElementById("wrap").value;
-  const u = new URL("/api/compose", location.origin);
-  u.searchParams.set("q", q);
-  u.searchParams.set("backend", backend);
-  if (wrap) u.searchParams.set("wrap", wrap);
-  if (wrap === "s-left") u.searchParams.set("sem", "亻");
-  if (wrap === "s-top") u.searchParams.set("sem", "艹");
-  const r = await fetch(u); const j = await r.json();
-  document.getElementById("meta").textContent =
-    `${j.backend} · ${j.tree.family} · ${j.tree.template} · ${j.ids}`;
-  document.getElementById("preview").innerHTML = j.svg;
+const state = { rules: null, layout: null, base: "source-han-sans-regular" };
+
+function boxInputs(el, values) {
+  el.innerHTML = "";
+  ["x","y","w","h"].forEach((k, i) => {
+    const inp = document.createElement("input");
+    inp.type = "number"; inp.step = "0.01"; inp.className = "num";
+    inp.dataset.i = i;
+    inp.value = values[i] ?? 0;
+    el.appendChild(inp);
+  });
 }
-document.getElementById("go").onclick = go;
-go();
+function readBox(el) {
+  return [...el.querySelectorAll("input")].map(i => parseFloat(i.value) || 0);
+}
+
+async function loadState() {
+  const base = document.getElementById("base").value || state.base;
+  const r = await fetch(`/api/state?base=${encodeURIComponent(base)}`);
+  const j = await r.json();
+  const sel = document.getElementById("base");
+  if (!sel.options.length) {
+    j.bases.forEach(b => {
+      const o = document.createElement("option");
+      o.value = b; o.textContent = b;
+      sel.appendChild(o);
+    });
+  }
+  sel.value = j.base;
+  state.base = j.base;
+  state.rules = j.rules;
+  state.layout = j.layout;
+  document.getElementById("samples").value = (j.samples || []).join("\n");
+  document.getElementById("cell_frame").value = (j.rules.cell && j.rules.cell.frame) || "ideo";
+  boxInputs(document.getElementById("fit_box"), j.rules.tone.fit);
+  boxInputs(document.getElementById("tone_box"), j.rules.tone.box);
+  document.getElementById("gap").value = j.rules.tone.gap;
+  document.getElementById("meta").textContent =
+    `base=${j.base}` + (j.host_letter_source ? ` · host=${j.host_letter_source}` : "");
+}
+
+function collectRules() {
+  const rules = structuredClone(state.rules);
+  rules.cell = rules.cell || {};
+  rules.cell.frame = document.getElementById("cell_frame").value;
+  rules.tone = rules.tone || {};
+  rules.tone.fit = readBox(document.getElementById("fit_box"));
+  rules.tone.box = readBox(document.getElementById("tone_box"));
+  rules.tone.gap = parseFloat(document.getElementById("gap").value) || 0.04;
+  return rules;
+}
+
+function setStatus(msg, cls) {
+  const el = document.getElementById("status");
+  el.textContent = msg;
+  el.className = cls || "";
+}
+
+function injectFont(url, family) {
+  const id = "lab-face-" + family;
+  let s = document.getElementById(id);
+  if (s) s.remove();
+  s = document.createElement("style");
+  s.id = id;
+  s.textContent = `@font-face { font-family: "${family}"; src: url("${url}") format("truetype"); }`;
+  document.head.appendChild(s);
+}
+
+function renderEncoded(encoded, bust) {
+  const preview = document.getElementById("preview");
+  preview.innerHTML = `<div class="guides"><div class="baseline" style="bottom: 1.6rem"></div></div>`;
+  injectFont(`/lab/scratch/${state.base}/Lab.ttf?t=${bust}`, "LabJohab");
+  for (const row of encoded) {
+    const div = document.createElement("div");
+    div.className = "line";
+    for (const part of row.parts) {
+      const span = document.createElement("span");
+      if (part.kind === "honzi") {
+        span.className = "honzi";
+        span.textContent = part.text;
+      } else {
+        span.textContent = part.text;
+        span.title = part.roman || "";
+      }
+      div.appendChild(span);
+    }
+    // Always append 漢 for baseline check
+    const h = document.createElement("span");
+    h.className = "honzi";
+    h.textContent = "漢";
+    div.appendChild(h);
+    preview.appendChild(div);
+  }
+}
+
+async function build() {
+  const btn = document.getElementById("build");
+  btn.disabled = true;
+  setStatus("Building slice…");
+  const rules = collectRules();
+  state.rules = rules;
+  const samples = document.getElementById("samples").value.split("\n").filter(Boolean);
+  try {
+    const r = await fetch("/api/build", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        base: state.base,
+        samples,
+        rules,
+        layout: state.layout,
+      }),
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "build failed");
+    setStatus(`Built in ${j.elapsed_s}s · glyphs=${j.report.glyphs} · frame=${JSON.stringify(j.report.cell_frame)}`, "ok");
+    document.getElementById("meta").textContent =
+      `cell_mode=${j.report.cell_mode} · metrics ascent=${j.report.metrics && j.report.metrics.ascent}`;
+    renderEncoded(j.encoded, j.bust);
+    // SVG affine preview of first roman token
+    const first = samples[0] && samples[0].split(/\s+/)[0];
+    if (first && !first.includes("漢")) {
+      const u = new URL("/api/compose", location.origin);
+      u.searchParams.set("q", first.replace(/\+.*/, ""));
+      u.searchParams.set("base", state.base);
+      const c = await (await fetch(u)).json();
+      document.getElementById("svg-preview").innerHTML =
+        `<div class="hint">Affine box preview (${c.ids || ""})</div>` + (c.svg || "");
+    }
+  } catch (e) {
+    setStatus(String(e), "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function apply() {
+  setStatus("Applying scratch rules to repo…");
+  // Save current editor state first
+  await fetch("/api/rules", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      base: state.base,
+      rules: collectRules(),
+      layout: state.layout,
+    }),
+  });
+  const r = await fetch("/api/apply", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ base: state.base }),
+  });
+  const j = await r.json();
+  if (j.ok) setStatus("Applied. Full rebuild + oracle still required.", "ok");
+  else setStatus(j.error || "apply failed", "err");
+}
+
+document.getElementById("base").addEventListener("change", () => {
+  state.base = document.getElementById("base").value;
+  loadState();
+});
+document.getElementById("build").onclick = build;
+document.getElementById("apply").onclick = apply;
+loadState();
 </script>
 </body>
 </html>

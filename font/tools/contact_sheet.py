@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Render a contact sheet of johab syllables via hb-view.
 
+Each tile shows johab next to a Honzi neighbour (漢) with a baseline guide
+so floating regressions are visible by eye.
+
 Usage:
   PYTHONPATH=font python font/tools/contact_sheet.py
   PYTHONPATH=font python font/tools/contact_sheet.py --fit-label horizontal
@@ -37,14 +40,14 @@ FONTS = [
     ),
 ]
 
-# Compact visual corpus for eyeballing (tones + one wrap sample per radical).
+HONZI = "漢"  # neighbour for baseline comparison (fallback if missing from face)
+
 SHEET_SYLS = [
     "baa", "baa1", "baa2", "baa4", "baa6",
     "zou2", "paa1", "kis1", "paas1", "ei1",
     "sm4", "sdaa1", "as1", "mwui2",
 ]
 
-# Wrap samples: johab spelling + ZWJ + radical (one per shipped slot).
 WRAP_SAMPLES = [
     ("s-left", "baa1", "亻"),
     ("s-right", "baa1", "攵"),
@@ -89,6 +92,59 @@ def render_one(font: Path, text: str, out: Path, size: int = 96) -> bool:
     return True
 
 
+def host_font_for_base(base: str) -> Path | None:
+    man = PKG / "engine" / "full.json"
+    if not man.exists():
+        return None
+    import json
+
+    data = json.loads(man.read_text(encoding="utf-8"))
+    cfg = (data.get("bases") or {}).get(base) or {}
+    rel = cfg.get("letter_source")
+    return (REPO / rel) if rel else None
+
+
+def pair_with_honzi(
+    johab_png: Path,
+    host: Path | None,
+    out: Path,
+    *,
+    label: str = "",
+    size: int = 96,
+) -> bool:
+    """Side-by-side johab tile + host 漢, with a shared red baseline."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        out.write_bytes(johab_png.read_bytes())
+        return True
+    left = Image.open(johab_png).convert("RGB")
+    right = None
+    if host and host.exists():
+        honzi_tile = johab_png.with_name(johab_png.stem + "_honzi.png")
+        if render_one(host, HONZI, honzi_tile, size=size):
+            right = Image.open(honzi_tile).convert("RGB")
+    if right is None:
+        right = Image.new("RGB", (left.height, left.height), "white")
+    h = max(left.height, right.height)
+    w = left.width + right.width + 4
+    canvas = Image.new("RGB", (w, h), "white")
+    canvas.paste(left, (0, h - left.height))
+    canvas.paste(right, (left.width + 4, h - right.height))
+    draw = ImageDraw.Draw(canvas)
+    # Shared baseline near the bottom of both glyphs.
+    y = h - 12
+    draw.line([(0, y), (w, y)], fill=(220, 40, 40), width=2)
+    if label:
+        try:
+            font = ImageFont.load_default()
+        except Exception:
+            font = None
+        draw.text((4, 2), label, fill=(40, 40, 40), font=font)
+    canvas.save(out)
+    return True
+
+
 def stitch(pngs: list[Path], out: Path, cols: int = 7) -> None:
     try:
         from PIL import Image
@@ -130,24 +186,28 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as td:
             td_path = Path(td)
             tiles: list[Path] = []
+            host = host_font_for_base(base)
             for syl in SHEET_SYLS:
                 parses = parse_syllable(syl, dual=True)
                 if not parses:
                     continue
                 p = parses[0]
-                text = to_johab_commit(p)
+                raw = td_path / f"{syl}_raw.png"
                 tile = td_path / f"{syl}.png"
-                if render_one(font, text, tile):
-                    tiles.append(tile)
+                if render_one(font, to_johab_commit(p), raw):
+                    if pair_with_honzi(raw, host, tile, label=syl):
+                        tiles.append(tile)
             zwj = "\u200d"
             for slot, syl, rad in WRAP_SAMPLES:
                 parses = parse_syllable(syl, dual=True)
                 if not parses:
                     continue
                 text = to_johab_commit(parses[0]) + zwj + rad
+                raw = td_path / f"wrap_{slot}_raw.png"
                 tile = td_path / f"wrap_{slot}.png"
-                if render_one(font, text, tile):
-                    tiles.append(tile)
+                if render_one(font, text, raw):
+                    if pair_with_honzi(raw, host, tile, label=slot):
+                        tiles.append(tile)
             suffix = f"_{args.fit_label}" if args.fit_label else ""
             out = PKG / "dist" / base / f"sheet{suffix}.png"
             stitch(tiles, out, cols=7)

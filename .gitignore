@@ -11,3 +11,4 @@ build/
 *.ufo/
 font/lab/experiments/E1/results/*.svg
 old-code/jyutcitzi-transliterate.local-wip/
+font/lab/scratch/

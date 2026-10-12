@@ -9,6 +9,15 @@ then regenerate. Every number below is annotated with its source.
 - Unit square, origin **top-left**, y **down**.
 - `nest(outer, inner) = (ox+ix·ow, oy+iy·oh, iw·ow, ih·oh)`.
 - Composition order: phonetic slots → optional wrap inner → optional FIT; tone in TONE box.
+- Cell frame: unit boxes map into the host ideographic ink box (`cell.frame=ideo`) or typo em.
+
+## Cell frame (per face)
+
+- **pmingliu** frame=`ideo` — source `font/rules/pmingliu/rules.json#cell`
+- **pmingliu-kage** frame=`ideo` — source `font/rules/pmingliu-kage/rules.json#cell`
+- **source-han-sans-bold** frame=`ideo` — source `font/rules/source-han-sans-bold/rules.json#cell`
+- **source-han-sans-regular** frame=`ideo` — source `font/rules/source-han-sans-regular/rules.json#cell`
+- **source-han-serif-regular** frame=`ideo` — source `font/rules/source-han-serif-regular/rules.json#cell`
 
 ## Tone (per face)
 

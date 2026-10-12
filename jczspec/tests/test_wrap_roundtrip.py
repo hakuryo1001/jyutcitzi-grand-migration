@@ -1,0 +1,71 @@
+"""Round-trip: (parse, wrap) → johab / IDS → wrap metadata."""
+
+from __future__ import annotations
+
+from jczspec import parse_syllable, to_ids, to_johab
+from jczspec.wrap_encode import (
+    all_semanophore_rows,
+    default_wrap,
+    encode_semanophore,
+    vs_for_wrap,
+)
+
+
+def test_default_encode_bare():
+    rows = [r for r in all_semanophore_rows() if r["char"] == "亻"]
+    assert rows and rows[0]["is_default"]
+    assert encode_semanophore("亻", rows[0]["wrap"]) == "亻"
+
+
+def test_multi_slot_vs():
+    # 女 appears in multiple slots in all.json
+    wraps = {r["wrap"] for r in all_semanophore_rows() if r["char"] == "女"}
+    if len(wraps) < 2:
+        return  # inventory may not include 女 in multiple slots
+    default = default_wrap("女")
+    assert default is not None
+    assert vs_for_wrap("女", default) is None
+    alt = next(w for w in wraps if w != default)
+    vs = vs_for_wrap("女", alt)
+    assert vs is not None
+    assert encode_semanophore("女", alt) == "女" + vs
+
+
+def test_johab_wrap_order():
+    p = parse_syllable("baa1", dual=True)[0]
+    text = to_johab(p, wrapped_semanophore="亻")
+    # tone before wrap joiner: … Mn ZWJ radical
+    assert "\u200d亻" in text or text.endswith("亻")
+    # Mn (U+0315) should appear before the radical
+    i_tone = text.find("\u0315")
+    i_rad = text.find("亻")
+    assert i_tone != -1 and i_rad != -1 and i_tone < i_rad
+
+
+def test_ids_wrap():
+    p = parse_syllable("baa", dual=True)[0]
+    ids = to_ids(p, wrapped_semanophore=("亻", "s-left"))
+    assert ids.startswith("⿰亻")
+    ids_r = to_ids(p, wrapped_semanophore=("攵", "s-right"))
+    assert ids_r.startswith("⿰") and ids_r.endswith("攵")
+
+
+def main() -> int:
+    fails = 0
+    for fn in (
+        test_default_encode_bare,
+        test_multi_slot_vs,
+        test_johab_wrap_order,
+        test_ids_wrap,
+    ):
+        try:
+            fn()
+            print("PASS", fn.__name__)
+        except Exception as e:
+            print("FAIL", fn.__name__, e)
+            fails += 1
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

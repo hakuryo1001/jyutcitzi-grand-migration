@@ -11,3 +11,4 @@ From architecture memo section 10. Applied in jczspec / slots.
 | E | Clumsy initials 比 此 臼 乂 | Roles unchanged; art may change in lab. |
 | F | Tones | Combining marks (Mn) after phonetic; carrier-last (`T.mk.full` adv 1000); GDEF+no-op GPOS; FIT/TONE from `rules.json`. Legacy SPUA tone seats are cmap aliases. Placement asserted by `test_geometry.py`. No Suzhou numerals. |
 | G | Vertical / bold / Gothic | Out of scope for v1. |
+| H | Floating vs Honzi | Letters used `unit_box_to_font` → y 0..1000 while host Honzi sit in the measured ideo box (Sans ≈ −104..865; PMing ≈ −191..816). Tones already used the ideo frame, so marks looked spatially off relative to letters. Fix: one `cell_box_to_font` for letters/tones/wraps (`rules.json#cell.frame=ideo`). Oracle: ink-in-frame + ascender + host-parity on single full-cell carriers. Contact sheet draws 漢 neighbour + baseline. |

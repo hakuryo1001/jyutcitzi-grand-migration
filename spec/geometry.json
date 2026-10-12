@@ -4,7 +4,33 @@
     "y": "down",
     "unit": "em square [0,1]²",
     "nest": "outer∘inner → (ox+ix*ow, oy+iy*oh, iw*ow, ih*oh)",
-    "compose_order": "slot ∘ wrap_inner ∘ FIT (when toned); tone at TONE box"
+    "compose_order": "slot ∘ wrap_inner ∘ FIT (when toned); tone at TONE box",
+    "cell_frame": "unit boxes map into host ideo ink (cell.frame=ideo) or typo em"
+  },
+  "cells": {
+    "pmingliu": {
+      "frame": "ideo",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+      "source": "font/rules/pmingliu/rules.json#cell"
+    },
+    "pmingliu-kage": {
+      "frame": "ideo",
+      "source": "font/rules/pmingliu-kage/rules.json#cell"
+    },
+    "source-han-sans-bold": {
+      "frame": "ideo",
+      "source": "font/rules/source-han-sans-bold/rules.json#cell"
+    },
+    "source-han-sans-regular": {
+      "frame": "ideo",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+      "source": "font/rules/source-han-sans-regular/rules.json#cell"
+    },
+    "source-han-serif-regular": {
+      "frame": "ideo",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+      "source": "font/rules/source-han-serif-regular/rules.json#cell"
+    }
   },
   "tones": {
     "pmingliu": {

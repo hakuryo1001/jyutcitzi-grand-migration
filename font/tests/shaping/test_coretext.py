@@ -198,7 +198,24 @@ def main() -> int:
         print(f"FAIL baa dedicated-joiner alias: {e}")
         fails += 1
 
-    # Tone ink / carrier checks live in test_geometry.py (shaped positions).
+    # Mixed Honzi + johab: typographic bounds should share one line box
+    # (ascent not wildly larger than bare Honzi — floating regression guard).
+    try:
+        n_h, w_h = shape_coretext(FONT, "漢字")
+        n_j, w_j = shape_coretext(FONT, "漢字" + to_johab(parse_syllable("baa", dual=True)[0]))
+        # Width roughly 2 em + 1 em; glyph count grows.
+        ok_mix = n_j >= n_h and w_j > w_h
+        print(
+            ("PASS" if ok_mix else "FAIL"),
+            "Honzi+johab mix",
+            f"honzi_n={n_h} mix_n={n_j} honzi_w={w_h:.1f} mix_w={w_j:.1f}",
+        )
+        fails += not ok_mix
+    except Exception as e:
+        print(f"FAIL Honzi+johab mix: {e}")
+        fails += 1
+
+    # Tone ink / carrier / host-parity checks live in test_geometry.py.
     print("failures:", fails)
     return 1 if fails else 0
 

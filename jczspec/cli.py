@@ -148,10 +148,38 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
         "inner_classes": ["full"] + [s["slot"] for s in slots],
         "slots": slots,
     }
+    from .wrap_encode import wrapslots_with_vs, all_semanophore_rows
+
+    out = wrapslots_with_vs(out)
     path = SPEC / "wrapslots.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrap_slots={len(slots)} unique_radicals={len(unique)} -> {path}")
+
+    # Sync font/engine/full.json semanophores from the classified inventory.
+    full_path = REPO / "font" / "engine" / "full.json"
+    if full_path.exists():
+        full = json.loads(full_path.read_text(encoding="utf-8"))
+        rows = all_semanophore_rows(out)
+        full["semanophores"] = [
+            {
+                "char": r["char"],
+                "cp": r["cp"],
+                "wrap": r["wrap"],
+                "vs_cp": r["vs_cp"],
+                "is_default": r["is_default"],
+            }
+            for r in rows
+        ]
+        full["description"] = (
+            f"Full phonetic johab inventory; {len(rows)} radical-slot semanophores "
+            f"({sum(1 for r in rows if r['is_default'])} defaults + "
+            f"{sum(1 for r in rows if not r['is_default'])} VS alternates)"
+        )
+        full_path.write_text(
+            json.dumps(full, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"synced semanophores={len(rows)} -> {full_path}")
     return 0
 
 
@@ -183,16 +211,23 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
     from .families import enumerate_shapes, slots_for_template
     from .inventory import INITIAL_MODE
 
-    # Tone configs per base
+    # Tone / cell configs per base
     rules_root = REPO / "font" / "rules"
     tones = {}
+    cells = {}
     for base_dir in sorted(rules_root.glob("*/rules.json")):
         data = json.loads(base_dir.read_text(encoding="utf-8"))
+        name = base_dir.parent.name
         if "tone" in data:
-            tones[base_dir.parent.name] = {
+            tones[name] = {
                 **data["tone"],
-                "source": f"font/rules/{base_dir.parent.name}/rules.json#tone",
+                "source": f"font/rules/{name}/rules.json#tone",
             }
+        cell = data.get("cell") or {"frame": "ideo"}
+        cells[name] = {
+            **cell,
+            "source": f"font/rules/{name}/rules.json#cell",
+        }
 
     layout_path = REPO / "data" / "semanophores" / "layout.json"
     layout = {}
@@ -253,7 +288,9 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
             "unit": "em square [0,1]²",
             "nest": "outer∘inner → (ox+ix*ow, oy+iy*oh, iw*ow, ih*oh)",
             "compose_order": "slot ∘ wrap_inner ∘ FIT (when toned); tone at TONE box",
+            "cell_frame": "unit boxes map into host ideo ink (cell.frame=ideo) or typo em",
         },
+        "cells": cells,
         "tones": tones,
         "shapes": shapes_out,
         "wraps": wraps.get("slots", []),
@@ -276,10 +313,14 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
         "- Unit square, origin **top-left**, y **down**.",
         "- `nest(outer, inner) = (ox+ix·ow, oy+iy·oh, iw·ow, ih·oh)`.",
         "- Composition order: phonetic slots → optional wrap inner → optional FIT; tone in TONE box.",
+        "- Cell frame: unit boxes map into the host ideographic ink box (`cell.frame=ideo`) or typo em.",
         "",
-        "## Tone (per face)",
+        "## Cell frame (per face)",
         "",
     ]
+    for base, c in cells.items():
+        md_lines.append(f"- **{base}** frame=`{c.get('frame')}` — source `{c.get('source')}`")
+    md_lines += ["", "## Tone (per face)", ""]
     for base, t in tones.items():
         md_lines.append(f"### {base}")
         md_lines.append("")

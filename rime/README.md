@@ -22,8 +22,9 @@ Dual orthographic parses (e.g. `sdwenfs`) appear as separate candidates.
 1. Install [RIME Cantonese](https://github.com/rime/rime-cantonese) (provides `jyut6ping3` / `jyut6ping3.phrase`).
 2. Install a johab face from [`../font/dist/`](../font/dist/). **Do not** mix old BMP/SPUA-A jyutcitzi fonts with goetsu-siauzy.
 3. Copy every `jcz_*` YAML file from this directory into your Rime user folder. **Do not** overwrite an existing `default.custom.yaml`, `squirrel.custom.yaml`, or classical `jyutcitzi_*` file.
-4. Edit your existing `default.custom.yaml` and add `jcz_johab` and `jcz_johab_ids` beside any classical schemas (e.g. `jyutcitzi_web`, `jyutcitzi_font`), then Deploy.
-5. On macOS, prepend `Jyutcitzi Johab Sans` to the font faces already listed in `squirrel.custom.yaml` (keep the classical faces for the old keyboards).
+4. Also copy [`rime.lua`](rime.lua) and the whole [`lua/`](lua/) directory (contains `jcz_wrap_filter.lua` + generated `jcz_wrap_data.lua`). Squirrel’s librime-lua loads `rime.lua` from the user folder.
+5. Edit your existing `default.custom.yaml` and add `jcz_johab` and `jcz_johab_ids` beside any classical schemas (e.g. `jyutcitzi_web`, `jyutcitzi_font`), then Deploy.
+6. On macOS, prepend `Jyutcitzi Johab Sans` to the font faces already listed in `squirrel.custom.yaml` (keep the classical faces for the old keyboards).
 
 The sample [`default.custom.yaml`](default.custom.yaml) in this directory is for a johab-only install. Beside classical schemas, merge the new ids into the list instead of copying the sample over.
 
@@ -34,8 +35,12 @@ The sample [`default.custom.yaml`](default.custom.yaml) in this directory is for
 python rime/tools/build_dicts.py
 ```
 
+Also regenerates `lua/jcz_wrap_data.lua`. After copying into the user folder, Deploy.
+
 Encoder: [`../jczspec/`](../jczspec/). Legacy Jyutping sources stay under [`../old-code/`](../old-code/).
 
 ## Typing notes
 
-Same tone keys as before (`v`/`x`/`q`, optional `QWER` marks). Apostrophe `'` separates syllables. `R` → `々`. Semanophore attach in the IME is not in this version.
+Same tone keys as before (`v`/`x`/`q`, optional `QWER` marks). Apostrophe `'` separates syllables. `R` → `々`.
+
+**Semanophores:** type a syllable as usual (`maa1`). Plain johab/IDS candidates come first; the Lua filter then lists every radical-slot wrap (comment shows `⿰女 · s-left`, etc.). Pick one to commit letters+ZWJ+radical[+VS]. Requires the current johab face (cmap14 for alternate slots).

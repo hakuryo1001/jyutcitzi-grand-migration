@@ -77,12 +77,24 @@ def dedicated_joiner_cp() -> int:
     return seats()["__DEDICATED_JOINER__"]
 
 
+def _normalize_wrap_arg(
+    wrapped_semanophore: str | tuple[str, str] | None,
+) -> tuple[str | None, str | None]:
+    """Return (char, wrap). wrap may be None (= default slot for char)."""
+    if wrapped_semanophore is None:
+        return None, None
+    if isinstance(wrapped_semanophore, tuple):
+        ch, wrap = wrapped_semanophore
+        return ch, wrap
+    return wrapped_semanophore, None
+
+
 def _phonetic_atoms(
     parse: SyllableParse,
     *,
-    wrapped_semanophore: str | None = None,
+    wrapped_semanophore: str | tuple[str, str] | None = None,
 ) -> list[str]:
-    """Phonetic atoms for a block (no tone)."""
+    """Phonetic atoms for a block (no tone). Semanophore char is last when wrapped."""
     fam_needs_unary = (
         parse.is_syllabic
         or (not parse.onset and parse.nucleus and not parse.coda)
@@ -96,15 +108,16 @@ def _phonetic_atoms(
         if parse.nucleus:
             items.append(parse.nucleus)
         items.extend(parse.coda)
-    if wrapped_semanophore:
-        items.append(wrapped_semanophore)
+    ch, _wrap = _normalize_wrap_arg(wrapped_semanophore)
+    if ch:
+        items.append(ch)
     return items
 
 
 def _block_atoms(
     parse: SyllableParse,
     *,
-    wrapped_semanophore: str | None = None,
+    wrapped_semanophore: str | tuple[str, str] | None = None,
 ) -> list[str]:
     """Phonetic atoms (+ optional tone mark atom) for a block; no joiner."""
     items = _phonetic_atoms(parse, wrapped_semanophore=wrapped_semanophore)
@@ -113,9 +126,16 @@ def _block_atoms(
     return items
 
 
-def _encode_atom(atom: str, *, wrapped_semanophore: str | None) -> str:
-    if wrapped_semanophore and atom == wrapped_semanophore:
-        return atom
+def _encode_atom(
+    atom: str,
+    *,
+    wrapped_semanophore: str | tuple[str, str] | None,
+) -> str:
+    ch, wrap = _normalize_wrap_arg(wrapped_semanophore)
+    if ch and atom == ch:
+        from .wrap_encode import encode_semanophore
+
+        return encode_semanophore(ch, wrap)
     if atom in TONE_ATOMS:
         return atom
     if atom in TONE_MN_FROM_LEGACY:
@@ -128,44 +148,58 @@ def _encode_atom(atom: str, *, wrapped_semanophore: str | None) -> str:
 def to_johab(
     parse: SyllableParse,
     *,
-    wrapped_semanophore: str | None = None,
+    wrapped_semanophore: str | tuple[str, str] | None = None,
     use_dedicated_joiner: bool = False,
 ) -> str:
     """Encode a block as SPUA-B letters joined by J, then optional Mn tone.
 
     Live default joiner is ZWJ. Tone is a combining mark appended with no joiner.
+    ``wrapped_semanophore`` is a radical char, or ``(char, wrap_slot)`` for a
+    non-default slot (emits char + Variation Selector).
     Pass use_dedicated_joiner=True for the reserved SPUA seat (font cmap alias).
     """
     j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER_ZWJ
-    phon = _phonetic_atoms(parse, wrapped_semanophore=wrapped_semanophore)
-    chars = [
-        _encode_atom(a, wrapped_semanophore=wrapped_semanophore) for a in phon
-    ]
-    text = j.join(chars)
+    # Phonetics only (no wrap). FEA wrap rules expect:
+    #   letters + J + … + [Mn tone] + J + radical[+VS]
+    ch, wrap = _normalize_wrap_arg(wrapped_semanophore)
+    phon_only = _phonetic_atoms(parse, wrapped_semanophore=None)
+    chars = [_encode_atom(a, wrapped_semanophore=None) for a in phon_only]
+    text = j.join(chars) if chars else ""
     if parse.tone:
         tone = parse.tone
         if tone in LEGACY_TONE_ATOMS:
             tone = TONE_MN_FROM_LEGACY[tone]
         text += tone
+    if ch:
+        from .wrap_encode import encode_semanophore
+
+        sem = encode_semanophore(ch, wrap)
+        text = text + j + sem if text else sem
     return text
 
 
 def to_johab_linear(
     parse: SyllableParse,
     *,
-    wrapped_semanophore: str | None = None,
+    wrapped_semanophore: str | tuple[str, str] | None = None,
 ) -> str:
     """SPUA-B letters (+ Mn tone) with no joiner — always-uncomposed commit form."""
+    # Linear: phonetics then tone then radical (no ZWJ). Keep encode_semanophore.
+    ch, wrap = _normalize_wrap_arg(wrapped_semanophore)
     chars: list[str] = []
-    for a in _block_atoms(parse, wrapped_semanophore=wrapped_semanophore):
-        chars.append(_encode_atom(a, wrapped_semanophore=wrapped_semanophore))
+    for a in _block_atoms(parse, wrapped_semanophore=None):
+        chars.append(_encode_atom(a, wrapped_semanophore=None))
+    if ch:
+        from .wrap_encode import encode_semanophore
+
+        chars.append(encode_semanophore(ch, wrap))
     return "".join(chars)
 
 
 def to_johab_spelling(
     parse: SyllableParse,
     *,
-    wrapped_semanophore: str | None = None,
+    wrapped_semanophore: str | tuple[str, str] | None = None,
     use_dedicated_joiner: bool = False,
 ) -> str:
     """Decomposed interchange form (alias of to_johab)."""
