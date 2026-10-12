@@ -33,39 +33,6 @@ CASES = [
 ]
 
 
-def check_tone_ink(font_path: Path) -> list[str]:
-    """T.mk.full and linear tone seats must sit under typo ascender, top-right."""
-    fails: list[str] = []
-    font = TTFont(str(font_path))
-    glyf = font["glyf"]
-    asc = int(font["OS/2"].sTypoAscender)
-    for name in font.getGlyphOrder():
-        if ".T.mk.full" not in name:
-            continue
-        g = glyf[name]
-        if g.numberOfContours <= 0:
-            fails.append(f"{name}: empty")
-            continue
-        if g.yMax > asc:
-            fails.append(f"{name}: yMax={g.yMax} > asc={asc}")
-        if g.yMin < asc - 350:
-            fails.append(f"{name}: yMin={g.yMin} too low for top band")
-        if g.xMin < 400:
-            fails.append(f"{name}: xMin={g.xMin} not top-right")
-    for atom in TONE_ATOMS:
-        name = font.getBestCmap().get(ord(atom))
-        if not name:
-            fails.append(f"missing cmap for tone {atom!r} U+{ord(atom):04X}")
-            continue
-        g = glyf[name]
-        if g.numberOfContours <= 0:
-            fails.append(f"linear {name}: empty")
-            continue
-        if g.yMax > asc:
-            fails.append(f"linear {name}: yMax={g.yMax} > asc={asc}")
-    return fails
-
-
 def _load_coretext():
     ct = ctypes.cdll.LoadLibrary(ctypes.util.find_library("CoreText"))
     cf = ctypes.cdll.LoadLibrary(ctypes.util.find_library("CoreFoundation"))
@@ -231,18 +198,7 @@ def main() -> int:
         print(f"FAIL baa dedicated-joiner alias: {e}")
         fails += 1
 
-    for fp in (FONT, SERIF):
-        if not fp.exists():
-            print(f"FAIL missing {fp}")
-            fails += 1
-            continue
-        ink_fails = check_tone_ink(fp)
-        if ink_fails:
-            print(f"FAIL tone ink {fp.parent.name}: {ink_fails[:5]}")
-            fails += 1
-        else:
-            print(f"PASS tone ink {fp.parent.name}")
-
+    # Tone ink / carrier checks live in test_geometry.py (shaped positions).
     print("failures:", fails)
     return 1 if fails else 0
 

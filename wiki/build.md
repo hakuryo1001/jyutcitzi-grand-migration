@@ -34,9 +34,19 @@ PYTHONPATH=font python font/tests/shaping/test_full.py
 PYTHONPATH=font python font/tests/roundtrip/test_johab_roundtrip.py
 ```
 
-Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored).
+Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored). Dist names are `JyutcitziJohabSans-Regular.ttf`, `JyutcitziJohabSerif-Regular.ttf`, `JyutcitziJohabPmingliu-Regular.ttf` (not a shared `JyutcitziJohab-Regular.ttf`).
 
-Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/`.
+### Install on macOS (TextEdit / Squirrel)
+
+```bash
+swift font/tools/install_macos_fonts.swift font   # from repo root; copies dist → ~/Library/Fonts + registers
+```
+
+Quit/reopen TextEdit. Squirrel already lists `Jyutcitzi Johab Sans` in [`rime/squirrel.custom.yaml`](../rime/squirrel.custom.yaml) — a **font-only** change does **not** need `python rime/tools/build_dicts.py` or Deploy.
+
+**Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (it unregisters, copies, registers) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
+
+Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer).
 
 ## RIME dictionaries
 

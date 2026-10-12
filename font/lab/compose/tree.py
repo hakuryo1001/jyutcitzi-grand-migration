@@ -9,20 +9,24 @@ from jczspec.families import classify_family, slots_for_template, template_for
 from jczspec.inventory import INITIAL_MODE, UNARY_MARK
 from jczspec.parse import SyllableParse
 
-# Keep in sync with font/build/tone_fit.py (lab must not import font.build).
-FIT_SCALE = 0.81
-FIT_BOX = (0.0, 1.0 - FIT_SCALE, FIT_SCALE, FIT_SCALE)
-_TONE_SIDE = 1.0 - FIT_SCALE - 0.04
-TONE_BOX = (1.0 - _TONE_SIDE, 0.0, _TONE_SIDE, _TONE_SIDE)
+# Import tone geometry from the font loader (single source of truth).
+try:
+    from build.tone_fit import FIT_BOX, TONE_BOX, nest as _nest_mod
+except ImportError:  # lab may run without font on path
+    FIT_BOX = (0.0, 0.0, 0.80, 1.0)
+    TONE_BOX = (0.84, 0.0, 0.16, 0.30)
+
+    def _nest_mod(outer, inner):
+        ox, oy, ow, oh = outer
+        ix, iy, iw, ih = inner
+        return (ox + ix * ow, oy + iy * oh, iw * ow, ih * oh)
 
 
 def _nest(
     outer: tuple[float, float, float, float],
     inner: tuple[float, float, float, float],
 ) -> tuple[float, float, float, float]:
-    ox, oy, ow, oh = outer
-    ix, iy, iw, ih = inner
-    return (ox + ix * ow, oy + iy * oh, iw * ow, ih * oh)
+    return _nest_mod(outer, inner)
 
 
 @dataclass

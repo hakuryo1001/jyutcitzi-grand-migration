@@ -1,0 +1,3937 @@
+{
+  "convention": {
+    "origin": "top-left",
+    "y": "down",
+    "unit": "em square [0,1]²",
+    "nest": "outer∘inner → (ox+ix*ow, oy+iy*oh, iw*ow, ih*oh)",
+    "compose_order": "slot ∘ wrap_inner ∘ FIT (when toned); tone at TONE box"
+  },
+  "tones": {
+    "pmingliu": {
+      "fit": [
+        0.0,
+        0.0,
+        0.8,
+        1.0
+      ],
+      "box": [
+        0.84,
+        0.0,
+        0.16,
+        0.3
+      ],
+      "gap": 0.04,
+      "marks": {
+        "'": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "´": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "`": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "\"": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "¯": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "⁼": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "˝": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "ﾞ": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        }
+      },
+      "note": "Horizontal squish. Seeded from PMingLiU/Regular.",
+      "source": "font/rules/pmingliu/rules.json#tone"
+    },
+    "source-han-sans-regular": {
+      "fit": [
+        0.0,
+        0.0,
+        0.8,
+        1.0
+      ],
+      "box": [
+        0.84,
+        0.0,
+        0.16,
+        0.3
+      ],
+      "gap": 0.04,
+      "marks": {
+        "'": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "´": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "`": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "\"": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "¯": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "⁼": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "˝": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "ﾞ": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        }
+      },
+      "note": "Horizontal squish (legacy tone_settings scale_xy 0.8,1). Seeded from SourceHanSansHWHC/Regular.",
+      "source": "font/rules/source-han-sans-regular/rules.json#tone"
+    },
+    "source-han-serif-regular": {
+      "fit": [
+        0.0,
+        0.0,
+        0.8,
+        1.0
+      ],
+      "box": [
+        0.84,
+        0.0,
+        0.16,
+        0.3
+      ],
+      "gap": 0.04,
+      "marks": {
+        "'": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "´": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "`": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "\"": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "¯": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "⁼": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "˝": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "ﾞ": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        }
+      },
+      "note": "Horizontal squish. Seeded from SourceHanSerifTC/Regular.",
+      "source": "font/rules/source-han-serif-regular/rules.json#tone"
+    }
+  },
+  "shapes": [
+    {
+      "label": "c",
+      "family": "unary",
+      "template": "U",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "unary_mark",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ]
+        },
+        {
+          "role": "unary_letter",
+          "index": 0,
+          "box": [
+            0.0,
+            0.3,
+            1.0,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc",
+      "family": "co",
+      "template": "CO",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            1.0,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc",
+      "family": "co",
+      "template": "CO",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            1.0,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            1.0,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[v]",
+      "family": "unary",
+      "template": "U",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "unary_mark",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ]
+        },
+        {
+          "role": "unary_letter",
+          "index": 0,
+          "box": [
+            0.0,
+            0.3,
+            1.0,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[v]c",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[v]cc",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[v]ccc",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.5,
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.5,
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[v]",
+      "family": "classical",
+      "template": "D-LR",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[v]",
+      "family": "classical",
+      "template": "D-TB",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.5,
+            1.0,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[v]c",
+      "family": "remaining-axis",
+      "template": "RA",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[v]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[v]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.5,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[v]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[v]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.5,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[v]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[v]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[vc]",
+      "family": "unary",
+      "template": "U",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "unary_mark",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ]
+        },
+        {
+          "role": "unary_letter",
+          "index": 0,
+          "box": [
+            0.0,
+            0.3,
+            1.0,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[vc]c",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[vc]cc",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[vc]ccc",
+      "family": "nucleus-coda",
+      "template": "NC",
+      "onset_mode": null,
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.5,
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.5,
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]",
+      "family": "classical",
+      "template": "D-LR",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]",
+      "family": "classical",
+      "template": "D-TB",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.5,
+            1.0,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.5,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.5,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "c[vc]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.0,
+            0.5,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cc[vc]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.5,
+            0.0,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]c",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]cc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "lr",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ccc[vc]ccc",
+      "family": "cluster",
+      "template": "CC",
+      "onset_mode": "tb",
+      "source": "jczspec/families.py#slots_for_template",
+      "slots": [
+        {
+          "role": "onset",
+          "index": 0,
+          "box": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 1,
+          "box": [
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "onset",
+          "index": 2,
+          "box": [
+            0.0,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "nucleus",
+          "index": 0,
+          "box": [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 0,
+          "box": [
+            0.6666666666666666,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 1,
+          "box": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        {
+          "role": "coda",
+          "index": 2,
+          "box": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      ]
+    }
+  ],
+  "wraps": [
+    {
+      "idc": "⿰",
+      "slot": "s-left",
+      "radicals": [
+        "氵",
+        "木",
+        "火",
+        "日",
+        "貝",
+        "月",
+        "亲",
+        "虎",
+        "鬼",
+        "瓜",
+        "爿",
+        "馬",
+        "歹",
+        "歹",
+        "尢",
+        "魚",
+        "鳥",
+        "丨",
+        "丿",
+        "丄",
+        "亻",
+        "冫",
+        "刀",
+        "亡",
+        "口",
+        "土",
+        "大",
+        "女",
+        "子",
+        "小",
+        "屮",
+        "山",
+        "巾",
+        "幺",
+        "弓",
+        "彳",
+        "忄",
+        "扌",
+        "犭",
+        "阝",
+        "⾘",
+        "丑",
+        "丰",
+        "丹",
+        "予",
+        "仌",
+        "勿",
+        "午",
+        "心",
+        "户",
+        "手",
+        "支",
+        "攴",
+        "文",
+        "斗",
+        "斤",
+        "方",
+        "日",
+        "曰",
+        "月",
+        "木",
+        "殳",
+        "水",
+        "火",
+        "爪",
+        "爻",
+        "片",
+        "牙",
+        "牛",
+        "犬",
+        "王",
+        "艹",
+        "乐",
+        "包",
+        "半",
+        "可",
+        "史",
+        "号",
+        "未",
+        "歺",
+        "民",
+        "永",
+        "玄",
+        "甘",
+        "田",
+        "由",
+        "申",
+        "皮",
+        "目",
+        "矛",
+        "矢",
+        "石",
+        "示",
+        "礻",
+        "禾",
+        "穴",
+        "㐆",
+        "先",
+        "危",
+        "后",
+        "尗",
+        "旨",
+        "朿",
+        "竹",
+        "米",
+        "糸",
+        "缶",
+        "羊",
+        "羽",
+        "耒",
+        "耳",
+        "聿",
+        "臣",
+        "自",
+        "至",
+        "舌",
+        "舟",
+        "虫",
+        "衣",
+        "衤",
+        "𠂢",
+        "㡀",
+        "㫗",
+        "告",
+        "步",
+        "甬",
+        "男",
+        "皀",
+        "見",
+        "角",
+        "言",
+        "谷",
+        "豆",
+        "豕",
+        "豸",
+        "貝",
+        "足",
+        "身",
+        "車",
+        "辛",
+        "辵",
+        "酉",
+        "釆",
+        "里",
+        "𦣞",
+        "㐭",
+        "㚔",
+        "京",
+        "來",
+        "兔",
+        "叀",
+        "虎",
+        "金",
+        "釒",
+        "阜",
+        "隶",
+        "隹",
+        "㲋",
+        "亯",
+        "宫",
+        "思",
+        "盾",
+        "眉",
+        "耑",
+        "酋",
+        "重",
+        "革",
+        "韋",
+        "音",
+        "頁",
+        "風",
+        "食",
+        "飠",
+        "首",
+        "丵",
+        "倉",
+        "畗",
+        "豈",
+        "馬",
+        "骨",
+        "高",
+        "鬯",
+        "鬲",
+        "鬼",
+        "堇",
+        "桼",
+        "魚",
+        "鳥",
+        "鹵",
+        "鹿",
+        "麥",
+        "喜",
+        "菐",
+        "華",
+        "象",
+        "雈",
+        "雲",
+        "黍",
+        "黹",
+        "黽",
+        "鼠",
+        "雚",
+        "鼻",
+        "嘼",
+        "齒",
+        "虫",
+        "羊"
+      ],
+      "count": 207,
+      "sem": [
+        0.0,
+        0.0,
+        0.33,
+        1.0
+      ],
+      "gap": 0.02,
+      "inner": [
+        0.35,
+        0.0,
+        0.65,
+        1.0
+      ],
+      "tone_mode": "nest",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿰",
+      "slot": "s-right",
+      "radicals": [
+        "攵",
+        "乚",
+        "亅",
+        "邑",
+        "刂",
+        "力",
+        "卜",
+        "卩",
+        "又",
+        "香",
+        "靑",
+        "韭",
+        "夊",
+        "大",
+        "女",
+        "子",
+        "寸",
+        "小",
+        "巳",
+        "才",
+        "阝",
+        "从",
+        "心",
+        "攴",
+        "攵",
+        "斗",
+        "斤",
+        "欠",
+        "殳",
+        "𫧇",
+        "且",
+        "丘",
+        "皿",
+        "䇂",
+        "羊",
+        "羽",
+        "色",
+        "𠂤",
+        "雚",
+        "弟",
+        "見",
+        "足",
+        "身",
+        "邑",
+        "㣇",
+        "录",
+        "戔",
+        "長",
+        "阜",
+        "隹",
+        "青",
+        "頁",
+        "氏",
+        "艮",
+        "冓",
+        "烏",
+        "鬼",
+        "鳥",
+        "龠",
+        "瞿"
+      ],
+      "count": 60,
+      "sem": [
+        0.67,
+        0.0,
+        0.33,
+        1.0
+      ],
+      "gap": 0.02,
+      "inner": [
+        0.0,
+        0.0,
+        0.65,
+        1.0
+      ],
+      "tone_mode": "nest",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-top",
+      "radicals": [
+        "一",
+        "亠",
+        "⺈",
+        "冖",
+        "𠆢",
+        "亼",
+        "土",
+        "士",
+        "大",
+        "宀",
+        "小",
+        "山",
+        "巛",
+        "彑",
+        "不",
+        "爫",
+        "艹",
+        "𠫓",
+        "宁",
+        "田",
+        "癶",
+        "白",
+        "目",
+        "穴",
+        "罒",
+        "曲",
+        "竹",
+        "网",
+        "覀",
+        "𢆶",
+        "𦍌",
+        "林",
+        "雨",
+        "非",
+        "秝",
+        "髟",
+        "𤇾",
+        "𥫗",
+        "𰃮",
+        "从"
+      ],
+      "count": 40,
+      "sem": [
+        0.0,
+        0.0,
+        1.0,
+        0.33
+      ],
+      "gap": 0.02,
+      "inner": [
+        0.0,
+        0.35,
+        1.0,
+        0.65
+      ],
+      "tone_mode": "corner",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿱",
+      "slot": "s-bottom",
+      "radicals": [
+        "犬",
+        "火",
+        "鹿",
+        "羽",
+        "自",
+        "臼",
+        "共",
+        "幵",
+        "人",
+        "肉",
+        "手",
+        "欠",
+        "刀",
+        "力",
+        "义",
+        "也",
+        "刃",
+        "土",
+        "士",
+        "女",
+        "子",
+        "山",
+        "巾",
+        "𠔼",
+        "井",
+        "冃",
+        "凶",
+        "夭",
+        "巿",
+        "帀",
+        "开",
+        "心",
+        "手",
+        "日",
+        "月",
+        "木",
+        "毛",
+        "水",
+        "火",
+        "灬",
+        "犬",
+        "王",
+        "禸",
+        "冉",
+        "册",
+        "去",
+        "司",
+        "旦",
+        "氺",
+        "玄",
+        "玉",
+        "瓦",
+        "用",
+        "田",
+        "电",
+        "疋",
+        "皿",
+        "目",
+        "石",
+        "示",
+        "禾",
+        "立",
+        "交",
+        "囟",
+        "死",
+        "米",
+        "网",
+        "而",
+        "耳",
+        "肉",
+        "自",
+        "舛",
+        "血",
+        "衣",
+        "囧",
+        "囱",
+        "巫",
+        "束",
+        "系",
+        "言",
+        "貝",
+        "走",
+        "足",
+        "邑",
+        "亞",
+        "兔",
+        "隹",
+        "盾",
+        "𠂹",
+        "㲋",
+        "面",
+        "食",
+        "馬",
+        "㣺",
+        "魚",
+        "鳥",
+        "黑",
+        "黽",
+        "龜",
+        "彐",
+        "戊",
+        "成",
+        "行",
+        "工",
+        "白",
+        "四",
+        "鹿"
+      ],
+      "count": 107,
+      "sem": [
+        0.0,
+        0.67,
+        1.0,
+        0.33
+      ],
+      "gap": 0.02,
+      "inner": [
+        0.0,
+        0.0,
+        1.0,
+        0.65
+      ],
+      "tone_mode": "corner",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿴",
+      "slot": "s-surrounding",
+      "radicals": [
+        "囗"
+      ],
+      "count": 1,
+      "sem": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "gap": 0.08,
+      "inner": [
+        0.1,
+        0.1,
+        0.85,
+        0.85
+      ],
+      "tone_mode": "nest",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿵",
+      "slot": "s-cap",
+      "radicals": [
+        "冂",
+        "門"
+      ],
+      "count": 2,
+      "sem": [
+        0.0,
+        0.0,
+        1.0,
+        0.33
+      ],
+      "gap": 0.02,
+      "inner": [
+        0.0,
+        0.35,
+        1.0,
+        0.65
+      ],
+      "tone_mode": "corner",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿶",
+      "slot": "s-cup",
+      "radicals": [
+        "凵"
+      ],
+      "count": 1,
+      "sem": [
+        0.0,
+        0.67,
+        1.0,
+        0.33
+      ],
+      "gap": 0.02,
+      "inner": [
+        0.0,
+        0.0,
+        1.0,
+        0.65
+      ],
+      "tone_mode": "corner",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿷",
+      "slot": "s-left-parentheses",
+      "radicals": [
+        "匚"
+      ],
+      "count": 1,
+      "sem": [
+        0.0,
+        0.0,
+        0.28,
+        1.0
+      ],
+      "gap": 0.02,
+      "inner": [
+        0.3,
+        0.0,
+        0.7,
+        1.0
+      ],
+      "tone_mode": "nest",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿸",
+      "slot": "s-top-left-cover",
+      "radicals": [
+        "厂",
+        "尸",
+        "广",
+        "戶",
+        "户",
+        "屵",
+        "疒",
+        "虍",
+        "尸"
+      ],
+      "count": 9,
+      "sem": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "gap": 0.06,
+      "inner": [
+        0.05,
+        0.05,
+        0.9,
+        0.9
+      ],
+      "tone_mode": "nest",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿹",
+      "slot": "s-top-right-cover",
+      "radicals": [
+        "勹",
+        "弋",
+        "戈",
+        "气"
+      ],
+      "count": 4,
+      "sem": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "gap": 0.06,
+      "inner": [
+        0.05,
+        0.05,
+        0.9,
+        0.9
+      ],
+      "tone_mode": "nest",
+      "radicals_overrides": {},
+      "subclasses": []
+    },
+    {
+      "idc": "⿺",
+      "slot": "s-bottom-left-support",
+      "radicals": [
+        "廴",
+        "辶",
+        "疋",
+        "走",
+        "足",
+        "是",
+        "風",
+        "鬼"
+      ],
+      "count": 8,
+      "sem": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "gap": 0.06,
+      "inner": [
+        0.05,
+        0.05,
+        0.9,
+        0.9
+      ],
+      "tone_mode": "corner",
+      "radicals_overrides": {},
+      "subclasses": []
+    }
+  ],
+  "layout_source": "data/semanophores/layout.json",
+  "layout": {
+    "note": "Per-slot sem box + gap; inner is derived. Free per-radical sem overrides under radicals{}; priced inner sub-classes under subclasses[]. New classes quantize to 0.05. tone_mode nest|corner decided from contact sheets.",
+    "slots": {
+      "s-left": {
+        "sem": [
+          0.0,
+          0.0,
+          0.33,
+          1.0
+        ],
+        "gap": 0.02,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-right": {
+        "sem": [
+          0.67,
+          0.0,
+          0.33,
+          1.0
+        ],
+        "gap": 0.02,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-top": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-bottom": {
+        "sem": [
+          0.0,
+          0.67,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-surrounding": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.08,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-cap": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-cup": {
+        "sem": [
+          0.0,
+          0.67,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-left-parentheses": {
+        "sem": [
+          0.0,
+          0.0,
+          0.28,
+          1.0
+        ],
+        "gap": 0.02,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-top-left-cover": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.06,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-top-right-cover": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.06,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-bottom-left-support": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.06,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      }
+    }
+  }
+}

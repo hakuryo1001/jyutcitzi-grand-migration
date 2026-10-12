@@ -1,0 +1,62 @@
+# Agent guidance — Jyutcitzi johab
+
+## Read first
+
+1. [README.md](README.md) — orthography ruleset
+2. [wiki/Home.md](wiki/Home.md) — layers, pipeline, packages
+3. [wiki/build.md](wiki/build.md) — setup, build, and test commands (single source of truth)
+4. [font/docs/workflow.md](font/docs/workflow.md) — invariants and recipes
+5. [wiki/geometry.md](wiki/geometry.md) — combination geometry reference (generated)
+
+## Build and verify
+
+Follow [wiki/build.md](wiki/build.md). After a font change, also run:
+
+```bash
+PYTHONPATH=font python font/tests/shaping/test_geometry.py
+PYTHONPATH=font python font/tools/contact_sheet.py
+PYTHONPATH=font python font/build/budget.py
+```
+
+### macOS: install faces for TextEdit / Squirrel
+
+After a rebuild, do **not** rely on Font Book’s Install/Replace alone:
+
+```bash
+swift font/tools/install_macos_fonts.swift font   # from repo root
+```
+
+Then quit/reopen TextEdit (and Squirrel if open). A **font-only** rebuild does not need `build_dicts` or RIME Deploy.
+
+## Invariants
+
+1. **One carrier, and it is last.** Exactly one glyph in a composed cluster has advance 1000; it is the last glyph. Toneless: last phonetic. Toned: the tone. Wrapped: the semanophore.
+2. **All ink stays in the cell.** Every glyph draws inside the 1000-unit cell; tone ⊂ TONE box; phonetic ⊂ FIT/inner.
+3. **The engine moves nothing.** GDEF marks all glyphs as base; GPOS has a no-op under `mark`/`mkmk`/`kern` so shapers do not fallback-position Mn tones.
+4. **Geometry is data.** Boxes live in `font/rules/<base>/rules.json` and `data/semanophores/layout.json`. Code only nests.
+5. **Glyph identity is (atom, box).** Variants dedupe by geometry, not by template/slot name.
+6. **Nothing ships without the oracle and the sheet.** Position oracle green + contact sheet regenerated and inspected + budget report.
+
+## Definition of done
+
+- Geometry oracle green on HarfBuzz (and CoreText on macOS) **with shaped positions**, not glyph names alone.
+- Contact sheet regenerated under `font/dist/<base>/sheet.png` and eyeballed.
+- Budget report attached / printed.
+- Never report PASS from a test you did not run in this session.
+- Glyph-name shaping tests alone are **not** done.
+
+## Do not
+
+- Rewrite `data/semanophores/all.json` in place (`check-semanophores --fix` writes a copy).
+- Change tone/seat **encoding** (`jczspec`, `spec/seat_indexes.json`, RIME dicts) to fix a **rendering** problem.
+- Add a new mechanism when the fix is a number in `rules.json` / `layout.json`.
+- Edit generated FEA or `font/dist/` by hand.
+- Copy constants between modules — load from JSON / `tone_fit` loader.
+- Delete TTFs from `~/Library/Fonts/` without unregistering / re-running the swift installer (creates Font Book ghosts; Replace greys out).
+- Point install scripts at stale `JyutcitziJohab-Regular.ttf` — dist faces are `*Sans*`, `*Serif*`, `*Pmingliu*`.
+- Treat Font Book “Install” as the only install path; after a rebuild use the swift installer and verify families resolve.
+- Redeploy RIME dicts to pick up a **font** rebuild (encoding unchanged; reinstall the TTF + relaunch apps).
+
+## History (two lines)
+
+Tones failed across four sessions because placement was never tested after shaping, and a carrier-advance fix was lost in a refactor. Findings belong in `font/docs/defects.md` and `font/engine/results/`. Font Book ghosts + wrong install paths made “installed” fonts invisible to TextEdit — use `font/tools/install_macos_fonts.swift`.

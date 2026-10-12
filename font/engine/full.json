@@ -1,5 +1,5 @@
 {
-  "description": "Full phonetic johab inventory; narrow semanophores (亻/艹) only",
+  "description": "Full phonetic johab inventory; all 11 wrap slots (one radical each at defaults)",
   "consonants": [
     "比",
     "并",
@@ -83,16 +83,17 @@
   ],
   "unary_mark": "⺍",
   "semanophores": [
-    {
-      "char": "亻",
-      "cp": 20155,
-      "wrap": "s-left"
-    },
-    {
-      "char": "艹",
-      "cp": 33401,
-      "wrap": "s-top"
-    }
+    {"char": "亻", "cp": 20155, "wrap": "s-left"},
+    {"char": "攵", "cp": 25913, "wrap": "s-right"},
+    {"char": "艹", "cp": 33401, "wrap": "s-top"},
+    {"char": "灬", "cp": 28710, "wrap": "s-bottom"},
+    {"char": "囗", "cp": 22290, "wrap": "s-surrounding"},
+    {"char": "門", "cp": 38272, "wrap": "s-cap"},
+    {"char": "凵", "cp": 20984, "wrap": "s-cup"},
+    {"char": "匚", "cp": 12363, "wrap": "s-left-parentheses"},
+    {"char": "广", "cp": 24191, "wrap": "s-top-left-cover"},
+    {"char": "气", "cp": 27668, "wrap": "s-top-right-cover"},
+    {"char": "辶", "cp": 36790, "wrap": "s-bottom-left-support"}
   ],
   "templates": [
     "U",
@@ -106,7 +107,16 @@
   "wrap_classes": [
     "full",
     "s-left",
-    "s-top"
+    "s-right",
+    "s-top",
+    "s-bottom",
+    "s-surrounding",
+    "s-cap",
+    "s-cup",
+    "s-left-parentheses",
+    "s-top-left-cover",
+    "s-top-right-cover",
+    "s-bottom-left-support"
   ],
   "rules_level": "L0",
   "bases": {

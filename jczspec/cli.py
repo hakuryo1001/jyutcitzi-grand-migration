@@ -49,9 +49,39 @@ def cmd_enumerate_slots(_: argparse.Namespace) -> int:
 
 def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
     path_in = REPO / "data" / "semanophores" / "all.json"
+    layout_path = REPO / "data" / "semanophores" / "layout.json"
     raw = path_in.read_text(encoding="utf-8")
     data = json.loads(raw)
-    # L0 equal-ish inner rectangles (phonetic region) per wrap slot
+    layout = {}
+    if layout_path.exists():
+        layout = json.loads(layout_path.read_text(encoding="utf-8")).get("slots", {})
+
+    def _q05(x: float) -> float:
+        """Quantize to 0.05 grid (new wrap classes only)."""
+        return round(x * 20) / 20.0
+
+    def derived_inner(sem: list[float], gap: float, slot: str) -> list[float]:
+        # Cell is unit square; subtract sem box along the primary axis.
+        sx, sy, sw, sh = sem
+        if slot in ("s-left", "s-left-parentheses"):
+            raw = [sx + sw + gap, 0.0, max(0.05, 1.0 - (sx + sw + gap)), 1.0]
+        elif slot in ("s-right",):
+            raw = [0.0, 0.0, max(0.05, sx - gap), 1.0]
+        elif slot in ("s-top", "s-cap"):
+            raw = [0.0, sy + sh + gap, 1.0, max(0.05, 1.0 - (sy + sh + gap))]
+        elif slot in ("s-bottom", "s-cup"):
+            raw = [0.0, 0.0, 1.0, max(0.05, sy - gap)]
+        else:
+            # covers / surround / bottom-left support: nest phonetic inside sem
+            raw = [
+                sx + gap,
+                sy + gap,
+                max(0.05, sw - 2 * gap),
+                max(0.05, sh - 2 * gap),
+            ]
+        return [_q05(v) for v in raw]
+
+    # Fallback L0 inners when no layout.json
     INNER = {
         "s-left": [0.35, 0.0, 0.65, 1.0],
         "s-right": [0.0, 0.0, 0.65, 1.0],
@@ -66,19 +96,47 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
         "s-bottom-left-support": [0.24, 0.0, 0.76, 0.76],
         "full": [0.0, 0.0, 1.0, 1.0],
     }
+    DEFAULT_SEM = {
+        "s-left": [0.0, 0.0, 0.33, 1.0],
+        "s-right": [0.67, 0.0, 0.33, 1.0],
+        "s-top": [0.0, 0.0, 1.0, 0.33],
+        "s-bottom": [0.0, 0.67, 1.0, 0.33],
+        "s-surrounding": [0.0, 0.0, 1.0, 1.0],
+        "s-cap": [0.0, 0.0, 1.0, 0.33],
+        "s-cup": [0.0, 0.67, 1.0, 0.33],
+        "s-left-parentheses": [0.0, 0.0, 0.28, 1.0],
+        "s-top-left-cover": [0.0, 0.0, 1.0, 1.0],
+        "s-top-right-cover": [0.0, 0.0, 1.0, 1.0],
+        "s-bottom-left-support": [0.0, 0.0, 1.0, 1.0],
+    }
     slots = []
     unique = set()
     for idc, groups in data["classified"].items():
         for slot, radicals in groups.items():
             rads = [r.strip() for r in radicals if r and str(r).strip()]
             unique.update(rads)
+            cfg = layout.get(slot, {})
+            sem = cfg.get("sem", DEFAULT_SEM.get(slot, [0, 0, 0.33, 1]))
+            gap = float(cfg.get("gap", 0.02))
+            tone_mode = cfg.get("tone_mode", "nest")
+            if "inner" in cfg:
+                inner = cfg["inner"]
+            elif layout:
+                inner = derived_inner(sem, gap, slot)
+            else:
+                inner = INNER.get(slot, INNER["full"])
             slots.append(
                 {
                     "idc": idc,
                     "slot": slot,
                     "radicals": rads,
                     "count": len(rads),
-                    "inner": INNER.get(slot, INNER["full"]),
+                    "sem": sem,
+                    "gap": gap,
+                    "inner": inner,
+                    "tone_mode": tone_mode,
+                    "radicals_overrides": cfg.get("radicals", {}),
+                    "subclasses": cfg.get("subclasses", []),
                 }
             )
     unc = [r.strip() for r in data.get("unclassified", []) if r and str(r).strip()]
@@ -97,12 +155,176 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_check_semanophores(args: argparse.Namespace) -> int:
+    from .semanophores import check_semanophores, normalize_semanophores
+
+    path = Path(args.path) if args.path else REPO / "data" / "semanophores" / "all.json"
+    hosts = [Path(h) for h in (args.host or [])]
+    problems = check_semanophores(path, host_fonts=hosts or None)
+    for p in problems:
+        print("PROBLEM:", p)
+    if args.fix:
+        out_path = Path(args.fix)
+        cleaned = normalize_semanophores(path)
+        out_path.write_text(
+            json.dumps(cleaned, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"wrote normalized copy -> {out_path}")
+    if any("JSON parse error" in p for p in problems):
+        return 1
+    # Non-parse issues are warnings for now (Kangxi, duplicates) unless --strict
+    if args.strict and problems:
+        return 1
+    print(f"check-semanophores: {len(problems)} issue(s)")
+    return 0 if not any("JSON parse error" in p for p in problems) else 1
+
+
+def cmd_write_geometry(_: argparse.Namespace) -> int:
+    from .families import enumerate_shapes, slots_for_template
+    from .inventory import INITIAL_MODE
+
+    # Tone configs per base
+    rules_root = REPO / "font" / "rules"
+    tones = {}
+    for base_dir in sorted(rules_root.glob("*/rules.json")):
+        data = json.loads(base_dir.read_text(encoding="utf-8"))
+        if "tone" in data:
+            tones[base_dir.parent.name] = {
+                **data["tone"],
+                "source": f"font/rules/{base_dir.parent.name}/rules.json#tone",
+            }
+
+    layout_path = REPO / "data" / "semanophores" / "layout.json"
+    layout = {}
+    if layout_path.exists():
+        layout = json.loads(layout_path.read_text(encoding="utf-8"))
+
+    wrapslots_path = SPEC / "wrapslots.json"
+    wraps = json.loads(wrapslots_path.read_text(encoding="utf-8")) if wrapslots_path.exists() else {}
+
+    shapes_out = []
+    for sh in enumerate_shapes():
+        modes = ("lr", "tb") if sh.template in ("D-LR", "CC") else (None,)
+        for mode in modes:
+            tmpl = sh.template
+            if tmpl == "D-LR" and mode == "tb":
+                tmpl = "D-TB"
+            elif tmpl == "D-LR":
+                tmpl = "D-LR"
+            slots = slots_for_template(
+                tmpl if tmpl != "D-TB" else "D-TB",
+                sh.onset_n,
+                sh.coda_n,
+                sh.nucleus != "none",
+                onset_mode=mode or "lr",
+            ) if tmpl != "D-LR" else slots_for_template(
+                "D-LR", sh.onset_n, sh.coda_n, True, onset_mode="lr"
+            )
+            if sh.template == "D-LR":
+                for t in ("D-LR", "D-TB"):
+                    slots = slots_for_template(t, sh.onset_n, sh.coda_n, True)
+                    shapes_out.append({
+                        "label": sh.label,
+                        "family": sh.family,
+                        "template": t,
+                        "source": "jczspec/families.py#slots_for_template",
+                        "slots": [
+                            {"role": s.role, "index": s.index, "box": list(s.box)}
+                            for s in slots
+                        ],
+                    })
+                break
+            shapes_out.append({
+                "label": sh.label,
+                "family": sh.family,
+                "template": tmpl,
+                "onset_mode": mode,
+                "source": "jczspec/families.py#slots_for_template",
+                "slots": [
+                    {"role": s.role, "index": s.index, "box": list(s.box)}
+                    for s in slots
+                ],
+            })
+
+    geo = {
+        "convention": {
+            "origin": "top-left",
+            "y": "down",
+            "unit": "em square [0,1]²",
+            "nest": "outer∘inner → (ox+ix*ow, oy+iy*oh, iw*ow, ih*oh)",
+            "compose_order": "slot ∘ wrap_inner ∘ FIT (when toned); tone at TONE box",
+        },
+        "tones": tones,
+        "shapes": shapes_out,
+        "wraps": wraps.get("slots", []),
+        "layout_source": "data/semanophores/layout.json" if layout else None,
+        "layout": layout,
+    }
+    path_json = SPEC / "geometry.json"
+    path_json.write_text(json.dumps(geo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Human markdown
+    md_lines = [
+        "# Combination geometry",
+        "",
+        "Generated by `python -m jczspec.cli write-geometry`. Do not edit by hand — change",
+        "`font/rules/*/rules.json`, `data/semanophores/layout.json`, or `jczspec/families.py`,",
+        "then regenerate. Every number below is annotated with its source.",
+        "",
+        "## Convention",
+        "",
+        "- Unit square, origin **top-left**, y **down**.",
+        "- `nest(outer, inner) = (ox+ix·ow, oy+iy·oh, iw·ow, ih·oh)`.",
+        "- Composition order: phonetic slots → optional wrap inner → optional FIT; tone in TONE box.",
+        "",
+        "## Tone (per face)",
+        "",
+    ]
+    for base, t in tones.items():
+        md_lines.append(f"### {base}")
+        md_lines.append("")
+        md_lines.append(f"- FIT `{t.get('fit')}` — source `{t.get('source')}`")
+        md_lines.append(f"- TONE `{t.get('box')}` — same")
+        md_lines.append(f"- gap `{t.get('gap')}`")
+        md_lines.append("")
+    md_lines += ["## Phonetic templates (35 shapes)", ""]
+    for sh in shapes_out[:40]:
+        md_lines.append(
+            f"- **{sh['label']}** / `{sh['template']}` "
+            f"({sh['family']}) — `{sh['source']}`"
+        )
+        for s in sh["slots"]:
+            md_lines.append(f"  - {s['role']}[{s['index']}] `{s['box']}`")
+    if len(shapes_out) > 40:
+        md_lines.append(f"- … ({len(shapes_out) - 40} more in `spec/geometry.json`)")
+    md_lines += ["", "## Wrap slots", ""]
+    for w in wraps.get("slots", []):
+        md_lines.append(
+            f"- **{w['slot']}** (`{w['idc']}`) sem=`{w.get('sem')}` "
+            f"inner=`{w.get('inner')}` tone_mode=`{w.get('tone_mode')}` "
+            f"count={w['count']}"
+        )
+    md_lines.append("")
+    md_path = REPO / "wiki" / "geometry.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    print(f"wrote {path_json}")
+    print(f"wrote {md_path}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="jczspec")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("write-letters").set_defaults(func=cmd_write_letters)
     sub.add_parser("enumerate-slots").set_defaults(func=cmd_enumerate_slots)
     sub.add_parser("enumerate-wraps").set_defaults(func=cmd_enumerate_wraps)
+    p_check = sub.add_parser("check-semanophores")
+    p_check.add_argument("--path", default=None)
+    p_check.add_argument("--fix", default=None, help="write normalized copy here")
+    p_check.add_argument("--host", action="append", default=[], help="host font for coverage")
+    p_check.add_argument("--strict", action="store_true")
+    p_check.set_defaults(func=cmd_check_semanophores)
+    sub.add_parser("write-geometry").set_defaults(func=cmd_write_geometry)
     args = ap.parse_args(argv)
     return args.func(args)
 
