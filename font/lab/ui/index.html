@@ -346,8 +346,26 @@
     activeKey: null,
     johabText: "",
     idleTimer: null,
-    gridScenes: new Map(), // key → lightweight components for live paint
+    gridScenes: new Map(), // shapeKey → template scene for live paint
+    outlines: {}, // shared atom → outline cache for stage + family grid
   };
+
+  function mergeOutlines(src) {
+    if (!src) return;
+    Object.assign(state.outlines, src);
+    if (state.scene) {
+      state.scene.outlines = state.scene.outlines || {};
+      Object.assign(state.scene.outlines, src);
+    }
+  }
+
+  function outlineCache() {
+    if (state.scene && state.scene.outlines) {
+      // Keep shared cache authoritative but prefer union
+      return Object.assign({}, state.outlines, state.scene.outlines);
+    }
+    return state.outlines;
+  }
 
   const stage = new JCZStage($("stage-host"), {
     onSelect: updateHud,
@@ -426,6 +444,8 @@
       c._baseline = c.local.slice();
       c._equal = (c.equal_split || c.local).slice();
     }
+    mergeOutlines(sc.outlines);
+    sc.outlines = outlineCache();
     state.gridScenes.set(shapeKey(row), sc);
     stage.clearUndo();
     stage.setScene(sc, state.rules, state.layout, state.baseline);
@@ -443,6 +463,7 @@
         card.classList.toggle("active", card.dataset.key === state.activeKey);
       });
       await ensureModeTemplates(page.slice);
+      await hydratePageOutlines(page.slice);
       renderFamilyGridLive();
     }
     status(`Editing ${sc.roman || row.label} · ${sc.template} · ${sc.mode || ""}`, "ok");
@@ -664,7 +685,7 @@
   function remapComponents(comps, tmplScene) {
     const sc = tmplScene || state.scene;
     if (!sc) return comps;
-    const outlines = (state.scene && state.scene.outlines) || sc.outlines || {};
+    const outlines = outlineCache();
     const ideo = (state.scene && state.scene.ideo) || sc.ideo;
     return comps.map((c) => {
       const local = slotLocalFromRules(c, sc);
@@ -772,8 +793,10 @@
         status(e.message, "err");
         return;
       }
+      return; // loadSceneFromRow already hydrated + painted
     }
     await ensureModeTemplates(rows);
+    await hydratePageOutlines(rows);
     renderFamilyGridLive();
   }
 
@@ -857,30 +880,99 @@
     return remapComponents(out, tmplScene);
   }
 
+  function pageAtoms(rows) {
+    const atoms = new Set();
+    for (const row of rows) {
+      for (const a of [...(row.onset || []), row.nucleus, ...(row.coda || []), row.tone, row.sem].filter(Boolean)) {
+        atoms.add(a);
+      }
+    }
+    return [...atoms];
+  }
+
+  function missingPageAtoms(rows) {
+    const cache = outlineCache();
+    return pageAtoms(rows).filter((a) => !cache[a] || !cache[a].d);
+  }
+
+  let _hydrateInflight = null;
+  async function hydratePageOutlines(rows) {
+    const missing = missingPageAtoms(rows);
+    if (!missing.length) return true;
+    // Coalesce concurrent hydrates (drag + prefetch)
+    if (_hydrateInflight) {
+      await _hydrateInflight;
+      const still = missingPageAtoms(rows);
+      if (!still.length) return true;
+    }
+    const run = (async () => {
+      const need = missingPageAtoms(rows);
+      if (!need.length) return;
+      // Chunk to keep URLs reasonable
+      const CHUNK = 40;
+      for (let i = 0; i < need.length; i += CHUNK) {
+        const chunk = need.slice(i, i + CHUNK);
+        const q = new URLSearchParams({
+          base: state.base,
+          atoms: chunk.join(","),
+        });
+        try {
+          const r = await api(`/api/outlines?${q}`);
+          if (r.ok && r.outlines) mergeOutlines(r.outlines);
+        } catch (_) {
+          /* fall through — scene merge below */
+        }
+      }
+      // Fallback: if anything still missing, pull outlines from one scene per atom
+      const left = missingPageAtoms(rows);
+      if (!left.length) return;
+      const byAtom = new Map();
+      for (const row of rows) {
+        for (const a of [...(row.onset || []), row.nucleus, ...(row.coda || []), row.tone, row.sem].filter(Boolean)) {
+          if (left.includes(a) && !byAtom.has(a)) byAtom.set(a, row);
+        }
+      }
+      await Promise.all(
+        [...byAtom.entries()].slice(0, 24).map(async ([, row]) => {
+          try {
+            const sc = await api(`/api/scene?${sceneQuery(row)}`);
+            if (sc.ok && sc.outlines) mergeOutlines(sc.outlines);
+          } catch (_) {
+            /* ignore */
+          }
+        }),
+      );
+    })();
+    _hydrateInflight = run;
+    try {
+      await run;
+    } finally {
+      if (_hydrateInflight === run) _hydrateInflight = null;
+    }
+    return missingPageAtoms(rows).length === 0;
+  }
+
   function renderFamilyGridLive() {
     if (!state.explorer) return;
     const page = state.explorer.pageSlice();
     const cards = $("familyGrid").querySelectorAll(".family-card");
     const t0 = performance.now();
-    const outlines = (state.scene && state.scene.outlines) || {};
+    const outlines = outlineCache();
     const ideo = (state.scene && state.scene.ideo) || [0, 0, 1, 1];
-    const missing = new Set();
-    for (const row of page.slice) {
-      for (const a of [...(row.onset || []), row.nucleus, ...(row.coda || []), row.tone, row.sem].filter(Boolean)) {
-        if (!outlines[a]) missing.add(a);
-      }
-    }
     cards.forEach((card, i) => {
       const row = page.slice[i];
       if (!row) return;
       const svg = card.querySelector("svg");
       const comps = componentsForRow(row);
+      // Template pending → leave empty svg; repaint after ensureModeTemplates
       if (comps.length) paintSvg(svg, comps, outlines, ideo);
       card.classList.toggle("active", cellKey(row) === state.activeKey);
     });
     const ms = performance.now() - t0;
-    $("perf").textContent = `frame p95: ${stage.p95FrameMs().toFixed(2)} ms · grid ${page.slice.length} in ${ms.toFixed(1)} ms`;
-    if (missing.size) fetchMissingOutlines([...missing]);
+    const miss = missingPageAtoms(page.slice).length;
+    $("perf").textContent =
+      `frame p95: ${stage.p95FrameMs().toFixed(2)} ms · grid ${page.slice.length} in ${ms.toFixed(1)} ms` +
+      (miss ? ` · outlines pending ${miss}` : "");
   }
 
   async function ensureModeTemplates(rows) {
@@ -904,36 +996,12 @@
             c._equal = (c.equal_split || c.local).slice();
           }
           state.gridScenes.set(key, sc);
-          if (state.scene && sc.outlines) Object.assign(state.scene.outlines, sc.outlines);
+          mergeOutlines(sc.outlines);
         } catch (_) {
           /* ignore */
         }
       }),
     );
-  }
-
-  let _outlineFetch = null;
-  async function fetchMissingOutlines(atoms) {
-    if (_outlineFetch || !state.scene) return;
-    const page = state.explorer.pageSlice();
-    const row = page.slice.find((r) =>
-      atoms.some((a) =>
-        (r.onset || []).includes(a) || r.nucleus === a || (r.coda || []).includes(a) || r.tone === a || r.sem === a,
-      ),
-    );
-    if (!row) return;
-    _outlineFetch = true;
-    try {
-      const sc = await api(`/api/scene?${sceneQuery(row)}`);
-      if (sc.ok && sc.outlines) {
-        Object.assign(state.scene.outlines, sc.outlines);
-        renderFamilyGridLive();
-      }
-    } catch (_) {
-      /* ignore */
-    } finally {
-      _outlineFetch = false;
-    }
   }
 
   function onExplorerChange() {

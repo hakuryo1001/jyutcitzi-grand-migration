@@ -28,6 +28,7 @@ from lab.families import (  # noqa: E402
     set_key,
 )
 from lab.inventory_api import lab_inventory  # noqa: E402
+from lab.outlines import batch_outlines  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
 from lab.slice_manifest import DEFAULT_SAMPLES, build_slice_manifest  # noqa: E402
 
@@ -416,6 +417,23 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, lab_inventory())
             except Exception as e:
                 return self._json(500, {"ok": False, "error": str(e)})
+
+        if u.path == "/api/outlines":
+            qs = parse_qs(u.query)
+            base = qs.get("base", ["source-han-sans-regular"])[0]
+            atoms_raw = qs.get("atoms", [])
+            atoms: list[str] = []
+            for chunk in atoms_raw:
+                if "," in chunk:
+                    atoms.extend(x for x in chunk.split(",") if x)
+                elif chunk:
+                    atoms.append(chunk)
+            # Also accept repeated atoms= keys without commas
+            try:
+                payload = batch_outlines(base, atoms)
+            except Exception as e:
+                return self._json(500, {"ok": False, "error": str(e), "outlines": {}})
+            return self._json(200 if payload.get("ok") else 400, payload)
 
         if u.path == "/api/scene":
             qs = parse_qs(u.query)

@@ -171,3 +171,34 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
         "mode": "stretch",
         "tag": "missing",
     }
+
+
+def batch_outlines(base: str, atoms: list[str]) -> dict:
+    """Return ``{ok, outlines: {atom: outline}}`` for Lab grid hydration.
+
+    Loads the face host once and extracts SVG path payloads for each atom
+    (letters + tone marks). Missing / empty atoms are skipped.
+    """
+    import json
+
+    pkg = Path(__file__).resolve().parents[1]
+    full_path = pkg / "engine" / "full.json"
+    if not full_path.exists():
+        return {"ok": False, "error": "full.json missing", "outlines": {}}
+    full = json.loads(full_path.read_text(encoding="utf-8"))
+    bases = full.get("bases") or {}
+    if base not in bases:
+        return {"ok": False, "error": f"unknown base {base}", "outlines": {}}
+    cfg = dict(bases[base])
+    base_file = pkg / "bases" / f"{base}.json"
+    if base_file.exists():
+        cfg.update(json.loads(base_file.read_text(encoding="utf-8")))
+    host = load_host(cfg)
+    out: dict[str, dict] = {}
+    for raw in atoms:
+        atom = (raw or "").strip()
+        if not atom or atom in out:
+            continue
+        is_tone = atom in TONE_ATOMS or atom in LEGACY_TONE_ATOMS
+        out[atom] = atom_outline(host, atom, is_tone=is_tone)
+    return {"ok": True, "outlines": out, "base": base}
