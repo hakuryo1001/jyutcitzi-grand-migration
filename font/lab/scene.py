@@ -17,6 +17,7 @@ from build.tone_fit import DEFAULT_FIT
 from jczspec import parse_syllable
 from jczspec.families import classify_family, template_for
 from jczspec.inventory import INITIAL_MODE, UNARY_MARK
+from jczspec.parse import SyllableParse
 from lab.families import (
     default_local,
     equal_split_default,
@@ -97,8 +98,28 @@ def resolve_local_box(
     return get_local(rules, layout, key)
 
 
+def parse_from_atoms(
+    *,
+    onset: list[str] | None = None,
+    nucleus: str | None = None,
+    coda: list[str] | None = None,
+    tone: str | None = None,
+) -> SyllableParse:
+    """Build a SyllableParse from atom lists (no roman required)."""
+    on = tuple(onset or ())
+    nuc = nucleus or ""
+    co = tuple(coda or ())
+    return SyllableParse(
+        onset=on,
+        nucleus=nuc,
+        coda=co,
+        tone=tone or "",
+        is_syllabic=bool(nuc and not on and not co),
+    )
+
+
 def build_scene(
-    roman: str,
+    roman: str | None = None,
     *,
     base: str = "source-han-sans-regular",
     rules: dict,
@@ -106,15 +127,31 @@ def build_scene(
     wrap: str | None = None,
     sem: str | None = None,
     siblings: int = 12,
+    onset: list[str] | None = None,
+    nucleus: str | None = None,
+    coda: list[str] | None = None,
+    tone: str | None = None,
 ) -> dict[str, Any]:
-    """Return stage payload: components, ideo, outlines cache, siblings, meta."""
+    """Return stage payload: components, ideo, outlines cache, siblings, meta.
+
+    Prefer ``roman`` when provided; otherwise build from onset/nucleus/coda/tone atoms.
+    """
     reload_geometry()
     apply_layout_overlay(layout)
 
-    parses = parse_syllable(roman, dual=True)
-    if not parses:
-        return {"ok": False, "error": f"no parse for {roman!r}"}
-    p = parses[0]
+    p: SyllableParse | None = None
+    if roman:
+        parses = parse_syllable(roman, dual=True)
+        if parses:
+            p = parses[0]
+    if p is None and (onset is not None or nucleus or coda or tone):
+        p = parse_from_atoms(onset=onset, nucleus=nucleus, coda=coda, tone=tone)
+    if p is None:
+        return {"ok": False, "error": f"no parse for {roman!r}" if roman else "need roman or atoms"}
+
+    label_roman = roman or (
+        "".join(p.onset) + (p.nucleus or "") + "".join(p.coda) + (p.tone or "")
+    )
     fam = classify_family(p)
     tmpl = template_for(p)
     if fam == "classical" and p.onset:
@@ -435,7 +472,7 @@ def build_scene(
 
     return {
         "ok": True,
-        "roman": roman,
+        "roman": label_roman,
         "family": fam,
         "template": tmpl,
         "onset_n": onset_n,

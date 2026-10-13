@@ -5,72 +5,191 @@
 <title>JCZ Lab v3</title>
 <script src="/ui/place.js"></script>
 <script src="/ui/stage.js"></script>
+<script src="/ui/explorer.js"></script>
 <style>
   :root {
     --bg: #1a1b1e; --panel: #24262b; --ink: #e8e6e3; --muted: #9a9690;
     --accent: #c4a35a; --line: #3a3d44; --fit: #6bd49a; --tone: #d46b6b;
-    --warn: #e88; --ok: #6bd49a;
+    --warn: #e88; --ok: #6bd49a; --paper: #0e0f11;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: "IBM Plex Sans", system-ui, sans-ui, sans-serif;
+    margin: 0;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
     background: var(--bg); color: var(--ink);
-    display: grid; grid-template-columns: 300px 1fr 220px; min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
   }
-  aside, .strip-panel {
-    background: var(--panel); border-right: 1px solid var(--line);
-    padding: 0.9rem 1rem; overflow-y: auto;
+  .top {
+    grid-column: 1 / -1;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 0.55rem 1rem 0.65rem;
   }
-  .strip-panel { border-right: none; border-left: 1px solid var(--line); }
-  main { padding: 1rem 1.2rem; overflow-y: auto; }
-  h1 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.6rem; }
-  h2 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
-       color: var(--muted); margin: 1rem 0 0.35rem; }
-  label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
-  select, input, button, textarea {
-    width: 100%; font: inherit; border-radius: 4px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink); padding: 0.35rem 0.45rem;
+  .top-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  }
+  .top h1 { font-size: 1rem; font-weight: 600; margin: 0; margin-right: 0.5rem; }
+  .lede { display: none; }
+  .top-bar .sep-dot {
+    width: 1px; height: 1.4rem; background: var(--line); margin: 0 0.15rem;
+  }
+  .top-bar label.inline {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.78rem; color: var(--muted); margin: 0;
+  }
+  .top-bar select { min-width: 12rem; }
+  .help {
+    font-size: 0.72rem; color: var(--muted); margin: 0.35rem 0 0; line-height: 1.35;
+  }
+  .help.wide { max-width: none; }
+  details.more {
+    margin-top: 0.45rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.4rem;
+  }
+  details.more > summary {
+    cursor: pointer; color: var(--muted); font-size: 0.78rem; user-select: none;
+    list-style: none;
+  }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::before { content: "▸ "; }
+  details.more[open] > summary::before { content: "▾ "; }
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.65rem 1rem;
+    margin-top: 0.5rem;
+  }
+  .more-grid h3 {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin: 0 0 0.3rem; font-weight: 600;
+  }
+  select, input, button {
+    font: inherit; border-radius: 4px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); padding: 0.3rem 0.5rem;
   }
   button {
-    cursor: pointer; background: var(--accent); color: #1a1b1e; border: none;
-    font-weight: 600; margin-top: 0.35rem;
+    cursor: pointer; background: var(--accent); color: #1a1b1e; border: none; font-weight: 600;
   }
   button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   button:disabled { opacity: 0.5; cursor: wait; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
-  #status { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; min-height: 1.2em; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  #status { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
   #status.err { color: var(--warn); }
   #status.ok { color: var(--ok); }
   #banner {
-    display: none; background: #3a2222; color: #f0c0c0; padding: 0.5rem 0.75rem;
-    border-radius: 4px; margin-bottom: 0.6rem; font-size: 0.85rem;
+    display: none; background: #3a2222; color: #f0c0c0; padding: 0.45rem 0.7rem;
+    border-radius: 4px; margin: 0.45rem 0 0; font-size: 0.85rem;
   }
   #banner.show { display: block; }
+  .stage-actions {
+    display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+    margin: 0.45rem 0 0.15rem;
+  }
+
+  .workspace { display: contents; }
+  .preview {
+    padding: 0.85rem 1rem; overflow: auto;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .pick {
+    background: var(--panel); border-left: 1px solid var(--line);
+    padding: 0.75rem 0.9rem; overflow-y: auto;
+  }
+  .panel {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    padding: 0.65rem 0.75rem;
+  }
+  .pick .panel { background: transparent; border: none; padding: 0 0 0.85rem; }
+  h2 {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 0 0 0.4rem;
+  }
   .stage-wrap {
-    position: relative; background: #0e0f11; border: 1px solid var(--line);
-    border-radius: 6px; padding: 0.75rem; display: flex; gap: 1rem; align-items: flex-start;
+    position: relative; display: flex; gap: 0.75rem; align-items: flex-start; flex-wrap: wrap;
   }
   .ref-hanzi {
+    /* Same pixel size as stage SVG (HERO_PX=420) so 漢 is an honest size check */
     font-size: 420px; line-height: 1; width: 420px; height: 420px;
     display: flex; align-items: center; justify-content: center;
     color: #3a3d44; font-family: "Source Han Sans", "PingFang HK", sans-serif;
     user-select: none;
   }
+  #compiled-overlay {
+    position: absolute; left: 0; top: 0; width: 420px; height: 420px;
+    pointer-events: none; display: none; align-items: center; justify-content: center;
+    font-size: 420px; line-height: 1; font-family: "LabJohab", serif;
+  }
+  #compiled-overlay.show { display: flex; }
   .hud {
     font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem;
-    color: var(--muted); margin-top: 0.6rem; white-space: pre-wrap;
+    color: var(--muted); margin-top: 0.4rem; white-space: pre-wrap;
   }
-  .strip { display: flex; flex-direction: column; gap: 0.5rem; }
-  .strip-item {
-    background: #0e0f11; border: 1px solid var(--line); border-radius: 4px;
-    padding: 0.25rem; cursor: pointer;
+  #hud-human { font-family: inherit; font-size: 0.85rem; color: var(--ink); margin-top: 0.35rem; }
+  #diff-box {
+    font-family: ui-monospace, Menlo, monospace; font-size: 0.7rem;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+    padding: 0.4rem; max-height: 6rem; overflow: auto; white-space: pre-wrap; margin-top: 0.35rem;
   }
-  .strip-item.active { border-color: var(--accent); }
-  .strip-item svg { width: 100%; height: auto; display: block; }
-  .strip-label { font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
   .check { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; margin: 0.25rem 0; }
   .check input { width: auto; }
-  /* SVG */
+
+  .toolbar { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .meta { font-size: 0.75rem; color: var(--muted); }
+  .warn { color: #e8a070; font-size: 0.85rem; margin: 0 0 0.4rem; }
+  .pager { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+  .pager .note { font-size: 0.75rem; color: var(--muted); }
+
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0.4rem;
+  }
+  .family-card {
+    background: #121317; border: 1px solid var(--line); border-radius: 4px;
+    padding: 0.25rem; cursor: pointer;
+  }
+  .family-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .family-card svg { width: 100%; height: auto; display: block; aspect-ratio: 1; background: #0a0b0d; }
+  .family-card .cap {
+    font-size: 0.65rem; color: var(--muted); margin-top: 0.2rem;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .slots { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .slot {
+    border: 1px solid var(--line); border-radius: 4px; padding: 0.3rem 0.45rem;
+    cursor: pointer; font-size: 0.8rem; user-select: none;
+  }
+  .slot.on { border-color: var(--accent); background: #2a2618; }
+  .slot.nuc.on { border-color: var(--fit); }
+  .sep { color: var(--muted); padding: 0 0.15rem; }
+  .letters {
+    display: flex; flex-wrap: wrap; gap: 0.25rem;
+    max-height: 9rem; overflow-y: auto;
+  }
+  .letter-tog {
+    display: inline-flex; align-items: center; gap: 0.2rem;
+    border: 1px solid var(--line); border-radius: 4px; padding: 0.15rem 0.35rem;
+    font-size: 0.78rem; cursor: pointer;
+  }
+  .letter-tog.on { border-color: var(--accent); background: #2a2618; }
+  .letter-tog input { display: none; }
+  .letter-tog .atom { font-size: 1rem; }
+  .letter-tog .rom { color: var(--muted); font-size: 0.7rem; }
+  .chip {
+    display: inline-block; margin: 0.15rem; padding: 0.25rem 0.45rem;
+    border: 1px solid var(--line); border-radius: 4px; background: var(--bg);
+    color: var(--ink); font-weight: 500; cursor: pointer;
+  }
+  .chip.on { border-color: var(--accent); background: #2a2618; color: var(--accent); }
+  .chip.sem { font-size: 1.1rem; min-width: 2rem; }
+  #sem-chips { max-height: 8rem; overflow-y: auto; }
+
+  /* SVG stage */
   .cell-border { stroke: #3a3d44; stroke-width: 2; }
   .slot-box { stroke: #5a5e68; stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.55; }
   .slot-box.selected { stroke: var(--accent); opacity: 0.85; }
@@ -83,91 +202,135 @@
   .handle { fill: var(--accent); stroke: #1a1b1e; stroke-width: 1; cursor: nwse-resize; }
   .marquee { stroke: #5b9fd4; stroke-width: 1; stroke-dasharray: 4 2; fill: rgba(91,159,212,0.08); }
   .detach-badge { fill: var(--accent); font-size: 16px; font-family: system-ui; font-weight: 700; }
-  #compiled-overlay {
-    position: absolute; left: 0.75rem; top: 0.75rem; width: 420px; height: 420px;
-    pointer-events: none; display: none; align-items: center; justify-content: center;
-    font-size: 420px; line-height: 1; font-family: "LabJohab", serif;
-  }
-  #compiled-overlay.show { display: flex; }
-  #diff-box {
-    font-family: ui-monospace, Menlo, monospace; font-size: 0.7rem;
-    background: #0e0f11; border: 1px solid var(--line); border-radius: 4px;
-    padding: 0.4rem; max-height: 10rem; overflow: auto; white-space: pre-wrap;
+
+  @media (max-width: 960px) {
+    body { grid-template-columns: 1fr; }
+    .pick { border-left: none; border-top: 1px solid var(--line); }
   }
 </style>
 </head>
 <body>
-<aside>
-  <h1>Lab v3</h1>
-  <label>Face</label>
-  <select id="base"></select>
-  <label style="margin-top:0.5rem">Roman</label>
-  <input id="roman" value="sdafks" />
-  <div class="row" style="margin-top:0.35rem">
-    <div>
-      <label>Wrap</label>
-      <select id="wrap">
-        <option value="full">full</option>
-        <option value="s-left">s-left</option>
-        <option value="s-right">s-right</option>
-        <option value="s-top">s-top</option>
-        <option value="s-bottom">s-bottom</option>
-      </select>
+<div class="top">
+  <div class="top-bar">
+    <h1>Lab v3</h1>
+    <label class="inline" for="base">Face
+      <select id="base"></select>
+    </label>
+    <span class="sep-dot" aria-hidden="true"></span>
+    <button type="button" id="btn-build" class="secondary" title="Rebuild a real font for the overlay. Editing never waits on this.">Check against font</button>
+    <button type="button" id="btn-apply-preview" class="secondary" title="List exact box writes and deletions">Review changes</button>
+    <button type="button" id="btn-apply" title="Write into rules.json / layout.json (does not ship font/dist/)">Save to repo</button>
+    <span id="status">Ready.</span>
+  </div>
+  <details class="more">
+    <summary>More options</summary>
+    <div class="more-grid">
+      <div>
+        <h3>View</h3>
+        <label class="check"><input type="checkbox" id="chk-compiled" /> Show real font overlay</label>
+        <label class="check"><input type="checkbox" id="chk-snap" checked /> Snap while dragging</label>
+        <label class="inline" style="margin-top:0.35rem">Opacity
+          <input id="opacity" type="range" min="0" max="100" value="35" />
+        </label>
+        <p class="help">Ctrl/Cmd while dragging turns snap off for that gesture.</p>
+      </div>
+      <div>
+        <h3>Fine nudge</h3>
+        <label class="inline" for="nudge">Step
+          <input id="nudge" type="number" step="0.005" value="0.01" min="0.001" max="0.1" style="width:4.5rem" />
+        </label>
+        <p class="help">Arrow keys move the selection. Shift = larger step.</p>
+      </div>
     </div>
-    <div>
-      <label>Sem</label>
-      <input id="sem" placeholder="亻" />
-    </div>
-  </div>
-  <div class="row">
-    <button id="btn-load">Load</button>
-    <button id="btn-build" class="secondary">Build</button>
-  </div>
-  <div class="row">
-    <button id="btn-apply-preview" class="secondary">Apply preview</button>
-    <button id="btn-apply">Apply</button>
-  </div>
-  <div id="status">Ready.</div>
-  <div id="diff-box"></div>
-
-  <h2>Selection</h2>
-  <div class="row">
-    <button id="btn-detach" class="secondary">Detach letter</button>
-    <button id="btn-reattach" class="secondary">Re-attach</button>
-  </div>
-  <div class="row">
-    <button id="btn-reset" class="secondary">Reset</button>
-    <button id="btn-reset-def" class="secondary">Reset default</button>
-  </div>
-  <label style="margin-top:0.5rem">Nudge step</label>
-  <input id="nudge" type="number" step="0.005" value="0.01" min="0.001" max="0.1" />
-
-  <h2>View</h2>
-  <label class="check"><input type="checkbox" id="chk-compiled" /> Compiled overlay</label>
-  <label>Overlay opacity</label>
-  <input id="opacity" type="range" min="0" max="100" value="35" />
-  <label class="check"><input type="checkbox" id="chk-snap" checked /> Snap (Ctrl disables while dragging)</label>
-
-  <h2>Perf</h2>
-  <div class="hud" id="perf">frame p95: —</div>
-</aside>
-
-<main>
+  </details>
   <div id="banner"></div>
-  <div id="sem-warn" class="hud" style="display:none;color:var(--accent)"></div>
-  <div class="stage-wrap" id="stage-wrap">
-    <div id="stage-host"></div>
-    <div id="compiled-overlay">漢</div>
-    <div class="ref-hanzi" title="Host size reference">漢</div>
-  </div>
-  <div class="hud" id="hud">Select a component.</div>
-</main>
-
-<div class="strip-panel">
-  <h2>Siblings</h2>
-  <div id="pin-list"></div>
-  <div class="strip" id="strip"></div>
+  <div id="diff-box" hidden></div>
 </div>
+
+<div class="preview">
+  <div class="panel">
+    <h2>Stage · selected glyph</h2>
+    <div id="sem-warn" class="help" style="display:none;color:var(--accent);max-width:none;margin-bottom:0.4rem"></div>
+    <div class="stage-wrap" id="stage-wrap">
+      <div id="stage-host"></div>
+      <div id="compiled-overlay">漢</div>
+      <div class="ref-hanzi" title="Host size reference — same pixel size as the stage cell">漢</div>
+    </div>
+    <div class="stage-actions">
+      <button type="button" id="btn-detach" class="secondary" title="Default edits move every glyph in this slot. This locks the change to the selected letter only (badge D).">Edit this letter only</button>
+      <button type="button" id="btn-reattach" class="secondary" title="Remove the per-letter exception; follow the shared slot box again">Share with family again</button>
+      <button type="button" id="btn-reset" class="secondary" title="Put the selection back to boxes from when you opened this glyph">Undo to when loaded</button>
+      <button type="button" id="btn-reset-def" class="secondary" title="Delete the saved override; use the equal-split default">Clear override</button>
+    </div>
+    <div id="hud-human">Click a family cell, then a letter on the stage.</div>
+    <div class="hud" id="hud"></div>
+    <div class="hud" id="perf">frame p95: —</div>
+  </div>
+
+  <div class="panel grow">
+    <div class="toolbar">
+      <strong id="shapeLabel">—</strong>
+      <span class="meta" id="countLabel"></span>
+    </div>
+    <p class="warn" id="shapeWarn" hidden></p>
+    <div class="family-grid" id="familyGrid"></div>
+    <div class="pager">
+      <button type="button" class="secondary" id="prevPage">Prev</button>
+      <span class="note" id="pageLabel"></span>
+      <button type="button" class="secondary" id="nextPage">Next</button>
+    </div>
+  </div>
+</div>
+
+<aside class="pick">
+  <div class="panel">
+    <h2>Slots · [c][c][c][v/vc][c][c][c]</h2>
+    <div class="slots" id="slotRow"></div>
+    <p class="help wide">Unticked boxes inside onset or coda collapse. Nucleus on → vowel/VC from the final ticks.</p>
+  </div>
+  <div class="panel">
+    <h2>Consonants · fill every ticked [c]</h2>
+    <div class="btn-row" style="margin-bottom:0.35rem">
+      <button type="button" class="secondary" id="cAll">All</button>
+      <button type="button" class="secondary" id="cNone">None</button>
+    </div>
+    <div class="letters" id="consLetters"></div>
+  </div>
+  <div class="panel">
+    <h2>Finals V · fill [v/vc]</h2>
+    <div class="btn-row" style="margin-bottom:0.35rem">
+      <button type="button" class="secondary" id="vAll">All</button>
+      <button type="button" class="secondary" id="vNone">None</button>
+    </div>
+    <div class="letters" id="vLetters"></div>
+  </div>
+  <div class="panel">
+    <h2>Finals VC · fill [v/vc]</h2>
+    <div class="btn-row" style="margin-bottom:0.35rem">
+      <button type="button" class="secondary" id="vcAll">All</button>
+      <button type="button" class="secondary" id="vcNone">None</button>
+    </div>
+    <div class="letters" id="vcLetters"></div>
+  </div>
+  <div class="panel">
+    <h2>Tone</h2>
+    <div class="btn-row" style="margin-bottom:0.35rem">
+      <button type="button" class="secondary" id="tAll">All</button>
+      <button type="button" class="secondary" id="tNone">None</button>
+    </div>
+    <div class="letters" id="toneLetters"></div>
+    <p class="help">None selected = toneless. Any ticked tone multiplies the family grid.</p>
+  </div>
+  <div class="panel">
+    <h2>Wrap</h2>
+    <div id="wrapChips"></div>
+    <p class="help">full = phonetic only. Other wraps nest the phonetic beside a radical.</p>
+  </div>
+  <div class="panel">
+    <h2>Semanophore (radical)</h2>
+    <div id="sem-chips"></div>
+  </div>
+</aside>
 
 <script>
 (function () {
@@ -179,17 +342,18 @@
     baseline: null,
     etag: null,
     scene: null,
-    pins: [],
-    idleTimer: null,
+    explorer: null,
+    activeKey: null,
     johabText: "",
+    idleTimer: null,
+    gridScenes: new Map(), // key → lightweight components for live paint
   };
 
   const stage = new JCZStage($("stage-host"), {
     onSelect: updateHud,
     onEdit: onEdit,
     onDrag: () => {
-      // Live strip: use in-memory locals (slot-level from hero when not detached)
-      renderStripLive();
+      renderFamilyGridLive();
       updateHud();
     },
     onRender: () => {
@@ -202,7 +366,6 @@
     b.textContent = msg || "";
     b.classList.toggle("show", !!show);
   }
-
   function status(msg, cls) {
     const s = $("status");
     s.textContent = msg;
@@ -214,6 +377,25 @@
     const j = await r.json().catch(() => ({}));
     if (!r.ok && j.error) throw Object.assign(new Error(j.error), { body: j, status: r.status });
     return j;
+  }
+
+  function cellKey(row) {
+    return [row.onset.join(""), row.nucleus, row.coda.join(""), row.tone || "", row.wrap, row.sem || ""].join("|");
+  }
+
+  function sceneQuery(row) {
+    const q = new URLSearchParams({
+      base: state.base,
+      siblings: "0",
+      wrap: row.wrap || "full",
+    });
+    if (row.sem && row.wrap && row.wrap !== "full") q.set("sem", row.sem);
+    if (row.onset && row.onset.length) q.set("onset", row.onset.join(","));
+    if (row.nucleus) q.set("nucleus", row.nucleus);
+    if (row.coda && row.coda.length) q.set("coda", row.coda.join(","));
+    if (row.tone) q.set("tone", row.tone);
+    // Prefer roman when it looks like explorer roman (ascii) — still send atoms as source of truth
+    return q;
   }
 
   async function loadState() {
@@ -233,34 +415,37 @@
     }
   }
 
-  async function loadScene() {
-    const roman = $("roman").value.trim() || "sdafks";
-    const wrap = $("wrap").value;
-    const sem = $("sem").value.trim() || null;
-    const q = new URLSearchParams({
-      base: state.base, q: roman, wrap: wrap,
-    });
-    if (sem) q.set("sem", sem);
-    status("Loading scene…");
-    const sc = await api(`/api/scene?${q}`);
+  async function loadSceneFromRow(row) {
+    status("Loading glyph…");
+    const sc = await api(`/api/scene?${sceneQuery(row)}`);
     if (!sc.ok) { status(sc.error || "scene failed", "err"); return; }
     state.scene = sc;
     state.etag = sc.etag;
-    // stash baselines / equal splits on components
+    state.activeKey = cellKey(row);
     for (const c of sc.components) {
       c._baseline = c.local.slice();
       c._equal = (c.equal_split || c.local).slice();
     }
+    state.gridScenes.set(shapeKey(row), sc);
     stage.clearUndo();
     stage.setScene(sc, state.rules, state.layout, state.baseline);
     $("sem-warn").style.display = sc.sem_shared_warning ? "block" : "none";
     $("sem-warn").textContent = sc.sem_shared_warning
-      ? "Semanophore preview is this face only until Apply. Apply writes the shared layout key for Sans, Serif, and PMingLiU."
+      ? "This radical’s box is shared across Sans, Serif, and PMingLiU when you Save to repo. Preview is this face only until then."
       : "";
-    renderStrip();
-    updateHud();
     if (sc.has_lab_ttf) injectFont(Date.now());
-    status(`Loaded ${roman} · ${sc.template} · ${sc.components.length} components`, "ok");
+    updateHud();
+    // Refresh highlight + live thumbs; do not reload page[0] over this selection
+    const page = state.explorer && state.explorer.pageSlice();
+    if (page) {
+      const grid = $("familyGrid");
+      grid.querySelectorAll(".family-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.key === state.activeKey);
+      });
+      await ensureModeTemplates(page.slice);
+      renderFamilyGridLive();
+    }
+    status(`Editing ${sc.roman || row.label} · ${sc.template} · ${sc.mode || ""}`, "ok");
   }
 
   function injectFont(bust) {
@@ -276,13 +461,22 @@
   function updateHud() {
     const ids = [...stage.selection];
     if (!ids.length) {
-      $("hud").textContent = "Select a component.";
+      $("hud-human").textContent = "Click a family cell, then a letter on the stage.";
+      $("hud").textContent = "";
       return;
     }
+    const humans = [];
     const lines = ids.map((id) => {
       const c = stage.compById(id);
       const base = c._baseline || c.local;
       const delta = c.local.map((v, i) => (v - base[i]).toFixed(4));
+      const role = (c.role || c.kind || "part").replace(/^./, (x) => x.toUpperCase());
+      const atom = c.atom ? ` ${c.atom}` : "";
+      humans.push(
+        c.detached
+          ? `${role}${atom} — detached (this letter only)`
+          : `${role}${atom} — shared with this whole family`,
+      );
       return [
         `${c.label} · ${c.key}${c.detached ? " [detached]" : ""}`,
         `  local  [${c.local.map((x) => x.toFixed(4)).join(", ")}]`,
@@ -291,6 +485,7 @@
         `  Δload  [${delta.join(", ")}]`,
       ].join("\n");
     });
+    $("hud-human").textContent = humans.join(" · ");
     $("hud").textContent = lines.join("\n\n");
   }
 
@@ -338,10 +533,9 @@
   }
 
   function syncDirtyFromStage(ids) {
-    // Only persist components that were edited (or all selected)
     const targets = ids && ids.length
       ? ids.map((id) => stage.compById(id)).filter(Boolean)
-      : state.scene.components.filter((c) => c._dirty);
+      : (state.scene.components || []).filter((c) => c._dirty);
     for (const c of targets) {
       c._dirty = true;
       const w = stage.writeComp(c);
@@ -355,7 +549,7 @@
       : [...stage.selection];
     syncDirtyFromStage(ids);
     updateHud();
-    renderStripLive();
+    renderFamilyGridLive();
     scheduleAutosave();
     scheduleIdleBuild();
   }
@@ -392,24 +586,25 @@
 
   function scheduleIdleBuild() {
     clearTimeout(state.idleTimer);
-    state.idleTimer = setTimeout(() => buildSlice(true), 1500);
+    state.idleTimer = setTimeout(() => buildSlice(true), 2000);
   }
 
   async function buildSlice(silent) {
+    if (!state.scene) return;
     syncDirtyFromStage([...stage.selection]);
     if (!silent) status("Building…");
     $("btn-build").disabled = true;
     try {
-      const roman = $("roman").value.trim();
-      const wrap = $("wrap").value;
-      const sem = $("sem").value.trim();
-      const token = sem && wrap !== "full" ? `${roman}+${wrap}:${sem}` : roman;
+      const row = currentActiveRow() || {
+        onset: [], nucleus: state.scene.roman, coda: [], wrap: state.scene.wrap, sem: state.scene.sem,
+      };
+      const token = sampleToken(row);
       const r = await api("/api/build", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           base: state.base,
-          samples: [token, "baa", "baa1", "漢"],
+          samples: [token, "baa", "baa1", "漢"].filter(Boolean),
           rules: state.rules,
           layout: state.layout,
         }),
@@ -422,7 +617,7 @@
       }
       state.etag = r.etag;
       banner("", false);
-      status(`Build ok ${r.elapsed_s}s · glyphs ${r.report && r.report.glyphs}`, "ok");
+      status(`Font check ok ${r.elapsed_s}s`, "ok");
     } catch (e) {
       banner("Build failed — last good font kept; edits remain in scratch. " + e.message, true);
       status(e.message, "err");
@@ -431,142 +626,327 @@
     }
   }
 
-  function stripEntries() {
-    const pins = state.pins.slice();
-    const byRoman = {};
-    for (const s of state.scene.sibling_scenes || []) byRoman[s.roman] = s.components;
-    // hero first as live reference under pin order
-    byRoman[state.scene.roman] = state.scene.components;
-    const sibs = (state.scene.siblings || []).filter((r) => !pins.includes(r));
-    const ordered = pins.concat(sibs).slice(0, 12);
-    return ordered.map((roman) => ({ roman, components: byRoman[roman] || [] }));
-  }
-
-  function renderStrip() {
-    const strip = $("strip");
-    strip.innerHTML = "";
-    const entries = stripEntries();
-    const t0 = performance.now();
-    for (const { roman } of entries) {
-      const item = document.createElement("div");
-      item.className = "strip-item" + (roman === state.scene.roman ? " active" : "");
-      item.dataset.roman = roman;
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("viewBox", "0 0 1000 1000");
-      item.appendChild(svg);
-      const lab = document.createElement("div");
-      lab.className = "strip-label";
-      lab.textContent = roman;
-      item.appendChild(lab);
-      item.addEventListener("click", () => {
-        $("roman").value = roman;
-        loadScene();
-      });
-      strip.appendChild(item);
+  function sampleToken(row) {
+    // Prefer roman label when ascii; else skip (slice may still get baa)
+    const lab = row.label || row.roman || "";
+    if (/^[a-z0-9*]+$/i.test(lab)) {
+      if (row.sem && row.wrap && row.wrap !== "full") return `${lab}+${row.wrap}:${row.sem}`;
+      return lab;
     }
-    renderStripLive();
-    console.log("[lab] strip render", entries.length, "glyphs in", (performance.now() - t0).toFixed(2), "ms");
+    return "baa";
   }
 
-  function renderStripLive() {
-    if (!state.scene) return;
-    const P = JCZPlace;
-    const STAGE = 1000;
-    const t0 = performance.now();
-    const entries = stripEntries();
-    const items = $("strip").querySelectorAll(".strip-item");
-    items.forEach((item, i) => {
-      const entry = entries[i];
-      if (!entry) return;
-      const svg = item.querySelector("svg");
-      while (svg.firstChild) svg.removeChild(svg.firstChild);
-      // Live: recompute cell/ink from current slot locals for same-shape siblings
-      const comps = entry.roman === state.scene.roman
-        ? state.scene.components
-        : remapSiblingComponents(entry.components);
-      for (const c of comps) {
-        if (c.mode === "frame" || c.kind === "fit") {
-          const r = c.cell;
-          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-          rect.setAttribute("x", r[0] * STAGE);
-          rect.setAttribute("y", r[1] * STAGE);
-          rect.setAttribute("width", r[2] * STAGE);
-          rect.setAttribute("height", r[3] * STAGE);
-          rect.setAttribute("fill", "none");
-          rect.setAttribute("stroke", c.kind === "fit" ? "#6bd49a" : "#555");
-          rect.setAttribute("stroke-width", "2");
-          svg.appendChild(rect);
-          continue;
-        }
-        const ol = state.scene.outlines[c.atom];
-        if (!ol || !ol.d) continue;
-        let m;
-        if (c.mode === "tone") m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink);
-        else m = P.svgTransformForStretch(c.cell, state.scene.ideo, { tuck: c.tuck !== false });
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        g.setAttribute("transform", P.matrixAttr(m));
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", ol.d);
-        path.setAttribute("fill", "#c8c4be");
-        g.appendChild(path);
-        svg.appendChild(g);
-      }
-    });
-    const ms = performance.now() - t0;
-    $("perf").textContent = `frame p95: ${stage.p95FrameMs().toFixed(2)} ms · strip ${entries.length} in ${ms.toFixed(2)} ms`;
+  function currentActiveRow() {
+    if (!state.explorer) return null;
+    return state.explorer.product.find((r) => cellKey(r) === state.activeKey) || null;
   }
 
-  function slotLocalFromRules(c) {
-    // Prefer live hero local when that component is not detached (updates while dragging).
-    const hero = state.scene.components.find((h) => h.key === c.key);
-    if (hero && !hero.detached) return hero.local.slice();
+  function slotLocalFromRules(c, tmplScene) {
+    // Prefer live stage locals only when keys match (same tb/lr slot family).
+    const stageHit = state.scene && state.scene.components.find((h) => h.key === c.key);
+    if (stageHit && !stageHit.detached) return stageHit.local.slice();
     if (c.kind === "tone") return (state.rules.tone && state.rules.tone.box) || c.local;
     if (c.kind === "fit") return (state.rules.tone && state.rules.tone.fit) || c.local;
     if (c.kind === "sem") {
-      const w = state.scene.wrap;
+      const w = (tmplScene || state.scene || {}).wrap;
       const s = state.layout.slots && state.layout.slots[w];
       return (s && s.sem) || c.local;
     }
-    const tmpl = c.template, slot = c.slot;
-    const cfg = state.rules.templates && state.rules.templates[tmpl];
-    const box = cfg && cfg.slots && cfg.slots[slot];
+    const cfg = state.rules.templates && state.rules.templates[c.template];
+    const box = cfg && cfg.slots && cfg.slots[c.slot];
     if (box) return box.slice();
-    if (hero && hero._baseline) return hero._baseline.slice();
+    const tmplHit = tmplScene && tmplScene.components.find((h) => h.key === c.key);
+    if (tmplHit && tmplHit._baseline) return tmplHit._baseline.slice();
+    if (tmplHit) return tmplHit.local.slice();
     return c.local.slice();
   }
 
-  function remapSiblingComponents(comps) {
-    // Apply current slot-level boxes so detach on the hero does not move siblings
+  function remapComponents(comps, tmplScene) {
+    const sc = tmplScene || state.scene;
+    if (!sc) return comps;
+    const outlines = (state.scene && state.scene.outlines) || sc.outlines || {};
+    const ideo = (state.scene && state.scene.ideo) || sc.ideo;
     return comps.map((c) => {
-      const local = slotLocalFromRules(c);
+      const local = slotLocalFromRules(c, sc);
       const out = Object.assign({}, c, { local: local.slice() });
-      if (out.kind === "sem") {
-        out.cell = out.local.slice();
-      } else if (out.kind === "tone" || out.kind === "fit") {
-        out.cell = JCZPlace.localToCell(out.local, { wrapInner: state.scene.wrap_inner, kind: out.kind });
+      if (out.kind === "sem") out.cell = out.local.slice();
+      else if (out.kind === "tone" || out.kind === "fit") {
+        out.cell = JCZPlace.localToCell(out.local, { wrapInner: sc.wrap_inner, kind: out.kind });
       } else {
         out.cell = JCZPlace.localToCell(out.local, {
-          wrapInner: state.scene.wrap !== "full" ? state.scene.wrap_inner : null,
-          fit: state.scene.fit,
-          toned: !!state.scene.toned,
+          wrapInner: sc.wrap !== "full" ? sc.wrap_inner : null,
+          fit: sc.fit,
+          toned: !!sc.toned,
           kind: "slot",
         });
       }
-      const ol = state.scene.outlines[out.atom];
+      const ol = outlines[out.atom];
       if (out.mode === "tone" && ol) out.ink = JCZPlace.toneInk(out.cell, ol.src_box || ol.ink);
-      else if (ol) out.ink = JCZPlace.stretchInk(out.cell, state.scene.ideo, ol.ink, out.tuck !== false);
+      else if (ol) out.ink = JCZPlace.stretchInk(out.cell, ideo, ol.ink, out.tuck !== false);
       else out.ink = out.cell.slice();
       return out;
     });
   }
 
-  // Wire buttons
-  $("btn-load").onclick = () => loadScene();
+  function paintSvg(svg, comps, outlines, ideo) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const STAGE = 1000;
+    const P = JCZPlace;
+    for (const c of comps) {
+      if (c.mode === "frame" || c.kind === "fit") {
+        const r = c.cell;
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", r[0] * STAGE);
+        rect.setAttribute("y", r[1] * STAGE);
+        rect.setAttribute("width", r[2] * STAGE);
+        rect.setAttribute("height", r[3] * STAGE);
+        rect.setAttribute("fill", "none");
+        rect.setAttribute("stroke", c.kind === "fit" ? "#6bd49a" : "#555");
+        rect.setAttribute("stroke-width", "3");
+        svg.appendChild(rect);
+        continue;
+      }
+      const ol = outlines[c.atom];
+      if (!ol || !ol.d) continue;
+      let m;
+      if (c.mode === "tone") m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink);
+      else m = P.svgTransformForStretch(c.cell, ideo, { tuck: c.tuck !== false });
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("transform", P.matrixAttr(m));
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", ol.d);
+      path.setAttribute("fill", "#c8c4be");
+      g.appendChild(path);
+      svg.appendChild(g);
+    }
+  }
+
+  function renderFamilyGrid() {
+    const ex = state.explorer;
+    if (!ex) return;
+    const page = ex.pageSlice();
+    $("shapeLabel").textContent = page.shape.label || "—";
+    const warn = $("shapeWarn");
+    if (page.shape.warn) {
+      warn.hidden = false;
+      warn.textContent = page.shape.warn;
+    } else {
+      warn.hidden = true;
+    }
+    $("countLabel").textContent =
+      `${page.total} combination${page.total === 1 ? "" : "s"}` +
+      (page.total > ex.pageSize ? ` · page ${page.page + 1}/${page.pages}` : "");
+    $("pageLabel").textContent = page.total
+      ? `${page.start + 1}–${page.start + page.slice.length} of ${page.total}`
+      : "0";
+
+    const grid = $("familyGrid");
+    grid.innerHTML = "";
+    for (const row of page.slice) {
+      const key = cellKey(row);
+      const card = document.createElement("div");
+      card.className = "family-card" + (key === state.activeKey ? " active" : "");
+      card.dataset.key = key;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 1000 1000");
+      card.appendChild(svg);
+      const cap = document.createElement("div");
+      cap.className = "cap";
+      cap.textContent = row.label;
+      card.appendChild(cap);
+      card.onclick = () => loadSceneFromRow(row);
+      grid.appendChild(card);
+    }
+    // Prefetch outlines for visible page via hero scene or batch
+    prefetchAndPaint(page.slice);
+  }
+
+  async function prefetchAndPaint(rows) {
+    if (!rows.length) return;
+    // Bootstrap stage only when empty — never clobber the active glyph with page[0]
+    // (page[0] may be lr while the user selected a tb initial like 比).
+    if (!state.scene) {
+      try {
+        await loadSceneFromRow(rows[0]);
+      } catch (e) {
+        status(e.message, "err");
+        return;
+      }
+    }
+    await ensureModeTemplates(rows);
+    renderFamilyGridLive();
+  }
+
+  function rowOnsetMode(row) {
+    if (row.onsetMode) return row.onsetMode;
+    if (!row.onset || row.onset.length !== 1) return null;
+    const hit = (state.explorer && state.explorer.inv.consonants || []).find((c) => c.atom === row.onset[0]);
+    return (hit && hit.mode) || "lr";
+  }
+
+  function shapeKey(row) {
+    const on = (row.onset || []).length;
+    const co = (row.coda || []).length;
+    const toned = row.tone ? "1" : "0";
+    const wrap = row.wrap || "full";
+    // Lone onset: tb vs lr are different slot keys (D-TB/D-LR, RA nest, CC *_tb/*_lr).
+    const mode = on === 1 ? (rowOnsetMode(row) || "lr") : "-";
+    return `${on}:${co}:${toned}:${wrap}:${mode}`;
+  }
+
+  function sameShape(row, scene) {
+    scene = scene || state.scene;
+    if (!scene) return false;
+    const on = (row.onset || []).length;
+    const co = (row.coda || []).length;
+    const toned = !!row.tone;
+    const mode = on === 1 ? (rowOnsetMode(row) || "lr") : null;
+    const sceneMode = on === 1 ? (scene.mode || "lr") : null;
+    return (
+      scene.onset_n === on &&
+      scene.coda_n === co &&
+      !!scene.toned === toned &&
+      (scene.wrap || "full") === (row.wrap || "full") &&
+      mode === sceneMode
+    );
+  }
+
+  function templateSceneForRow(row) {
+    const key = shapeKey(row);
+    if (state.scene && sameShape(row, state.scene)) return state.scene;
+    return state.gridScenes.get(key) || null;
+  }
+
+  function componentsForRow(row) {
+    // Map a same-mode template onto this row's atoms — never reuse tb slots for lr (or vice versa).
+    const tmplScene = templateSceneForRow(row);
+    if (!tmplScene) return [];
+    const hero = tmplScene.components;
+    const out = [];
+    for (const c of hero) {
+      if (c.kind === "fit") {
+        out.push(Object.assign({}, c));
+        continue;
+      }
+      if (c.kind === "sem") {
+        if (row.sem) {
+          out.push(Object.assign({}, c, { atom: row.sem, label: `sem ${row.sem}` }));
+        }
+        continue;
+      }
+      if (c.kind === "tone") {
+        if (row.tone) {
+          out.push(Object.assign({}, c, { atom: row.tone, label: `tone ${row.tone}` }));
+        }
+        continue;
+      }
+      let atom = c.atom;
+      if (c.role === "onset" && row.onset) {
+        const idx = parseInt(String(c.id).replace("onset", ""), 10) || 0;
+        if (row.onset[idx]) atom = row.onset[idx];
+      } else if (c.role === "coda" && row.coda) {
+        const idx = parseInt(String(c.id).replace("coda", ""), 10) || 0;
+        if (row.coda[idx]) atom = row.coda[idx];
+      } else if (c.role === "nucleus" && row.nucleus) {
+        atom = row.nucleus;
+      } else if ((c.role === "onset" || c.id === "lt") && row.onset && row.onset[0] && !row.nucleus) {
+        atom = row.onset[0];
+      }
+      out.push(Object.assign({}, c, { atom, label: `${c.role} ${atom}` }));
+    }
+    return remapComponents(out, tmplScene);
+  }
+
+  function renderFamilyGridLive() {
+    if (!state.explorer) return;
+    const page = state.explorer.pageSlice();
+    const cards = $("familyGrid").querySelectorAll(".family-card");
+    const t0 = performance.now();
+    const outlines = (state.scene && state.scene.outlines) || {};
+    const ideo = (state.scene && state.scene.ideo) || [0, 0, 1, 1];
+    const missing = new Set();
+    for (const row of page.slice) {
+      for (const a of [...(row.onset || []), row.nucleus, ...(row.coda || []), row.tone, row.sem].filter(Boolean)) {
+        if (!outlines[a]) missing.add(a);
+      }
+    }
+    cards.forEach((card, i) => {
+      const row = page.slice[i];
+      if (!row) return;
+      const svg = card.querySelector("svg");
+      const comps = componentsForRow(row);
+      if (comps.length) paintSvg(svg, comps, outlines, ideo);
+      card.classList.toggle("active", cellKey(row) === state.activeKey);
+    });
+    const ms = performance.now() - t0;
+    $("perf").textContent = `frame p95: ${stage.p95FrameMs().toFixed(2)} ms · grid ${page.slice.length} in ${ms.toFixed(1)} ms`;
+    if (missing.size) fetchMissingOutlines([...missing]);
+  }
+
+  async function ensureModeTemplates(rows) {
+    const needed = new Map(); // shapeKey → row exemplar
+    for (const row of rows) {
+      const key = shapeKey(row);
+      if (state.scene && sameShape(row, state.scene)) {
+        state.gridScenes.set(key, state.scene);
+        continue;
+      }
+      if (state.gridScenes.has(key)) continue;
+      if (!needed.has(key)) needed.set(key, row);
+    }
+    await Promise.all(
+      [...needed.entries()].map(async ([key, row]) => {
+        try {
+          const sc = await api(`/api/scene?${sceneQuery(row)}`);
+          if (!sc.ok) return;
+          for (const c of sc.components || []) {
+            c._baseline = c.local.slice();
+            c._equal = (c.equal_split || c.local).slice();
+          }
+          state.gridScenes.set(key, sc);
+          if (state.scene && sc.outlines) Object.assign(state.scene.outlines, sc.outlines);
+        } catch (_) {
+          /* ignore */
+        }
+      }),
+    );
+  }
+
+  let _outlineFetch = null;
+  async function fetchMissingOutlines(atoms) {
+    if (_outlineFetch || !state.scene) return;
+    const page = state.explorer.pageSlice();
+    const row = page.slice.find((r) =>
+      atoms.some((a) =>
+        (r.onset || []).includes(a) || r.nucleus === a || (r.coda || []).includes(a) || r.tone === a || r.sem === a,
+      ),
+    );
+    if (!row) return;
+    _outlineFetch = true;
+    try {
+      const sc = await api(`/api/scene?${sceneQuery(row)}`);
+      if (sc.ok && sc.outlines) {
+        Object.assign(state.scene.outlines, sc.outlines);
+        renderFamilyGridLive();
+      }
+    } catch (_) {
+      /* ignore */
+    } finally {
+      _outlineFetch = false;
+    }
+  }
+
+  function onExplorerChange() {
+    state.gridScenes.clear();
+    renderFamilyGrid();
+  }
+
+  // Wire tools
   $("btn-build").onclick = () => buildSlice(false);
   $("base").onchange = async () => {
     stage.clearUndo();
     await loadState();
-    await loadScene();
+    onExplorerChange();
   };
   $("chk-compiled").onchange = () => {
     $("compiled-overlay").classList.toggle("show", $("chk-compiled").checked);
@@ -590,14 +970,14 @@
       } catch (_) {}
     }
     await loadState();
-    await loadScene();
+    const row = currentActiveRow();
+    if (row) await loadSceneFromRow(row);
   };
   $("btn-detach").onclick = () => {
     for (const id of stage.selection) {
       const c = stage.compById(id);
       if (c.kind !== "slot" || !c.atom_key) continue;
       c.detached = true;
-      // copy current local into atom override
       const [tmpl, slot] = [c.template, c.slot];
       state.rules.templates = state.rules.templates || {};
       state.rules.templates[tmpl] = state.rules.templates[tmpl] || {};
@@ -626,10 +1006,11 @@
       } catch (e) { status(e.message, "err"); }
     }
     await loadState();
-    await loadScene();
+    const row = currentActiveRow();
+    if (row) await loadSceneFromRow(row);
   };
   $("btn-apply-preview").onclick = async () => {
-    syncDirtyFromStage(state.scene.components.filter((c) => c._dirty).map((c) => c.id));
+    syncDirtyFromStage((state.scene.components || []).filter((c) => c._dirty).map((c) => c.id));
     await api("/api/rules", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -640,11 +1021,12 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ base: state.base }),
     });
+    $("diff-box").hidden = false;
     $("diff-box").textContent = JSON.stringify(r.diff, null, 2);
-    status("Apply preview ready", "ok");
+    status("Review ready — see change list below", "ok");
   };
   $("btn-apply").onclick = async () => {
-    syncDirtyFromStage(state.scene.components.filter((c) => c._dirty).map((c) => c.id));
+    syncDirtyFromStage((state.scene.components || []).filter((c) => c._dirty).map((c) => c.id));
     await api("/api/rules", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -655,9 +1037,10 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ base: state.base }),
     });
+    $("diff-box").hidden = false;
     $("diff-box").textContent = JSON.stringify(prev.diff, null, 2);
     if (prev.diff.conflicts && prev.diff.conflicts.length) {
-      if (!confirm("Conflicts:\n" + prev.diff.conflicts.join("\n") + "\nForce apply?")) return;
+      if (!confirm("Conflicts:\n" + prev.diff.conflicts.join("\n") + "\nForce save?")) return;
     }
     const r = await api("/api/apply", {
       method: "POST",
@@ -667,18 +1050,38 @@
         force: !!(prev.diff.conflicts && prev.diff.conflicts.length),
       }),
     });
-    if (!r.ok) { status(r.error || "apply failed", "err"); return; }
+    if (!r.ok) { status(r.error || "save failed", "err"); return; }
     state.etag = r.etag;
     stage.clearUndo();
-    status("Applied " + (r.applied || []).join(", "), "ok");
+    status("Saved to repo", "ok");
     await loadState();
   };
 
-  // Boot
   (async () => {
     try {
       await loadState();
-      await loadScene();
+      const inv = await api("/api/inventory");
+      state.explorer = new LabExplorer(inv, { onChange: onExplorerChange });
+      state.explorer.mount({
+        slots: $("slotRow"),
+        cons: $("consLetters"),
+        v: $("vLetters"),
+        vc: $("vcLetters"),
+        tones: $("toneLetters"),
+        wraps: $("wrapChips"),
+        sems: $("sem-chips"),
+        cAll: $("cAll"),
+        cNone: $("cNone"),
+        vAll: $("vAll"),
+        vNone: $("vNone"),
+        vcAll: $("vcAll"),
+        vcNone: $("vcNone"),
+        tAll: $("tAll"),
+        tNone: $("tNone"),
+        prevPage: $("prevPage"),
+        nextPage: $("nextPage"),
+      });
+      onExplorerChange();
     } catch (e) {
       status(e.message, "err");
       banner(e.message, true);

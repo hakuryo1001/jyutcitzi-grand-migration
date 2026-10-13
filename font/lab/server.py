@@ -27,6 +27,7 @@ from lab.families import (  # noqa: E402
     merge_geometry,
     set_key,
 )
+from lab.inventory_api import lab_inventory  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
 from lab.slice_manifest import DEFAULT_SAMPLES, build_slice_manifest  # noqa: E402
 
@@ -410,18 +411,44 @@ class Handler(BaseHTTPRequestHandler):
                 },
             )
 
+        if u.path == "/api/inventory":
+            try:
+                return self._json(200, lab_inventory())
+            except Exception as e:
+                return self._json(500, {"ok": False, "error": str(e)})
+
         if u.path == "/api/scene":
             qs = parse_qs(u.query)
             base = qs.get("base", ["source-han-sans-regular"])[0]
-            roman = qs.get("q", ["sdafks"])[0]
+            roman = qs.get("q", [None])[0]
             wrap = qs.get("wrap", [None])[0]
             sem = qs.get("sem", [None])[0]
+            onset = qs.get("onset", [])
+            # onset may be repeated keys or comma-separated
+            if len(onset) == 1 and "," in onset[0]:
+                onset = [x for x in onset[0].split(",") if x]
+            coda = qs.get("coda", [])
+            if len(coda) == 1 and "," in coda[0]:
+                coda = [x for x in coda[0].split(",") if x]
+            nucleus = qs.get("nucleus", [None])[0]
+            tone = qs.get("tone", [None])[0]
+            siblings = int(qs.get("siblings", ["0"])[0] or 0)
             ensure_scratch(base)
             rules = load_json(rules_path(base, scratch=True))
             layout = load_json(layout_path(scratch=True, base=base))
             try:
                 scene = build_scene(
-                    roman, base=base, rules=rules, layout=layout, wrap=wrap, sem=sem
+                    roman,
+                    base=base,
+                    rules=rules,
+                    layout=layout,
+                    wrap=wrap,
+                    sem=sem,
+                    siblings=siblings,
+                    onset=onset or None,
+                    nucleus=nucleus,
+                    coda=coda or None,
+                    tone=tone,
                 )
             except Exception as e:
                 return self._json(500, {"ok": False, "error": str(e)})
