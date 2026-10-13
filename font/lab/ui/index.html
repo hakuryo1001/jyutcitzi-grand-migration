@@ -45,6 +45,21 @@
     font-size: 0.72rem; color: var(--muted); margin: 0.35rem 0 0; line-height: 1.35;
   }
   .help.wide { max-width: none; }
+  button.help-q {
+    width: 1.25rem; height: 1.25rem; padding: 0; border-radius: 50%;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    font-size: 0.72rem; font-weight: 700; line-height: 1; flex: 0 0 auto;
+  }
+  button.help-q[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+  #help-panel {
+    display: none; margin: 0.45rem 0 0; padding: 0.55rem 0.7rem;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+    font-size: 0.8rem; line-height: 1.45; color: var(--ink); max-width: 42rem;
+  }
+  #help-panel.show { display: block; }
+  #help-panel strong { color: var(--accent); }
+  .manual ol { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+  .manual li { margin: 0.25rem 0; }
   details.more {
     margin-top: 0.45rem;
     border-top: 1px solid var(--line);
@@ -215,13 +230,31 @@
     <h1>Lab v3</h1>
     <label class="inline" for="base">Face
       <select id="base"></select>
+      <button type="button" class="help-q" data-help="face" aria-label="Help: Face" aria-expanded="false" title="What Face does">?</button>
     </label>
     <span class="sep-dot" aria-hidden="true"></span>
-    <button type="button" id="btn-build" class="secondary" title="Rebuild a real font for the overlay. Editing never waits on this.">Check against font</button>
-    <button type="button" id="btn-apply-preview" class="secondary" title="List exact box writes and deletions">Review changes</button>
-    <button type="button" id="btn-apply" title="Write into rules.json / layout.json (does not ship font/dist/)">Save to repo</button>
+    <button type="button" id="btn-build" class="secondary" title="Rebuild a scratch Lab.ttf for the overlay only">Check against font</button>
+    <button type="button" class="help-q" data-help="build" aria-label="Help: Check against font" aria-expanded="false">?</button>
+    <button type="button" id="btn-apply-preview" class="secondary" title="List keys that Save would set or delete">Review changes</button>
+    <button type="button" class="help-q" data-help="review" aria-label="Help: Review changes" aria-expanded="false">?</button>
+    <button type="button" id="btn-apply" title="Merge into font/rules/<face>/designed.json only (JSON; no TTF)">Save to repo</button>
+    <button type="button" class="help-q" data-help="save" aria-label="Help: Save to repo" aria-expanded="false">?</button>
     <span id="status">Ready.</span>
   </div>
+  <div id="help-panel" role="region" aria-live="polite"></div>
+  <details class="more">
+    <summary>How saving works</summary>
+    <div class="manual help wide">
+      <ol>
+        <li><strong>Autosave (scratch)</strong> — Dragging writes boxes into memory, then into <code>font/lab/scratch/&lt;face&gt;/designed.json</code> (phonetic + wrap layout in one file). Guarded by an etag.</li>
+        <li><strong>Review changes</strong> — Diff of scratch vs load baseline vs repo <code>designed.json</code>. Does not write the repo.</li>
+        <li><strong>Save to repo</strong> — JSON only: three-way merge into <code>font/rules/&lt;face&gt;/designed.json</code>. No font rebuild, no <code>font/dist/</code>. Does not touch sibling <code>default.json</code>.</li>
+        <li><strong>Program default</strong> — Revert selection (or whole face scratch) to absolute L0 equal-split from <code>default.json</code>.</li>
+        <li><strong>Check against font</strong> — Separate scratch <code>Lab.ttf</code> build for the onion-skin overlay only.</li>
+      </ol>
+      <p class="help">Detach (“Edit this letter only”) stores an atom-specific override inside the same designed document.</p>
+    </div>
+  </details>
   <details class="more">
     <summary>More options</summary>
     <div class="more-grid">
@@ -240,6 +273,11 @@
           <input id="nudge" type="number" step="0.005" value="0.01" min="0.001" max="0.1" style="width:4.5rem" />
         </label>
         <p class="help">Arrow keys move the selection. Shift = larger step.</p>
+      </div>
+      <div>
+        <h3>Defaults</h3>
+        <button type="button" id="btn-reset-face-l0" class="secondary" title="Copy default.json over scratch designed.json">Reset face to program defaults</button>
+        <p class="help">Absolute L0 for this face: empty slot overrides + stock FIT/TONE. Does not change repo <code>designed.json</code> until you Save.</p>
       </div>
     </div>
   </details>
@@ -260,7 +298,7 @@
       <button type="button" id="btn-detach" class="secondary" title="Default edits move every glyph in this slot. This locks the change to the selected letter only (badge D).">Edit this letter only</button>
       <button type="button" id="btn-reattach" class="secondary" title="Remove the per-letter exception; follow the shared slot box again">Share with family again</button>
       <button type="button" id="btn-reset" class="secondary" title="Put the selection back to boxes from when you opened this glyph">Undo to when loaded</button>
-      <button type="button" id="btn-reset-def" class="secondary" title="Delete the saved override; use the equal-split default">Clear override</button>
+      <button type="button" id="btn-reset-def" class="secondary" title="Delete scratch override and restore equal-split L0 for the selection">Program default</button>
     </div>
     <div id="hud-human">Click a family cell, then a letter on the stage.</div>
     <div class="hud" id="hud"></div>
@@ -1025,21 +1063,99 @@
   };
   $("chk-snap").onchange = () => { stage.snapEnabled = $("chk-snap").checked; };
   $("nudge").onchange = () => { stage.nudgeStep = parseFloat($("nudge").value) || 0.01; };
+  const HELP = {
+    face:
+      "<strong>Face</strong> — Host letterforms for outlines and the scratch Lab.ttf. " +
+      "Default face is <code>source-han-sans-regular</code>. Switching reloads that face’s scratch " +
+      "<code>designed.json</code> (phonetic + wrap layout).",
+    build:
+      "<strong>Check against font</strong> — Rebuilds a small real font under " +
+      "<code>font/lab/scratch/&lt;face&gt;/Lab.ttf</code> for the onion-skin overlay. " +
+      "Dragging never waits on this; autosave already wrote scratch JSON. Not “Save to repo”.",
+    review:
+      "<strong>Review changes</strong> — Diff of your scratch vs the load baseline vs repo " +
+      "<code>designed.json</code>: exact keys that would be set or deleted. Does not write the repo.",
+    save:
+      "<strong>Save to repo</strong> — JSON only; no font rebuild and no <code>font/dist/</code>. " +
+      "Three-way merges scratch into <code>font/rules/&lt;face&gt;/designed.json</code> " +
+      "(FIT/TONE, phonetic slots, atom detaches, wrap/radical boxes). " +
+      "Does not alter sibling <code>default.json</code>. Shipping TTFs need a separate full build later.",
+  };
+
+  function showHelp(key) {
+    const panel = $("help-panel");
+    const btns = document.querySelectorAll("button.help-q");
+    const active = document.querySelector(`button.help-q[data-help="${key}"]`);
+    const already = active && active.getAttribute("aria-expanded") === "true";
+    btns.forEach((b) => b.setAttribute("aria-expanded", "false"));
+    if (already || !HELP[key]) {
+      panel.classList.remove("show");
+      panel.innerHTML = "";
+      return;
+    }
+    active.setAttribute("aria-expanded", "true");
+    panel.innerHTML = HELP[key];
+    panel.classList.add("show");
+  }
+
+  document.querySelectorAll("button.help-q").forEach((btn) => {
+    btn.onclick = (e) => {
+      e.preventDefault();
+      showHelp(btn.dataset.help);
+    };
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") showHelp("");
+  });
+
   $("btn-reset").onclick = () => stage.resetSelection(false);
   $("btn-reset-def").onclick = async () => {
+    if (![...stage.selection].length) {
+      status("Select a letter on the stage first", "err");
+      return;
+    }
     for (const id of stage.selection) {
       const c = stage.compById(id);
-      try {
-        await api("/api/delete", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ base: state.base, key: c.key, etag: state.etag }),
-        });
-      } catch (_) {}
+      const keys = [c.key, c.atom_key].filter(Boolean);
+      for (const key of keys) {
+        try {
+          const r = await api("/api/delete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ base: state.base, key, etag: state.etag }),
+          });
+          if (r.etag) state.etag = r.etag;
+        } catch (_) {}
+      }
     }
     await loadState();
     const row = currentActiveRow();
     if (row) await loadSceneFromRow(row);
+    else stage.resetSelection(true);
+    status("Selection restored to program default (L0)", "ok");
+  };
+
+  $("btn-reset-face-l0").onclick = async () => {
+    if (!confirm("Reset this face’s scratch to program defaults (default.json)?\nRepo designed.json is unchanged until you Save.")) {
+      return;
+    }
+    try {
+      const r = await api("/api/scratch/reset-l0", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ base: state.base }),
+      });
+      if (!r.ok) throw new Error(r.error || "reset failed");
+      state.etag = r.etag;
+      state.gridScenes.clear();
+      await loadState();
+      const row = currentActiveRow();
+      if (row) await loadSceneFromRow(row);
+      else onExplorerChange();
+      status("Scratch reset to program defaults (default.json)", "ok");
+    } catch (e) {
+      status(e.message, "err");
+    }
   };
   $("btn-detach").onclick = () => {
     for (const id of stage.selection) {

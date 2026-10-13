@@ -8,16 +8,16 @@ from pathlib import Path
 PKG = Path(__file__).resolve().parents[1]
 REPO = PKG.parent
 FULL = PKG / "engine" / "full.json"
-LAYOUT = REPO / "data" / "semanophores" / "layout.json"
 
 
 def lab_inventory() -> dict:
     """Explorer letter inventory plus wrap slots and semanophore atoms."""
+    from build.geometry_docs import load_layout_for_base
     from samples.build_samples import inventory_payload
 
     inv = inventory_payload()
     full = json.loads(FULL.read_text(encoding="utf-8")) if FULL.exists() else {}
-    layout = json.loads(LAYOUT.read_text(encoding="utf-8")) if LAYOUT.exists() else {}
+    layout = load_layout_for_base("source-han-sans-regular")
 
     wraps = list(full.get("wrap_classes") or ["full"])
     if "full" not in wraps:

@@ -211,28 +211,30 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
     from .families import enumerate_shapes, slots_for_template
     from .inventory import INITIAL_MODE
 
-    # Tone / cell configs per base
+    # Tone / cell / layout from designed.json (legacy rules.json + layout.json shim)
     rules_root = REPO / "font" / "rules"
     tones = {}
     cells = {}
-    for base_dir in sorted(rules_root.glob("*/rules.json")):
-        data = json.loads(base_dir.read_text(encoding="utf-8"))
-        name = base_dir.parent.name
-        if "tone" in data:
-            tones[name] = {
-                **data["tone"],
-                "source": f"font/rules/{name}/rules.json#tone",
-            }
-        cell = data.get("cell") or {"frame": "ideo"}
-        cells[name] = {
-            **cell,
-            "source": f"font/rules/{name}/rules.json#cell",
-        }
-
-    layout_path = REPO / "data" / "semanophores" / "layout.json"
     layout = {}
-    if layout_path.exists():
-        layout = json.loads(layout_path.read_text(encoding="utf-8"))
+    for face_dir in sorted(p for p in rules_root.iterdir() if p.is_dir()):
+        designed = face_dir / "designed.json"
+        legacy = face_dir / "rules.json"
+        src = designed if designed.exists() else legacy
+        if not src.exists():
+            continue
+        data = json.loads(src.read_text(encoding="utf-8"))
+        name = face_dir.name
+        rel = f"font/rules/{name}/{src.name}"
+        if "tone" in data:
+            tones[name] = {**data["tone"], "source": f"{rel}#tone"}
+        cell = data.get("cell") or {"frame": "ideo"}
+        cells[name] = {**cell, "source": f"{rel}#cell"}
+        if not layout and isinstance(data.get("layout"), dict):
+            layout = data["layout"]
+    if not layout:
+        layout_path = REPO / "data" / "semanophores" / "layout.json"
+        if layout_path.exists():
+            layout = json.loads(layout_path.read_text(encoding="utf-8"))
 
     wrapslots_path = SPEC / "wrapslots.json"
     wraps = json.loads(wrapslots_path.read_text(encoding="utf-8")) if wrapslots_path.exists() else {}

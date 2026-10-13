@@ -5,7 +5,7 @@
 1. **One chain, one carrier, and it is last.** Overlay GSUB glyphs; exactly one glyph (the last) has advance 1000. Toneless unwrapped → last phonetic. Toned → tone. Wrapped → semanophore.
 2. **All ink stays in the cell.** Phonetic ⊂ FIT/inner; tone ⊂ TONE; sem ⊂ sem box; pairwise clearance ≥ gap.
 3. **The engine moves nothing.** GDEF (all glyphs class 1) + no-op GPOS under `mark`/`mkmk`/`kern` so Mn fallback never runs.
-4. **Geometry is data.** Boxes live in `font/rules/<base>/rules.json` and `data/semanophores/layout.json`. Code only nests. See generated `wiki/geometry.md`.
+4. **Geometry is data.** Boxes live in `font/rules/<base>/{default,designed}.json` (phonetic rules + wrap `layout` together). `default.json` is absolute L0; Lab **Save to repo** writes only `designed.json`. Code only nests. See generated `wiki/geometry.md`.
 5. **Glyph identity is (atom, box).** `BoxRegistry` dedupes variants; names are logical → physical.
 6. **Nothing ships without the oracle and the sheet.** Position oracle green + contact sheet inspected + budget report.
 
@@ -22,17 +22,17 @@
 
 Fast loop: `PYTHONPATH=font python font/lab/server.py` → edit FIT/TONE/cell in the browser → **Build slice** (scratch TTF under `font/lab/scratch/`) → eyeball against 漢 → **Apply to repo** when happy.
 
-Then change lands in `font/rules/<base>/rules.json` or `data/semanophores/layout.json` — never FEA or glyph-drawing code. Regenerate `wiki/geometry.md` via `python -m jczspec.cli write-geometry` and run the full rebuild + oracle + sheet.
+Then change lands in `font/rules/<base>/designed.json` — never FEA or glyph-drawing code. Regenerate `wiki/geometry.md` via `python -m jczspec.cli write-geometry` and run the full rebuild + oracle + sheet.
 
 ### Add an inner sub-class
 
-1. Name it under `layout.json` → `slots.<slot>.subclasses[]` (changes the derived inner box).
+1. Name it under `designed.json` → `layout.slots.<slot>.subclasses[]` (changes the derived inner box).
 2. Read `font/dist/budget_report.json` — `price_one_more_nest_class` / `subclasses_affordable_at_nest_price`.
 3. Rebuild → oracle → sheet. Keep sub-classes rare.
 
 ### Escalation ladder (per radical)
 
-1. Slot default (`layout.json` sem/gap).
+1. Slot default (`designed.json` layout.sem/gap).
 2. Free per-radical `sem` override (`slots.<slot>.radicals`) — one glyph, no new variant set.
 3. Priced named sub-class only if the phonetic needs a different inner box.
 

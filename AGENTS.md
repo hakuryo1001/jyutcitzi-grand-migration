@@ -33,7 +33,7 @@ Then quit/reopen TextEdit (and Squirrel if open). A **font-only** rebuild does n
 1. **One carrier, and it is last.** Exactly one glyph in a composed cluster has advance 1000; it is the last glyph. Toneless: last phonetic. Toned: the tone. Wrapped: the semanophore.
 2. **All ink stays in the cell.** Every glyph draws inside the 1000-unit cell; tone ⊂ TONE box; phonetic ⊂ FIT/inner.
 3. **The engine moves nothing.** GDEF marks all glyphs as base; GPOS has a no-op under `mark`/`mkmk`/`kern` so shapers do not fallback-position Mn tones.
-4. **Geometry is data.** Boxes live in `font/rules/<base>/rules.json` and `data/semanophores/layout.json`. Code only nests.
+4. **Geometry is data.** Boxes live in `font/rules/<base>/{default,designed}.json` (phonetic + wrap layout in one file). Code only nests.
 5. **Glyph identity is (atom, box).** Variants dedupe by geometry, not by template/slot name.
 6. **Nothing ships without the oracle and the sheet.** Position oracle green + contact sheet regenerated and inspected + budget report.
 
@@ -49,7 +49,7 @@ Then quit/reopen TextEdit (and Squirrel if open). A **font-only** rebuild does n
 
 - Rewrite `data/semanophores/all.json` in place (`check-semanophores --fix` writes a copy).
 - Change tone/seat **encoding** (`jczspec`, `spec/seat_indexes.json`, RIME dicts) to fix a **rendering** problem.
-- Add a new mechanism when the fix is a number in `rules.json` / `layout.json`.
+- Add a new mechanism when the fix is a number in `designed.json` (or `default.json` for L0).
 - Edit generated FEA or `font/dist/` by hand.
 - Copy constants between modules — load from JSON / `tone_fit` loader.
 - Delete TTFs from `~/Library/Fonts/` without unregistering / re-running the swift installer (creates Font Book ghosts; Replace greys out).

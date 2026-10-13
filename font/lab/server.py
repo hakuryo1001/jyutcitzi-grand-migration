@@ -9,7 +9,6 @@ import shutil
 import sys
 import threading
 import time
-from copy import deepcopy
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -27,6 +26,16 @@ from lab.families import (  # noqa: E402
     merge_geometry,
     set_key,
 )
+from build.geometry_docs import (  # noqa: E402
+    designed_path,
+    ensure_face_pair,
+    join_doc,
+    load_default_doc,
+    load_rules_layout,
+    split_doc,
+    write_designed,
+    write_designed_doc,
+)
 from lab.inventory_api import lab_inventory  # noqa: E402
 from lab.outlines import batch_outlines  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
@@ -34,7 +43,6 @@ from lab.slice_manifest import DEFAULT_SAMPLES, build_slice_manifest  # noqa: E4
 
 UI = PKG / "lab" / "ui"
 SCRATCH = PKG / "lab" / "scratch"
-LAYOUT_SRC = REPO / "data" / "semanophores" / "layout.json"
 FULL = PKG / "engine" / "full.json"
 
 BASES = [
@@ -48,35 +56,12 @@ _LOCK = threading.RLock()
 _BUILDING = False
 
 
-def rules_path(base: str, *, scratch: bool) -> Path:
-    if scratch:
-        return SCRATCH / base / "rules.json"
-    return PKG / "rules" / base / "rules.json"
-
-
-def layout_path(*, scratch: bool, base: str = "source-han-sans-regular") -> Path:
-    if scratch:
-        return SCRATCH / base / "layout.json"
-    return LAYOUT_SRC
+def designed_scratch_path(base: str) -> Path:
+    return SCRATCH / base / "designed.json"
 
 
 def baseline_path(base: str) -> Path:
     return SCRATCH / base / "baseline.json"
-
-
-def ensure_scratch(base: str) -> Path:
-    d = SCRATCH / base
-    d.mkdir(parents=True, exist_ok=True)
-    rp = d / "rules.json"
-    if not rp.exists():
-        shutil.copy2(PKG / "rules" / base / "rules.json", rp)
-    lp = d / "layout.json"
-    if not lp.exists() and LAYOUT_SRC.exists():
-        shutil.copy2(LAYOUT_SRC, lp)
-    bp = baseline_path(base)
-    if not bp.exists():
-        _write_baseline(base)
-    return d
 
 
 def load_json(path: Path) -> dict:
@@ -85,9 +70,41 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_scratch_doc(base: str) -> dict:
+    return load_json(designed_scratch_path(base))
+
+
+def load_scratch_rules_layout(base: str) -> tuple[dict, dict]:
+    return split_doc(load_scratch_doc(base))
+
+
+def ensure_scratch(base: str) -> Path:
+    ensure_face_pair(base)
+    d = SCRATCH / base
+    d.mkdir(parents=True, exist_ok=True)
+    sp = designed_scratch_path(base)
+    if not sp.exists():
+        # Prefer repo designed; migrate legacy scratch rules+layout if present
+        legacy_r = d / "rules.json"
+        legacy_l = d / "layout.json"
+        if legacy_r.exists() or legacy_l.exists():
+            rules = load_json(legacy_r) if legacy_r.exists() else {}
+            layout = load_json(legacy_l) if legacy_l.exists() else {}
+            sp.write_text(
+                json.dumps(join_doc(rules, layout), ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        else:
+            shutil.copy2(designed_path(base), sp)
+    bp = baseline_path(base)
+    if not bp.exists():
+        _write_baseline(base)
+    return d
+
+
 def _write_baseline(base: str) -> None:
-    rules = load_json(rules_path(base, scratch=True))
-    layout = load_json(layout_path(scratch=True, base=base))
+    doc = load_scratch_doc(base)
+    rules, layout = split_doc(doc)
     baseline_path(base).write_text(
         json.dumps({"rules": rules, "layout": layout}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -97,32 +114,46 @@ def _write_baseline(base: str) -> None:
 def scratch_etag(base: str) -> str:
     d = ensure_scratch(base)
     h = hashlib.sha256()
-    for name in ("rules.json", "layout.json"):
-        p = d / name
-        if p.exists():
-            h.update(p.read_bytes())
+    p = d / "designed.json"
+    if p.exists():
+        h.update(p.read_bytes())
     return h.hexdigest()[:16]
 
 
 def restore_bak_real_if_needed() -> list[str]:
-    """On startup: if *.bak-real exists, restore canonical before serving."""
+    """On startup: if *.bak-real exists, restore canonical designed before serving."""
     restored: list[str] = []
     for base in BASES:
         d = SCRATCH / base
         if not d.exists():
             continue
+        bak = d / "designed.json.bak-real"
+        real = designed_path(base)
+        if bak.exists() and real.exists():
+            shutil.copy2(bak, real)
+            bak.unlink(missing_ok=True)
+            restored.append(str(real))
+        # Legacy bak names
         rb = d / "rules.json.bak-real"
-        real_rules = PKG / "rules" / base / "rules.json"
-        if rb.exists() and real_rules.exists():
-            shutil.copy2(rb, real_rules)
+        if rb.exists():
             rb.unlink(missing_ok=True)
-            restored.append(str(real_rules))
         lb = d / "layout.json.bak-real"
-        if lb.exists() and LAYOUT_SRC.exists():
-            shutil.copy2(lb, LAYOUT_SRC)
+        if lb.exists():
             lb.unlink(missing_ok=True)
-            restored.append(str(LAYOUT_SRC))
     return restored
+
+
+def reset_scratch_to_l0(base: str) -> dict:
+    """Copy repo default.json → scratch designed.json and rebase baseline."""
+    ensure_face_pair(base)
+    doc = load_default_doc(base)
+    d = ensure_scratch(base)
+    (d / "designed.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    _write_baseline(base)
+    rules, layout = split_doc(doc)
+    return {"ok": True, "etag": scratch_etag(base), "rules": rules, "layout": layout}
 
 
 def encode_samples(samples: list[str]) -> list[dict]:
@@ -164,29 +195,23 @@ def encode_samples(samples: list[str]) -> list[dict]:
 
 
 def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dict:
-    """Write scratch rules, compile a slice TTF, return timing + paths."""
+    """Write scratch designed.json, compile a slice TTF, return timing + paths."""
     global _BUILDING
     t0 = time.perf_counter()
     d = ensure_scratch(base)
-    (d / "rules.json").write_text(
-        json.dumps(rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (d / "layout.json").write_text(
-        json.dumps(layout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    doc = join_doc(rules, layout)
+    (d / "designed.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    real_rules = PKG / "rules" / base / "rules.json"
-    backup = d / "rules.json.bak-real"
-    shutil.copy2(real_rules, backup)
-    shutil.copy2(d / "rules.json", real_rules)
-
-    real_layout = LAYOUT_SRC
-    layout_backup = d / "layout.json.bak-real"
-    if real_layout.exists():
-        shutil.copy2(real_layout, layout_backup)
-        shutil.copy2(d / "layout.json", real_layout)
+    real = designed_path(base)
+    backup = d / "designed.json.bak-real"
+    if real.exists():
+        shutil.copy2(real, backup)
+    write_designed_doc(base, doc)
 
     out = d / "Lab.ttf"
+    report: dict = {}
     try:
         _BUILDING = True
         man = build_slice_manifest(samples, base=base)
@@ -214,11 +239,9 @@ def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dic
         )
         report = load_json(out.with_suffix(".report.json"))
     finally:
-        shutil.copy2(backup, real_rules)
-        backup.unlink(missing_ok=True)
-        if layout_backup.exists():
-            shutil.copy2(layout_backup, real_layout)
-            layout_backup.unlink(missing_ok=True)
+        if backup.exists():
+            shutil.copy2(backup, real)
+            backup.unlink(missing_ok=True)
         _BUILDING = False
 
     elapsed = time.perf_counter() - t0
@@ -241,14 +264,12 @@ def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dic
 
 def apply_preview(base: str) -> dict:
     """Diff scratch vs load baseline without writing."""
-    d = ensure_scratch(base)
-    scratch_rules = load_json(d / "rules.json")
-    scratch_layout = load_json(d / "layout.json")
+    ensure_scratch(base)
+    scratch_rules, scratch_layout = load_scratch_rules_layout(base)
     base_doc = load_json(baseline_path(base))
     baseline_rules = base_doc.get("rules") or {}
     baseline_layout = base_doc.get("layout") or {}
-    canon_rules = load_json(rules_path(base, scratch=False))
-    canon_layout = load_json(layout_path(scratch=False))
+    canon_rules, canon_layout = load_rules_layout(base)
     _nr, _nl, diff = merge_geometry(
         canon_rules,
         canon_layout,
@@ -261,20 +282,17 @@ def apply_preview(base: str) -> dict:
 
 
 def apply_to_repo(base: str, *, force: bool = False) -> dict:
-    """Merge-by-key Apply under the global lock."""
+    """Merge-by-key Apply into font/rules/<face>/designed.json only (JSON, no TTF)."""
     d = ensure_scratch(base)
-    # Wait for in-flight build
     for _ in range(600):
         if not _BUILDING:
             break
         time.sleep(0.1)
-    scratch_rules = load_json(d / "rules.json")
-    scratch_layout = load_json(d / "layout.json")
+    scratch_rules, scratch_layout = load_scratch_rules_layout(base)
     base_doc = load_json(baseline_path(base))
     baseline_rules = base_doc.get("rules") or {}
     baseline_layout = base_doc.get("layout") or {}
-    canon_rules = load_json(rules_path(base, scratch=False))
-    canon_layout = load_json(layout_path(scratch=False))
+    canon_rules, canon_layout = load_rules_layout(base)
     new_rules, new_layout, diff = merge_geometry(
         canon_rules,
         canon_layout,
@@ -285,25 +303,18 @@ def apply_to_repo(base: str, *, force: bool = False) -> dict:
     )
     if diff.get("conflicts") and not force:
         return {"ok": False, "error": "conflicts", "diff": diff}
-    rules_path(base, scratch=False).write_text(
-        json.dumps(new_rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    LAYOUT_SRC.write_text(
-        json.dumps(new_layout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    # Rebase baseline + scratch to new canonical
+    out = write_designed(base, new_rules, new_layout)
+    # Rebase baseline + scratch to new designed (never touch default.json)
     d.mkdir(parents=True, exist_ok=True)
-    (d / "rules.json").write_text(
-        json.dumps(new_rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (d / "layout.json").write_text(
-        json.dumps(new_layout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (d / "designed.json").write_text(
+        json.dumps(join_doc(new_rules, new_layout), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
     _write_baseline(base)
     return {
         "ok": True,
         "diff": diff,
-        "applied": [str(rules_path(base, scratch=False)), str(LAYOUT_SRC)],
+        "applied": [str(out.relative_to(REPO))],
         "etag": scratch_etag(base),
     }
 
@@ -323,11 +334,9 @@ def save_scratch(
             "error": "scratch changed elsewhere",
             "etag": current,
         }
-    rules_path(base, scratch=True).write_text(
-        json.dumps(rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    layout_path(scratch=True, base=base).write_text(
-        json.dumps(layout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    designed_scratch_path(base).write_text(
+        json.dumps(join_doc(rules, layout), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
     return {"ok": True, "etag": scratch_etag(base)}
 
@@ -397,18 +406,21 @@ class Handler(BaseHTTPRequestHandler):
             cfg = (full.get("bases") or {}).get(base) or {}
             if cfg.get("letter_source"):
                 host = str((REPO / cfg["letter_source"]).relative_to(REPO))
+            rules, layout = load_scratch_rules_layout(base)
             return self._json(
                 200,
                 {
                     "bases": BASES,
                     "base": base,
-                    "rules": load_json(rules_path(base, scratch=True)),
-                    "layout": load_json(layout_path(scratch=True, base=base)),
+                    "rules": rules,
+                    "layout": layout,
                     "baseline": load_json(baseline_path(base)),
                     "samples": DEFAULT_SAMPLES,
                     "host_letter_source": host,
                     "has_lab_ttf": (SCRATCH / base / "Lab.ttf").exists(),
                     "etag": scratch_etag(base),
+                    "designed_path": f"font/rules/{base}/designed.json",
+                    "default_path": f"font/rules/{base}/default.json",
                 },
             )
 
@@ -452,8 +464,7 @@ class Handler(BaseHTTPRequestHandler):
             tone = qs.get("tone", [None])[0]
             siblings = int(qs.get("siblings", ["0"])[0] or 0)
             ensure_scratch(base)
-            rules = load_json(rules_path(base, scratch=True))
-            layout = load_json(layout_path(scratch=True, base=base))
+            rules, layout = load_scratch_rules_layout(base)
             try:
                 scene = build_scene(
                     roman,
@@ -487,9 +498,7 @@ class Handler(BaseHTTPRequestHandler):
             rules = data.get("rules")
             if not isinstance(rules, dict):
                 return self._json(400, {"error": "rules object required"})
-            layout = data.get("layout") if isinstance(data.get("layout"), dict) else load_json(
-                layout_path(scratch=True, base=base)
-            )
+            layout = data.get("layout") if isinstance(data.get("layout"), dict) else load_scratch_rules_layout(base)[1]
             etag = data.get("etag") or self.headers.get("If-Match")
             with _LOCK:
                 result = save_scratch(base, rules, layout, etag=etag)
@@ -511,8 +520,7 @@ class Handler(BaseHTTPRequestHandler):
                         409,
                         {"ok": False, "error": "scratch changed elsewhere", "etag": current},
                     )
-                rules = load_json(rules_path(base, scratch=True))
-                layout = load_json(layout_path(scratch=True, base=base))
+                rules, layout = load_scratch_rules_layout(base)
                 set_key(rules, layout, key, box)
                 result = save_scratch(base, rules, layout, etag=None)
             return self._json(200, result)
@@ -523,12 +531,20 @@ class Handler(BaseHTTPRequestHandler):
             if not key:
                 return self._json(400, {"error": "key required"})
             with _LOCK:
-                rules = load_json(rules_path(base, scratch=True))
-                layout = load_json(layout_path(scratch=True, base=base))
+                rules, layout = load_scratch_rules_layout(base)
                 delete_key(rules, layout, key)
                 result = save_scratch(base, rules, layout, etag=data.get("etag"))
             code = 200 if result.get("ok") else 409
             return self._json(code, result)
+
+        if u.path == "/api/scratch/reset-l0":
+            base = data.get("base") or "source-han-sans-regular"
+            with _LOCK:
+                try:
+                    result = reset_scratch_to_l0(base)
+                except Exception as e:
+                    return self._json(500, {"ok": False, "error": str(e)})
+            return self._json(200, result)
 
         if u.path == "/api/build":
             base = data.get("base") or "source-han-sans-regular"
@@ -536,8 +552,9 @@ class Handler(BaseHTTPRequestHandler):
             if isinstance(samples, str):
                 samples = [ln for ln in samples.splitlines() if ln.strip()]
             ensure_scratch(base)
-            rules = data.get("rules") or load_json(rules_path(base, scratch=True))
-            layout = data.get("layout") or load_json(layout_path(scratch=True, base=base))
+            scratch_r, scratch_l = load_scratch_rules_layout(base)
+            rules = data.get("rules") or scratch_r
+            layout = data.get("layout") or scratch_l
             with _LOCK:
                 try:
                     result = build_slice(base, samples, rules, layout)
