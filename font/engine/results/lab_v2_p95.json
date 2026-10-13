@@ -1,0 +1,11 @@
+{
+  "note": "Lab v2 slice rebuild p95 with strip inventory (~12 TB onsets + samples). Ghost only if p95 > 250ms.",
+  "ghost_threshold_ms": 250,
+  "date": "2026-10-12",
+  "measured": {
+    "source-han-sans-regular": { "p95_ms": 91, "mean_ms": 76, "max_ms": 91, "n": 5 },
+    "source-han-serif-regular": { "p95_ms": 117, "mean_ms": 103, "max_ms": 117, "n": 5 },
+    "pmingliu": { "p95_ms": 129, "mean_ms": 84, "max_ms": 129, "n": 5 }
+  },
+  "ghost": false
+}

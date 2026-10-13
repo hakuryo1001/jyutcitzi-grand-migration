@@ -1,0 +1,173 @@
+"""Extract atom outlines as SVG path `d` for the Lab v3 stage."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.ttLib import TTFont
+
+from build.compile_real import (
+    resolve_outline,
+    resolve_tone_outline,
+    union_ideo_box,
+)
+from jczspec.inventory import LEGACY_TONE_ATOMS, TONE_ATOMS, TONE_MN_FROM_LEGACY, UNARY_MARK
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+class _PathOnlyPen:
+    """Collect path commands without needing a glyphSet (for draw_fn callables)."""
+
+    def __init__(self) -> None:
+        self.parts: list[str] = []
+
+    def moveTo(self, p0) -> None:
+        self.parts.append(f"M{p0[0]:.3f} {p0[1]:.3f}")
+
+    def lineTo(self, p1) -> None:
+        self.parts.append(f"L{p1[0]:.3f} {p1[1]:.3f}")
+
+    def qCurveTo(self, *points) -> None:
+        pts = list(points)
+        if len(pts) == 1:
+            self.parts.append(f"L{pts[0][0]:.3f} {pts[0][1]:.3f}")
+            return
+        offs, end = pts[:-1], pts[-1]
+        i = 0
+        while i < len(offs):
+            if i == len(offs) - 1:
+                c = offs[i]
+                self.parts.append(f"Q{c[0]:.3f} {c[1]:.3f} {end[0]:.3f} {end[1]:.3f}")
+                break
+            c1 = offs[i]
+            c2 = offs[i + 1]
+            mid = ((c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2)
+            self.parts.append(f"Q{c1[0]:.3f} {c1[1]:.3f} {mid[0]:.3f} {mid[1]:.3f}")
+            i += 1
+
+    def curveTo(self, p1, p2, p3) -> None:
+        self.parts.append(
+            f"C{p1[0]:.3f} {p1[1]:.3f} {p2[0]:.3f} {p2[1]:.3f} {p3[0]:.3f} {p3[1]:.3f}"
+        )
+
+    def closePath(self) -> None:
+        self.parts.append("Z")
+
+    def endPath(self) -> None:
+        pass
+
+    def d(self) -> str:
+        return " ".join(self.parts)
+
+
+def _glyph_to_svg_d(src_gs, name: str) -> tuple[str, tuple[float, float, float, float] | None]:
+    pen = SVGPathPen(src_gs)
+    bp = BoundsPen(src_gs)
+    try:
+        src_gs[name].draw(bp)
+        src_gs[name].draw(pen)
+    except Exception:
+        return "", None
+    return pen.getCommands(), bp.bounds
+
+
+@lru_cache(maxsize=4)
+def _open_host(letter_source: str) -> tuple[object, object, dict, int]:
+    src = TTFont(letter_source)
+    gs = src.getGlyphSet()
+    cmap = src.getBestCmap() or {}
+    upm = int(src["head"].unitsPerEm)
+    return src, gs, cmap, upm
+
+
+def load_host(base_cfg: dict) -> dict:
+    """Open letter source + optional dirs for a face config."""
+    letter_source = REPO / base_cfg["letter_source"]
+    chars = REPO / base_cfg["chars_dir"] if base_cfg.get("chars_dir") else None
+    special = REPO / base_cfg["special_dir"] if base_cfg.get("special_dir") else None
+    fb = REPO / base_cfg["fallback_font"] if base_cfg.get("fallback_font") else None
+    _font, gs, cmap, upm = _open_host(str(letter_source))
+    fb_gs = fb_cmap = None
+    fb_upm = upm
+    if fb and fb.exists():
+        _fb, fb_gs, fb_cmap, fb_upm = _open_host(str(fb))
+    return {
+        "gs": gs,
+        "cmap": cmap,
+        "upm": upm,
+        "chars_dir": chars if chars and chars.exists() else None,
+        "special_dir": special if special and special.exists() else None,
+        "fb_gs": fb_gs,
+        "fb_cmap": fb_cmap,
+        "fb_upm": fb_upm,
+        "letter_source": letter_source,
+        "family": base_cfg.get("family") or "",
+    }
+
+
+def ideo_for_atoms(host: dict, atoms: list[str]) -> tuple[float, float, float, float]:
+    letters = [
+        a
+        for a in atoms
+        if a and a != UNARY_MARK and a not in TONE_ATOMS and a not in LEGACY_TONE_ATOMS
+    ]
+    return union_ideo_box(host["gs"], host["cmap"], letters, host["upm"])
+
+
+def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
+    """Return {d, ink, src_box, mode, tag} for one atom (font y-up path data)."""
+    if is_tone or atom in TONE_ATOMS or atom in LEGACY_TONE_ATOMS:
+        draw_atom = TONE_MN_FROM_LEGACY.get(atom, atom)
+        draw_tone, tone_src, tag = resolve_tone_outline(draw_atom, host["chars_dir"])
+        pen = _PathOnlyPen()
+        try:
+            draw_tone(pen)
+        except Exception:
+            pass
+        return {
+            "d": pen.d(),
+            "ink": list(tone_src),
+            "src_box": list(tone_src),
+            "mode": "tone",
+            "tag": tag,
+        }
+
+    how, ref, _upm_o, tag, svg_ink = resolve_outline(
+        atom,
+        host["cmap"],
+        host["gs"],
+        host["chars_dir"],
+        host["special_dir"],
+        host["fb_cmap"],
+        host["fb_gs"],
+        prefer_svg_mark=(atom == UNARY_MARK),
+    )
+    if how == "font":
+        d, bounds = _glyph_to_svg_d(host["gs"], ref)
+        ink = bounds or (0.0, 0.0, float(host["upm"]), float(host["upm"]))
+        return {"d": d, "ink": list(ink), "src_box": None, "mode": "stretch", "tag": tag}
+    if how == "font_fb" and host["fb_gs"] is not None:
+        d, bounds = _glyph_to_svg_d(host["fb_gs"], ref)
+        ink = bounds or (0.0, 0.0, float(host["fb_upm"]), float(host["fb_upm"]))
+        return {"d": d, "ink": list(ink), "src_box": None, "mode": "stretch", "tag": tag}
+    if how == "svg" and callable(ref):
+        pen = _PathOnlyPen()
+        ref(pen)
+        return {
+            "d": pen.d(),
+            "ink": list(svg_ink or (0, 0, 1000, 1000)),
+            "src_box": None,
+            "mode": "stretch",
+            "tag": tag,
+        }
+    return {
+        "d": "",
+        "ink": [0, 0, 1000, 1000],
+        "src_box": None,
+        "mode": "stretch",
+        "tag": "missing",
+    }

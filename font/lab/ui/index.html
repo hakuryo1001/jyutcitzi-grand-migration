@@ -2,305 +2,689 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>JCZ Lab</title>
+<title>JCZ Lab v3</title>
+<script src="/ui/place.js"></script>
+<script src="/ui/stage.js"></script>
 <style>
   :root {
-    --bg: #1a1b1e;
-    --panel: #24262b;
-    --ink: #e8e6e3;
-    --muted: #9a9690;
-    --accent: #c4a35a;
-    --line: #3a3d44;
-    --guide: #5b9fd4;
-    --tone: #d46b6b;
-    --fit: #6bd49a;
+    --bg: #1a1b1e; --panel: #24262b; --ink: #e8e6e3; --muted: #9a9690;
+    --accent: #c4a35a; --line: #3a3d44; --fit: #6bd49a; --tone: #d46b6b;
+    --warn: #e88; --ok: #6bd49a;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    font-family: "IBM Plex Sans", "Source Sans 3", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    display: grid;
-    grid-template-columns: 340px 1fr;
-    min-height: 100vh;
+    margin: 0; font-family: "IBM Plex Sans", system-ui, sans-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+    display: grid; grid-template-columns: 300px 1fr 220px; min-height: 100vh;
   }
-  aside {
-    background: var(--panel);
-    border-right: 1px solid var(--line);
-    padding: 1rem 1.1rem;
-    overflow-y: auto;
+  aside, .strip-panel {
+    background: var(--panel); border-right: 1px solid var(--line);
+    padding: 0.9rem 1rem; overflow-y: auto;
   }
-  main { padding: 1.2rem 1.5rem; overflow-y: auto; }
-  h1 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.75rem; letter-spacing: 0.02em; }
-  h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 1.1rem 0 0.4rem; }
-  label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
-  select, textarea, input, button {
-    width: 100%;
-    font: inherit;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
-    padding: 0.4rem 0.5rem;
+  .strip-panel { border-right: none; border-left: 1px solid var(--line); }
+  main { padding: 1rem 1.2rem; overflow-y: auto; }
+  h1 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.6rem; }
+  h2 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+       color: var(--muted); margin: 1rem 0 0.35rem; }
+  label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
+  select, input, button, textarea {
+    width: 100%; font: inherit; border-radius: 4px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); padding: 0.35rem 0.45rem;
   }
-  textarea { min-height: 7rem; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
   button {
-    cursor: pointer;
-    background: var(--accent);
-    color: #1a1b1e;
-    border: none;
-    font-weight: 600;
-    margin-top: 0.45rem;
+    cursor: pointer; background: var(--accent); color: #1a1b1e; border: none;
+    font-weight: 600; margin-top: 0.35rem;
   }
   button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   button:disabled { opacity: 0.5; cursor: wait; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
-  .num { font-variant-numeric: tabular-nums; }
-  #status { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; min-height: 1.2em; }
-  #status.err { color: #e88; }
-  #status.ok { color: var(--fit); }
-  .preview-wrap {
-    position: relative;
-    background: #0e0f11;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 1.5rem 1.25rem 2rem;
-    min-height: 220px;
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+  #status { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; min-height: 1.2em; }
+  #status.err { color: var(--warn); }
+  #status.ok { color: var(--ok); }
+  #banner {
+    display: none; background: #3a2222; color: #f0c0c0; padding: 0.5rem 0.75rem;
+    border-radius: 4px; margin-bottom: 0.6rem; font-size: 0.85rem;
   }
-  .line {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.15em;
-    font-size: 96px;
-    line-height: 1;
-    position: relative;
-    margin: 0.6rem 0 1.4rem;
-    font-family: "LabJohab", "Jyutcitzi Johab Sans", serif;
+  #banner.show { display: block; }
+  .stage-wrap {
+    position: relative; background: #0e0f11; border: 1px solid var(--line);
+    border-radius: 6px; padding: 0.75rem; display: flex; gap: 1rem; align-items: flex-start;
   }
-  .line .honzi {
-    font-family: "HostHonzi", "Source Han Sans HC", "Songti TC", serif;
+  .ref-hanzi {
+    font-size: 420px; line-height: 1; width: 420px; height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    color: #3a3d44; font-family: "Source Han Sans", "PingFang HK", sans-serif;
+    user-select: none;
   }
-  .guides {
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
+  .hud {
+    font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem;
+    color: var(--muted); margin-top: 0.6rem; white-space: pre-wrap;
   }
-  .guides .baseline {
-    position: absolute;
-    left: 0; right: 0;
-    border-top: 1px solid var(--tone);
-    opacity: 0.7;
+  .strip { display: flex; flex-direction: column; gap: 0.5rem; }
+  .strip-item {
+    background: #0e0f11; border: 1px solid var(--line); border-radius: 4px;
+    padding: 0.25rem; cursor: pointer;
   }
-  .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.8rem; }
-  .box-editor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
-  .box-editor input { padding: 0.25rem; font-size: 0.75rem; }
-  .hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; }
-  #svg-preview { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }
-  #svg-preview svg { background: #fff; border-radius: 4px; }
+  .strip-item.active { border-color: var(--accent); }
+  .strip-item svg { width: 100%; height: auto; display: block; }
+  .strip-label { font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
+  .check { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; margin: 0.25rem 0; }
+  .check input { width: auto; }
+  /* SVG */
+  .cell-border { stroke: #3a3d44; stroke-width: 2; }
+  .slot-box { stroke: #5a5e68; stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.55; }
+  .slot-box.selected { stroke: var(--accent); opacity: 0.85; }
+  .frame-fit { stroke: var(--fit); stroke-dasharray: 6 3; opacity: 0.8; }
+  .frame-tone { stroke: var(--tone); stroke-dasharray: 6 3; opacity: 0.85; }
+  .frame-tone.overlap-warn { stroke: #ff4444; stroke-width: 3; stroke-dasharray: none; }
+  .ink-path { fill: var(--ink); }
+  .ink-g.selected .ink-path { fill: #f0e6c8; }
+  .ink-bounds { stroke: var(--accent); stroke-width: 1.5; }
+  .handle { fill: var(--accent); stroke: #1a1b1e; stroke-width: 1; cursor: nwse-resize; }
+  .marquee { stroke: #5b9fd4; stroke-width: 1; stroke-dasharray: 4 2; fill: rgba(91,159,212,0.08); }
+  .detach-badge { fill: var(--accent); font-size: 16px; font-family: system-ui; font-weight: 700; }
+  #compiled-overlay {
+    position: absolute; left: 0.75rem; top: 0.75rem; width: 420px; height: 420px;
+    pointer-events: none; display: none; align-items: center; justify-content: center;
+    font-size: 420px; line-height: 1; font-family: "LabJohab", serif;
+  }
+  #compiled-overlay.show { display: flex; }
+  #diff-box {
+    font-family: ui-monospace, Menlo, monospace; font-size: 0.7rem;
+    background: #0e0f11; border: 1px solid var(--line); border-radius: 4px;
+    padding: 0.4rem; max-height: 10rem; overflow: auto; white-space: pre-wrap;
+  }
 </style>
 </head>
 <body>
 <aside>
-  <h1>Jyutcitzi lab</h1>
-  <label for="base">Base</label>
+  <h1>Lab v3</h1>
+  <label>Face</label>
   <select id="base"></select>
-
-  <h2>Samples</h2>
-  <textarea id="samples" spellcheck="false"></textarea>
-  <p class="hint">One line per row. Tokens: <code>baa1</code>, <code>maa1+女</code>, <code>漢</code>.</p>
-
-  <h2>Cell / tone</h2>
-  <label>frame</label>
-  <select id="cell_frame">
-    <option value="ideo">ideo (host ink)</option>
-    <option value="em">em (typo asc..desc)</option>
-  </select>
-  <label style="margin-top:0.5rem">FIT [x y w h]</label>
-  <div class="box-editor" id="fit_box"></div>
-  <label style="margin-top:0.5rem">TONE [x y w h]</label>
-  <div class="box-editor" id="tone_box"></div>
-  <label style="margin-top:0.5rem">gap</label>
-  <input id="gap" class="num" type="number" step="0.01" min="0" max="0.5"/>
-
-  <h2>Actions</h2>
-  <button id="build">Build slice + preview</button>
-  <button id="apply" class="secondary">Apply to repo</button>
-  <div id="status"></div>
-</aside>
-<main>
-  <div class="meta" id="meta">Load a base, edit numbers, build a scratch slice (&lt;5s goal).</div>
-  <div class="preview-wrap" id="preview">
-    <div class="guides"><div class="baseline" style="bottom: 1.6rem"></div></div>
+  <label style="margin-top:0.5rem">Roman</label>
+  <input id="roman" value="sdafks" />
+  <div class="row" style="margin-top:0.35rem">
+    <div>
+      <label>Wrap</label>
+      <select id="wrap">
+        <option value="full">full</option>
+        <option value="s-left">s-left</option>
+        <option value="s-right">s-right</option>
+        <option value="s-top">s-top</option>
+        <option value="s-bottom">s-bottom</option>
+      </select>
+    </div>
+    <div>
+      <label>Sem</label>
+      <input id="sem" placeholder="亻" />
+    </div>
   </div>
-  <div id="svg-preview"></div>
+  <div class="row">
+    <button id="btn-load">Load</button>
+    <button id="btn-build" class="secondary">Build</button>
+  </div>
+  <div class="row">
+    <button id="btn-apply-preview" class="secondary">Apply preview</button>
+    <button id="btn-apply">Apply</button>
+  </div>
+  <div id="status">Ready.</div>
+  <div id="diff-box"></div>
+
+  <h2>Selection</h2>
+  <div class="row">
+    <button id="btn-detach" class="secondary">Detach letter</button>
+    <button id="btn-reattach" class="secondary">Re-attach</button>
+  </div>
+  <div class="row">
+    <button id="btn-reset" class="secondary">Reset</button>
+    <button id="btn-reset-def" class="secondary">Reset default</button>
+  </div>
+  <label style="margin-top:0.5rem">Nudge step</label>
+  <input id="nudge" type="number" step="0.005" value="0.01" min="0.001" max="0.1" />
+
+  <h2>View</h2>
+  <label class="check"><input type="checkbox" id="chk-compiled" /> Compiled overlay</label>
+  <label>Overlay opacity</label>
+  <input id="opacity" type="range" min="0" max="100" value="35" />
+  <label class="check"><input type="checkbox" id="chk-snap" checked /> Snap (Ctrl disables while dragging)</label>
+
+  <h2>Perf</h2>
+  <div class="hud" id="perf">frame p95: —</div>
+</aside>
+
+<main>
+  <div id="banner"></div>
+  <div id="sem-warn" class="hud" style="display:none;color:var(--accent)"></div>
+  <div class="stage-wrap" id="stage-wrap">
+    <div id="stage-host"></div>
+    <div id="compiled-overlay">漢</div>
+    <div class="ref-hanzi" title="Host size reference">漢</div>
+  </div>
+  <div class="hud" id="hud">Select a component.</div>
 </main>
+
+<div class="strip-panel">
+  <h2>Siblings</h2>
+  <div id="pin-list"></div>
+  <div class="strip" id="strip"></div>
+</div>
+
 <script>
-const state = { rules: null, layout: null, base: "source-han-sans-regular" };
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let state = {
+    base: "source-han-sans-regular",
+    rules: {},
+    layout: {},
+    baseline: null,
+    etag: null,
+    scene: null,
+    pins: [],
+    idleTimer: null,
+    johabText: "",
+  };
 
-function boxInputs(el, values) {
-  el.innerHTML = "";
-  ["x","y","w","h"].forEach((k, i) => {
-    const inp = document.createElement("input");
-    inp.type = "number"; inp.step = "0.01"; inp.className = "num";
-    inp.dataset.i = i;
-    inp.value = values[i] ?? 0;
-    el.appendChild(inp);
+  const stage = new JCZStage($("stage-host"), {
+    onSelect: updateHud,
+    onEdit: onEdit,
+    onDrag: () => {
+      // Live strip: use in-memory locals (slot-level from hero when not detached)
+      renderStripLive();
+      updateHud();
+    },
+    onRender: () => {
+      $("perf").textContent = `frame p95: ${stage.p95FrameMs().toFixed(2)} ms`;
+    },
   });
-}
-function readBox(el) {
-  return [...el.querySelectorAll("input")].map(i => parseFloat(i.value) || 0);
-}
 
-async function loadState() {
-  const base = document.getElementById("base").value || state.base;
-  const r = await fetch(`/api/state?base=${encodeURIComponent(base)}`);
-  const j = await r.json();
-  const sel = document.getElementById("base");
-  if (!sel.options.length) {
-    j.bases.forEach(b => {
+  function banner(msg, show) {
+    const b = $("banner");
+    b.textContent = msg || "";
+    b.classList.toggle("show", !!show);
+  }
+
+  function status(msg, cls) {
+    const s = $("status");
+    s.textContent = msg;
+    s.className = cls || "";
+  }
+
+  async function api(path, opts) {
+    const r = await fetch(path, opts);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok && j.error) throw Object.assign(new Error(j.error), { body: j, status: r.status });
+    return j;
+  }
+
+  async function loadState() {
+    const base = $("base").value || state.base;
+    const st = await api(`/api/state?base=${encodeURIComponent(base)}`);
+    state.base = st.base;
+    state.rules = st.rules;
+    state.layout = st.layout;
+    state.baseline = st.baseline;
+    state.etag = st.etag;
+    $("base").innerHTML = "";
+    for (const b of st.bases) {
       const o = document.createElement("option");
       o.value = b; o.textContent = b;
-      sel.appendChild(o);
+      if (b === st.base) o.selected = true;
+      $("base").appendChild(o);
+    }
+  }
+
+  async function loadScene() {
+    const roman = $("roman").value.trim() || "sdafks";
+    const wrap = $("wrap").value;
+    const sem = $("sem").value.trim() || null;
+    const q = new URLSearchParams({
+      base: state.base, q: roman, wrap: wrap,
+    });
+    if (sem) q.set("sem", sem);
+    status("Loading scene…");
+    const sc = await api(`/api/scene?${q}`);
+    if (!sc.ok) { status(sc.error || "scene failed", "err"); return; }
+    state.scene = sc;
+    state.etag = sc.etag;
+    // stash baselines / equal splits on components
+    for (const c of sc.components) {
+      c._baseline = c.local.slice();
+      c._equal = (c.equal_split || c.local).slice();
+    }
+    stage.clearUndo();
+    stage.setScene(sc, state.rules, state.layout, state.baseline);
+    $("sem-warn").style.display = sc.sem_shared_warning ? "block" : "none";
+    $("sem-warn").textContent = sc.sem_shared_warning
+      ? "Semanophore preview is this face only until Apply. Apply writes the shared layout key for Sans, Serif, and PMingLiU."
+      : "";
+    renderStrip();
+    updateHud();
+    if (sc.has_lab_ttf) injectFont(Date.now());
+    status(`Loaded ${roman} · ${sc.template} · ${sc.components.length} components`, "ok");
+  }
+
+  function injectFont(bust) {
+    let s = document.getElementById("lab-face");
+    if (!s) {
+      s = document.createElement("style");
+      s.id = "lab-face";
+      document.head.appendChild(s);
+    }
+    s.textContent = `@font-face{font-family:"LabJohab";src:url("/lab/scratch/${state.base}/Lab.ttf?t=${bust||Date.now()}") format("truetype");}`;
+  }
+
+  function updateHud() {
+    const ids = [...stage.selection];
+    if (!ids.length) {
+      $("hud").textContent = "Select a component.";
+      return;
+    }
+    const lines = ids.map((id) => {
+      const c = stage.compById(id);
+      const base = c._baseline || c.local;
+      const delta = c.local.map((v, i) => (v - base[i]).toFixed(4));
+      return [
+        `${c.label} · ${c.key}${c.detached ? " [detached]" : ""}`,
+        `  local  [${c.local.map((x) => x.toFixed(4)).join(", ")}]`,
+        `  cell   [${c.cell.map((x) => x.toFixed(4)).join(", ")}]`,
+        `  ink    [${c.ink.map((x) => x.toFixed(4)).join(", ")}]`,
+        `  Δload  [${delta.join(", ")}]`,
+      ].join("\n");
+    });
+    $("hud").textContent = lines.join("\n\n");
+  }
+
+  function writeKey(key, box) {
+    const rules = state.rules;
+    const layout = state.layout;
+    if (key === "tone.box") {
+      rules.tone = rules.tone || {};
+      rules.tone.box = box;
+    } else if (key === "tone.fit") {
+      rules.tone = rules.tone || {};
+      rules.tone.fit = box;
+    } else if (key.startsWith("layout.slots.") && key.includes(".radicals.")) {
+      const m = key.match(/^layout\.slots\.(.+)\.radicals\.(.+)$/);
+      if (m) {
+        layout.slots = layout.slots || {};
+        layout.slots[m[1]] = layout.slots[m[1]] || {};
+        layout.slots[m[1]].radicals = layout.slots[m[1]].radicals || {};
+        layout.slots[m[1]].radicals[m[2]] = box;
+      }
+    } else if (key.startsWith("layout.slots.") && key.endsWith(".sem")) {
+      const wrap = key.slice("layout.slots.".length, -".sem".length);
+      layout.slots = layout.slots || {};
+      layout.slots[wrap] = layout.slots[wrap] || {};
+      layout.slots[wrap].sem = box;
+    } else if (key.includes("@")) {
+      const [tmplSlot, atom] = key.split("@");
+      const [tmpl, slot] = tmplSlot.split(".");
+      rules.templates = rules.templates || {};
+      rules.templates[tmpl] = rules.templates[tmpl] || {};
+      rules.templates[tmpl].atoms = rules.templates[tmpl].atoms || {};
+      rules.templates[tmpl].atoms[slot] = rules.templates[tmpl].atoms[slot] || {};
+      rules.templates[tmpl].atoms[slot][atom] = box;
+    } else if (key.includes(".")) {
+      const [tmpl, slot] = key.split(".");
+      rules.templates = rules.templates || {};
+      rules.templates[tmpl] = rules.templates[tmpl] || {};
+      rules.templates[tmpl].slots = rules.templates[tmpl].slots || {};
+      rules.templates[tmpl].slots[slot] = box;
+      if (tmpl === "U") {
+        if (slot === "mk") rules.templates[tmpl].mark = box;
+        if (slot === "lt") rules.templates[tmpl].letter = box;
+      }
+    }
+  }
+
+  function syncDirtyFromStage(ids) {
+    // Only persist components that were edited (or all selected)
+    const targets = ids && ids.length
+      ? ids.map((id) => stage.compById(id)).filter(Boolean)
+      : state.scene.components.filter((c) => c._dirty);
+    for (const c of targets) {
+      c._dirty = true;
+      const w = stage.writeComp(c);
+      writeKey(w.key, w.box);
+    }
+  }
+
+  async function onEdit() {
+    const ids = stage.undoStack.length
+      ? (stage.undoStack[stage.undoStack.length - 1].after || []).map((s) => s.id)
+      : [...stage.selection];
+    syncDirtyFromStage(ids);
+    updateHud();
+    renderStripLive();
+    scheduleAutosave();
+    scheduleIdleBuild();
+  }
+
+  function scheduleAutosave() {
+    clearTimeout(state._saveTimer);
+    state._saveTimer = setTimeout(async () => {
+      try {
+        const r = await api("/api/rules", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            base: state.base,
+            rules: state.rules,
+            layout: state.layout,
+            etag: state.etag,
+          }),
+        });
+        if (r.error === "scratch changed elsewhere") {
+          banner("scratch changed elsewhere — reload before saving", true);
+          status("scratch changed elsewhere", "err");
+          return;
+        }
+        state.etag = r.etag;
+        status("Autosaved scratch", "ok");
+      } catch (e) {
+        if (e.body && e.body.error === "scratch changed elsewhere") {
+          banner("scratch changed elsewhere — reload before saving", true);
+        }
+        status(e.message, "err");
+      }
+    }, 150);
+  }
+
+  function scheduleIdleBuild() {
+    clearTimeout(state.idleTimer);
+    state.idleTimer = setTimeout(() => buildSlice(true), 1500);
+  }
+
+  async function buildSlice(silent) {
+    syncDirtyFromStage([...stage.selection]);
+    if (!silent) status("Building…");
+    $("btn-build").disabled = true;
+    try {
+      const roman = $("roman").value.trim();
+      const wrap = $("wrap").value;
+      const sem = $("sem").value.trim();
+      const token = sem && wrap !== "full" ? `${roman}+${wrap}:${sem}` : roman;
+      const r = await api("/api/build", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          base: state.base,
+          samples: [token, "baa", "baa1", "漢"],
+          rules: state.rules,
+          layout: state.layout,
+        }),
+      });
+      if (!r.ok) throw new Error(r.error || "build failed");
+      injectFont(r.bust);
+      if (r.encoded && r.encoded[0]) {
+        state.johabText = (r.encoded[0].parts || []).map((p) => p.text).join("");
+        $("compiled-overlay").textContent = state.johabText || "漢";
+      }
+      state.etag = r.etag;
+      banner("", false);
+      status(`Build ok ${r.elapsed_s}s · glyphs ${r.report && r.report.glyphs}`, "ok");
+    } catch (e) {
+      banner("Build failed — last good font kept; edits remain in scratch. " + e.message, true);
+      status(e.message, "err");
+    } finally {
+      $("btn-build").disabled = false;
+    }
+  }
+
+  function stripEntries() {
+    const pins = state.pins.slice();
+    const byRoman = {};
+    for (const s of state.scene.sibling_scenes || []) byRoman[s.roman] = s.components;
+    // hero first as live reference under pin order
+    byRoman[state.scene.roman] = state.scene.components;
+    const sibs = (state.scene.siblings || []).filter((r) => !pins.includes(r));
+    const ordered = pins.concat(sibs).slice(0, 12);
+    return ordered.map((roman) => ({ roman, components: byRoman[roman] || [] }));
+  }
+
+  function renderStrip() {
+    const strip = $("strip");
+    strip.innerHTML = "";
+    const entries = stripEntries();
+    const t0 = performance.now();
+    for (const { roman } of entries) {
+      const item = document.createElement("div");
+      item.className = "strip-item" + (roman === state.scene.roman ? " active" : "");
+      item.dataset.roman = roman;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 1000 1000");
+      item.appendChild(svg);
+      const lab = document.createElement("div");
+      lab.className = "strip-label";
+      lab.textContent = roman;
+      item.appendChild(lab);
+      item.addEventListener("click", () => {
+        $("roman").value = roman;
+        loadScene();
+      });
+      strip.appendChild(item);
+    }
+    renderStripLive();
+    console.log("[lab] strip render", entries.length, "glyphs in", (performance.now() - t0).toFixed(2), "ms");
+  }
+
+  function renderStripLive() {
+    if (!state.scene) return;
+    const P = JCZPlace;
+    const STAGE = 1000;
+    const t0 = performance.now();
+    const entries = stripEntries();
+    const items = $("strip").querySelectorAll(".strip-item");
+    items.forEach((item, i) => {
+      const entry = entries[i];
+      if (!entry) return;
+      const svg = item.querySelector("svg");
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      // Live: recompute cell/ink from current slot locals for same-shape siblings
+      const comps = entry.roman === state.scene.roman
+        ? state.scene.components
+        : remapSiblingComponents(entry.components);
+      for (const c of comps) {
+        if (c.mode === "frame" || c.kind === "fit") {
+          const r = c.cell;
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", r[0] * STAGE);
+          rect.setAttribute("y", r[1] * STAGE);
+          rect.setAttribute("width", r[2] * STAGE);
+          rect.setAttribute("height", r[3] * STAGE);
+          rect.setAttribute("fill", "none");
+          rect.setAttribute("stroke", c.kind === "fit" ? "#6bd49a" : "#555");
+          rect.setAttribute("stroke-width", "2");
+          svg.appendChild(rect);
+          continue;
+        }
+        const ol = state.scene.outlines[c.atom];
+        if (!ol || !ol.d) continue;
+        let m;
+        if (c.mode === "tone") m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink);
+        else m = P.svgTransformForStretch(c.cell, state.scene.ideo, { tuck: c.tuck !== false });
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("transform", P.matrixAttr(m));
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", ol.d);
+        path.setAttribute("fill", "#c8c4be");
+        g.appendChild(path);
+        svg.appendChild(g);
+      }
+    });
+    const ms = performance.now() - t0;
+    $("perf").textContent = `frame p95: ${stage.p95FrameMs().toFixed(2)} ms · strip ${entries.length} in ${ms.toFixed(2)} ms`;
+  }
+
+  function slotLocalFromRules(c) {
+    // Prefer live hero local when that component is not detached (updates while dragging).
+    const hero = state.scene.components.find((h) => h.key === c.key);
+    if (hero && !hero.detached) return hero.local.slice();
+    if (c.kind === "tone") return (state.rules.tone && state.rules.tone.box) || c.local;
+    if (c.kind === "fit") return (state.rules.tone && state.rules.tone.fit) || c.local;
+    if (c.kind === "sem") {
+      const w = state.scene.wrap;
+      const s = state.layout.slots && state.layout.slots[w];
+      return (s && s.sem) || c.local;
+    }
+    const tmpl = c.template, slot = c.slot;
+    const cfg = state.rules.templates && state.rules.templates[tmpl];
+    const box = cfg && cfg.slots && cfg.slots[slot];
+    if (box) return box.slice();
+    if (hero && hero._baseline) return hero._baseline.slice();
+    return c.local.slice();
+  }
+
+  function remapSiblingComponents(comps) {
+    // Apply current slot-level boxes so detach on the hero does not move siblings
+    return comps.map((c) => {
+      const local = slotLocalFromRules(c);
+      const out = Object.assign({}, c, { local: local.slice() });
+      if (out.kind === "sem") {
+        out.cell = out.local.slice();
+      } else if (out.kind === "tone" || out.kind === "fit") {
+        out.cell = JCZPlace.localToCell(out.local, { wrapInner: state.scene.wrap_inner, kind: out.kind });
+      } else {
+        out.cell = JCZPlace.localToCell(out.local, {
+          wrapInner: state.scene.wrap !== "full" ? state.scene.wrap_inner : null,
+          fit: state.scene.fit,
+          toned: !!state.scene.toned,
+          kind: "slot",
+        });
+      }
+      const ol = state.scene.outlines[out.atom];
+      if (out.mode === "tone" && ol) out.ink = JCZPlace.toneInk(out.cell, ol.src_box || ol.ink);
+      else if (ol) out.ink = JCZPlace.stretchInk(out.cell, state.scene.ideo, ol.ink, out.tuck !== false);
+      else out.ink = out.cell.slice();
+      return out;
     });
   }
-  sel.value = j.base;
-  state.base = j.base;
-  state.rules = j.rules;
-  state.layout = j.layout;
-  document.getElementById("samples").value = (j.samples || []).join("\n");
-  document.getElementById("cell_frame").value = (j.rules.cell && j.rules.cell.frame) || "ideo";
-  boxInputs(document.getElementById("fit_box"), j.rules.tone.fit);
-  boxInputs(document.getElementById("tone_box"), j.rules.tone.box);
-  document.getElementById("gap").value = j.rules.tone.gap;
-  document.getElementById("meta").textContent =
-    `base=${j.base}` + (j.host_letter_source ? ` · host=${j.host_letter_source}` : "");
-}
 
-function collectRules() {
-  const rules = structuredClone(state.rules);
-  rules.cell = rules.cell || {};
-  rules.cell.frame = document.getElementById("cell_frame").value;
-  rules.tone = rules.tone || {};
-  rules.tone.fit = readBox(document.getElementById("fit_box"));
-  rules.tone.box = readBox(document.getElementById("tone_box"));
-  rules.tone.gap = parseFloat(document.getElementById("gap").value) || 0.04;
-  return rules;
-}
-
-function setStatus(msg, cls) {
-  const el = document.getElementById("status");
-  el.textContent = msg;
-  el.className = cls || "";
-}
-
-function injectFont(url, family) {
-  const id = "lab-face-" + family;
-  let s = document.getElementById(id);
-  if (s) s.remove();
-  s = document.createElement("style");
-  s.id = id;
-  s.textContent = `@font-face { font-family: "${family}"; src: url("${url}") format("truetype"); }`;
-  document.head.appendChild(s);
-}
-
-function renderEncoded(encoded, bust) {
-  const preview = document.getElementById("preview");
-  preview.innerHTML = `<div class="guides"><div class="baseline" style="bottom: 1.6rem"></div></div>`;
-  injectFont(`/lab/scratch/${state.base}/Lab.ttf?t=${bust}`, "LabJohab");
-  for (const row of encoded) {
-    const div = document.createElement("div");
-    div.className = "line";
-    for (const part of row.parts) {
-      const span = document.createElement("span");
-      if (part.kind === "honzi") {
-        span.className = "honzi";
-        span.textContent = part.text;
-      } else {
-        span.textContent = part.text;
-        span.title = part.roman || "";
-      }
-      div.appendChild(span);
+  // Wire buttons
+  $("btn-load").onclick = () => loadScene();
+  $("btn-build").onclick = () => buildSlice(false);
+  $("base").onchange = async () => {
+    stage.clearUndo();
+    await loadState();
+    await loadScene();
+  };
+  $("chk-compiled").onchange = () => {
+    $("compiled-overlay").classList.toggle("show", $("chk-compiled").checked);
+    $("compiled-overlay").style.opacity = String($("opacity").value / 100);
+  };
+  $("opacity").oninput = () => {
+    $("compiled-overlay").style.opacity = String($("opacity").value / 100);
+  };
+  $("chk-snap").onchange = () => { stage.snapEnabled = $("chk-snap").checked; };
+  $("nudge").onchange = () => { stage.nudgeStep = parseFloat($("nudge").value) || 0.01; };
+  $("btn-reset").onclick = () => stage.resetSelection(false);
+  $("btn-reset-def").onclick = async () => {
+    for (const id of stage.selection) {
+      const c = stage.compById(id);
+      try {
+        await api("/api/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ base: state.base, key: c.key, etag: state.etag }),
+        });
+      } catch (_) {}
     }
-    // Always append 漢 for baseline check
-    const h = document.createElement("span");
-    h.className = "honzi";
-    h.textContent = "漢";
-    div.appendChild(h);
-    preview.appendChild(div);
-  }
-}
-
-async function build() {
-  const btn = document.getElementById("build");
-  btn.disabled = true;
-  setStatus("Building slice…");
-  const rules = collectRules();
-  state.rules = rules;
-  const samples = document.getElementById("samples").value.split("\n").filter(Boolean);
-  try {
-    const r = await fetch("/api/build", {
+    await loadState();
+    await loadScene();
+  };
+  $("btn-detach").onclick = () => {
+    for (const id of stage.selection) {
+      const c = stage.compById(id);
+      if (c.kind !== "slot" || !c.atom_key) continue;
+      c.detached = true;
+      // copy current local into atom override
+      const [tmpl, slot] = [c.template, c.slot];
+      state.rules.templates = state.rules.templates || {};
+      state.rules.templates[tmpl] = state.rules.templates[tmpl] || {};
+      state.rules.templates[tmpl].atoms = state.rules.templates[tmpl].atoms || {};
+      state.rules.templates[tmpl].atoms[slot] = state.rules.templates[tmpl].atoms[slot] || {};
+      state.rules.templates[tmpl].atoms[slot][c.atom] = c.local.slice();
+    }
+    stage.render();
+    onEdit();
+  };
+  $("btn-reattach").onclick = async () => {
+    for (const id of stage.selection) {
+      const c = stage.compById(id);
+      if (!c.detached) continue;
+      const key = c.atom_key || (c.kind === "sem" && state.scene.sem
+        ? `layout.slots.${state.scene.wrap}.radicals.${state.scene.sem}` : null);
+      if (!key) continue;
+      try {
+        const r = await api("/api/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ base: state.base, key, etag: state.etag }),
+        });
+        state.etag = r.etag;
+        c.detached = false;
+      } catch (e) { status(e.message, "err"); }
+    }
+    await loadState();
+    await loadScene();
+  };
+  $("btn-apply-preview").onclick = async () => {
+    syncDirtyFromStage(state.scene.components.filter((c) => c._dirty).map((c) => c.id));
+    await api("/api/rules", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base: state.base, rules: state.rules, layout: state.layout, etag: state.etag }),
+    }).then((r) => { state.etag = r.etag; }).catch(() => {});
+    const r = await api("/api/apply/preview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base: state.base }),
+    });
+    $("diff-box").textContent = JSON.stringify(r.diff, null, 2);
+    status("Apply preview ready", "ok");
+  };
+  $("btn-apply").onclick = async () => {
+    syncDirtyFromStage(state.scene.components.filter((c) => c._dirty).map((c) => c.id));
+    await api("/api/rules", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base: state.base, rules: state.rules, layout: state.layout, etag: state.etag }),
+    }).then((r) => { state.etag = r.etag; });
+    const prev = await api("/api/apply/preview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base: state.base }),
+    });
+    $("diff-box").textContent = JSON.stringify(prev.diff, null, 2);
+    if (prev.diff.conflicts && prev.diff.conflicts.length) {
+      if (!confirm("Conflicts:\n" + prev.diff.conflicts.join("\n") + "\nForce apply?")) return;
+    }
+    const r = await api("/api/apply", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         base: state.base,
-        samples,
-        rules,
-        layout: state.layout,
+        force: !!(prev.diff.conflicts && prev.diff.conflicts.length),
       }),
     });
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error || "build failed");
-    setStatus(`Built in ${j.elapsed_s}s · glyphs=${j.report.glyphs} · frame=${JSON.stringify(j.report.cell_frame)}`, "ok");
-    document.getElementById("meta").textContent =
-      `cell_mode=${j.report.cell_mode} · metrics ascent=${j.report.metrics && j.report.metrics.ascent}`;
-    renderEncoded(j.encoded, j.bust);
-    // SVG affine preview of first roman token
-    const first = samples[0] && samples[0].split(/\s+/)[0];
-    if (first && !first.includes("漢")) {
-      const u = new URL("/api/compose", location.origin);
-      u.searchParams.set("q", first.replace(/\+.*/, ""));
-      u.searchParams.set("base", state.base);
-      const c = await (await fetch(u)).json();
-      document.getElementById("svg-preview").innerHTML =
-        `<div class="hint">Affine box preview (${c.ids || ""})</div>` + (c.svg || "");
+    if (!r.ok) { status(r.error || "apply failed", "err"); return; }
+    state.etag = r.etag;
+    stage.clearUndo();
+    status("Applied " + (r.applied || []).join(", "), "ok");
+    await loadState();
+  };
+
+  // Boot
+  (async () => {
+    try {
+      await loadState();
+      await loadScene();
+    } catch (e) {
+      status(e.message, "err");
+      banner(e.message, true);
     }
-  } catch (e) {
-    setStatus(String(e), "err");
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-async function apply() {
-  setStatus("Applying scratch rules to repo…");
-  // Save current editor state first
-  await fetch("/api/rules", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      base: state.base,
-      rules: collectRules(),
-      layout: state.layout,
-    }),
-  });
-  const r = await fetch("/api/apply", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ base: state.base }),
-  });
-  const j = await r.json();
-  if (j.ok) setStatus("Applied. Full rebuild + oracle still required.", "ok");
-  else setStatus(j.error || "apply failed", "err");
-}
-
-document.getElementById("base").addEventListener("change", () => {
-  state.base = document.getElementById("base").value;
-  loadState();
-});
-document.getElementById("build").onclick = build;
-document.getElementById("apply").onclick = apply;
-loadState();
+  })();
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,653 @@
+/**
+ * Lab v3 stage: direct-manipulation composer.
+ * Depends on JCZPlace (place.js).
+ */
+(function (global) {
+  "use strict";
+  const P = global.JCZPlace;
+  const STAGE = 1000;
+  const HERO_PX = 420;
+
+  function el(tag, attrs, kids) {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v == null) continue;
+      n.setAttribute(k, String(v));
+    }
+    if (kids) for (const c of kids) n.appendChild(c);
+    return n;
+  }
+
+  function boxToRect(b) {
+    return { x: b[0] * STAGE, y: b[1] * STAGE, w: b[2] * STAGE, h: b[3] * STAGE };
+  }
+
+  function cloneBox(b) {
+    return b.slice();
+  }
+
+  function Stage(root, opts) {
+    this.root = root;
+    this.opts = opts || {};
+    this.scene = null;
+    this.rules = null;
+    this.layout = null;
+    this.baseline = null;
+    this.selection = new Set();
+    this.undoStack = [];
+    this.redoStack = [];
+    this.nudgeStep = 0.01;
+    this.compiledOpacity = 0.35;
+    this.showCompiled = false;
+    this.snapEnabled = true;
+    this._drag = null;
+    this._marquee = null;
+    this._raf = 0;
+    this._frameTimes = [];
+    this.svg = el("svg", {
+      viewBox: `0 0 ${STAGE} ${STAGE}`,
+      width: String(HERO_PX),
+      height: String(HERO_PX),
+      class: "stage-svg",
+    });
+    this.layerInk = el("g", { class: "layer-ink" });
+    this.layerSlots = el("g", { class: "layer-slots" });
+    this.layerFrames = el("g", { class: "layer-frames" });
+    this.layerGuides = el("g", { class: "layer-guides" });
+    this.layerHandles = el("g", { class: "layer-handles" });
+    this.layerMarquee = el("g", { class: "layer-marquee" });
+    // cell border
+    this.svg.appendChild(el("rect", {
+      x: 0, y: 0, width: STAGE, height: STAGE,
+      class: "cell-border", fill: "none",
+    }));
+    this.svg.appendChild(this.layerSlots);
+    this.svg.appendChild(this.layerInk);
+    this.svg.appendChild(this.layerFrames);
+    this.svg.appendChild(this.layerGuides);
+    this.svg.appendChild(this.layerHandles);
+    this.svg.appendChild(this.layerMarquee);
+    root.appendChild(this.svg);
+
+    this.svg.addEventListener("pointerdown", (e) => this.onPointerDown(e));
+    window.addEventListener("pointermove", (e) => this.onPointerMove(e));
+    window.addEventListener("pointerup", (e) => this.onPointerUp(e));
+    window.addEventListener("keydown", (e) => this.onKey(e));
+  }
+
+  Stage.prototype.setScene = function (scene, rules, layout, baseline) {
+    this.scene = scene;
+    this.rules = rules;
+    this.layout = layout;
+    this.baseline = baseline;
+    this.selection.clear();
+    this.render();
+  };
+
+  Stage.prototype.compById = function (id) {
+    return (this.scene.components || []).find((c) => c.id === id);
+  };
+
+  Stage.prototype.wrapOpts = function (comp) {
+    return {
+      wrapInner: this.scene.wrap_inner,
+      fit: this.scene.fit,
+      toned: this.scene.toned && comp.kind === "slot",
+      kind: comp.kind === "radical" ? "sem" : comp.kind,
+    };
+  };
+
+  Stage.prototype.recomputeInk = function (comp) {
+    const cell = comp.cell;
+    const ol = this.scene.outlines[comp.atom];
+    if (comp.mode === "frame" || comp.kind === "fit") {
+      comp.ink = cell.slice();
+      return;
+    }
+    if (comp.mode === "tone") {
+      const src = (ol && (ol.src_box || ol.ink)) || [550, 680, 950, 880];
+      comp.ink = P.toneInk(cell, src);
+      return;
+    }
+    if (!ol) return;
+    comp.ink = P.stretchInk(cell, this.scene.ideo, ol.ink, comp.tuck !== false);
+  };
+
+  Stage.prototype.applyLocal = function (comp, local) {
+    local = P.clampBox(local);
+    comp.local = local;
+    const opts = this.wrapOpts(comp);
+    // tone/fit nest into wrap; slots nest wrap then FIT
+    let kind = comp.kind;
+    if (kind === "tone" || kind === "fit") {
+      comp.cell = P.localToCell(local, {
+        wrapInner: this.scene.wrap_inner,
+        kind: kind,
+      });
+    } else if (kind === "sem") {
+      comp.cell = local.slice();
+    } else {
+      comp.cell = P.localToCell(local, {
+        wrapInner: this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
+        fit: this.scene.fit,
+        toned: !!this.scene.toned,
+        kind: "slot",
+      });
+    }
+    this.recomputeInk(comp);
+  };
+
+  Stage.prototype.render = function () {
+    const t0 = performance.now();
+    while (this.layerInk.firstChild) this.layerInk.removeChild(this.layerInk.firstChild);
+    while (this.layerSlots.firstChild) this.layerSlots.removeChild(this.layerSlots.firstChild);
+    while (this.layerFrames.firstChild) this.layerFrames.removeChild(this.layerFrames.firstChild);
+    while (this.layerHandles.firstChild) this.layerHandles.removeChild(this.layerHandles.firstChild);
+    while (this.layerGuides.firstChild) this.layerGuides.removeChild(this.layerGuides.firstChild);
+
+    if (!this.scene) return;
+    const comps = this.scene.components || [];
+    const outlines = this.scene.outlines || {};
+
+    for (const c of comps) {
+      const cellR = boxToRect(c.cell);
+      const slotRect = el("rect", {
+        x: cellR.x, y: cellR.y, width: cellR.w, height: cellR.h,
+        class: "slot-box" + (this.selection.has(c.id) ? " selected" : ""),
+        "data-id": c.id,
+        fill: "none",
+      });
+      if (c.kind === "fit" || c.kind === "tone") {
+        slotRect.setAttribute("class", slotRect.getAttribute("class") + " frame-" + c.kind);
+        if (c.kind === "tone" && this.toneOverlaps(c)) {
+          slotRect.classList.add("overlap-warn");
+        }
+        this.layerFrames.appendChild(slotRect);
+      } else {
+        this.layerSlots.appendChild(slotRect);
+      }
+
+      if (c.mode === "frame" || !c.atom) continue;
+      const ol = outlines[c.atom];
+      if (!ol || !ol.d) continue;
+
+      let m;
+      if (c.mode === "tone") {
+        m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink, { stageSize: STAGE });
+      } else {
+        m = P.svgTransformForStretch(c.cell, this.scene.ideo, {
+          tuck: c.tuck !== false,
+          stageSize: STAGE,
+        });
+      }
+      const g = el("g", {
+        transform: P.matrixAttr(m),
+        class: "ink-g" + (this.selection.has(c.id) ? " selected" : "") + (c.detached ? " detached" : ""),
+        "data-id": c.id,
+      });
+      g.appendChild(el("path", { d: ol.d, class: "ink-path" }));
+      this.layerInk.appendChild(g);
+
+    }
+
+    for (const c of comps) {
+      if (!c.detached) continue;
+      const inkR = boxToRect(c.ink);
+      const t = el("text", {
+        x: inkR.x + 6, y: inkR.y + 20, class: "detach-badge",
+      });
+      t.textContent = "D";
+      this.layerHandles.appendChild(t);
+    }
+
+    // Selection handles on ink bounds
+    for (const id of this.selection) {
+      const c = this.compById(id);
+      if (!c) continue;
+      const ink = c.mode === "frame" || c.kind === "fit" ? c.cell : c.ink;
+      const r = boxToRect(ink);
+      this.layerHandles.appendChild(el("rect", {
+        x: r.x, y: r.y, width: r.w, height: r.h,
+        class: "ink-bounds", fill: "none",
+      }));
+      const handles = [
+        ["nw", r.x, r.y], ["n", r.x + r.w / 2, r.y], ["ne", r.x + r.w, r.y],
+        ["w", r.x, r.y + r.h / 2], ["e", r.x + r.w, r.y + r.h / 2],
+        ["sw", r.x, r.y + r.h], ["s", r.x + r.w / 2, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
+      ];
+      for (const [name, x, y] of handles) {
+        this.layerHandles.appendChild(el("rect", {
+          x: x - 5, y: y - 5, width: 10, height: 10,
+          class: "handle", "data-handle": name, "data-id": id,
+        }));
+      }
+    }
+
+    const dt = performance.now() - t0;
+    this._frameTimes.push(dt);
+    if (this._frameTimes.length > 120) this._frameTimes.shift();
+    if (this.opts.onRender) this.opts.onRender(this);
+  };
+
+  Stage.prototype.toneOverlaps = function (toneComp) {
+    const toneCell = toneComp.cell;
+    for (const c of this.scene.components) {
+      if (c.id === toneComp.id) continue;
+      if (c.kind === "tone") continue;
+      const other = c.kind === "fit" ? c.cell : c.cell;
+      if (P.boxesOverlapStrict(toneCell, other)) return true;
+    }
+    return false;
+  };
+
+  Stage.prototype.clientToUnit = function (e) {
+    const pt = this.svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const ctm = this.svg.getScreenCTM().inverse();
+    const sp = pt.matrixTransform(ctm);
+    return [sp.x / STAGE, sp.y / STAGE];
+  };
+
+  Stage.prototype.hit = function (e) {
+    const t = e.target;
+    if (t && t.dataset && t.dataset.handle) {
+      return { type: "handle", handle: t.dataset.handle, id: t.dataset.id };
+    }
+    // Walk up for data-id
+    let n = t;
+    while (n && n !== this.svg) {
+      if (n.dataset && n.dataset.id) return { type: "body", id: n.dataset.id };
+      n = n.parentNode;
+    }
+    return { type: "empty" };
+  };
+
+  Stage.prototype.onPointerDown = function (e) {
+    if (!this.scene) return;
+    const hit = this.hit(e);
+    const unit = this.clientToUnit(e);
+
+    if (hit.type === "empty") {
+      if (!e.shiftKey) this.selection.clear();
+      this._marquee = { x0: unit[0], y0: unit[1], x1: unit[0], y1: unit[1] };
+      this.render();
+      return;
+    }
+
+    if (hit.type === "body") {
+      if (e.shiftKey) {
+        if (this.selection.has(hit.id)) this.selection.delete(hit.id);
+        else this.selection.add(hit.id);
+      } else if (!this.selection.has(hit.id)) {
+        this.selection.clear();
+        this.selection.add(hit.id);
+      }
+    } else if (hit.type === "handle") {
+      if (!this.selection.has(hit.id)) {
+        this.selection.clear();
+        this.selection.add(hit.id);
+      }
+    }
+
+    const ids = [...this.selection];
+    const snapshot = ids.map((id) => {
+      const c = this.compById(id);
+      return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
+    });
+
+    this._drag = {
+      kind: hit.type === "handle" ? "resize" : "move",
+      handle: hit.handle || null,
+      start: unit,
+      snapshot,
+      alt: e.altKey,
+      shift: e.shiftKey,
+      meta: e.metaKey || e.ctrlKey,
+    };
+    this.render();
+    if (this.opts.onSelect) this.opts.onSelect(this);
+    e.preventDefault();
+  };
+
+  Stage.prototype.snapValue = function (v, guides, thresh) {
+    if (!this.snapEnabled || (this._drag && this._drag.meta)) return v;
+    let best = v, bestD = thresh;
+    for (const g of guides) {
+      const d = Math.abs(v - g);
+      if (d < bestD) { bestD = d; best = g; }
+    }
+    return best;
+  };
+
+  Stage.prototype.collectGuides = function (excludeIds) {
+    const g = [0, 0.5, 1];
+    for (const c of this.scene.components) {
+      if (excludeIds.has(c.id)) continue;
+      const boxes = [c.cell, c.ink];
+      for (const b of boxes) {
+        g.push(b[0], b[0] + b[2], b[0] + b[2] / 2);
+        g.push(b[1], b[1] + b[3], b[1] + b[3] / 2);
+      }
+    }
+    return g;
+  };
+
+  Stage.prototype.onPointerMove = function (e) {
+    if (this._marquee) {
+      const u = this.clientToUnit(e);
+      this._marquee.x1 = u[0];
+      this._marquee.y1 = u[1];
+      this.drawMarquee();
+      return;
+    }
+    if (!this._drag) return;
+    const u = this.clientToUnit(e);
+    const dx = u[0] - this._drag.start[0];
+    const dy = u[1] - this._drag.start[1];
+    const guides = this.collectGuides(new Set(this._drag.snapshot.map((s) => s.id)));
+
+    for (const snap of this._drag.snapshot) {
+      const c = this.compById(snap.id);
+      if (!c) continue;
+
+      if (this._drag.kind === "move") {
+        // Move in cell space via ink or cell for frames
+        const isFrame = c.kind === "fit" || c.mode === "frame";
+        if (c.mode === "tone" || isFrame) {
+          let cell = [
+            snap.cell[0] + dx,
+            snap.cell[1] + dy,
+            snap.cell[2],
+            snap.cell[3],
+          ];
+          cell[0] = this.snapValue(cell[0], guides, 0.01);
+          cell[1] = this.snapValue(cell[1], guides, 0.01);
+          cell = P.clampBox(cell);
+          const local = P.cellToLocal(cell, {
+            wrapInner: this.scene.wrap_inner,
+            kind: c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
+          });
+          this.applyLocal(c, local);
+        } else {
+          let ink = [
+            snap.ink[0] + dx,
+            snap.ink[1] + dy,
+            snap.ink[2],
+            snap.ink[3],
+          ];
+          ink[0] = this.snapValue(ink[0], guides, 0.01);
+          ink[1] = this.snapValue(ink[1], guides, 0.01);
+          const ol = this.scene.outlines[c.atom];
+          const cell = P.inverseCellFromInk(ink, {
+            ideo: this.scene.ideo,
+            letterInk: ol.ink,
+            tuck: c.tuck !== false,
+          });
+          const local = P.cellToLocal(cell, {
+            wrapInner: this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
+            fit: this.scene.fit,
+            toned: !!this.scene.toned,
+            kind: "slot",
+          });
+          this.applyLocal(c, local);
+        }
+      } else {
+        // resize from handle
+        this.resizeFromHandle(c, snap, this._drag.handle, u, e);
+      }
+    }
+    this.render();
+    if (this.opts.onDrag) this.opts.onDrag(this);
+  };
+
+  Stage.prototype.resizeFromHandle = function (c, snap, handle, u, e) {
+    const shift = e.shiftKey;
+    const alt = e.altKey;
+    const isFrame = c.kind === "fit" || c.mode === "frame" || c.mode === "tone";
+    const base = isFrame ? snap.cell.slice() : snap.ink.slice();
+    let [x, y, w, h] = base;
+    const x1 = x + w, y1 = y + h;
+    const cx = x + w / 2, cy = y + h / 2;
+    let nx = x, ny = y, nx1 = x1, ny1 = y1;
+
+    if (handle.includes("w")) nx = u[0];
+    if (handle.includes("e")) nx1 = u[0];
+    if (handle.includes("n")) ny = u[1];
+    if (handle.includes("s")) ny1 = u[1];
+
+    if (alt) {
+      if (handle.includes("w") || handle.includes("e")) {
+        const dw = (handle.includes("e") ? u[0] - x1 : x - u[0]);
+        nx = cx - (w / 2 + dw);
+        nx1 = cx + (w / 2 + dw);
+      }
+      if (handle.includes("n") || handle.includes("s")) {
+        const dh = (handle.includes("s") ? u[1] - y1 : y - u[1]);
+        ny = cy - (h / 2 + dh);
+        ny1 = cy + (h / 2 + dh);
+      }
+    }
+
+    let nw = nx1 - nx, nh = ny1 - ny;
+    if (nw < 0) { nx += nw; nw = -nw; }
+    if (nh < 0) { ny += nh; nh = -nh; }
+
+    if (shift && w > 0 && h > 0) {
+      const ar = w / h;
+      if (handle === "n" || handle === "s") {
+        nw = nh * ar;
+        nx = alt ? cx - nw / 2 : x;
+      } else if (handle === "e" || handle === "w") {
+        nh = nw / ar;
+        ny = alt ? cy - nh / 2 : y;
+      } else {
+        if (nw / nh > ar) nh = nw / ar;
+        else nw = nh * ar;
+        if (alt) { nx = cx - nw / 2; ny = cy - nh / 2; }
+      }
+    }
+
+    const newBox = P.clampBox([nx, ny, nw, nh]);
+
+    if (isFrame) {
+      const local = P.cellToLocal(newBox, {
+        wrapInner: this.scene.wrap_inner,
+        kind: c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
+      });
+      this.applyLocal(c, local);
+    } else {
+      const ol = this.scene.outlines[c.atom];
+      const cell = P.inverseCellFromInk(newBox, {
+        ideo: this.scene.ideo,
+        letterInk: ol.ink,
+        tuck: c.tuck !== false,
+      });
+      const local = P.cellToLocal(cell, {
+        wrapInner: this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
+        fit: this.scene.fit,
+        toned: !!this.scene.toned,
+        kind: c.kind === "sem" ? "sem" : "slot",
+      });
+      this.applyLocal(c, local);
+    }
+  };
+
+  Stage.prototype.drawMarquee = function () {
+    while (this.layerMarquee.firstChild) this.layerMarquee.removeChild(this.layerMarquee.firstChild);
+    if (!this._marquee) return;
+    const m = this._marquee;
+    const x = Math.min(m.x0, m.x1) * STAGE;
+    const y = Math.min(m.y0, m.y1) * STAGE;
+    const w = Math.abs(m.x1 - m.x0) * STAGE;
+    const h = Math.abs(m.y1 - m.y0) * STAGE;
+    this.layerMarquee.appendChild(el("rect", {
+      x, y, width: w, height: h, class: "marquee", fill: "none",
+    }));
+  };
+
+  Stage.prototype.onPointerUp = function (e) {
+    if (this._marquee) {
+      const m = this._marquee;
+      this._marquee = null;
+      while (this.layerMarquee.firstChild) this.layerMarquee.removeChild(this.layerMarquee.firstChild);
+      const x0 = Math.min(m.x0, m.x1), x1 = Math.max(m.x0, m.x1);
+      const y0 = Math.min(m.y0, m.y1), y1 = Math.max(m.y0, m.y1);
+      if (!e.shiftKey) this.selection.clear();
+      for (const c of this.scene.components) {
+        const b = c.ink || c.cell;
+        const cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2;
+        if (cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1) this.selection.add(c.id);
+      }
+      this.render();
+      if (this.opts.onSelect) this.opts.onSelect(this);
+      return;
+    }
+    if (!this._drag) return;
+    // commit undo
+    const before = this._drag.snapshot;
+    const after = before.map((s) => {
+      const c = this.compById(s.id);
+      return { id: s.id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
+    });
+    const changed = before.some((s, i) => s.local.some((v, j) => Math.abs(v - after[i].local[j]) > 1e-9));
+    if (changed) {
+      this.undoStack.push({ before, after });
+      this.redoStack = [];
+      this.writeSelectionToRules();
+      if (this.opts.onEdit) this.opts.onEdit(this);
+    }
+    this._drag = null;
+  };
+
+  Stage.prototype.writeSelectionToRules = function () {
+    // Sync component locals into rules/layout via keys
+    for (const id of this.selection.size ? this.selection : []) {
+      /* written in onEdit by app using all dirty comps */
+    }
+    for (const c of this.scene.components) {
+      if (c.kind === "fit") {
+        this.rules.tone = this.rules.tone || {};
+        this.rules.tone.fit = c.local.slice();
+      } else if (c.kind === "tone") {
+        this.rules.tone = this.rules.tone || {};
+        this.rules.tone.box = c.local.slice();
+      }
+    }
+  };
+
+  Stage.prototype.writeComp = function (c) {
+    const key = c.detached && c.atom_key ? c.atom_key : c.key;
+    if (c.kind === "sem" && c.detached && this.scene.sem) {
+      const wrap = this.scene.wrap;
+      const radKey = `layout.slots.${wrap}.radicals.${this.scene.sem}`;
+      return { key: radKey, box: c.local.slice() };
+    }
+    return { key, box: c.local.slice() };
+  };
+
+  Stage.prototype.onKey = function (e) {
+    if (!this.scene) return;
+    const mod = e.metaKey || e.ctrlKey;
+    if (mod && e.key === "z" && !e.shiftKey) {
+      e.preventDefault();
+      this.undo();
+      return;
+    }
+    if (mod && (e.key === "Z" || (e.key === "z" && e.shiftKey))) {
+      e.preventDefault();
+      this.redo();
+      return;
+    }
+    if (!this.selection.size) return;
+    const step = e.shiftKey ? this.nudgeStep * 5 : this.nudgeStep;
+    let dx = 0, dy = 0;
+    if (e.key === "ArrowLeft") dx = -step;
+    else if (e.key === "ArrowRight") dx = step;
+    else if (e.key === "ArrowUp") dy = -step;
+    else if (e.key === "ArrowDown") dy = step;
+    else return;
+    e.preventDefault();
+    const before = [...this.selection].map((id) => {
+      const c = this.compById(id);
+      return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
+    });
+    for (const id of this.selection) {
+      const c = this.compById(id);
+      const local = P.clampBox([c.local[0] + dx, c.local[1] + dy, c.local[2], c.local[3]]);
+      this.applyLocal(c, local);
+    }
+    const after = [...this.selection].map((id) => {
+      const c = this.compById(id);
+      return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
+    });
+    this.undoStack.push({ before, after });
+    this.redoStack = [];
+    this.render();
+    if (this.opts.onEdit) this.opts.onEdit(this);
+  };
+
+  Stage.prototype.applySnapshot = function (snap) {
+    for (const s of snap) {
+      const c = this.compById(s.id);
+      if (!c) continue;
+      this.applyLocal(c, s.local);
+    }
+    this.render();
+  };
+
+  Stage.prototype.undo = function () {
+    const entry = this.undoStack.pop();
+    if (!entry) return;
+    this.applySnapshot(entry.before);
+    this.redoStack.push(entry);
+    if (this.opts.onEdit) this.opts.onEdit(this);
+  };
+
+  Stage.prototype.redo = function () {
+    const entry = this.redoStack.pop();
+    if (!entry) return;
+    this.applySnapshot(entry.after);
+    this.undoStack.push(entry);
+    if (this.opts.onEdit) this.opts.onEdit(this);
+  };
+
+  Stage.prototype.resetSelection = function (toDefault) {
+    if (!this.baseline && !toDefault) return;
+    const before = [...this.selection].map((id) => {
+      const c = this.compById(id);
+      return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
+    });
+    for (const id of this.selection) {
+      const c = this.compById(id);
+      let local;
+      if (toDefault) {
+        local = (c._equal || c.equal_split || c.local).slice();
+      } else {
+        local = (c._baseline || c.local).slice();
+      }
+      this.applyLocal(c, local);
+    }
+    const after = [...this.selection].map((id) => {
+      const c = this.compById(id);
+      return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
+    });
+    this.undoStack.push({ before, after });
+    this.redoStack = [];
+    this.render();
+    if (this.opts.onEdit) this.opts.onEdit(this, { resetDefault: !!toDefault });
+  };
+
+  Stage.prototype.p95FrameMs = function () {
+    if (!this._frameTimes.length) return 0;
+    const s = this._frameTimes.slice().sort((a, b) => a - b);
+    return s[Math.floor(s.length * 0.95)];
+  };
+
+  Stage.prototype.clearUndo = function () {
+    this.undoStack = [];
+    this.redoStack = [];
+  };
+
+  global.JCZStage = Stage;
+})(typeof globalThis !== "undefined" ? globalThis : window);
