@@ -167,8 +167,11 @@ def encode_samples(samples: list[str]) -> list[dict]:
             roman, wrap, sem = tok, None, None
             if "+" in tok:
                 from lab.slice_manifest import parse_sample_token
+                from jczspec.semanophores import pair_allowed
 
                 roman, wrap, sem = parse_sample_token(tok)
+                if sem and (not wrap or not pair_allowed(sem, wrap)):
+                    continue
             if not roman:
                 continue
             try:

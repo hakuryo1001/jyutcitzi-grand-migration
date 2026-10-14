@@ -2,63 +2,63 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
+
+from jczspec.semanophores import load_classified_inventory
 
 PKG = Path(__file__).resolve().parents[1]
 REPO = PKG.parent
-FULL = PKG / "engine" / "full.json"
+
+# Match jczspec.cli enumerate-wraps DEFAULT_SEM when designed.json lacks a slot.
+DEFAULT_SEM = {
+    "s-left": [0.0, 0.0, 0.33, 1.0],
+    "s-right": [0.67, 0.0, 0.33, 1.0],
+    "s-top": [0.0, 0.0, 1.0, 0.33],
+    "s-bottom": [0.0, 0.67, 1.0, 0.33],
+    "s-surrounding": [0.0, 0.0, 1.0, 1.0],
+    "s-cap": [0.0, 0.0, 1.0, 0.33],
+    "s-cup": [0.0, 0.67, 1.0, 0.33],
+    "s-left-parentheses": [0.0, 0.0, 0.28, 1.0],
+    "s-top-left-cover": [0.0, 0.0, 1.0, 1.0],
+    "s-top-right-cover": [0.0, 0.0, 1.0, 1.0],
+    "s-bottom-left-support": [0.0, 0.0, 1.0, 1.0],
+}
 
 
 def lab_inventory() -> dict:
-    """Explorer letter inventory plus wrap slots and semanophore atoms."""
+    """Explorer letter inventory plus wrap slots and semanophore atoms from all.json."""
     from build.geometry_docs import load_layout_for_base
     from samples.build_samples import inventory_payload
 
     inv = inventory_payload()
-    full = json.loads(FULL.read_text(encoding="utf-8")) if FULL.exists() else {}
     layout = load_layout_for_base("source-han-sans-regular")
+    classified = load_classified_inventory()
 
-    wraps = list(full.get("wrap_classes") or ["full"])
-    if "full" not in wraps:
-        wraps = ["full", *wraps]
-    wrap_meta = []
-    for w in wraps:
-        cfg = (layout.get("slots") or {}).get(w) or {}
+    wrap_meta = [{"id": "full", "sem": None, "gap": None, "tone_mode": None}]
+    by_wrap: dict[str, list[dict]] = {}
+    for row in classified["slots"]:
+        slot = row["slot"]
+        cfg = (layout.get("slots") or {}).get(slot) or {}
         wrap_meta.append(
             {
-                "id": w,
-                "sem": cfg.get("sem"),
-                "gap": cfg.get("gap"),
-                "tone_mode": cfg.get("tone_mode"),
+                "id": slot,
+                "sem": cfg.get("sem", DEFAULT_SEM.get(slot)),
+                "gap": cfg.get("gap", 0.02),
+                "tone_mode": cfg.get("tone_mode", "nest"),
             }
         )
-
-    by_wrap: dict[str, list[dict]] = {}
-    seen: set[tuple[str, str]] = set()
-    for s in full.get("semanophores") or []:
-        char = s.get("char")
-        wrap = s.get("wrap") or "s-left"
-        if not char or not wrap:
-            continue
-        key = (char, wrap)
-        if key in seen:
-            continue
-        seen.add(key)
-        by_wrap.setdefault(wrap, []).append(
+        by_wrap[slot] = [
             {
-                "char": char,
-                "cp": s.get("cp"),
-                "wrap": wrap,
-                "is_default": bool(s.get("is_default", True)),
+                "char": ch,
+                "cp": ord(ch),
+                "wrap": slot,
+                "is_default": True,
             }
-        )
-    for w, rows in by_wrap.items():
-        defaults = [r for r in rows if r["is_default"]]
-        alts = [r for r in rows if not r["is_default"]]
-        by_wrap[w] = (defaults + alts)[:80]
+            for ch in row["radicals"]
+        ]
 
     inv["wraps"] = wrap_meta
     inv["semanophores_by_wrap"] = by_wrap
+    inv["unclassified"] = list(classified["unclassified"])
     inv["page_size"] = 200
     return inv

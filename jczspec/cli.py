@@ -176,10 +176,13 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
             f"({sum(1 for r in rows if r['is_default'])} defaults + "
             f"{sum(1 for r in rows if not r['is_default'])} VS alternates)"
         )
+        # Match classified slots from all.json (keep "full" first).
+        slot_ids = [s["slot"] for s in slots]
+        full["wrap_classes"] = ["full"] + slot_ids
         full_path.write_text(
             json.dumps(full, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        print(f"synced semanophores={len(rows)} -> {full_path}")
+        print(f"synced semanophores={len(rows)} wrap_classes={full['wrap_classes']} -> {full_path}")
     return 0
 
 

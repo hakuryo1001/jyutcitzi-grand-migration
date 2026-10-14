@@ -28,7 +28,8 @@
     this.selectedVC = new Set();
     this.selectedTones = new Set();
     this.wrap = "full";
-    this.sem = null;
+    /** @type {Set<string>} selected radicals for the active wrap (multi). */
+    this.selectedSems = new Set();
     this.page = 0;
     this.product = [];
     this.shape = { ok: false, label: "—" };
@@ -114,7 +115,8 @@
       return modeByAtom[onsetAtoms[0]] || "lr";
     };
 
-    const pushRow = (onset, nucleus, coda, johabParts, label) => {
+    const pushRow = (onset, nucleus, coda, johabParts, label, extra) => {
+      const start = this.product.length;
       for (const tone of toneVariants()) {
         const parts = johabParts.slice();
         let labs = label;
@@ -126,7 +128,7 @@
           toneDigit = tone.digit;
           labs = label + tone.digit;
         }
-        this.product.push({
+        const base = {
           onset: onset.slice(),
           nucleus: nucleus || "",
           coda: coda.slice(),
@@ -137,19 +139,27 @@
           johab: parts.join(J),
           label: labs,
           roman: labs, // explorer roman-ish label; may not parse — scene uses atoms
-          wrap: this.wrap,
-          sem: this.wrap !== "full" ? this.sem : null,
-        });
+          ...(extra || {}),
+        };
+        if (this.wrap === "full") {
+          this.product.push({ ...base, wrap: "full", sem: null });
+        } else {
+          // One card per selected radical (insertion order) so they sit side by side.
+          const allowed = new Set(this.semsForWrap().map((s) => s.char));
+          for (const sem of this.selectedSems) {
+            if (!allowed.has(sem)) continue;
+            this.product.push({ ...base, wrap: this.wrap, sem });
+          }
+        }
       }
+      return this.product.length - start;
     };
 
     const um = this.inv.unary_mark;
 
     if (!nuc && on === 1 && co === 0) {
       for (const c of cons) {
-        pushRow([c.atom], "", [], [um.char, c.char], c.roman);
-        const last = this.product[this.product.length - 1];
-        if (last) last.unary = true;
+        pushRow([c.atom], "", [], [um.char, c.char], c.roman, { unary: true });
       }
       return info;
     }
@@ -168,14 +178,12 @@
     }
     if (nuc && on === 0 && co === 0) {
       for (const f of fins) {
-        pushRow([], f.atom, [], [um.char, f.char], f.roman);
-        const last = this.product[this.product.length - 1];
-        if (last) {
-          last.onset = [];
-          last.nucleus = f.atom;
-          last.coda = [];
-          last.unary = true;
-        }
+        pushRow([], f.atom, [], [um.char, f.char], f.roman, {
+          onset: [],
+          nucleus: f.atom,
+          coda: [],
+          unary: true,
+        });
       }
       return info;
     }
@@ -323,6 +331,21 @@
       });
     }
 
+    function pruneSelectedSems() {
+      if (self.wrap === "full") {
+        self.selectedSems.clear();
+        return;
+      }
+      const allowed = new Set(self.semsForWrap().map((s) => s.char));
+      for (const ch of [...self.selectedSems]) {
+        if (!allowed.has(ch)) self.selectedSems.delete(ch);
+      }
+      if (self.selectedSems.size === 0) {
+        const first = self.semsForWrap()[0];
+        if (first) self.selectedSems.add(first.char);
+      }
+    }
+
     function renderWrap() {
       const host = hosts.wraps;
       host.innerHTML = "";
@@ -333,11 +356,7 @@
         btn.textContent = w.id;
         btn.onclick = () => {
           self.wrap = w.id;
-          if (self.wrap === "full") self.sem = null;
-          else if (!self.sem) {
-            const sems = self.semsForWrap();
-            self.sem = sems[0] ? sems[0].char : null;
-          }
+          pruneSelectedSems();
           renderWrap();
           renderSems();
           onChange();
@@ -351,20 +370,40 @@
       host.innerHTML = "";
       if (self.wrap === "full") {
         host.innerHTML = '<p class="help">No radical when wrap is full.</p>';
-        return;
+      } else {
+        const n = self.selectedSems.size;
+        const hint = document.createElement("p");
+        hint.className = "help";
+        hint.textContent =
+          n
+            ? `${n} selected — family grid lists every phonetic × radical. Click to toggle.`
+            : "Select radicals to compare (All / None above, or click chips).";
+        host.appendChild(hint);
+        const grid = document.createElement("div");
+        grid.className = "sem-chip-grid";
+        for (const s of self.semsForWrap()) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip sem" + (self.selectedSems.has(s.char) ? " on" : "");
+          btn.textContent = s.char;
+          btn.title = s.wrap + (s.is_default ? "" : " (alt)") + " · click to toggle";
+          btn.onclick = () => {
+            if (self.selectedSems.has(s.char)) self.selectedSems.delete(s.char);
+            else self.selectedSems.add(s.char);
+            renderSems();
+            onChange();
+          };
+          grid.appendChild(btn);
+        }
+        host.appendChild(grid);
       }
-      for (const s of self.semsForWrap()) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip sem" + (self.sem === s.char ? " on" : "");
-        btn.textContent = s.char;
-        btn.title = s.wrap + (s.is_default ? "" : " (alt)");
-        btn.onclick = () => {
-          self.sem = s.char;
-          renderSems();
-          onChange();
-        };
-        host.appendChild(btn);
+      const unc = self.inv.unclassified || [];
+      if (unc.length) {
+        const note = document.createElement("p");
+        note.className = "help";
+        note.textContent =
+          "Unclassified (no slot yet — not placeable): " + unc.join(" ");
+        host.appendChild(note);
       }
     }
 
@@ -404,6 +443,21 @@
     wireAllNone(hosts.vAll, hosts.vNone, self.selectedV, (self.inv.finals_v || []).map((f) => f.atom));
     wireAllNone(hosts.vcAll, hosts.vcNone, self.selectedVC, (self.inv.finals_vc || []).map((f) => f.atom));
     wireAllNone(hosts.tAll, hosts.tNone, self.selectedTones, (self.inv.tones || []).map((t) => t.atom));
+
+    if (hosts.semAll)
+      hosts.semAll.onclick = () => {
+        if (self.wrap === "full") return;
+        self.selectedSems.clear();
+        for (const s of self.semsForWrap()) self.selectedSems.add(s.char);
+        renderSems();
+        onChange();
+      };
+    if (hosts.semNone)
+      hosts.semNone.onclick = () => {
+        self.selectedSems.clear();
+        renderSems();
+        onChange();
+      };
 
     if (hosts.prevPage)
       hosts.prevPage.onclick = () => {

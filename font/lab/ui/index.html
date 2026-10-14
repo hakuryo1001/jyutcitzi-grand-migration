@@ -18,7 +18,7 @@
     font-family: "IBM Plex Sans", system-ui, sans-serif;
     background: var(--bg); color: var(--ink);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 34rem);
     grid-template-rows: auto 1fr;
     min-height: 100vh;
   }
@@ -202,7 +202,10 @@
   }
   .chip.on { border-color: var(--accent); background: #2a2618; color: var(--accent); }
   .chip.sem { font-size: 1.1rem; min-width: 2rem; }
-  #sem-chips { max-height: 8rem; overflow-y: auto; }
+  /* Hint above; chip grid on its own row so the first radicals align. */
+  #sem-chips .sem-chip-grid {
+    display: flex; flex-wrap: wrap; gap: 0.15rem;
+  }
 
   /* SVG stage */
   .cell-border { stroke: #3a3d44; stroke-width: 2; }
@@ -366,6 +369,11 @@
   </div>
   <div class="panel">
     <h2>Semanophore (radical)</h2>
+    <div class="btn-row" style="margin-bottom:0.35rem">
+      <button type="button" class="secondary" id="semAll">All</button>
+      <button type="button" class="secondary" id="semNone">None</button>
+    </div>
+    <p class="help">Multi-select from <code>all.json</code> classified. Selected radicals appear as cards in the family grid.</p>
     <div id="sem-chips"></div>
   </div>
 </aside>
@@ -811,7 +819,7 @@
       card.appendChild(svg);
       const cap = document.createElement("div");
       cap.className = "cap";
-      cap.textContent = row.label;
+      cap.textContent = row.sem ? `${row.label} · ${row.sem}` : row.label;
       card.appendChild(cap);
       card.onclick = () => loadSceneFromRow(row);
       grid.appendChild(card);
@@ -1262,6 +1270,8 @@
         vcNone: $("vcNone"),
         tAll: $("tAll"),
         tNone: $("tNone"),
+        semAll: $("semAll"),
+        semNone: $("semNone"),
         prevPage: $("prevPage"),
         nextPage: $("nextPage"),
       });

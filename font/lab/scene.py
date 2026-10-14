@@ -26,6 +26,7 @@ from lab.families import (
     template_cfgs,
     tone_cfg,
 )
+from jczspec.semanophores import pair_allowed
 from lab.outlines import atom_outline, ideo_for_atoms, load_host
 from lab.place import forward_ink, local_to_cell
 
@@ -163,6 +164,11 @@ def build_scene(
     toned = bool(p.tone)
     wrap_s = wrap or "full"
     has_sem = bool(sem) and wrap_s != "full"
+    if has_sem and not pair_allowed(sem, wrap_s):
+        return {
+            "ok": False,
+            "error": f"illegal semanophore pair wrap={wrap_s!r} radical={sem!r} (not in all.json classified)",
+        }
     mode = "lr"
     if onset:
         mode = INITIAL_MODE.get(onset[0], "lr")

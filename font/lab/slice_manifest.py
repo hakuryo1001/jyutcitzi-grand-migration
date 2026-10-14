@@ -13,6 +13,7 @@ from jczspec import parse_syllable  # noqa: E402
 from jczspec.families import template_for, classify_family  # noqa: E402
 from jczspec.inventory import INITIAL_MODE, UNARY_MARK  # noqa: E402
 from jczspec.johab import _phonetic_atoms  # noqa: E402
+from jczspec.semanophores import default_slot_for, pair_allowed  # noqa: E402
 
 FULL = PKG / "engine" / "full.json"
 DEFAULT_SAMPLES = [
@@ -29,7 +30,12 @@ DEFAULT_SAMPLES = [
 
 
 def parse_sample_token(tok: str) -> tuple[str | None, str | None, str | None]:
-    """Return (roman, wrap_slot, radical) from tokens like `maa1+女` or `maa1+s-left:女`."""
+    """Return (roman, wrap_slot, radical) from tokens like `maa1+女` or `maa1+s-left:女`.
+
+    Bare ``+radical`` resolves wrap from all.json classified (never invents s-left).
+    Explicit wrap:radical that is not a classified pair returns wrap/sem as given;
+    callers must check ``pair_allowed`` before compiling.
+    """
     tok = tok.strip()
     if not tok or tok in ("漢", "字", "漢字"):
         return None, None, None
@@ -40,9 +46,11 @@ def parse_sample_token(tok: str) -> tuple[str | None, str | None, str | None]:
         roman, rest = tok.split("+", 1)
         if ":" in rest:
             wrap, sem = rest.split(":", 1)
+            wrap = wrap.strip() or None
+            sem = sem.strip() or None
         else:
-            sem = rest
-            wrap = None
+            sem = rest.strip() or None
+            wrap = default_slot_for(sem) if sem else None
     return roman.strip() or None, wrap, sem
 
 
@@ -105,27 +113,17 @@ def build_slice_manifest(
                     # unknown — put in both lists sparingly
                     if a not in consonants:
                         consonants.append(a)
+            if sem and not wrap:
+                wrap = default_slot_for(sem)
             if wrap and sem:
+                if not pair_allowed(sem, wrap):
+                    continue
                 wraps.add(wrap)
                 key = (sem, wrap)
                 if key in full_sem:
                     sems[key] = full_sem[key]
                 else:
                     sems[key] = {"char": sem, "cp": ord(sem), "wrap": wrap}
-            elif sem:
-                # Default wrap from full table
-                for (ch, w), row in full_sem.items():
-                    if ch == sem:
-                        wraps.add(w)
-                        sems[(ch, w)] = row
-                        break
-                else:
-                    wraps.add("s-left")
-                    sems[(sem, "s-left")] = {
-                        "char": sem,
-                        "cp": ord(sem),
-                        "wrap": "s-left",
-                    }
 
     if not consonants:
         consonants = ["比", "并"]

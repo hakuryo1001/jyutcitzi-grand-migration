@@ -55,8 +55,6 @@ WRAP_SAMPLES = [
     ("s-bottom", "baa1", "灬"),
     ("s-surrounding", "baa1", "囗"),
     ("s-cap", "baa1", "門"),
-    ("s-cup", "baa1", "凵"),
-    ("s-left-parentheses", "baa1", "匚"),
     ("s-top-left-cover", "baa1", "广"),
     ("s-top-right-cover", "baa1", "气"),
     ("s-bottom-left-support", "baa1", "辶"),
