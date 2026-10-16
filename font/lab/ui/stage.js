@@ -352,9 +352,11 @@
       if (!c) continue;
 
       if (this._drag.kind === "move") {
-        // Move in cell space via ink or cell for frames
-        const isFrame = c.kind === "fit" || c.mode === "frame";
-        if (c.mode === "tone" || isFrame) {
+        // Sem / tone / fit move in cell space. Phonetic slots move via ink inverse.
+        // Never ink-inverse a sem: thin radicals amplify into x<0 / w>1 boxes.
+        const cellMove =
+          c.kind === "sem" || c.kind === "fit" || c.kind === "tone" || c.mode === "frame";
+        if (cellMove) {
           let cell = [
             snap.cell[0] + dx,
             snap.cell[1] + dy,
@@ -365,8 +367,9 @@
           cell[1] = this.snapValue(cell[1], guides, 0.01);
           cell = P.clampBox(cell);
           const local = P.cellToLocal(cell, {
-            wrapInner: this.scene.wrap_inner,
-            kind: c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
+            wrapInner: c.kind === "sem" ? null : this.scene.wrap_inner,
+            kind:
+              c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
           });
           this.applyLocal(c, local);
         } else {
@@ -385,7 +388,8 @@
             tuck: c.tuck !== false,
           });
           const local = P.cellToLocal(cell, {
-            wrapInner: this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
+            wrapInner:
+              this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
             fit: this.scene.fit,
             toned: !!this.scene.toned,
             kind: "slot",
@@ -404,8 +408,13 @@
   Stage.prototype.resizeFromHandle = function (c, snap, handle, u, e) {
     const shift = e.shiftKey;
     const alt = e.altKey;
-    const isFrame = c.kind === "fit" || c.mode === "frame" || c.mode === "tone";
-    const base = isFrame ? snap.cell.slice() : snap.ink.slice();
+    // Sem is cell-level (same as fit/tone frames) — ink-inverse blows thin radicals up.
+    const cellResize =
+      c.kind === "sem" ||
+      c.kind === "fit" ||
+      c.kind === "tone" ||
+      c.mode === "frame";
+    const base = cellResize ? snap.cell.slice() : snap.ink.slice();
     let [x, y, w, h] = base;
     const x1 = x + w, y1 = y + h;
     const cx = x + w / 2, cy = y + h / 2;
@@ -450,10 +459,11 @@
 
     const newBox = P.clampBox([nx, ny, nw, nh]);
 
-    if (isFrame) {
+    if (cellResize) {
       const local = P.cellToLocal(newBox, {
-        wrapInner: this.scene.wrap_inner,
-        kind: c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
+        wrapInner: c.kind === "sem" ? null : this.scene.wrap_inner,
+        kind:
+          c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
       });
       this.applyLocal(c, local);
     } else {
@@ -464,10 +474,11 @@
         tuck: c.tuck !== false,
       });
       const local = P.cellToLocal(cell, {
-        wrapInner: this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
+        wrapInner:
+          this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
         fit: this.scene.fit,
         toned: !!this.scene.toned,
-        kind: c.kind === "sem" ? "sem" : "slot",
+        kind: "slot",
       });
       this.applyLocal(c, local);
     }
@@ -504,8 +515,26 @@
       return;
     }
     if (!this._drag) return;
-    // commit undo
+    // Ignore click / sub-pixel jitter — do not commit or autosave.
+    const end = this.clientToUnit(e);
+    const dragDist = Math.hypot(
+      end[0] - this._drag.start[0],
+      end[1] - this._drag.start[1],
+    );
     const before = this._drag.snapshot;
+    if (dragDist < 0.004) {
+      for (const s of before) {
+        const c = this.compById(s.id);
+        if (!c) continue;
+        c.local = cloneBox(s.local);
+        c.cell = cloneBox(s.cell);
+        c.ink = cloneBox(s.ink);
+      }
+      this._drag = null;
+      this.render();
+      return;
+    }
+    // commit undo
     const after = before.map((s) => {
       const c = this.compById(s.id);
       return { id: s.id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };

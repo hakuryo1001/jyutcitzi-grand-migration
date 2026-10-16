@@ -13,8 +13,9 @@
   function clampBox(box, minSide) {
     minSide = minSide == null ? MIN_SIDE : minSide;
     let [x, y, w, h] = box;
-    w = Math.max(w, minSide);
-    h = Math.max(h, minSide);
+    // Cap size first — otherwise w>1 makes (1-w) negative and "clamp" keeps x<0.
+    w = Math.min(Math.max(w, minSide), 1);
+    h = Math.min(Math.max(h, minSide), 1);
     x = Math.min(Math.max(x, 0), 1 - w);
     y = Math.min(Math.max(y, 0), 1 - h);
     w = Math.min(w, 1 - x);

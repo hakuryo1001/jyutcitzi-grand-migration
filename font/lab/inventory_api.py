@@ -45,16 +45,20 @@ def lab_inventory() -> dict:
                 "sem": cfg.get("sem", DEFAULT_SEM.get(slot)),
                 "gap": cfg.get("gap", 0.02),
                 "tone_mode": cfg.get("tone_mode", "nest"),
+                "by_class": row.get("by_class"),
             }
         )
         by_wrap[slot] = [
             {
-                "char": ch,
-                "cp": ord(ch),
+                "char": rec["char"],
+                "cp": ord(rec["char"]),
                 "wrap": slot,
+                "thickness": rec.get("thickness"),
                 "is_default": True,
             }
-            for ch in row["radicals"]
+            for rec in row.get("records") or [
+                {"char": ch, "thickness": None} for ch in row["radicals"]
+            ]
         ]
 
     inv["wraps"] = wrap_meta

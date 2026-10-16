@@ -129,7 +129,9 @@ def parse_family_key(key: str) -> dict[str, Any]:
     """Parse API key into kind + path components.
 
     Slot keys: ``CC.o2c3on0``. Atom keys: ``CC.o2c3on0@厶``.
-    Sem: ``layout.slots.s-left.sem``. Radical: ``layout.slots.s-left.radicals.亻``.
+    Sem: ``layout.slots.s-left.sem``.
+    Class: ``layout.slots.s-left.classes.thin``.
+    Radical: ``layout.slots.s-left.radicals.亻``.
     """
     if key == "tone.box":
         return {"kind": "tone"}
@@ -140,6 +142,10 @@ def parse_family_key(key: str) -> dict[str, Any]:
         rest = key[len("layout.slots.") :]
         wrap, _, radical = rest.partition(".radicals.")
         return {"kind": "radical", "wrap": wrap, "radical": radical}
+    if key.startswith("layout.slots.") and ".classes." in key:
+        rest = key[len("layout.slots.") :]
+        wrap, _, thickness = rest.partition(".classes.")
+        return {"kind": "class", "wrap": wrap, "thickness": thickness}
     if key.startswith("layout.slots.") and key.endswith(".sem"):
         wrap = key[len("layout.slots.") : -len(".sem")]
         return {"kind": "sem", "wrap": wrap}
@@ -183,6 +189,11 @@ def is_overridden(rules: dict, layout: dict, key: str) -> bool:
         wrap = meta["wrap"]
         slots = (layout.get("slots") or {}).get(wrap) or {}
         return "sem" in slots
+    if meta["kind"] == "class":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes") or {}
+        box = classes.get(thickness)
+        return isinstance(box, (list, tuple)) and len(box) == 4
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
         rads = ((layout.get("slots") or {}).get(wrap) or {}).get("radicals") or {}
@@ -219,7 +230,17 @@ def get_local(rules: dict, layout: dict, key: str) -> tuple[float, float, float,
         box = rads.get(radical)
         if isinstance(box, (list, tuple)) and len(box) == 4:
             return tuple(float(x) for x in box)  # type: ignore
-        # fall through to wrap sem
+        # fall through to wrap sem (class resolution needs an explicit class key)
+        return get_local(rules, layout, f"layout.slots.{wrap}.sem")
+    if meta["kind"] == "class":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes") or {}
+        box = classes.get(thickness)
+        if isinstance(box, (list, tuple)) and len(box) == 4:
+            x, y, w, h = (float(v) for v in box)
+            # Reject corrupted drags (e.g. sem moved with kind=slot → x<0, w>1).
+            if 0.0 <= x <= 1.0 and 0.0 <= y <= 1.0 and 0.0 < w <= 1.0 and 0.0 < h <= 1.0:
+                return (x, y, w, h)
         return get_local(rules, layout, f"layout.slots.{wrap}.sem")
     if meta["kind"] == "sem":
         wrap = meta["wrap"]
@@ -249,7 +270,7 @@ def equal_split_default(key: str) -> tuple[float, float, float, float]:
         return DEFAULT_TONE
     if meta["kind"] == "fit":
         return DEFAULT_FIT
-    if meta["kind"] in ("sem", "radical"):
+    if meta["kind"] in ("sem", "radical", "class"):
         return (0.0, 0.0, 0.33, 1.0)
     if meta["kind"] in ("slot", "atom"):
         return default_local(meta["template"], meta["slot"])
@@ -310,6 +331,12 @@ def set_key(rules: dict, layout: dict, key: str, box: list[float] | tuple[float,
         wrap = meta["wrap"]
         layout.setdefault("slots", {}).setdefault(wrap, {})["sem"] = box
         return
+    if meta["kind"] == "class":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        layout.setdefault("slots", {}).setdefault(wrap, {}).setdefault("classes", {})[
+            thickness
+        ] = box
+        return
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
         layout.setdefault("slots", {}).setdefault(wrap, {}).setdefault("radicals", {})[
@@ -345,6 +372,12 @@ def delete_key(rules: dict, layout: dict, key: str) -> None:
         slots = (layout.get("slots") or {}).get(wrap)
         if isinstance(slots, dict) and "sem" in slots:
             del slots["sem"]
+        return
+    if meta["kind"] == "class":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes")
+        if isinstance(classes, dict) and thickness in classes:
+            del classes[thickness]
         return
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
@@ -509,6 +542,9 @@ def flatten_geometry_keys(rules: dict, layout: dict) -> dict[str, list[float]]:
             continue
         if "sem" in cfg:
             out[f"layout.slots.{wrap}.sem"] = list(cfg["sem"])
+        for thickness, box in (cfg.get("classes") or {}).items():
+            if isinstance(box, (list, tuple)) and len(box) == 4:
+                out[f"layout.slots.{wrap}.classes.{thickness}"] = list(box)
         for radical, box in (cfg.get("radicals") or {}).items():
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 out[f"layout.slots.{wrap}.radicals.{radical}"] = list(box)

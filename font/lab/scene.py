@@ -26,7 +26,7 @@ from lab.families import (
     template_cfgs,
     tone_cfg,
 )
-from jczspec.semanophores import pair_allowed
+from jczspec.semanophores import pair_allowed, thickness_for
 from lab.outlines import atom_outline, ideo_for_atoms, load_host
 from lab.place import forward_ink, local_to_cell
 
@@ -286,14 +286,16 @@ def build_scene(
             }
         )
 
-    # Semanophore
+    # Semanophore — radical override > thickness class box > slot sem
+    thickness = thickness_for(sem, wrap_s) if has_sem and sem else None
     if has_sem and sem:
-        sem_key = f"layout.slots.{wrap_s}.sem"
-        # Radical override wins for this letter's display box
-        local_sem = get_local(rules, layout, sem_key)
         if _has_radical_override(layout, wrap_s, sem):
-            rads = ((layout.get("slots") or {}).get(wrap_s) or {}).get("radicals") or {}
-            local_sem = tuple(float(x) for x in rads[sem])
+            sem_key = f"layout.slots.{wrap_s}.radicals.{sem}"
+        elif thickness:
+            sem_key = f"layout.slots.{wrap_s}.classes.{thickness}"
+        else:
+            sem_key = f"layout.slots.{wrap_s}.sem"
+        local_sem = get_local(rules, layout, sem_key)
         add_letter(
             cid="sem",
             role="sem",
@@ -304,23 +306,24 @@ def build_scene(
             key=sem_key,
             tuck=True,
         )
-        # overwrite local/cell if radical override — add_letter used get_local; fix up
-        if _has_radical_override(layout, wrap_s, sem):
-            for c in components:
-                if c["id"] == "sem":
-                    c["local"] = list(local_sem)
-                    c["cell"] = list(local_sem)
-                    ol = outlines[sem]
-                    c["ink"] = list(
-                        forward_ink(
-                            local_sem,
-                            ideo=ideo,
-                            letter_ink=tuple(ol["ink"]),
-                            mode="stretch",
-                            tuck=True,
-                        )
-                    )
-                    c["detached"] = True
+        # overwrite local/cell — add_letter used get_local(sem_key); keep radical detach flag
+        for c in components:
+            if c["id"] != "sem":
+                continue
+            c["local"] = list(local_sem)
+            c["cell"] = list(local_sem)
+            c["thickness"] = thickness
+            ol = outlines[sem]
+            c["ink"] = list(
+                forward_ink(
+                    local_sem,
+                    ideo=ideo,
+                    letter_ink=tuple(ol["ink"]),
+                    mode="stretch",
+                    tuck=True,
+                )
+            )
+            c["detached"] = _has_radical_override(layout, wrap_s, sem)
 
     # Phonetic letters via shape_families slot keys + atoms
     if fam == "unary" or tmpl == "U":
@@ -486,6 +489,7 @@ def build_scene(
         "mode": mode,
         "wrap": wrap_s,
         "sem": sem,
+        "thickness": thickness,
         "toned": toned,
         "tone": p.tone,
         "ideo": list(ideo),

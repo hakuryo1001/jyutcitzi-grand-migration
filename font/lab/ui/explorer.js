@@ -30,10 +30,36 @@
     this.wrap = "full";
     /** @type {Set<string>} selected radicals for the active wrap (multi). */
     this.selectedSems = new Set();
+    /** Thickness filter: "all" | "thin" | "medium" | "thick". */
+    this.thicknessFilter = "all";
     this.page = 0;
     this.product = [];
     this.shape = { ok: false, label: "—" };
   }
+
+  /** Restore first-paint letter/wrap picks (does not touch designed.json). */
+  LabExplorer.prototype.resetDefaults = function () {
+    this.slots = [true, false, false, true, false, false, false];
+    const c0 = (this.inv.consonants || []).slice(0, 6).map((c) => c.atom);
+    const v0 = (this.inv.finals_v || []).slice(0, 4).map((f) => f.atom);
+    this.selectedC = new Set(
+      c0.length ? c0 : (this.inv.consonants || []).map((c) => c.atom),
+    );
+    this.selectedV = new Set(
+      v0.length ? v0 : (this.inv.finals_v || []).map((f) => f.atom),
+    );
+    this.selectedVC = new Set();
+    this.selectedTones = new Set();
+    this.wrap = "full";
+    this.selectedSems = new Set();
+    this.thicknessFilter = "all";
+    this.page = 0;
+  };
+
+  LabExplorer.prototype.wrapSemSig = function () {
+    const sems = [...this.selectedSems].sort().join("");
+    return (this.wrap || "full") + "|" + sems + "|" + (this.thicknessFilter || "all");
+  };
 
   LabExplorer.prototype.onsetCount = function () {
     return [0, 1, 2].filter((i) => this.slots[i]).length;
@@ -145,10 +171,16 @@
           this.product.push({ ...base, wrap: "full", sem: null });
         } else {
           // One card per selected radical (insertion order) so they sit side by side.
-          const allowed = new Set(this.semsForWrap().map((s) => s.char));
+          const byChar = {};
+          for (const s of this.allSemsForWrap()) byChar[s.char] = s;
           for (const sem of this.selectedSems) {
-            if (!allowed.has(sem)) continue;
-            this.product.push({ ...base, wrap: this.wrap, sem });
+            if (!byChar[sem]) continue;
+            this.product.push({
+              ...base,
+              wrap: this.wrap,
+              sem,
+              thickness: byChar[sem].thickness || null,
+            });
           }
         }
       }
@@ -263,10 +295,23 @@
     };
   };
 
-  LabExplorer.prototype.semsForWrap = function () {
+  LabExplorer.prototype.allSemsForWrap = function () {
     if (this.wrap === "full") return [];
     const by = this.inv.semanophores_by_wrap || {};
     return by[this.wrap] || [];
+  };
+
+  LabExplorer.prototype.semsForWrap = function () {
+    const all = this.allSemsForWrap();
+    if (this.thicknessFilter === "all") return all;
+    return all.filter((s) => s.thickness === this.thicknessFilter);
+  };
+
+  LabExplorer.prototype.wrapHasClasses = function () {
+    if (this.wrap === "full") return false;
+    const wrapMeta = (this.inv.wraps || []).find((w) => w.id === this.wrap);
+    if (wrapMeta && wrapMeta.by_class) return true;
+    return this.allSemsForWrap().some((s) => s.thickness);
   };
 
   /** Mount pickers into DOM hosts. opts: {onChange} */
@@ -336,12 +381,12 @@
         self.selectedSems.clear();
         return;
       }
-      const allowed = new Set(self.semsForWrap().map((s) => s.char));
+      const allowed = new Set(self.allSemsForWrap().map((s) => s.char));
       for (const ch of [...self.selectedSems]) {
         if (!allowed.has(ch)) self.selectedSems.delete(ch);
       }
       if (self.selectedSems.size === 0) {
-        const first = self.semsForWrap()[0];
+        const first = self.allSemsForWrap()[0];
         if (first) self.selectedSems.add(first.char);
       }
     }
@@ -356,6 +401,7 @@
         btn.textContent = w.id;
         btn.onclick = () => {
           self.wrap = w.id;
+          self.thicknessFilter = "all";
           pruneSelectedSems();
           renderWrap();
           renderSems();
@@ -365,8 +411,11 @@
       }
     }
 
-    function renderSems() {
+    function renderSems(opts) {
+      opts = opts || {};
       const host = hosts.sems;
+      const prevScroll = host.scrollTop;
+      const focusChar = opts.focusChar || null;
       host.innerHTML = "";
       if (self.wrap === "full") {
         host.innerHTML = '<p class="help">No radical when wrap is full.</p>';
@@ -374,28 +423,106 @@
         const n = self.selectedSems.size;
         const hint = document.createElement("p");
         hint.className = "help";
+        hint.style.margin = "0 0 0.35rem";
         hint.textContent =
           n
             ? `${n} selected — family grid lists every phonetic × radical. Click to toggle.`
             : "Select radicals to compare (All / None above, or click chips).";
         host.appendChild(hint);
-        const grid = document.createElement("div");
-        grid.className = "sem-chip-grid";
-        for (const s of self.semsForWrap()) {
+
+        const head = document.createElement("div");
+        head.className = "sem-chips-head";
+
+        if (self.wrapHasClasses()) {
+          const filterRow = document.createElement("div");
+          filterRow.className = "btn-row sem-filter-row";
+          for (const f of ["all", "thin", "medium", "thick"]) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "chip" + (self.thicknessFilter === f ? " on" : "");
+            btn.textContent = f;
+            btn.title = "Show " + f + " radicals";
+            btn.onclick = () => {
+              self.thicknessFilter = f;
+              // Filter only changes which chips are listed — keep selection + scroll.
+              renderSems({ focusChar: [...self.selectedSems][0] || null });
+            };
+            filterRow.appendChild(btn);
+          }
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "chip";
+          clearBtn.textContent = "clear";
+          clearBtn.title = "Deselect all radicals";
+          clearBtn.onclick = () => {
+            self.selectedSems.clear();
+            renderSems();
+            onChange();
+          };
+          filterRow.appendChild(clearBtn);
+          head.appendChild(filterRow);
+        }
+
+        if (n) {
+          const picked = document.createElement("p");
+          picked.className = "help sem-selected-line";
+          picked.textContent = "On stage: " + [...self.selectedSems].join(" ");
+          head.appendChild(picked);
+        }
+        host.appendChild(head);
+
+        function addChip(grid, s, thicknessLabel) {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "chip sem" + (self.selectedSems.has(s.char) ? " on" : "");
+          btn.className =
+            "chip sem" + (self.selectedSems.has(s.char) ? " on" : "");
           btn.textContent = s.char;
-          btn.title = s.wrap + (s.is_default ? "" : " (alt)") + " · click to toggle";
+          btn.dataset.char = s.char;
+          btn.title =
+            s.wrap +
+            (thicknessLabel ? " · " + thicknessLabel : "") +
+            (s.is_default ? "" : " (alt)") +
+            " · click to toggle";
           btn.onclick = () => {
             if (self.selectedSems.has(s.char)) self.selectedSems.delete(s.char);
             else self.selectedSems.add(s.char);
-            renderSems();
+            renderSems({ focusChar: s.char });
             onChange();
           };
           grid.appendChild(btn);
         }
-        host.appendChild(grid);
+
+        const body = document.createElement("div");
+        body.className = "sem-chips-body";
+        const rows = self.semsForWrap();
+        if (self.wrapHasClasses()) {
+          const order = ["thin", "medium", "thick"];
+          const groups = {};
+          for (const s of rows) {
+            const t = s.thickness || "other";
+            (groups[t] = groups[t] || []).push(s);
+          }
+          for (const t of order) {
+            const list = groups[t];
+            if (!list || !list.length) continue;
+            const heading = document.createElement("p");
+            heading.className = "help";
+            heading.style.margin = "0.35rem 0 0.15rem";
+            heading.textContent = t + " (" + list.length + ")";
+            body.appendChild(heading);
+            const grid = document.createElement("div");
+            grid.className = "sem-chip-grid";
+            for (const s of list) addChip(grid, s, t);
+            body.appendChild(grid);
+          }
+        } else {
+          const grid = document.createElement("div");
+          grid.className = "sem-chip-grid";
+          for (const s of rows) addChip(grid, s, null);
+          body.appendChild(grid);
+        }
+        host.appendChild(body);
       }
       const unc = self.inv.unclassified || [];
       if (unc.length) {
@@ -404,6 +531,19 @@
         note.textContent =
           "Unclassified (no slot yet — not placeable): " + unc.join(" ");
         host.appendChild(note);
+      }
+
+      // Rebuilding the chip list used to jump the sidebar and "lose" the radical.
+      host.scrollTop = prevScroll;
+      if (focusChar) {
+        const el = host.querySelector(
+          '.chip.sem[data-char="' +
+            focusChar.replace(/\\/g, "\\\\").replace(/"/g, '\\"') +
+            '"]',
+        );
+        if (el && el.scrollIntoView) {
+          el.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
       }
     }
 
@@ -448,6 +588,7 @@
       hosts.semAll.onclick = () => {
         if (self.wrap === "full") return;
         self.selectedSems.clear();
+        // All visible under the current thickness filter.
         for (const s of self.semsForWrap()) self.selectedSems.add(s.char);
         renderSems();
         onChange();

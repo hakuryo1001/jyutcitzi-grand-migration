@@ -1,5 +1,5 @@
 {
-  "description": "Full phonetic johab inventory; 428 radical-slot semanophores (428 defaults + 0 VS alternates)",
+  "description": "Full phonetic johab inventory; 424 radical-slot semanophores (424 defaults + 0 VS alternates)",
   "consonants": [
     "比",
     "并",
@@ -756,13 +756,6 @@
       "is_default": true
     },
     {
-      "char": "勹",
-      "cp": 21241,
-      "wrap": "s-top-right-cover",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "勿",
       "cp": 21247,
       "wrap": "s-left",
@@ -1155,13 +1148,6 @@
       "is_default": true
     },
     {
-      "char": "宁",
-      "cp": 23425,
-      "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "宝",
       "cp": 23453,
       "wrap": "s-bottom",
@@ -1346,7 +1332,7 @@
     {
       "char": "弋",
       "cp": 24331,
-      "wrap": "s-top-right-cover",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -1430,7 +1416,7 @@
     {
       "char": "戈",
       "cp": 25096,
-      "wrap": "s-top-right-cover",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -2548,13 +2534,6 @@
       "is_default": true
     },
     {
-      "char": "金",
-      "cp": 37329,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "釒",
       "cp": 37330,
       "wrap": "s-left",
@@ -2887,13 +2866,6 @@
       "char": "齒",
       "cp": 40786,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "龜",
-      "cp": 40860,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },

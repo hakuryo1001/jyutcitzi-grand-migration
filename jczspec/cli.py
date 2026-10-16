@@ -48,10 +48,12 @@ def cmd_enumerate_slots(_: argparse.Namespace) -> int:
 
 
 def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
+    from .semanophores import load_classified_inventory
+
     path_in = REPO / "data" / "semanophores" / "all.json"
     layout_path = REPO / "data" / "semanophores" / "layout.json"
-    raw = path_in.read_text(encoding="utf-8")
-    data = json.loads(raw)
+    data = json.loads(path_in.read_text(encoding="utf-8"))
+    classified = load_classified_inventory(path_in)
     layout = {}
     if layout_path.exists():
         layout = json.loads(layout_path.read_text(encoding="utf-8")).get("slots", {})
@@ -111,34 +113,36 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
     }
     slots = []
     unique = set()
-    for idc, groups in data["classified"].items():
-        for slot, radicals in groups.items():
-            rads = [r.strip() for r in radicals if r and str(r).strip()]
-            unique.update(rads)
-            cfg = layout.get(slot, {})
-            sem = cfg.get("sem", DEFAULT_SEM.get(slot, [0, 0, 0.33, 1]))
-            gap = float(cfg.get("gap", 0.02))
-            tone_mode = cfg.get("tone_mode", "nest")
-            if "inner" in cfg:
-                inner = cfg["inner"]
-            elif layout:
-                inner = derived_inner(sem, gap, slot)
-            else:
-                inner = INNER.get(slot, INNER["full"])
-            slots.append(
-                {
-                    "idc": idc,
-                    "slot": slot,
-                    "radicals": rads,
-                    "count": len(rads),
-                    "sem": sem,
-                    "gap": gap,
-                    "inner": inner,
-                    "tone_mode": tone_mode,
-                    "radicals_overrides": cfg.get("radicals", {}),
-                    "subclasses": cfg.get("subclasses", []),
-                }
-            )
+    for row in classified["slots"]:
+        slot = row["slot"]
+        idc = row["idc"]
+        rads = list(row["radicals"])
+        unique.update(rads)
+        cfg = layout.get(slot, {})
+        sem = cfg.get("sem", DEFAULT_SEM.get(slot, [0, 0, 0.33, 1]))
+        gap = float(cfg.get("gap", 0.02))
+        tone_mode = cfg.get("tone_mode", "nest")
+        if "inner" in cfg:
+            inner = cfg["inner"]
+        elif layout:
+            inner = derived_inner(sem, gap, slot)
+        else:
+            inner = INNER.get(slot, INNER["full"])
+        slots.append(
+            {
+                "idc": idc,
+                "slot": slot,
+                "radicals": rads,
+                "count": len(rads),
+                "by_class": row.get("by_class"),
+                "sem": sem,
+                "gap": gap,
+                "inner": inner,
+                "tone_mode": tone_mode,
+                "radicals_overrides": cfg.get("radicals", {}),
+                "subclasses": cfg.get("subclasses", []),
+            }
+        )
     unc = [r.strip() for r in data.get("unclassified", []) if r and str(r).strip()]
     unique.update(unc)
     out = {

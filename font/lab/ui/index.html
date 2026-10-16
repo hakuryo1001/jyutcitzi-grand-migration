@@ -202,10 +202,34 @@
   }
   .chip.on { border-color: var(--accent); background: #2a2618; color: var(--accent); }
   .chip.sem { font-size: 1.1rem; min-width: 2rem; }
-  /* Hint above; chip grid on its own row so the first radicals align. */
+  /* Own scrollport so 100+ radicals stay reachable without losing the chip strip. */
+  #sem-chips {
+    max-height: 16rem;
+    overflow-y: auto;
+    margin-top: 0.25rem;
+    padding-right: 0.15rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.35rem 0.4rem;
+    background: var(--bg);
+  }
   #sem-chips .sem-chip-grid {
     display: flex; flex-wrap: wrap; gap: 0.15rem;
   }
+  /* One sticky header — filter + selection; avoids On-stage overlapping the chips. */
+  #sem-chips .sem-chips-head {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; flex-direction: column; gap: 0.35rem;
+    margin: -0.35rem -0.4rem 0.45rem;
+    padding: 0.35rem 0.4rem 0.45rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  #sem-chips .sem-filter-row { margin: 0; }
+  #sem-chips .sem-selected-line {
+    color: var(--accent); margin: 0; line-height: 1.35;
+  }
+  #sem-chips .sem-chips-body { min-height: 0; }
 
   /* SVG stage */
   .cell-border { stroke: #3a3d44; stroke-width: 2; }
@@ -372,6 +396,7 @@
     <div class="btn-row" style="margin-bottom:0.35rem">
       <button type="button" class="secondary" id="semAll">All</button>
       <button type="button" class="secondary" id="semNone">None</button>
+      <button type="button" class="secondary" id="explorerReset" title="Wrap=full, default letter ticks, clear radicals">Reset picks</button>
     </div>
     <p class="help">Multi-select from <code>all.json</code> classified. Selected radicals appear as cards in the family grid.</p>
     <div id="sem-chips"></div>
@@ -398,10 +423,21 @@
 
   function mergeOutlines(src) {
     if (!src) return;
-    Object.assign(state.outlines, src);
+    for (const [atom, ol] of Object.entries(src)) {
+      if (!ol) continue;
+      const prev = state.outlines[atom];
+      // Never replace a usable path with an empty/missing stub.
+      if (prev && prev.d && !ol.d) continue;
+      state.outlines[atom] = ol;
+    }
     if (state.scene) {
       state.scene.outlines = state.scene.outlines || {};
-      Object.assign(state.scene.outlines, src);
+      for (const [atom, ol] of Object.entries(src)) {
+        if (!ol) continue;
+        const prev = state.scene.outlines[atom];
+        if (prev && prev.d && !ol.d) continue;
+        state.scene.outlines[atom] = ol;
+      }
     }
   }
 
@@ -559,6 +595,10 @@
   function writeKey(key, box) {
     const rules = state.rules;
     const layout = state.layout;
+    // Never persist out-of-cell boxes (sem drag bugs used to write x<0 / w>1).
+    if (Array.isArray(box) && box.length === 4 && typeof JCZPlace !== "undefined") {
+      box = JCZPlace.clampBox(box);
+    }
     if (key === "tone.box") {
       rules.tone = rules.tone || {};
       rules.tone.box = box;
@@ -572,6 +612,14 @@
         layout.slots[m[1]] = layout.slots[m[1]] || {};
         layout.slots[m[1]].radicals = layout.slots[m[1]].radicals || {};
         layout.slots[m[1]].radicals[m[2]] = box;
+      }
+    } else if (key.startsWith("layout.slots.") && key.includes(".classes.")) {
+      const m = key.match(/^layout\.slots\.(.+)\.classes\.(.+)$/);
+      if (m) {
+        layout.slots = layout.slots || {};
+        layout.slots[m[1]] = layout.slots[m[1]] || {};
+        layout.slots[m[1]].classes = layout.slots[m[1]].classes || {};
+        layout.slots[m[1]].classes[m[2]] = box;
       }
     } else if (key.startsWith("layout.slots.") && key.endsWith(".sem")) {
       const wrap = key.slice("layout.slots.".length, -".sem".length);
@@ -717,6 +765,15 @@
     if (c.kind === "sem") {
       const w = (tmplScene || state.scene || {}).wrap;
       const s = state.layout.slots && state.layout.slots[w];
+      const thickness = c.thickness || (tmplScene || state.scene || {}).thickness;
+      if (thickness && s && s.classes && s.classes[thickness]) {
+        return s.classes[thickness].slice();
+      }
+      // Class key on the component (from build_scene) — prefer live local if matching.
+      if (c.key && c.key.includes(".classes.") && s) {
+        const m = c.key.match(/\.classes\.(.+)$/);
+        if (m && s.classes && s.classes[m[1]]) return s.classes[m[1]].slice();
+      }
       return (s && s.sem) || c.local;
     }
     const cfg = state.rules.templates && state.rules.templates[c.template];
@@ -860,7 +917,9 @@
     const wrap = row.wrap || "full";
     // Lone onset: tb vs lr are different slot keys (D-TB/D-LR, RA nest, CC *_tb/*_lr).
     const mode = on === 1 ? (rowOnsetMode(row) || "lr") : "-";
-    return `${on}:${co}:${toned}:${wrap}:${mode}`;
+    // Thickness class shares a sem box; keep thin/medium/thick scenes separate.
+    const thickness = row.thickness || "-";
+    return `${on}:${co}:${toned}:${wrap}:${mode}:${thickness}`;
   }
 
   function sameShape(row, scene) {
@@ -871,12 +930,15 @@
     const toned = !!row.tone;
     const mode = on === 1 ? (rowOnsetMode(row) || "lr") : null;
     const sceneMode = on === 1 ? (scene.mode || "lr") : null;
+    const rowThick = row.thickness || null;
+    const sceneThick = scene.thickness || null;
     return (
       scene.onset_n === on &&
       scene.coda_n === co &&
       !!scene.toned === toned &&
       (scene.wrap || "full") === (row.wrap || "full") &&
-      mode === sceneMode
+      mode === sceneMode &&
+      rowThick === sceneThick
     );
   }
 
@@ -899,7 +961,21 @@
       }
       if (c.kind === "sem") {
         if (row.sem) {
-          out.push(Object.assign({}, c, { atom: row.sem, label: `sem ${row.sem}` }));
+          const thickness = row.thickness || null;
+          let key = c.key;
+          if (thickness) {
+            key = `layout.slots.${row.wrap || "full"}.classes.${thickness}`;
+          } else if (row.wrap && row.wrap !== "full") {
+            key = `layout.slots.${row.wrap}.sem`;
+          }
+          out.push(
+            Object.assign({}, c, {
+              atom: row.sem,
+              label: `sem ${row.sem}`,
+              thickness,
+              key,
+            }),
+          );
         }
         continue;
       }
@@ -1051,8 +1127,24 @@
   }
 
   function onExplorerChange() {
+    const ex = state.explorer;
+    const prevSig = state._wrapSemSig || "";
+    const nextSig = ex ? ex.wrapSemSig() : "";
+    const wrapSemChanged = prevSig !== nextSig;
+    state._wrapSemSig = nextSig;
     state.gridScenes.clear();
     renderFamilyGrid();
+    // Wrap/radical picks used to refresh the grid only — stage stayed on the old
+    // unwrapped glyph, so 亻 looked "selected" in the chips but missing on stage.
+    if (wrapSemChanged && ex) {
+      const page = ex.pageSlice();
+      const row =
+        (page.slice || []).find((r) => cellKey(r) === state.activeKey) ||
+        (page.slice || [])[0];
+      if (row) {
+        loadSceneFromRow(row).catch((e) => status(e.message, "err"));
+      }
+    }
   }
 
   // Wire tools
@@ -1184,8 +1276,7 @@
     for (const id of stage.selection) {
       const c = stage.compById(id);
       if (!c.detached) continue;
-      const key = c.atom_key || (c.kind === "sem" && state.scene.sem
-        ? `layout.slots.${state.scene.wrap}.radicals.${state.scene.sem}` : null);
+      const key = c.atom_key || (c.kind === "sem" ? c.key : null);
       if (!key) continue;
       try {
         const r = await api("/api/delete", {
@@ -1254,7 +1345,7 @@
       await loadState();
       const inv = await api("/api/inventory");
       state.explorer = new LabExplorer(inv, { onChange: onExplorerChange });
-      state.explorer.mount({
+      const explorerHosts = {
         slots: $("slotRow"),
         cons: $("consLetters"),
         v: $("vLetters"),
@@ -1274,7 +1365,19 @@
         semNone: $("semNone"),
         prevPage: $("prevPage"),
         nextPage: $("nextPage"),
-      });
+      };
+      state.explorer.mount(explorerHosts);
+      $("explorerReset").onclick = () => {
+        state.explorer.resetDefaults();
+        state.activeKey = null;
+        state.scene = null;
+        state.gridScenes.clear();
+        state._wrapSemSig = "";
+        state.outlines = {};
+        state.explorer.mount(explorerHosts);
+        onExplorerChange();
+        status("Explorer picks reset — wrap=full, default letters", "ok");
+      };
       onExplorerChange();
     } catch (e) {
       status(e.message, "err");
