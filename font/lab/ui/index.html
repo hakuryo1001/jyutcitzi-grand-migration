@@ -803,9 +803,15 @@
     return comps.map((c) => {
       const local = slotLocalFromRules(c, sc);
       const out = Object.assign({}, c, { local: local.slice() });
-      if (out.kind === "sem") out.cell = out.local.slice();
-      else if (out.kind === "tone" || out.kind === "fit") {
-        out.cell = JCZPlace.localToCell(out.local, { wrapInner: sc.wrap_inner, kind: out.kind });
+      // Wrap square first, then FIT; tone/fit stay cell-level (match place.js).
+      if (out.kind === "tone" || out.kind === "fit") {
+        out.cell = out.local.slice();
+      } else if (out.kind === "sem") {
+        out.cell = JCZPlace.localToCell(out.local, {
+          fit: sc.fit,
+          toned: !!sc.toned,
+          kind: "sem",
+        });
       } else {
         out.cell = JCZPlace.localToCell(out.local, {
           wrapInner: sc.wrap !== "full" ? sc.wrap_inner : null,

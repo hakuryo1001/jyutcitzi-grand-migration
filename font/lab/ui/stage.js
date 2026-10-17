@@ -81,6 +81,10 @@
     this.layout = layout;
     this.baseline = baseline;
     this.selection.clear();
+    // Recompute cells from locals so place.js is authoritative (wrap-then-FIT).
+    for (const c of scene.components || []) {
+      if (c.local) this.applyLocal(c, c.local);
+    }
     this.render();
   };
 
@@ -89,11 +93,12 @@
   };
 
   Stage.prototype.wrapOpts = function (comp) {
+    const kind = comp.kind === "radical" ? "sem" : comp.kind;
     return {
-      wrapInner: this.scene.wrap_inner,
+      wrapInner: kind === "slot" ? this.scene.wrap_inner : null,
       fit: this.scene.fit,
-      toned: this.scene.toned && comp.kind === "slot",
-      kind: comp.kind === "radical" ? "sem" : comp.kind,
+      toned: !!this.scene.toned && (kind === "slot" || kind === "sem"),
+      kind: kind,
     };
   };
 
@@ -117,15 +122,16 @@
     local = P.clampBox(local);
     comp.local = local;
     const opts = this.wrapOpts(comp);
-    // tone/fit nest into wrap; slots nest wrap then FIT
-    let kind = comp.kind;
+    // tone/fit stay cell-level; slots/sem wrap then optional FIT
+    let kind = opts.kind;
     if (kind === "tone" || kind === "fit") {
-      comp.cell = P.localToCell(local, {
-        wrapInner: this.scene.wrap_inner,
-        kind: kind,
-      });
-    } else if (kind === "sem") {
       comp.cell = local.slice();
+    } else if (kind === "sem") {
+      comp.cell = P.localToCell(local, {
+        fit: this.scene.fit,
+        toned: !!this.scene.toned,
+        kind: "sem",
+      });
     } else {
       comp.cell = P.localToCell(local, {
         wrapInner: this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
@@ -366,10 +372,12 @@
           cell[0] = this.snapValue(cell[0], guides, 0.01);
           cell[1] = this.snapValue(cell[1], guides, 0.01);
           cell = P.clampBox(cell);
+          const kind =
+            c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem";
           const local = P.cellToLocal(cell, {
-            wrapInner: c.kind === "sem" ? null : this.scene.wrap_inner,
-            kind:
-              c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
+            fit: this.scene.fit,
+            toned: !!this.scene.toned && kind === "sem",
+            kind: kind,
           });
           this.applyLocal(c, local);
         } else {
@@ -460,10 +468,12 @@
     const newBox = P.clampBox([nx, ny, nw, nh]);
 
     if (cellResize) {
+      const kind =
+        c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem";
       const local = P.cellToLocal(newBox, {
-        wrapInner: c.kind === "sem" ? null : this.scene.wrap_inner,
-        kind:
-          c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem",
+        fit: this.scene.fit,
+        toned: !!this.scene.toned && kind === "sem",
+        kind: kind,
       });
       this.applyLocal(c, local);
     } else {

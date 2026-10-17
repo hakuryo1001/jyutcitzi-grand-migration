@@ -165,10 +165,11 @@
   function localToCell(local, opts) {
     opts = opts || {};
     const kind = opts.kind || "slot";
-    if (kind === "sem") return local.slice();
-    if (kind === "tone" || kind === "fit") {
-      if (!opts.wrapInner) return local.slice();
-      return nest(opts.wrapInner, local);
+    // tone/fit stay cell-level (outermost); toned sem nests into FIT.
+    if (kind === "tone" || kind === "fit") return local.slice();
+    if (kind === "sem") {
+      if (opts.toned && opts.fit) return nest(opts.fit, local);
+      return local.slice();
     }
     let placed = local.slice();
     if (opts.wrapInner) placed = wrapBox(placed, opts.wrapInner);
@@ -179,12 +180,12 @@
   function cellToLocal(cell, opts) {
     opts = opts || {};
     const kind = opts.kind || "slot";
-    if (kind === "sem") return cell.slice();
-    let cur = cell.slice();
-    if (kind === "tone" || kind === "fit") {
-      if (opts.wrapInner) cur = unnest(opts.wrapInner, cur);
-      return cur;
+    if (kind === "tone" || kind === "fit") return cell.slice();
+    if (kind === "sem") {
+      if (opts.toned && opts.fit) return unnest(opts.fit, cell);
+      return cell.slice();
     }
+    let cur = cell.slice();
     if (opts.toned && opts.fit) cur = unnest(opts.fit, cur);
     if (opts.wrapInner) cur = unnest(opts.wrapInner, cur);
     return cur;

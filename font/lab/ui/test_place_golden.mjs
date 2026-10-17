@@ -67,18 +67,19 @@ gold.forEach((c, i) => {
       approx(svg, c.svg, `${tag}.svg`);
     }
   } else if (c.mode === "nest") {
+    const kind = c.kind || "slot";
     const cell = P.localToCell(c.local, {
       wrapInner: c.wrap_inner,
       fit: c.fit,
       toned: c.toned,
-      kind: "slot",
+      kind,
     });
     approx(cell, c.cell, `${tag}.cell`);
     const back = P.cellToLocal(cell, {
       wrapInner: c.wrap_inner,
       fit: c.fit,
       toned: c.toned,
-      kind: "slot",
+      kind,
     });
     approx(back, c.back_local, `${tag}.back_local`);
   } else if (c.mode === "tone") {

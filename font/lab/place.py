@@ -224,14 +224,14 @@ def local_to_cell(
 
     Matches gen_variants.add_var + families.local_to_cell:
     slot → wrap_box(local, WRAP) → optional nest(FIT, …);
-    tone/fit nest into wrap inner; sem stays cell-level.
+    tone/fit stay cell-level (outermost); toned sem nests into FIT.
     """
-    if kind == "sem":
-        return local
     if kind in ("tone", "fit"):
-        if wrap_inner is None:
-            return local
-        return nest_box(wrap_inner, local)
+        return local
+    if kind == "sem":
+        if toned and fit is not None:
+            return nest_box(fit, local)
+        return local
     placed = local
     if wrap_inner is not None:
         placed = wrap_box(placed, wrap_inner)
@@ -249,8 +249,6 @@ def cell_to_local(
     kind: str = "slot",
 ) -> Box:
     """Inverse of local_to_cell (divide out nest/wrap)."""
-    if kind == "sem":
-        return cell
 
     def unnest(outer: Box, nested: Box) -> Box:
         ox, oy, ow, oh = outer
@@ -259,11 +257,13 @@ def cell_to_local(
             return nested
         return ((nx - ox) / ow, (ny - oy) / oh, nw / ow, nh / oh)
 
-    cur = cell
     if kind in ("tone", "fit"):
-        if wrap_inner is not None:
-            cur = unnest(wrap_inner, cur)
-        return cur
+        return cell
+    if kind == "sem":
+        if toned and fit is not None:
+            return unnest(fit, cell)
+        return cell
+    cur = cell
     if toned and fit is not None:
         cur = unnest(fit, cur)
     if wrap_inner is not None:
@@ -398,6 +398,53 @@ def golden_vectors() -> list[dict]:
             "letter_ink": list(letter),
             "ink": list(stretch_ink(sem, ideo, letter, tuck=True)),
             "svg": svg_transform_for_stretch(sem, ideo, tuck=True),
+        }
+    )
+
+    # Toned wrap: radical nests into FIT; tone stays at cell TONE.
+    sem_bottom = (0.0, 0.67, 1.0, 0.33)
+    sem_cell = local_to_cell(
+        sem_bottom, wrap_inner=None, fit=fit, toned=True, kind="sem"
+    )
+    cases.append(
+        {
+            "mode": "nest",
+            "kind": "sem",
+            "local": list(sem_bottom),
+            "wrap_inner": None,
+            "fit": list(fit),
+            "toned": True,
+            "cell": list(sem_cell),
+            "back_local": list(
+                cell_to_local(
+                    sem_cell, wrap_inner=None, fit=fit, toned=True, kind="sem"
+                )
+            ),
+        }
+    )
+    tone_local = (0.84, 0.0, 0.16, 0.30)
+    wrap_bottom = (0.0, 0.0, 1.0, 0.65)
+    tone_cell = local_to_cell(
+        tone_local, wrap_inner=wrap_bottom, fit=fit, toned=True, kind="tone"
+    )
+    cases.append(
+        {
+            "mode": "nest",
+            "kind": "tone",
+            "local": list(tone_local),
+            "wrap_inner": list(wrap_bottom),
+            "fit": list(fit),
+            "toned": True,
+            "cell": list(tone_cell),
+            "back_local": list(
+                cell_to_local(
+                    tone_cell,
+                    wrap_inner=wrap_bottom,
+                    fit=fit,
+                    toned=True,
+                    kind="tone",
+                )
+            ),
         }
     )
     return cases

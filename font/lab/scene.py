@@ -235,9 +235,9 @@ def build_scene(
         )
         cell = local_to_cell(
             local,
-            wrap_inner=wrap_inner if kind != "sem" else None,
-            fit=fit_local if (toned and kind == "slot") else None,
-            toned=toned and kind == "slot",
+            wrap_inner=wrap_inner if kind == "slot" else None,
+            fit=fit_local if (toned and kind in ("slot", "sem")) else None,
+            toned=toned and kind in ("slot", "sem"),
             kind=kind,
         )
         ol = outlines.get(atom)
@@ -311,12 +311,19 @@ def build_scene(
             if c["id"] != "sem":
                 continue
             c["local"] = list(local_sem)
-            c["cell"] = list(local_sem)
+            sem_cell = local_to_cell(
+                local_sem,
+                wrap_inner=None,
+                fit=fit_local if toned else None,
+                toned=toned,
+                kind="sem",
+            )
+            c["cell"] = list(sem_cell)
             c["thickness"] = thickness
             ol = outlines[sem]
             c["ink"] = list(
                 forward_ink(
-                    local_sem,
+                    sem_cell,
                     ideo=ideo,
                     letter_ink=tuple(ol["ink"]),
                     mode="stretch",
@@ -397,14 +404,9 @@ def build_scene(
                 key=key,
             )
 
-    # FIT frame (toned)
+    # FIT frame (toned) — cell-level; wrap square nests into it, tone sits outside.
     if toned:
-        fit_cell = local_to_cell(
-            fit_local,
-            wrap_inner=wrap_inner,
-            toned=False,
-            kind="fit",
-        )
+        fit_cell = list(fit_local)
         components.append(
             {
                 "id": "fit",
@@ -416,7 +418,7 @@ def build_scene(
                 "key": "tone.fit",
                 "atom_key": None,
                 "local": list(fit_local),
-                "cell": list(fit_cell),
+                "cell": fit_cell,
                 "ink": list(fit_cell),
                 "equal_split": list(DEFAULT_FIT),
                 "mode": "frame",
