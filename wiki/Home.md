@@ -55,6 +55,6 @@ jczspec ──► rime/tools/build_dicts.py ──► johab + ids dicts
 jczspec ──► transliterate
 ```
 
-Legacy sources stay frozen under [`old-code/`](../old-code/). Clone with `--recurse-submodules`.
+Legacy sources stay frozen under [`old-code/`](../old-code/) (submodules vs vendored: [`old-code/README.md`](../old-code/README.md)). Clone with `--recurse-submodules`.
 
 Rebuild: see [build.md](build.md).

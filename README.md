@@ -267,11 +267,11 @@ Architecture and encoding live in the in-repo wiki: **[wiki/Home.md](wiki/Home.m
 | [`examples/`](examples/) | Human-facing sample texts (johab, transliterate, shape matrix) |
 | [`data/semanophores/`](data/semanophores/) | Combining radical lists |
 | [`data/legacy-pua/`](data/legacy-pua/) | Old→retired-seat map for a future migrator |
-| [`old-code/`](old-code/) | Frozen predecessors (git submodules) |
+| [`old-code/`](old-code/) | Frozen predecessors — see [old-code/README.md](old-code/README.md) |
 
 Document rewriting and IME semanophore attach remain deferred — see [wiki/later.md](wiki/later.md). Middle-dot web orthography is retired. Precomposed-syllable seats and the old SVG pipeline are gone.
 
-Clone with `--recurse-submodules` (or run `git submodule update --init` after clone) so the frozen `old-code/jyutcitzi-*` trees are present.
+Clone with `--recurse-submodules` (or run `git submodule update --init` after clone) so the frozen `old-code/jyutcitzi-*` **submodules** are present (layout details: [old-code/README.md](old-code/README.md)).
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
