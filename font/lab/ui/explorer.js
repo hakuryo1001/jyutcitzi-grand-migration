@@ -411,65 +411,64 @@
       }
     }
 
+    function renderWeight() {
+      const host = hosts.semWeight;
+      const actions = hosts.semActions;
+      const show =
+        self.wrap !== "full" && self.wrapHasClasses();
+      if (actions) actions.hidden = !show;
+      if (!host) return;
+      host.innerHTML = "";
+      if (!show) return;
+
+      const label = document.createElement("p");
+      label.className = "sem-weight-label";
+      label.textContent = "Weight";
+      host.appendChild(label);
+
+      const filterRow = document.createElement("div");
+      filterRow.className = "btn-row sem-filter-row";
+      const labels = {
+        all: "Any",
+        thin: "Thin",
+        medium: "Medium",
+        thick: "Thick",
+      };
+      for (const f of ["all", "thin", "medium", "thick"]) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (self.thicknessFilter === f ? " on" : "");
+        btn.textContent = labels[f];
+        btn.title =
+          f === "all" ? "Show every weight" : "Show " + f + " radicals";
+        btn.onclick = () => {
+          self.thicknessFilter = f;
+          // Filter only changes which chips are listed — keep selection.
+          renderSems({ focusChar: [...self.selectedSems][0] || null });
+        };
+        filterRow.appendChild(btn);
+      }
+      host.appendChild(filterRow);
+    }
+
     function renderSems(opts) {
       opts = opts || {};
       const host = hosts.sems;
-      const prevScroll = host.scrollTop;
       const focusChar = opts.focusChar || null;
       host.innerHTML = "";
+      renderWeight();
       if (self.wrap === "full") {
         host.innerHTML = '<p class="help">No radical when wrap is full.</p>';
       } else {
         const n = self.selectedSems.size;
-        const hint = document.createElement("p");
-        hint.className = "help";
-        hint.style.margin = "0 0 0.35rem";
-        hint.textContent =
-          n
-            ? `${n} selected — family grid lists every phonetic × radical. Click to toggle.`
-            : "Select radicals to compare (All / None above, or click chips).";
-        host.appendChild(hint);
-
         const head = document.createElement("div");
         head.className = "sem-chips-head";
-
-        if (self.wrapHasClasses()) {
-          const filterRow = document.createElement("div");
-          filterRow.className = "btn-row sem-filter-row";
-          for (const f of ["all", "thin", "medium", "thick"]) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className =
-              "chip" + (self.thicknessFilter === f ? " on" : "");
-            btn.textContent = f;
-            btn.title = "Show " + f + " radicals";
-            btn.onclick = () => {
-              self.thicknessFilter = f;
-              // Filter only changes which chips are listed — keep selection + scroll.
-              renderSems({ focusChar: [...self.selectedSems][0] || null });
-            };
-            filterRow.appendChild(btn);
-          }
-          const clearBtn = document.createElement("button");
-          clearBtn.type = "button";
-          clearBtn.className = "chip";
-          clearBtn.textContent = "clear";
-          clearBtn.title = "Deselect all radicals";
-          clearBtn.onclick = () => {
-            self.selectedSems.clear();
-            renderSems();
-            onChange();
-          };
-          filterRow.appendChild(clearBtn);
-          head.appendChild(filterRow);
-        }
-
-        if (n) {
-          const picked = document.createElement("p");
-          picked.className = "help sem-selected-line";
-          picked.textContent = "On stage: " + [...self.selectedSems].join(" ");
-          head.appendChild(picked);
-        }
+        const picked = document.createElement("p");
+        picked.className = "help sem-selected-line" + (n ? "" : " empty");
+        picked.textContent = n
+          ? "On stage: " + [...self.selectedSems].join(" ")
+          : "None selected";
+        head.appendChild(picked);
         host.appendChild(head);
 
         function addChip(grid, s, thicknessLabel) {
@@ -496,6 +495,8 @@
         const body = document.createElement("div");
         body.className = "sem-chips-body";
         const rows = self.semsForWrap();
+        const showGroupHeadings =
+          self.wrapHasClasses() && self.thicknessFilter === "all";
         if (self.wrapHasClasses()) {
           const order = ["thin", "medium", "thick"];
           const groups = {};
@@ -506,11 +507,13 @@
           for (const t of order) {
             const list = groups[t];
             if (!list || !list.length) continue;
-            const heading = document.createElement("p");
-            heading.className = "help";
-            heading.style.margin = "0.35rem 0 0.15rem";
-            heading.textContent = t + " (" + list.length + ")";
-            body.appendChild(heading);
+            if (showGroupHeadings) {
+              const heading = document.createElement("p");
+              heading.className = "help";
+              heading.style.margin = "0.35rem 0 0.15rem";
+              heading.textContent = t + " (" + list.length + ")";
+              body.appendChild(heading);
+            }
             const grid = document.createElement("div");
             grid.className = "sem-chip-grid";
             for (const s of list) addChip(grid, s, t);
@@ -533,8 +536,6 @@
         host.appendChild(note);
       }
 
-      // Rebuilding the chip list used to jump the sidebar and "lose" the radical.
-      host.scrollTop = prevScroll;
       if (focusChar) {
         const el = host.querySelector(
           '.chip.sem[data-char="' +
@@ -587,8 +588,7 @@
     if (hosts.semAll)
       hosts.semAll.onclick = () => {
         if (self.wrap === "full") return;
-        self.selectedSems.clear();
-        // All visible under the current thickness filter.
+        // Union visible under the current thickness filter; keep hidden picks.
         for (const s of self.semsForWrap()) self.selectedSems.add(s.char);
         renderSems();
         onChange();

@@ -19,7 +19,8 @@
     background: var(--bg); color: var(--ink);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(24rem, 34rem);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: start;
     min-height: 100vh;
   }
   .top {
@@ -107,12 +108,12 @@
 
   .workspace { display: contents; }
   .preview {
-    padding: 0.85rem 1rem; overflow: auto;
+    padding: 0.85rem 1rem;
     display: flex; flex-direction: column; gap: 0.75rem;
   }
   .pick {
     background: var(--panel); border-left: 1px solid var(--line);
-    padding: 0.75rem 0.9rem; overflow-y: auto;
+    padding: 0.75rem 0.9rem;
   }
   .panel {
     background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
@@ -202,12 +203,23 @@
   }
   .chip.on { border-color: var(--accent); background: #2a2618; color: var(--accent); }
   .chip.sem { font-size: 1.1rem; min-width: 2rem; }
-  /* Own scrollport so 100+ radicals stay reachable without losing the chip strip. */
+  /* Weight filter sits above the chip box. */
+  #sem-weight {
+    margin: 0.35rem 0 0;
+  }
+  #sem-weight .sem-weight-label {
+    margin: 0 0 0.2rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  #sem-weight .sem-filter-row { margin: 0; }
+  #sem-actions {
+    margin: 0.35rem 0 0.25rem;
+  }
+  #sem-actions[hidden] { display: none; }
+  /* Full radical list — page scrolls; no nested scrollport. */
   #sem-chips {
-    max-height: 16rem;
-    overflow-y: auto;
     margin-top: 0.25rem;
-    padding-right: 0.15rem;
     border: 1px solid var(--line);
     border-radius: 4px;
     padding: 0.35rem 0.4rem;
@@ -216,20 +228,16 @@
   #sem-chips .sem-chip-grid {
     display: flex; flex-wrap: wrap; gap: 0.15rem;
   }
-  /* One sticky header — filter + selection; avoids On-stage overlapping the chips. */
   #sem-chips .sem-chips-head {
-    position: sticky; top: 0; z-index: 1;
     display: flex; flex-direction: column; gap: 0.35rem;
-    margin: -0.35rem -0.4rem 0.45rem;
-    padding: 0.35rem 0.4rem 0.45rem;
-    background: var(--bg);
+    margin: 0 0 0.45rem;
+    padding: 0 0 0.45rem;
     border-bottom: 1px solid var(--line);
   }
-  #sem-chips .sem-filter-row { margin: 0; }
   #sem-chips .sem-selected-line {
     color: var(--accent); margin: 0; line-height: 1.35;
   }
-  #sem-chips .sem-chips-body { min-height: 0; }
+  #sem-chips .sem-selected-line.empty { color: var(--muted); }
 
   /* SVG stage */
   .cell-border { stroke: #3a3d44; stroke-width: 2; }
@@ -393,12 +401,14 @@
   </div>
   <div class="panel">
     <h2>Semanophore (radical)</h2>
-    <div class="btn-row" style="margin-bottom:0.35rem">
-      <button type="button" class="secondary" id="semAll">All</button>
-      <button type="button" class="secondary" id="semNone">None</button>
-      <button type="button" class="secondary" id="explorerReset" title="Wrap=full, default letter ticks, clear radicals">Reset picks</button>
+    <p class="help">Pick radicals for the family grid.</p>
+    <div id="sem-weight"></div>
+    <div id="sem-actions" hidden>
+      <div class="btn-row">
+        <button type="button" class="secondary" id="semAll">Select all</button>
+        <button type="button" class="secondary" id="semNone">Clear</button>
+      </div>
     </div>
-    <p class="help">Multi-select from <code>all.json</code> classified. Selected radicals appear as cards in the family grid.</p>
     <div id="sem-chips"></div>
   </div>
 </aside>
@@ -1352,6 +1362,8 @@
         vc: $("vcLetters"),
         tones: $("toneLetters"),
         wraps: $("wrapChips"),
+        semWeight: $("sem-weight"),
+        semActions: $("sem-actions"),
         sems: $("sem-chips"),
         cAll: $("cAll"),
         cNone: $("cNone"),
@@ -1367,17 +1379,6 @@
         nextPage: $("nextPage"),
       };
       state.explorer.mount(explorerHosts);
-      $("explorerReset").onclick = () => {
-        state.explorer.resetDefaults();
-        state.activeKey = null;
-        state.scene = null;
-        state.gridScenes.clear();
-        state._wrapSemSig = "";
-        state.outlines = {};
-        state.explorer.mount(explorerHosts);
-        onExplorerChange();
-        status("Explorer picks reset — wrap=full, default letters", "ok");
-      };
       onExplorerChange();
     } catch (e) {
       status(e.message, "err");

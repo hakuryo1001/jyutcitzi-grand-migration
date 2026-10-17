@@ -122,7 +122,9 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
     """Return {d, ink, src_box, mode, tag} for one atom (font y-up path data)."""
     if is_tone or atom in TONE_ATOMS or atom in LEGACY_TONE_ATOMS:
         draw_atom = TONE_MN_FROM_LEGACY.get(atom, atom)
-        draw_tone, tone_src, tag = resolve_tone_outline(draw_atom, host["chars_dir"])
+        draw_tone, tone_src, tag = resolve_tone_outline(
+            draw_atom, host["chars_dir"], host["gs"], host["cmap"]
+        )
         pen = _PathOnlyPen()
         try:
             draw_tone(pen)
