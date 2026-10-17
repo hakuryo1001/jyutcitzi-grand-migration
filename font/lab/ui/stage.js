@@ -198,23 +198,31 @@
 
     for (const c of comps) {
       if (!c.detached) continue;
-      const inkR = boxToRect(c.ink);
+      const cellR = boxToRect(c.cell);
       const t = el("text", {
-        x: inkR.x + 6, y: inkR.y + 20, class: "detach-badge",
+        x: cellR.x + 6, y: cellR.y + 20, class: "detach-badge",
       });
       t.textContent = "D";
       this.layerHandles.appendChild(t);
     }
 
-    // Selection handles on ink bounds
+    // Thin read-only ink guide (layout mode). Handles sit on the class region.
+    for (const c of comps) {
+      if (c.mode === "frame" || c.kind === "fit" || !c.ink) continue;
+      const inkR = boxToRect(c.ink);
+      this.layerGuides.appendChild(el("rect", {
+        x: inkR.x, y: inkR.y, width: inkR.w, height: inkR.h,
+        class: "ink-guide", fill: "none",
+      }));
+    }
+
     for (const id of this.selection) {
       const c = this.compById(id);
       if (!c) continue;
-      const ink = c.mode === "frame" || c.kind === "fit" ? c.cell : c.ink;
-      const r = boxToRect(ink);
+      const r = boxToRect(c.cell);
       this.layerHandles.appendChild(el("rect", {
         x: r.x, y: r.y, width: r.w, height: r.h,
-        class: "ink-bounds", fill: "none",
+        class: "region-bounds", fill: "none",
       }));
       const handles = [
         ["nw", r.x, r.y], ["n", r.x + r.w / 2, r.y], ["ne", r.x + r.w, r.y],
@@ -358,52 +366,17 @@
       if (!c) continue;
 
       if (this._drag.kind === "move") {
-        // Sem / tone / fit move in cell space. Phonetic slots move via ink inverse.
-        // Never ink-inverse a sem: thin radicals amplify into x<0 / w>1 boxes.
-        const cellMove =
-          c.kind === "sem" || c.kind === "fit" || c.kind === "tone" || c.mode === "frame";
-        if (cellMove) {
-          let cell = [
-            snap.cell[0] + dx,
-            snap.cell[1] + dy,
-            snap.cell[2],
-            snap.cell[3],
-          ];
-          cell[0] = this.snapValue(cell[0], guides, 0.01);
-          cell[1] = this.snapValue(cell[1], guides, 0.01);
-          cell = P.clampBox(cell);
-          const kind =
-            c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem";
-          const local = P.cellToLocal(cell, {
-            fit: this.scene.fit,
-            toned: !!this.scene.toned && kind === "sem",
-            kind: kind,
-          });
-          this.applyLocal(c, local);
-        } else {
-          let ink = [
-            snap.ink[0] + dx,
-            snap.ink[1] + dy,
-            snap.ink[2],
-            snap.ink[3],
-          ];
-          ink[0] = this.snapValue(ink[0], guides, 0.01);
-          ink[1] = this.snapValue(ink[1], guides, 0.01);
-          const ol = this.scene.outlines[c.atom];
-          const cell = P.inverseCellFromInk(ink, {
-            ideo: this.scene.ideo,
-            letterInk: ol.ink,
-            tuck: c.tuck !== false,
-          });
-          const local = P.cellToLocal(cell, {
-            wrapInner:
-              this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
-            fit: this.scene.fit,
-            toned: !!this.scene.toned,
-            kind: "slot",
-          });
-          this.applyLocal(c, local);
-        }
+        // Layout mode edits the class region (cell) directly — no ink inverse.
+        let cell = [
+          snap.cell[0] + dx,
+          snap.cell[1] + dy,
+          snap.cell[2],
+          snap.cell[3],
+        ];
+        cell[0] = this.snapValue(cell[0], guides, 0.01);
+        cell[1] = this.snapValue(cell[1], guides, 0.01);
+        cell = P.clampBox(cell);
+        this.applyCell(c, cell);
       } else {
         // resize from handle
         this.resizeFromHandle(c, snap, this._drag.handle, u, e);
@@ -413,16 +386,30 @@
     if (this.opts.onDrag) this.opts.onDrag(this);
   };
 
+  Stage.prototype.kindForLocal = function (c) {
+    if (c.kind === "fit") return "fit";
+    if (c.kind === "tone") return "tone";
+    if (c.kind === "sem") return "sem";
+    return "slot";
+  };
+
+  Stage.prototype.applyCell = function (c, cell) {
+    const kind = this.kindForLocal(c);
+    const local = P.cellToLocal(cell, {
+      wrapInner:
+        kind === "slot" && this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
+      fit: this.scene.fit,
+      toned: !!this.scene.toned && (kind === "slot" || kind === "sem"),
+      kind: kind,
+    });
+    this.applyLocal(c, local);
+  };
+
   Stage.prototype.resizeFromHandle = function (c, snap, handle, u, e) {
     const shift = e.shiftKey;
     const alt = e.altKey;
-    // Sem is cell-level (same as fit/tone frames) — ink-inverse blows thin radicals up.
-    const cellResize =
-      c.kind === "sem" ||
-      c.kind === "fit" ||
-      c.kind === "tone" ||
-      c.mode === "frame";
-    const base = cellResize ? snap.cell.slice() : snap.ink.slice();
+    // Always resize the class region (cell). Ink is a read-only guide.
+    const base = snap.cell.slice();
     let [x, y, w, h] = base;
     const x1 = x + w, y1 = y + h;
     const cx = x + w / 2, cy = y + h / 2;
@@ -465,33 +452,17 @@
       }
     }
 
-    const newBox = P.clampBox([nx, ny, nw, nh]);
+    this.applyCell(c, P.clampBox([nx, ny, nw, nh]));
+  };
 
-    if (cellResize) {
-      const kind =
-        c.kind === "fit" ? "fit" : c.kind === "tone" ? "tone" : "sem";
-      const local = P.cellToLocal(newBox, {
-        fit: this.scene.fit,
-        toned: !!this.scene.toned && kind === "sem",
-        kind: kind,
-      });
-      this.applyLocal(c, local);
-    } else {
-      const ol = this.scene.outlines[c.atom];
-      const cell = P.inverseCellFromInk(newBox, {
-        ideo: this.scene.ideo,
-        letterInk: ol.ink,
-        tuck: c.tuck !== false,
-      });
-      const local = P.cellToLocal(cell, {
-        wrapInner:
-          this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
-        fit: this.scene.fit,
-        toned: !!this.scene.toned,
-        kind: "slot",
-      });
-      this.applyLocal(c, local);
-    }
+  Stage.prototype.currentMode = function () {
+    if (typeof this.opts.getMode === "function") return this.opts.getMode();
+    return this.opts.mode || "layout";
+  };
+
+  Stage.prototype.pushUndo = function (before, after) {
+    this.undoStack.push({ before, after, mode: this.currentMode() });
+    this.redoStack = [];
   };
 
   Stage.prototype.drawMarquee = function () {
@@ -551,8 +522,7 @@
     });
     const changed = before.some((s, i) => s.local.some((v, j) => Math.abs(v - after[i].local[j]) > 1e-9));
     if (changed) {
-      this.undoStack.push({ before, after });
-      this.redoStack = [];
+      this.pushUndo(before, after);
       this.writeSelectionToRules();
       if (this.opts.onEdit) this.opts.onEdit(this);
     }
@@ -620,8 +590,7 @@
       const c = this.compById(id);
       return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
     });
-    this.undoStack.push({ before, after });
-    this.redoStack = [];
+    this.pushUndo(before, after);
     this.render();
     if (this.opts.onEdit) this.opts.onEdit(this);
   };
@@ -636,16 +605,36 @@
   };
 
   Stage.prototype.undo = function () {
-    const entry = this.undoStack.pop();
+    const entry = this.undoStack[this.undoStack.length - 1];
     if (!entry) return;
+    if (entry.mode && entry.mode !== this.currentMode()) {
+      if (this.opts.onStatus) {
+        this.opts.onStatus(
+          `Undo is tagged ${entry.mode}; switch mode to replay`,
+          "err",
+        );
+      }
+      return;
+    }
+    this.undoStack.pop();
     this.applySnapshot(entry.before);
     this.redoStack.push(entry);
     if (this.opts.onEdit) this.opts.onEdit(this);
   };
 
   Stage.prototype.redo = function () {
-    const entry = this.redoStack.pop();
+    const entry = this.redoStack[this.redoStack.length - 1];
     if (!entry) return;
+    if (entry.mode && entry.mode !== this.currentMode()) {
+      if (this.opts.onStatus) {
+        this.opts.onStatus(
+          `Redo is tagged ${entry.mode}; switch mode to replay`,
+          "err",
+        );
+      }
+      return;
+    }
+    this.redoStack.pop();
     this.applySnapshot(entry.after);
     this.undoStack.push(entry);
     if (this.opts.onEdit) this.opts.onEdit(this);
@@ -671,8 +660,7 @@
       const c = this.compById(id);
       return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
     });
-    this.undoStack.push({ before, after });
-    this.redoStack = [];
+    this.pushUndo(before, after);
     this.render();
     if (this.opts.onEdit) this.opts.onEdit(this, { resetDefault: !!toDefault });
   };

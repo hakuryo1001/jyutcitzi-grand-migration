@@ -249,7 +249,13 @@
   .ink-path { fill: var(--ink); }
   .ink-g.selected .ink-path { fill: #f0e6c8; }
   .ink-bounds { stroke: var(--accent); stroke-width: 1.5; }
+  .ink-guide { stroke: #8a8e96; stroke-width: 0.75; stroke-dasharray: 2 2; opacity: 0.55; pointer-events: none; }
+  .region-bounds { stroke: var(--accent); stroke-width: 1.5; }
   .handle { fill: var(--accent); stroke: #1a1b1e; stroke-width: 1; cursor: nwse-resize; }
+  #exception-count { color: var(--muted); font-size: 0.8rem; margin: 0.25rem 0; }
+  #class-sheet { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; max-height: 12rem; overflow: auto; }
+  #class-sheet .thumb { width: 48px; height: 48px; border: 1px solid var(--line); background: #111; }
+  body[data-lab-mode="glyph"] .layout-only { opacity: 0.45; pointer-events: none; }
   .marquee { stroke: #5b9fd4; stroke-width: 1; stroke-dasharray: 4 2; fill: rgba(91,159,212,0.08); }
   .detach-badge { fill: var(--accent); font-size: 16px; font-family: system-ui; font-weight: 700; }
 
@@ -345,6 +351,8 @@
     <div id="hud-human">Click a family cell, then a letter on the stage.</div>
     <div class="hud" id="hud"></div>
     <div class="hud" id="perf">frame p95: —</div>
+    <div id="exception-count" class="layout-only" title="Per-class detach overrides in designed.json">Exceptions: —</div>
+    <div id="class-sheet" class="layout-only" title="All members of the selected class in one slot"></div>
   </div>
 
   <div class="panel grow">
@@ -469,6 +477,8 @@
   }
 
   const stage = new JCZStage($("stage-host"), {
+    getMode: () => state.mode,
+    onStatus: status,
     onSelect: updateHud,
     onEdit: onEdit,
     onDrag: () => {
@@ -593,8 +603,95 @@
     s.textContent = `@font-face{font-family:"LabJohab";src:url("/lab/scratch/${state.base}/Lab.ttf?t=${bust||Date.now()}") format("truetype");}`;
   }
 
+  function countExceptionsForSlot(template, slot) {
+    const cfg = ((state.rules || {}).templates || {})[template] || {};
+    const atoms = (cfg.atoms || {})[slot] || {};
+    return Object.keys(atoms).length;
+  }
+
+  function updateExceptionCount() {
+    const el = $("exception-count");
+    if (!el) return;
+    const ids = [...stage.selection];
+    if (!ids.length) {
+      el.textContent = "Exceptions: —";
+      return;
+    }
+    const parts = [];
+    for (const id of ids) {
+      const c = stage.compById(id);
+      if (!c || c.kind !== "slot" || !c.template || !c.slot) continue;
+      const n = countExceptionsForSlot(c.template, c.slot);
+      parts.push(`${c.template}.${c.slot}: ${n} detach${n === 1 ? "" : "es"}`);
+    }
+    el.textContent = parts.length ? `Exceptions · ${parts.join(" · ")}` : "Exceptions: —";
+  }
+
+  function updateClassSheet() {
+    const host = $("class-sheet");
+    if (!host) return;
+    host.innerHTML = "";
+    const id = [...stage.selection][0];
+    if (!id || !state.scene) return;
+    const c = stage.compById(id);
+    if (!c || c.kind !== "slot" || !c.template || !c.slot) return;
+    const cfg = ((state.rules || {}).templates || {})[c.template] || {};
+    const atomMap = (cfg.atoms || {})[c.slot] || {};
+    // Prefer siblings from the family grid / scene when present.
+    const members = [];
+    const seen = new Set();
+    for (const row of (state.explorer && state.explorer.visibleRows
+      ? state.explorer.visibleRows()
+      : []) || []) {
+      const atoms = []
+        .concat(row.onset || [])
+        .concat(row.nucleus ? [row.nucleus] : [])
+        .concat(row.coda || []);
+      for (const a of atoms) {
+        if (a && !seen.has(a)) {
+          seen.add(a);
+          members.push(a);
+        }
+      }
+      if (members.length >= 24) break;
+    }
+    if (!members.length && c.atom) members.push(c.atom);
+    for (const atom of members.slice(0, 24)) {
+      const ol = (state.outlines || {})[atom] || (state.scene.outlines || {})[atom];
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "thumb");
+      svg.setAttribute("viewBox", "0 0 1000 1000");
+      svg.setAttribute("title", atom + (atomMap[atom] ? " [detached]" : ""));
+      if (ol && ol.d) {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", ol.d);
+        path.setAttribute("fill", atomMap[atom] ? "#e8b84a" : "#d6d8de");
+        // Rough fit into thumb using ideo
+        const ideo = state.scene.ideo || [0, 0, 1000, 1000];
+        const sx = 1000 / Math.max(ideo[2] - ideo[0], 1);
+        const sy = -1000 / Math.max(ideo[3] - ideo[1], 1);
+        const e = -ideo[0] * sx;
+        const f = ideo[3] * (-sy);
+        path.setAttribute("transform", `matrix(${sx} 0 0 ${sy} ${e} ${f})`);
+        svg.appendChild(path);
+      } else {
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("x", "500");
+        t.setAttribute("y", "560");
+        t.setAttribute("text-anchor", "middle");
+        t.setAttribute("font-size", "420");
+        t.setAttribute("fill", "#888");
+        t.textContent = atom;
+        svg.appendChild(t);
+      }
+      host.appendChild(svg);
+    }
+  }
+
   function updateHud() {
     const ids = [...stage.selection];
+    updateExceptionCount();
+    updateClassSheet();
     if (!ids.length) {
       $("hud-human").textContent = "Click a family cell, then a letter on the stage.";
       $("hud").textContent = "";
