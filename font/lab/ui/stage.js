@@ -218,24 +218,60 @@
       }));
     }
 
+    const glyphMode = this.currentMode() === "glyph";
     for (const id of this.selection) {
       const c = this.compById(id);
       if (!c) continue;
-      const r = boxToRect(c.cell);
-      this.layerHandles.appendChild(el("rect", {
-        x: r.x, y: r.y, width: r.w, height: r.h,
-        class: "region-bounds", fill: "none",
-      }));
-      const handles = [
-        ["nw", r.x, r.y], ["n", r.x + r.w / 2, r.y], ["ne", r.x + r.w, r.y],
-        ["w", r.x, r.y + r.h / 2], ["e", r.x + r.w, r.y + r.h / 2],
-        ["sw", r.x, r.y + r.h], ["s", r.x + r.w / 2, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
-      ];
-      for (const [name, x, y] of handles) {
+      if (glyphMode) {
+        // Glyph mode: show the letter's design_box on the design grid (read
+        // layout slots as dashed previews). Scale handle is aspect-locked by default.
+        const dbox = c.design_box || this.scene.ideo;
+        const grid = this.scene.ideo;
+        const gw = Math.max(grid[2] - grid[0], 1e-9);
+        const gh = Math.max(grid[3] - grid[1], 1e-9);
+        // Map font y-up design_box into unit square for the stage.
+        const ux = (dbox[0] - grid[0]) / gw;
+        const uy = (grid[3] - dbox[3]) / gh;
+        const uw = (dbox[2] - dbox[0]) / gw;
+        const uh = (dbox[3] - dbox[1]) / gh;
+        const r = boxToRect([ux, uy, uw, uh]);
         this.layerHandles.appendChild(el("rect", {
-          x: x - 5, y: y - 5, width: 10, height: 10,
-          class: "handle", "data-handle": name, "data-id": id,
+          x: r.x, y: r.y, width: r.w, height: r.h,
+          class: "region-bounds", fill: "none",
         }));
+        // Corner scale handles only (aspect-locked unless unlocked by host UI).
+        for (const [name, x, y] of [
+          ["nw", r.x, r.y], ["ne", r.x + r.w, r.y],
+          ["sw", r.x, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
+        ]) {
+          this.layerHandles.appendChild(el("rect", {
+            x: x - 5, y: y - 5, width: 10, height: 10,
+            class: "handle", "data-handle": name, "data-id": id, "data-glyph": "1",
+          }));
+        }
+        // Dashed layout slot preview (read-only).
+        const cellR = boxToRect(c.cell);
+        this.layerGuides.appendChild(el("rect", {
+          x: cellR.x, y: cellR.y, width: cellR.w, height: cellR.h,
+          class: "slot-preview",
+        }));
+      } else {
+        const r = boxToRect(c.cell);
+        this.layerHandles.appendChild(el("rect", {
+          x: r.x, y: r.y, width: r.w, height: r.h,
+          class: "region-bounds", fill: "none",
+        }));
+        const handles = [
+          ["nw", r.x, r.y], ["n", r.x + r.w / 2, r.y], ["ne", r.x + r.w, r.y],
+          ["w", r.x, r.y + r.h / 2], ["e", r.x + r.w, r.y + r.h / 2],
+          ["sw", r.x, r.y + r.h], ["s", r.x + r.w / 2, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
+        ];
+        for (const [name, x, y] of handles) {
+          this.layerHandles.appendChild(el("rect", {
+            x: x - 5, y: y - 5, width: 10, height: 10,
+            class: "handle", "data-handle": name, "data-id": id,
+          }));
+        }
       }
     }
 

@@ -255,7 +255,11 @@
   #exception-count { color: var(--muted); font-size: 0.8rem; margin: 0.25rem 0; }
   #class-sheet { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; max-height: 12rem; overflow: auto; }
   #class-sheet .thumb { width: 48px; height: 48px; border: 1px solid var(--line); background: #111; }
-  body[data-lab-mode="glyph"] .layout-only { opacity: 0.45; pointer-events: none; }
+  body[data-lab-mode="glyph"] .layout-only { display: none; }
+  body[data-lab-mode="layout"] .glyph-only { display: none; }
+  body[data-lab-mode="glyph"] .glyph-only { display: flex; }
+  .glyph-only { flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .slot-preview { stroke: #6a6e78; stroke-width: 1; stroke-dasharray: 5 4; fill: none; opacity: 0.7; pointer-events: none; }
   .marquee { stroke: #5b9fd4; stroke-width: 1; stroke-dasharray: 4 2; fill: rgba(91,159,212,0.08); }
   .detach-badge { fill: var(--accent); font-size: 16px; font-family: system-ui; font-weight: 700; }
 
@@ -342,11 +346,17 @@
       <div id="compiled-overlay">漢</div>
       <div class="ref-hanzi" title="Host size reference — same pixel size as the stage cell">漢</div>
     </div>
-    <div class="stage-actions">
+    <div class="stage-actions layout-only">
       <button type="button" id="btn-detach" class="secondary" title="Default edits move every glyph in this slot. This locks the change to the selected letter only (badge D).">Edit this letter only</button>
       <button type="button" id="btn-reattach" class="secondary" title="Remove the per-letter exception; follow the shared slot box again">Share with family again</button>
       <button type="button" id="btn-reset" class="secondary" title="Put the selection back to boxes from when you opened this glyph">Undo to when loaded</button>
       <button type="button" id="btn-reset-def" class="secondary" title="Delete scratch override and restore equal-split L0 for the selection">Program default</button>
+    </div>
+    <div class="stage-actions glyph-only" hidden>
+      <button type="button" id="btn-fit-ink" class="secondary" title="Set design_box to the letter's raw ink (no added margin)">Fit to ink</button>
+      <button type="button" id="btn-refit" class="secondary" title="Re-fit a stale design_box after the letter was redrawn">Re-fit</button>
+      <label class="check"><input type="checkbox" id="chk-aspect-lock" checked /> Aspect lock</label>
+      <span id="glyph-warn" class="help" style="color:var(--accent)"></span>
     </div>
     <div id="hud-human">Click a family cell, then a letter on the stage.</div>
     <div class="hud" id="hud"></div>
@@ -692,6 +702,7 @@
     const ids = [...stage.selection];
     updateExceptionCount();
     updateClassSheet();
+    if (state.mode === "glyph") updateGlyphModeUI();
     if (!ids.length) {
       $("hud-human").textContent = "Click a family cell, then a letter on the stage.";
       $("hud").textContent = "";
@@ -1303,9 +1314,94 @@
     document.body.dataset.labMode = state.mode;
     status(`Mode: ${state.mode}`, "ok");
     // Selection survives; undo entries from the other mode stay tagged for later.
+    updateGlyphModeUI();
     stage.render && stage.render();
   };
   document.body.dataset.labMode = state.mode;
+
+  async function updateGlyphModeUI() {
+    const warn = $("glyph-warn");
+    if (state.mode !== "glyph") {
+      if (warn) warn.textContent = "";
+      return;
+    }
+    const id = [...stage.selection][0];
+    const c = id ? stage.compById(id) : null;
+    if (!c || !c.atom) {
+      if (warn) warn.textContent = "Select a letter to edit its design_box.";
+      return;
+    }
+    try {
+      const q = new URLSearchParams({
+        base: state.base,
+        atom: c.atom,
+        template: c.template || "",
+        slot: c.slot || "",
+      });
+      const w = await api(`/api/placement/warnings?${q}`);
+      const bits = [];
+      if (w.stale) bits.push("stale design_box — Re-fit");
+      if (w.distortion) {
+        bits.push(
+          `distortion sx=${w.distortion.sx.toFixed(2)} sy=${w.distortion.sy.toFixed(2)}`,
+        );
+      }
+      bits.push(`class exceptions: ${w.exceptions_in_class}`);
+      if (warn) warn.textContent = bits.join(" · ");
+    } catch (e) {
+      if (warn) warn.textContent = e.message || "";
+    }
+  }
+
+  async function writeDesignBox(atom, box, ink) {
+    const r = await api("/api/glyphs/set", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        base: state.base,
+        mode: "glyph",
+        atom,
+        design_box: box,
+        ink_at_set: ink || box,
+        etag: state.etag,
+      }),
+    });
+    if (r.etag) state.etag = r.etag;
+    state.glyphs = state.glyphs || { atoms: {} };
+    state.glyphs.atoms = state.glyphs.atoms || {};
+    state.glyphs.atoms[atom] = {
+      design_box: box,
+      ink_at_set: ink || box,
+    };
+    // Refresh scene so previews use the new design_box.
+    const row = currentActiveRow();
+    if (row) await loadSceneFromRow(row);
+    await updateGlyphModeUI();
+    status(`design_box updated for ${atom}`, "ok");
+  }
+
+  $("btn-fit-ink").onclick = async () => {
+    if (state.mode !== "glyph") return;
+    const id = [...stage.selection][0];
+    const c = id ? stage.compById(id) : null;
+    if (!c || !c.atom) {
+      status("Select a letter first", "err");
+      return;
+    }
+    const ol = (state.scene && state.scene.outlines && state.scene.outlines[c.atom])
+      || state.outlines[c.atom];
+    if (!ol || !ol.ink) {
+      status("No ink bounds for this letter", "err");
+      return;
+    }
+    const box = ol.ink.slice();
+    await writeDesignBox(c.atom, box, box);
+  };
+
+  $("btn-refit").onclick = async () => {
+    // Same as fit-to-ink: refresh design_box + ink_at_set from current ink.
+    $("btn-fit-ink").onclick();
+  };
   const HELP = {
     face:
       "<strong>Face</strong> — Host letterforms for outlines and the scratch Lab.ttf. " +
