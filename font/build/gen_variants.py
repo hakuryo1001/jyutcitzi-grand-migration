@@ -73,6 +73,8 @@ TONE_MODE: dict[str, str] = {w: "nest" for w in WRAP if w != "full"}
 TONE_MODE["full"] = "nest"
 # Free per-radical sem overrides: radical char → (wrap, box).
 SEM_OVERRIDES: dict[tuple[str, str], tuple[float, float, float, float]] = {}
+# Thickness class sem boxes: (wrap, thin|medium|thick) → box.
+CLASS_SEM: dict[tuple[str, str], tuple[float, float, float, float]] = {}
 
 _WRAP_DEFAULT = dict(WRAP)
 _SEM_BOX_DEFAULT = dict(SEM_BOX)
@@ -156,11 +158,14 @@ def apply_layout_overlay(layout: dict | None = None, *, base: str | None = None)
                 SEM_OVERRIDES[(rad, slot)] = tuple(ov["sem"])  # type: ignore
             elif isinstance(ov, (list, tuple)) and len(ov) == 4:
                 SEM_OVERRIDES[(rad, slot)] = tuple(ov)  # type: ignore
+        for thickness, box in (cfg.get("classes") or {}).items():
+            if isinstance(box, (list, tuple)) and len(box) == 4:
+                CLASS_SEM[(slot, str(thickness))] = tuple(float(x) for x in box)
 
 
 def reload_geometry(*, base: str | None = None) -> None:
     """Reset wrap geometry, load wrapslots, then overlay designed.json#layout."""
-    global SEM_OVERRIDES
+    global SEM_OVERRIDES, CLASS_SEM
     WRAP.clear()
     WRAP.update(_WRAP_DEFAULT)
     SEM_BOX.clear()
@@ -168,6 +173,7 @@ def reload_geometry(*, base: str | None = None) -> None:
     TONE_MODE.clear()
     TONE_MODE.update(_TONE_MODE_DEFAULT)
     SEM_OVERRIDES = {}
+    CLASS_SEM = {}
     _load_wrapslots_geometry()
     apply_layout_overlay(base=base)
 
@@ -578,9 +584,20 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                 "tone_mode": mode if w != "full" else "nest",
             })
 
+    try:
+        from jczspec.semanophores import thickness_for as _thickness_for
+    except Exception:  # pragma: no cover
+        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+            return None
+
     for s in sl["semanophores"]:
         w = s["wrap"]
-        box = SEM_OVERRIDES.get((s["char"], w), SEM_BOX[w])
+        th = _thickness_for(s["char"], w)
+        box = SEM_OVERRIDES.get((s["char"], w))
+        if box is None and th:
+            box = CLASS_SEM.get((w, th))
+        if box is None:
+            box = SEM_BOX[w]
         out.append({
             "name": f"jcz.s.{s['cp']:04X}.{w}.k0",
             "kind": "sem_var",

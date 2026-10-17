@@ -153,6 +153,17 @@ grid in the lab — only `font/tools/change_grid.py`.
 After a glyph edit, flip a few family cells that reuse the same atom: all
 should show the new fill. Then Review → Save when the scratch diff looks right.
 
+## Phonetic region vs sem box
+
+On partition wraps (`s-left`, `s-right`, `s-top`, `s-bottom`, `s-cap`, `s-cup`),
+layout stores an optional phonetic region that may overlap the sem band. The sem
+box itself is unchanged. Layout mode edits the shared edge only. Glyph mode does
+not write it.
+
+Thickness is the subtype: edits while viewing `s-left` + thin write
+`classes.thin`, `inners.thin`, and `phonetic.thin.<Template.slot>` — not medium
+or thick, and not the shared face-wide template slots.
+
 ## What we are not doing
 
 - Not fitting every letter to its own ink by default.

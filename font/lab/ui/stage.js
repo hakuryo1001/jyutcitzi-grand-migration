@@ -99,15 +99,28 @@
     return {
       wrapInner: kind === "slot" ? this.scene.wrap_inner : null,
       fit: this.scene.fit,
-      toned: !!this.scene.toned && (kind === "slot" || kind === "sem"),
+      toned: !!this.scene.toned && (kind === "slot" || kind === "sem" || kind === "inner"),
       kind: kind,
     };
+  };
+
+  /** Shared edge of the phonetic region that faces the sem (partition wraps). */
+  Stage.prototype.innerSharedEdge = function () {
+    const w = (this.scene && this.scene.wrap) || "";
+    return ({
+      "s-left": "w",
+      "s-right": "e",
+      "s-top": "n",
+      "s-bottom": "s",
+      "s-cap": "n",
+      "s-cup": "s",
+    })[w] || null;
   };
 
   Stage.prototype.recomputeInk = function (comp) {
     const cell = comp.cell;
     const ol = this.scene.outlines[comp.atom];
-    if (comp.mode === "frame" || comp.kind === "fit") {
+    if (comp.mode === "frame" || comp.kind === "fit" || comp.kind === "inner") {
       comp.ink = cell.slice();
       return;
     }
@@ -129,11 +142,11 @@
     let kind = opts.kind;
     if (kind === "tone" || kind === "fit") {
       comp.cell = local.slice();
-    } else if (kind === "sem") {
+    } else if (kind === "sem" || kind === "inner") {
       comp.cell = P.localToCell(local, {
         fit: this.scene.fit,
         toned: !!this.scene.toned,
-        kind: "sem",
+        kind: kind,
       });
     } else {
       comp.cell = P.localToCell(local, {
@@ -144,6 +157,20 @@
       });
     }
     this.recomputeInk(comp);
+    // Phonetic region drives nesting for letter slots.
+    if (kind === "inner" && this.scene) {
+      this.scene.wrap_inner = comp.local.slice();
+      for (const c of this.scene.components) {
+        if (c.kind !== "slot" || c.id === comp.id) continue;
+        c.cell = P.localToCell(c.local, {
+          wrapInner: this.scene.wrap_inner,
+          fit: this.scene.fit,
+          toned: !!this.scene.toned,
+          kind: "slot",
+        });
+        this.recomputeInk(c);
+      }
+    }
   };
 
   Stage.prototype.render = function () {
@@ -166,7 +193,7 @@
         "data-id": c.id,
         fill: "none",
       });
-      if (c.kind === "fit" || c.kind === "tone") {
+      if (c.kind === "fit" || c.kind === "tone" || c.kind === "inner") {
         slotRect.setAttribute("class", slotRect.getAttribute("class") + " frame-" + c.kind);
         if (c.kind === "tone" && this.toneOverlaps(c)) {
           slotRect.classList.add("overlap-warn");
@@ -176,7 +203,7 @@
         this.layerSlots.appendChild(slotRect);
       }
 
-      if (c.mode === "frame" || !c.atom) continue;
+      if (c.mode === "frame" || c.kind === "inner" || !c.atom) continue;
       const ol = outlines[c.atom];
       if (!ol || !ol.d) continue;
 
@@ -212,7 +239,7 @@
 
     // Thin read-only ink guide (layout mode). Handles sit on the class region.
     for (const c of comps) {
-      if (c.mode === "frame" || c.kind === "fit" || !c.ink) continue;
+      if (c.mode === "frame" || c.kind === "fit" || c.kind === "inner" || !c.ink) continue;
       const inkR = boxToRect(c.ink);
       this.layerGuides.appendChild(el("rect", {
         x: inkR.x, y: inkR.y, width: inkR.w, height: inkR.h,
@@ -224,6 +251,15 @@
     for (const id of this.selection) {
       const c = this.compById(id);
       if (!c) continue;
+      // Glyph mode does not edit the phonetic region (layout data).
+      if (glyphMode && (c.kind === "inner" || c.kind === "fit" || c.kind === "sem")) {
+        const cellR = boxToRect(c.cell);
+        this.layerGuides.appendChild(el("rect", {
+          x: cellR.x, y: cellR.y, width: cellR.w, height: cellR.h,
+          class: "slot-preview",
+        }));
+        continue;
+      }
       if (glyphMode) {
         // Glyph mode: show the letter's design_box on the design grid (read
         // layout slots as dashed previews). Scale handle is aspect-locked by default.
@@ -263,16 +299,33 @@
           x: r.x, y: r.y, width: r.w, height: r.h,
           class: "region-bounds", fill: "none",
         }));
-        const handles = [
-          ["nw", r.x, r.y], ["n", r.x + r.w / 2, r.y], ["ne", r.x + r.w, r.y],
-          ["w", r.x, r.y + r.h / 2], ["e", r.x + r.w, r.y + r.h / 2],
-          ["sw", r.x, r.y + r.h], ["s", r.x + r.w / 2, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
-        ];
-        for (const [name, x, y] of handles) {
-          this.layerHandles.appendChild(el("circle", {
-            cx: x, cy: y, r: HANDLE_R,
-            class: "handle", "data-handle": name, "data-id": id,
-          }));
+        // Phonetic region: only the shared edge that faces the sem.
+        if (c.kind === "inner") {
+          const edge = this.innerSharedEdge();
+          const pts = {
+            n: [r.x + r.w / 2, r.y],
+            s: [r.x + r.w / 2, r.y + r.h],
+            w: [r.x, r.y + r.h / 2],
+            e: [r.x + r.w, r.y + r.h / 2],
+          };
+          if (edge && pts[edge]) {
+            this.layerHandles.appendChild(el("circle", {
+              cx: pts[edge][0], cy: pts[edge][1], r: HANDLE_R,
+              class: "handle", "data-handle": edge, "data-id": id,
+            }));
+          }
+        } else {
+          const handles = [
+            ["nw", r.x, r.y], ["n", r.x + r.w / 2, r.y], ["ne", r.x + r.w, r.y],
+            ["w", r.x, r.y + r.h / 2], ["e", r.x + r.w, r.y + r.h / 2],
+            ["sw", r.x, r.y + r.h], ["s", r.x + r.w / 2, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
+          ];
+          for (const [name, x, y] of handles) {
+            this.layerHandles.appendChild(el("circle", {
+              cx: x, cy: y, r: HANDLE_R,
+              class: "handle", "data-handle": name, "data-id": id,
+            }));
+          }
         }
       }
     }
@@ -357,6 +410,7 @@
     });
 
     // Glyph mode: only scale handles edit design_box; body drag is selection-only.
+    // Inner (phonetic region): body drag is selection-only; only the shared-edge handle moves.
     let kind = hit.type === "handle" ? "resize" : "move";
     if (this.currentMode() === "glyph") {
       if (hit.type !== "handle") {
@@ -366,6 +420,25 @@
         return;
       }
       kind = "glyph-scale";
+    } else if (hit.type === "body") {
+      const bodyComp = this.compById(hit.id);
+      if (bodyComp && bodyComp.kind === "inner") {
+        this.render();
+        if (this.opts.onSelect) this.opts.onSelect(this);
+        e.preventDefault();
+        return;
+      }
+    } else if (hit.type === "handle") {
+      const hComp = this.compById(hit.id);
+      if (hComp && hComp.kind === "inner") {
+        const edge = this.innerSharedEdge();
+        if (!edge || hit.handle !== edge) {
+          this.render();
+          if (this.opts.onSelect) this.opts.onSelect(this);
+          e.preventDefault();
+          return;
+        }
+      }
     }
 
     this._drag = {
@@ -450,6 +523,7 @@
     if (c.kind === "fit") return "fit";
     if (c.kind === "tone") return "tone";
     if (c.kind === "sem") return "sem";
+    if (c.kind === "inner") return "inner";
     return "slot";
   };
 
@@ -501,7 +575,7 @@
       wrapInner:
         kind === "slot" && this.scene.wrap !== "full" ? this.scene.wrap_inner : null,
       fit: this.scene.fit,
-      toned: !!this.scene.toned && (kind === "slot" || kind === "sem"),
+      toned: !!this.scene.toned && (kind === "slot" || kind === "sem" || kind === "inner"),
       kind: kind,
     });
     this.applyLocal(c, local);
@@ -509,7 +583,8 @@
 
   Stage.prototype.resizeFromHandle = function (c, snap, handle, u, e) {
     const shift = e.shiftKey;
-    const alt = e.altKey;
+    // Phonetic region: pin the three non-shared edges; ignore alt (would unpin).
+    const alt = c.kind === "inner" ? false : e.altKey;
     // Always resize the class region (cell). Ink is a read-only guide.
     const base = snap.cell.slice();
     let [x, y, w, h] = base;
@@ -655,6 +730,21 @@
       } else if (c.kind === "tone") {
         this.rules.tone = this.rules.tone || {};
         this.rules.tone.box = c.local.slice();
+      } else if (c.kind === "inner") {
+        const wrap = this.scene.wrap;
+        const th = c.thickness || this.scene.thickness;
+        if (wrap && wrap !== "full") {
+          this.layout = this.layout || {};
+          this.layout.slots = this.layout.slots || {};
+          this.layout.slots[wrap] = this.layout.slots[wrap] || {};
+          if (th) {
+            this.layout.slots[wrap].inners = this.layout.slots[wrap].inners || {};
+            this.layout.slots[wrap].inners[th] = c.local.slice();
+          } else {
+            this.layout.slots[wrap].inner = c.local.slice();
+          }
+          this.scene.wrap_inner = c.local.slice();
+        }
       }
     }
   };
@@ -683,6 +773,11 @@
       return;
     }
     if (!this.selection.size) return;
+    // Phonetic region only moves via its shared-edge handle.
+    if ([...this.selection].some((id) => {
+      const c = this.compById(id);
+      return c && c.kind === "inner";
+    })) return;
     const step = e.shiftKey ? this.nudgeStep * 5 : this.nudgeStep;
     let dx = 0, dy = 0;
     if (e.key === "ArrowLeft") dx = -step;

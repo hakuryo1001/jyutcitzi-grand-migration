@@ -230,7 +230,7 @@ def local_to_cell(
     """
     if kind in ("tone", "fit"):
         return local
-    if kind == "sem":
+    if kind in ("sem", "inner"):
         if toned and fit is not None:
             return nest_box(fit, local)
         return local
@@ -261,7 +261,7 @@ def cell_to_local(
 
     if kind in ("tone", "fit"):
         return cell
-    if kind == "sem":
+    if kind in ("sem", "inner"):
         if toned and fit is not None:
             return unnest(fit, cell)
         return cell

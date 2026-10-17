@@ -19,12 +19,16 @@ from jczspec.families import classify_family, template_for
 from jczspec.inventory import INITIAL_MODE, UNARY_MARK
 from jczspec.parse import SyllableParse
 from lab.families import (
+    PARTITION_WRAPS,
+    class_inner_key,
+    class_phonetic_key,
     default_local,
     equal_split_default,
     family_key,
     get_local,
     template_cfgs,
     tone_cfg,
+    wrap_inner as resolve_wrap_inner,
 )
 from jczspec.semanophores import pair_allowed, thickness_for
 from build.design_box import resolve_design_box
@@ -95,6 +99,9 @@ def resolve_local_box(
     key: str,
 ) -> tuple[float, float, float, float]:
     if kind == "slot":
+        # Thickness-scoped phonetic slot (does not write the shared template).
+        if key.startswith("layout.slots.") and ".phonetic." in key:
+            return get_local(rules, layout, key)
         default = default_local(template, slot)
         return resolve_slot_box(template, slot, default, template_cfgs(rules), atom=atom)
     return get_local(rules, layout, key)
@@ -181,9 +188,13 @@ def build_scene(
     tc = tone_cfg(rules)
     fit_local = tc["fit"]
     tone_local = tc["box"]
+    # Thickness known once we have a sem; resolve wrap_inner after thickness_for.
+    thickness = thickness_for(sem, wrap_s) if has_sem and sem else None
     wrap_inner = None
     if wrap_s != "full" and wrap_s in WRAP:
-        wrap_inner = tuple(WRAP[wrap_s])
+        wrap_inner = resolve_wrap_inner(
+            layout, wrap_s, thickness=thickness, rules=rules
+        )
 
     full = json.loads(FULL.read_text(encoding="utf-8"))
     bases = full.get("bases") or {}
@@ -287,8 +298,14 @@ def build_scene(
             }
         )
 
+    def slot_layout_key(template: str, slot: str) -> str:
+        """Thickness class owns letter layout; do not write the shared template."""
+        base_key = family_key(template, slot)
+        if thickness and wrap_s != "full":
+            return class_phonetic_key(wrap_s, thickness, template, slot)
+        return base_key
+
     # Semanophore — radical override > thickness class box > slot sem
-    thickness = thickness_for(sem, wrap_s) if has_sem and sem else None
     if has_sem and sem:
         if _has_radical_override(layout, wrap_s, sem):
             sem_key = f"layout.slots.{wrap_s}.radicals.{sem}"
@@ -333,6 +350,42 @@ def build_scene(
             )
             c["detached"] = _has_radical_override(layout, wrap_s, sem)
 
+    # Phonetic region frame (partition wraps) — may overlap sem; letters nest into it.
+    # Per-thickness when classified (thin/medium/thick); else slot-level.
+    if has_sem and wrap_s in PARTITION_WRAPS:
+        inner_key = class_inner_key(wrap_s, thickness)
+        local_inner = get_local(rules, layout, inner_key)
+        inner_cell = local_to_cell(
+            local_inner,
+            wrap_inner=None,
+            fit=fit_local if toned else None,
+            toned=toned,
+            kind="inner",
+        )
+        components.append(
+            {
+                "id": "inner",
+                "role": "inner",
+                "atom": "",
+                "kind": "inner",
+                "template": "",
+                "slot": "inner",
+                "key": inner_key,
+                "atom_key": None,
+                "local": list(local_inner),
+                "cell": list(inner_cell),
+                "ink": list(inner_cell),
+                "equal_split": list(equal_split_default(inner_key)),
+                "mode": "frame",
+                "tuck": False,
+                "detached": False,
+                "label": f"phonetic region ({thickness})" if thickness else "phonetic region",
+                "thickness": thickness,
+            }
+        )
+        # Keep WRAP / wrap_inner in sync with the resolved box for this scene.
+        wrap_inner = tuple(local_inner)
+
     # Phonetic letters via shape_families slot keys + atoms
     if fam == "unary" or tmpl == "U":
         if p.is_syllabic or (not onset and nuc and not coda):
@@ -343,7 +396,7 @@ def build_scene(
                 template="U",
                 slot="lt",
                 kind="slot",
-                key="U.lt",
+                key=slot_layout_key("U", "lt"),
                 tuck=False,
             )
             add_letter(
@@ -353,7 +406,7 @@ def build_scene(
                 template="U",
                 slot="mk",
                 kind="slot",
-                key="U.mk",
+                key=slot_layout_key("U", "mk"),
                 tuck=False,
             )
         elif onset and not nuc:
@@ -364,7 +417,7 @@ def build_scene(
                 template="U",
                 slot="lt",
                 kind="slot",
-                key="U.lt",
+                key=slot_layout_key("U", "lt"),
                 tuck=False,
             )
             add_letter(
@@ -374,7 +427,7 @@ def build_scene(
                 template="U",
                 slot="mk",
                 kind="slot",
-                key="U.mk",
+                key=slot_layout_key("U", "mk"),
                 tuck=False,
             )
     else:
@@ -394,7 +447,6 @@ def build_scene(
             # NC/CO onset_n conventions
             if tmpl == "CO":
                 slot = f"h{len(onset)}on{idx}"
-            key = family_key(tmpl, slot)
             add_letter(
                 cid=f"{role}{idx}",
                 role=role,
@@ -402,7 +454,7 @@ def build_scene(
                 template=tmpl,
                 slot=slot,
                 kind="slot",
-                key=key,
+                key=slot_layout_key(tmpl, slot),
             )
 
     # FIT frame (toned) — cell-level; wrap square nests into it, tone sits outside.
@@ -606,7 +658,7 @@ def _synthetic_siblings(
         label = "".join(new_onset) + (new_nuc or "") + "".join(new_coda)
         comps: list[dict] = []
         for c in hero_components:
-            if c["kind"] in ("fit", "tone", "sem"):
+            if c["kind"] in ("fit", "tone", "sem", "inner"):
                 comps.append(dict(c))
                 continue
             atom = c["atom"]

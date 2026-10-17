@@ -167,7 +167,7 @@
     const kind = opts.kind || "slot";
     // tone/fit stay cell-level (outermost); toned sem nests into FIT.
     if (kind === "tone" || kind === "fit") return local.slice();
-    if (kind === "sem") {
+    if (kind === "sem" || kind === "inner") {
       if (opts.toned && opts.fit) return nest(opts.fit, local);
       return local.slice();
     }
@@ -181,7 +181,7 @@
     opts = opts || {};
     const kind = opts.kind || "slot";
     if (kind === "tone" || kind === "fit") return cell.slice();
-    if (kind === "sem") {
+    if (kind === "sem" || kind === "inner") {
       if (opts.toned && opts.fit) return unnest(opts.fit, cell);
       return cell.slice();
     }

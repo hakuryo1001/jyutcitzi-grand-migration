@@ -267,9 +267,11 @@
   .cell-border { stroke: #3a3d44; stroke-width: 2; }
   .slot-box { stroke: #5a5e68; stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.55; }
   .slot-box.selected { stroke: var(--accent); opacity: 0.85; }
-  .frame-fit { stroke: var(--fit); stroke-dasharray: 6 3; opacity: 0.8; }
+  .frame-fit { stroke: var(--fit); stroke-dasharray: 6 3; opacity: 0.8; pointer-events: none; }
   .frame-tone { stroke: var(--tone); stroke-dasharray: 6 3; opacity: 0.85; }
   .frame-tone.overlap-warn { stroke: #ff4444; stroke-width: 3; stroke-dasharray: none; }
+  /* Phonetic region is a guide — must not steal clicks from letters underneath. */
+  .frame-inner { stroke: #7eb8c9; stroke-dasharray: 5 3; opacity: 0.85; pointer-events: none; }
   .ink-path { fill: var(--ink); }
   .ink-g.selected .ink-path { fill: #f0e6c8; }
   .ink-bounds { stroke: var(--accent); stroke-width: 1.5; }
@@ -786,11 +788,22 @@
         humans.push(
           `${role}${atom} — edit design_box via corner handles or Fit to ink (body-drag selects only)`,
         );
+      } else if (c.kind === "inner") {
+        const th = c.thickness || (state.scene && state.scene.thickness);
+        humans.push(
+          th
+            ? `Phonetic region (${th}) — shared edge only; does not change other thicknesses`
+            : "Phonetic region — drag the shared edge into the sem band; sem box stays put",
+        );
       } else {
+        const th = (state.scene && state.scene.thickness) || null;
+        const wrap = (state.scene && state.scene.wrap) || "full";
         humans.push(
           c.detached
             ? `${role}${atom} — detached (this letter only)`
-            : `${role}${atom} — shared with this whole family`,
+            : th && wrap !== "full"
+              ? `${role}${atom} — shared with ${wrap} ${th} only`
+              : `${role}${atom} — shared with this whole family`,
         );
       }
       const parts = [
@@ -840,11 +853,46 @@
         layout.slots[m[1]].classes = layout.slots[m[1]].classes || {};
         layout.slots[m[1]].classes[m[2]] = box;
       }
+    } else if (key.startsWith("layout.slots.") && key.includes(".phonetic.")) {
+      // layout.slots.<wrap>.phonetic.<thickness>.<Template.slot>
+      const m = key.match(/^layout\.slots\.(.+)\.phonetic\.(.+)\.(.+)$/);
+      if (m) {
+        const wrap = m[1], thickness = m[2], tmplSlot = m[3];
+        layout.slots = layout.slots || {};
+        layout.slots[wrap] = layout.slots[wrap] || {};
+        layout.slots[wrap].phonetic = layout.slots[wrap].phonetic || {};
+        layout.slots[wrap].phonetic[thickness] = layout.slots[wrap].phonetic[thickness] || {};
+        layout.slots[wrap].phonetic[thickness][tmplSlot] = box;
+      }
+    } else if (key.startsWith("layout.slots.") && key.includes(".inners.")) {
+      const m = key.match(/^layout\.slots\.(.+)\.inners\.(.+)$/);
+      if (m) {
+        const wrap = m[1], thickness = m[2];
+        layout.slots = layout.slots || {};
+        layout.slots[wrap] = layout.slots[wrap] || {};
+        layout.slots[wrap].inners = layout.slots[wrap].inners || {};
+        layout.slots[wrap].inners[thickness] = box;
+        if (
+          state.scene &&
+          state.scene.wrap === wrap &&
+          (state.scene.thickness || null) === thickness
+        ) {
+          state.scene.wrap_inner = box.slice();
+        }
+      }
     } else if (key.startsWith("layout.slots.") && key.endsWith(".sem")) {
       const wrap = key.slice("layout.slots.".length, -".sem".length);
       layout.slots = layout.slots || {};
       layout.slots[wrap] = layout.slots[wrap] || {};
       layout.slots[wrap].sem = box;
+    } else if (key.startsWith("layout.slots.") && key.endsWith(".inner")) {
+      const wrap = key.slice("layout.slots.".length, -".inner".length);
+      layout.slots = layout.slots || {};
+      layout.slots[wrap] = layout.slots[wrap] || {};
+      layout.slots[wrap].inner = box;
+      if (state.scene && state.scene.wrap === wrap && !state.scene.thickness) {
+        state.scene.wrap_inner = box.slice();
+      }
     } else if (key.includes("@")) {
       const [tmplSlot, atom] = key.split("@");
       const [tmpl, slot] = tmplSlot.split(".");
@@ -995,6 +1043,38 @@
       }
       return (s && s.sem) || c.local;
     }
+    if (c.kind === "inner") {
+      const sc = tmplScene || state.scene || {};
+      const w = sc.wrap;
+      const th = c.thickness || sc.thickness;
+      const s = state.layout.slots && state.layout.slots[w];
+      if (th && s && s.inners && s.inners[th]) return s.inners[th].slice();
+      if (s && s.inner) return s.inner.slice();
+      if (sc.wrap_inner) return sc.wrap_inner.slice();
+      return c.local.slice();
+    }
+    // Thickness-scoped phonetic slot
+    if (c.key && c.key.includes(".phonetic.")) {
+      const m = c.key.match(/^layout\.slots\.(.+)\.phonetic\.(.+)\.(.+)$/);
+      if (m) {
+        const s = state.layout.slots && state.layout.slots[m[1]];
+        const box = s && s.phonetic && s.phonetic[m[2]] && s.phonetic[m[2]][m[3]];
+        if (box) return box.slice();
+      }
+      // Fall through to template slot if present on the key's Template.slot tail
+      const tail = c.key.split(".phonetic.")[1];
+      if (tail) {
+        const parts = tail.split(".");
+        // thickness.Template.slot
+        if (parts.length >= 3) {
+          const tmpl = parts[1], slot = parts.slice(2).join(".");
+          const cfg = state.rules.templates && state.rules.templates[tmpl];
+          const box = cfg && cfg.slots && cfg.slots[slot];
+          if (box) return box.slice();
+        }
+      }
+      return c.local.slice();
+    }
     const cfg = state.rules.templates && state.rules.templates[c.template];
     const box = cfg && cfg.slots && cfg.slots[c.slot];
     if (box) return box.slice();
@@ -1015,11 +1095,11 @@
       // Wrap square first, then FIT; tone/fit stay cell-level (match place.js).
       if (out.kind === "tone" || out.kind === "fit") {
         out.cell = out.local.slice();
-      } else if (out.kind === "sem") {
+      } else if (out.kind === "sem" || out.kind === "inner") {
         out.cell = JCZPlace.localToCell(out.local, {
           fit: sc.fit,
           toned: !!sc.toned,
-          kind: "sem",
+          kind: out.kind,
         });
       } else {
         out.cell = JCZPlace.localToCell(out.local, {
@@ -1042,7 +1122,7 @@
     const STAGE = 1000;
     const P = JCZPlace;
     for (const c of comps) {
-      if (c.mode === "frame" || c.kind === "fit") {
+      if (c.mode === "frame" || c.kind === "fit" || c.kind === "inner") {
         const r = c.cell;
         const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
         rect.setAttribute("x", r[0] * STAGE);
@@ -1142,7 +1222,7 @@
     const wrap = row.wrap || "full";
     // Lone onset: tb vs lr are different slot keys (D-TB/D-LR, RA nest, CC *_tb/*_lr).
     const mode = on === 1 ? (rowOnsetMode(row) || "lr") : "-";
-    // Thickness class shares a sem box; keep thin/medium/thick scenes separate.
+    // Thickness class owns its layout; keep thin/medium/thick scenes separate.
     const thickness = row.thickness || "-";
     return `${on}:${co}:${toned}:${wrap}:${mode}:${thickness}`;
   }
@@ -1184,6 +1264,15 @@
         out.push(Object.assign({}, c));
         continue;
       }
+      if (c.kind === "inner") {
+        const thickness = row.thickness || null;
+        const wrap = row.wrap || "full";
+        let key = c.key;
+        if (thickness) key = `layout.slots.${wrap}.inners.${thickness}`;
+        else if (wrap !== "full") key = `layout.slots.${wrap}.inner`;
+        out.push(Object.assign({}, c, { thickness, key }));
+        continue;
+      }
       if (c.kind === "sem") {
         if (row.sem) {
           const thickness = row.thickness || null;
@@ -1222,7 +1311,19 @@
       } else if ((c.role === "onset" || c.id === "lt") && row.onset && row.onset[0] && !row.nucleus) {
         atom = row.onset[0];
       }
-      out.push(Object.assign({}, c, { atom, label: `${c.role} ${atom}` }));
+      let key = c.key;
+      const thickness = row.thickness || null;
+      const wrap = row.wrap || "full";
+      if (
+        c.kind === "slot" &&
+        thickness &&
+        wrap !== "full" &&
+        c.template &&
+        c.slot
+      ) {
+        key = `layout.slots.${wrap}.phonetic.${thickness}.${c.template}.${c.slot}`;
+      }
+      out.push(Object.assign({}, c, { atom, label: `${c.role} ${atom}`, key }));
     }
     return remapComponents(out, tmplScene);
   }

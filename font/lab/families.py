@@ -125,12 +125,20 @@ def default_local(template: str, slot: str) -> tuple[float, float, float, float]
     return (0.0, 0.0, 1.0, 1.0)
 
 
+# Partition wraps: phonetic region may overlap the sem box via an explicit inner.
+PARTITION_WRAPS = frozenset(
+    {"s-left", "s-right", "s-top", "s-bottom", "s-cap", "s-cup"}
+)
+
+
 def parse_family_key(key: str) -> dict[str, Any]:
     """Parse API key into kind + path components.
 
     Slot keys: ``CC.o2c3on0``. Atom keys: ``CC.o2c3on0@厶``.
     Sem: ``layout.slots.s-left.sem``.
-    Class: ``layout.slots.s-left.classes.thin``.
+    Inner: ``layout.slots.s-left.inner`` or ``…inners.thin`` (phonetic region).
+    Class sem: ``layout.slots.s-left.classes.thin``.
+    Class phonetic: ``layout.slots.s-left.phonetic.thin.D-TB.on``.
     Radical: ``layout.slots.s-left.radicals.亻``.
     """
     if key == "tone.box":
@@ -138,14 +146,36 @@ def parse_family_key(key: str) -> dict[str, Any]:
     if key == "tone.fit":
         return {"kind": "fit"}
     if key.startswith("layout.slots.") and ".radicals." in key:
-        # layout.slots.<wrap>.radicals.<char>
         rest = key[len("layout.slots.") :]
         wrap, _, radical = rest.partition(".radicals.")
         return {"kind": "radical", "wrap": wrap, "radical": radical}
+    if key.startswith("layout.slots.") and ".phonetic." in key:
+        # layout.slots.<wrap>.phonetic.<thickness>.<Template.slot>
+        rest = key[len("layout.slots.") :]
+        wrap, _, rest2 = rest.partition(".phonetic.")
+        thickness, _, tmpl_slot = rest2.partition(".")
+        if "." in tmpl_slot:
+            tmpl, slot = tmpl_slot.split(".", 1)
+        else:
+            tmpl, slot = tmpl_slot, ""
+        return {
+            "kind": "class_phonetic",
+            "wrap": wrap,
+            "thickness": thickness,
+            "template": tmpl,
+            "slot": slot,
+        }
+    if key.startswith("layout.slots.") and ".inners." in key:
+        rest = key[len("layout.slots.") :]
+        wrap, _, thickness = rest.partition(".inners.")
+        return {"kind": "inner", "wrap": wrap, "thickness": thickness}
     if key.startswith("layout.slots.") and ".classes." in key:
         rest = key[len("layout.slots.") :]
         wrap, _, thickness = rest.partition(".classes.")
         return {"kind": "class", "wrap": wrap, "thickness": thickness}
+    if key.startswith("layout.slots.") and key.endswith(".inner"):
+        wrap = key[len("layout.slots.") : -len(".inner")]
+        return {"kind": "inner", "wrap": wrap, "thickness": None}
     if key.startswith("layout.slots.") and key.endswith(".sem"):
         wrap = key[len("layout.slots.") : -len(".sem")]
         return {"kind": "sem", "wrap": wrap}
@@ -157,6 +187,16 @@ def parse_family_key(key: str) -> dict[str, Any]:
             return {"kind": "atom", "template": tmpl, "slot": slot, "atom": atom}
         return {"kind": "slot", "template": tmpl, "slot": rest}
     return {"kind": "unknown", "raw": key}
+
+
+def class_phonetic_key(wrap: str, thickness: str, template: str, slot: str) -> str:
+    return f"layout.slots.{wrap}.phonetic.{thickness}.{template}.{slot}"
+
+
+def class_inner_key(wrap: str, thickness: str | None) -> str:
+    if thickness:
+        return f"layout.slots.{wrap}.inners.{thickness}"
+    return f"layout.slots.{wrap}.inner"
 
 
 def family_key(template: str, slot: str, atom: str | None = None) -> str:
@@ -189,10 +229,26 @@ def is_overridden(rules: dict, layout: dict, key: str) -> bool:
         wrap = meta["wrap"]
         slots = (layout.get("slots") or {}).get(wrap) or {}
         return "sem" in slots
+    if meta["kind"] == "inner":
+        wrap = meta["wrap"]
+        thickness = meta.get("thickness")
+        slots = (layout.get("slots") or {}).get(wrap) or {}
+        if thickness:
+            box = (slots.get("inners") or {}).get(thickness)
+        else:
+            box = slots.get("inner")
+        return isinstance(box, (list, tuple)) and len(box) == 4
     if meta["kind"] == "class":
         wrap, thickness = meta["wrap"], meta["thickness"]
         classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes") or {}
         box = classes.get(thickness)
+        return isinstance(box, (list, tuple)) and len(box) == 4
+    if meta["kind"] == "class_phonetic":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        tmpl, slot = meta["template"], meta["slot"]
+        phon = ((layout.get("slots") or {}).get(wrap) or {}).get("phonetic") or {}
+        by_th = phon.get(thickness) or {}
+        box = by_th.get(f"{tmpl}.{slot}")
         return isinstance(box, (list, tuple)) and len(box) == 4
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
@@ -253,6 +309,35 @@ def get_local(rules: dict, layout: dict, key: str) -> tuple[float, float, float,
         if "sem" in slots:
             return tuple(float(x) for x in slots["sem"])  # type: ignore
         return (0.0, 0.0, 0.33, 1.0)
+    if meta["kind"] == "inner":
+        wrap = meta["wrap"]
+        thickness = meta.get("thickness")
+        slots = (layout.get("slots") or {}).get(wrap) or {}
+        box = None
+        if thickness:
+            box = (slots.get("inners") or {}).get(thickness)
+        if not (isinstance(box, (list, tuple)) and len(box) == 4):
+            box = slots.get("inner")
+        if isinstance(box, (list, tuple)) and len(box) == 4:
+            x, y, w, h = (float(v) for v in box)
+            if 0.0 <= x <= 1.0 and 0.0 <= y <= 1.0 and 0.0 < w <= 1.0 and 0.0 < h <= 1.0:
+                return (x, y, w, h)
+        # Absent → derive from class sem (if any) else slot sem + gap.
+        if thickness:
+            sem = get_local(rules, layout, f"layout.slots.{wrap}.classes.{thickness}")
+            gap = float(slots.get("gap", 0.02))
+            return _derived_inner(list(sem), gap, wrap)
+        return wrap_inner(layout, wrap)
+    if meta["kind"] == "class_phonetic":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        tmpl, slot = meta["template"], meta["slot"]
+        phon = ((layout.get("slots") or {}).get(wrap) or {}).get("phonetic") or {}
+        by_th = phon.get(thickness) or {}
+        box = by_th.get(f"{tmpl}.{slot}")
+        if isinstance(box, (list, tuple)) and len(box) == 4:
+            return tuple(float(x) for x in box)  # type: ignore
+        default = default_local(tmpl, slot)
+        return resolve_slot_box(tmpl, slot, default, template_cfgs(rules))
     if meta["kind"] == "atom":
         tmpl, slot, atom = meta["template"], meta["slot"], meta["atom"]
         default = default_local(tmpl, slot)
@@ -272,14 +357,31 @@ def equal_split_default(key: str) -> tuple[float, float, float, float]:
         return DEFAULT_FIT
     if meta["kind"] in ("sem", "radical", "class"):
         return (0.0, 0.0, 0.33, 1.0)
+    if meta["kind"] == "inner":
+        wrap = meta.get("wrap") or "s-left"
+        return tuple(WRAP.get(wrap, (0.0, 0.0, 1.0, 1.0)))  # type: ignore
+    if meta["kind"] == "class_phonetic":
+        return default_local(meta["template"], meta["slot"])
     if meta["kind"] in ("slot", "atom"):
         return default_local(meta["template"], meta["slot"])
     return (0.0, 0.0, 1.0, 1.0)
 
 
-def wrap_inner(layout: dict, wrap: str) -> tuple[float, float, float, float]:
+def wrap_inner(
+    layout: dict,
+    wrap: str,
+    *,
+    thickness: str | None = None,
+    rules: dict | None = None,
+) -> tuple[float, float, float, float]:
+    """Phonetic region for a wrap; thickness uses class inner / class sem when set."""
+    if wrap == "full":
+        return (0.0, 0.0, 1.0, 1.0)
+    if thickness:
+        key = class_inner_key(wrap, thickness)
+        return get_local(rules or {}, layout, key)
     apply_layout_overlay(layout)
-    if wrap == "full" or wrap not in WRAP:
+    if wrap not in WRAP:
         return (0.0, 0.0, 1.0, 1.0)
     return tuple(WRAP[wrap])  # type: ignore
 
@@ -296,11 +398,11 @@ def local_to_cell(
     """Map phonetic-local (or tone/fit/sem) box to cell coordinates.
 
     Matches compiler order: wrap square then nest(FIT, …) when toned;
-    tone/fit stay cell-level; toned sem nests into FIT.
+    tone/fit stay cell-level; toned sem/inner nests into FIT.
     """
     if kind in ("tone", "fit"):
         return local
-    if kind == "sem":
+    if kind in ("sem", "inner"):
         if toned:
             fit = tone_cfg(rules)["fit"]
             return nest_box(fit, local)  # type: ignore
@@ -328,11 +430,27 @@ def set_key(rules: dict, layout: dict, key: str, box: list[float] | tuple[float,
         wrap = meta["wrap"]
         layout.setdefault("slots", {}).setdefault(wrap, {})["sem"] = box
         return
+    if meta["kind"] == "inner":
+        wrap = meta["wrap"]
+        thickness = meta.get("thickness")
+        slot_cfg = layout.setdefault("slots", {}).setdefault(wrap, {})
+        if thickness:
+            slot_cfg.setdefault("inners", {})[thickness] = box
+        else:
+            slot_cfg["inner"] = box
+        return
     if meta["kind"] == "class":
         wrap, thickness = meta["wrap"], meta["thickness"]
         layout.setdefault("slots", {}).setdefault(wrap, {}).setdefault("classes", {})[
             thickness
         ] = box
+        return
+    if meta["kind"] == "class_phonetic":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        tmpl, slot = meta["template"], meta["slot"]
+        layout.setdefault("slots", {}).setdefault(wrap, {}).setdefault(
+            "phonetic", {}
+        ).setdefault(thickness, {})[f"{tmpl}.{slot}"] = box
         return
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
@@ -370,11 +488,33 @@ def delete_key(rules: dict, layout: dict, key: str) -> None:
         if isinstance(slots, dict) and "sem" in slots:
             del slots["sem"]
         return
+    if meta["kind"] == "inner":
+        wrap = meta["wrap"]
+        thickness = meta.get("thickness")
+        slots = (layout.get("slots") or {}).get(wrap)
+        if not isinstance(slots, dict):
+            return
+        if thickness:
+            inners = slots.get("inners")
+            if isinstance(inners, dict) and thickness in inners:
+                del inners[thickness]
+        elif "inner" in slots:
+            del slots["inner"]
+        return
     if meta["kind"] == "class":
         wrap, thickness = meta["wrap"], meta["thickness"]
         classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes")
         if isinstance(classes, dict) and thickness in classes:
             del classes[thickness]
+        return
+    if meta["kind"] == "class_phonetic":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        tmpl, slot = meta["template"], meta["slot"]
+        phon = ((layout.get("slots") or {}).get(wrap) or {}).get("phonetic")
+        if isinstance(phon, dict):
+            by_th = phon.get(thickness)
+            if isinstance(by_th, dict):
+                by_th.pop(f"{tmpl}.{slot}", None)
         return
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
@@ -467,6 +607,8 @@ def shape_families(
         add("fit", "tone.fit", "phonetic FIT · tone.fit")
     if has_sem and wrap and wrap != "full":
         add("sem", f"layout.slots.{wrap}.sem", f"sem [s] · {wrap}.sem")
+        if wrap in PARTITION_WRAPS:
+            add("inner", f"layout.slots.{wrap}.inner", f"phonetic region · {wrap}.inner")
     return out
 
 
@@ -485,6 +627,9 @@ def family_payload(
         "tone": "tone",
         "fit": "fit",
         "sem": "sem",
+        "inner": "inner",
+        "class": "sem",
+        "class_phonetic": "slot",
         "radical": "sem",
         "slot": "slot",
         "atom": "slot",
@@ -539,9 +684,22 @@ def flatten_geometry_keys(rules: dict, layout: dict) -> dict[str, list[float]]:
             continue
         if "sem" in cfg:
             out[f"layout.slots.{wrap}.sem"] = list(cfg["sem"])
+        if "inner" in cfg and isinstance(cfg["inner"], (list, tuple)) and len(cfg["inner"]) == 4:
+            out[f"layout.slots.{wrap}.inner"] = list(cfg["inner"])
+        for thickness, box in (cfg.get("inners") or {}).items():
+            if isinstance(box, (list, tuple)) and len(box) == 4:
+                out[f"layout.slots.{wrap}.inners.{thickness}"] = list(box)
         for thickness, box in (cfg.get("classes") or {}).items():
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 out[f"layout.slots.{wrap}.classes.{thickness}"] = list(box)
+        for thickness, slots_map in (cfg.get("phonetic") or {}).items():
+            if not isinstance(slots_map, dict):
+                continue
+            for tmpl_slot, box in slots_map.items():
+                if isinstance(box, (list, tuple)) and len(box) == 4:
+                    out[f"layout.slots.{wrap}.phonetic.{thickness}.{tmpl_slot}"] = list(
+                        box
+                    )
         for radical, box in (cfg.get("radicals") or {}).items():
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 out[f"layout.slots.{wrap}.radicals.{radical}"] = list(box)
