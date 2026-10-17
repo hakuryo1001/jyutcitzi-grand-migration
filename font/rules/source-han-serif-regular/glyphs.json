@@ -1,0 +1,9 @@
+{
+  "design_grid": {
+    "version": 1,
+    "font": [11.0, -104.0, 997.0, 867.0],
+    "font_fb": [-284.0, -104.0, 993.0, 891.0],
+    "reason": "frozen from union_ideo_box at e6017e3 (font_fb includes tone atoms, matching prior compile)"
+  },
+  "atoms": {}
+}

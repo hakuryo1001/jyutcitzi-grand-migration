@@ -195,7 +195,7 @@ def build_scene(
         cfg.update(json.loads(base_file.read_text(encoding="utf-8")))
 
     host = load_host(cfg)
-    # Ideo from full inventory letters (stable face frame; matches compile when slice is rich).
+    # Declared design grid — same constant the compiler uses (never inventory union).
     inv_letters = list(
         dict.fromkeys(
             list(full.get("consonants") or [])
@@ -203,17 +203,7 @@ def build_scene(
             + [a for a in onset + ([nuc] if nuc else []) + coda if a]
         )
     )
-    ideo = ideo_for_atoms(host, inv_letters)
-
-    # Prefer last Lab.ttf report ideo when present (onion-skin parity).
-    report_path = PKG / "lab" / "scratch" / base / "Lab.report.json"
-    if report_path.exists():
-        try:
-            rep = json.loads(report_path.read_text(encoding="utf-8"))
-            if rep.get("ideo_box") and len(rep["ideo_box"]) == 4:
-                ideo = tuple(float(x) for x in rep["ideo_box"])
-        except Exception:
-            pass
+    ideo = ideo_for_atoms(host, inv_letters, base=base)
 
     components: list[dict[str, Any]] = []
     outlines: dict[str, dict] = {}

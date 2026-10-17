@@ -12,8 +12,8 @@ from fontTools.ttLib import TTFont
 from build.compile_real import (
     resolve_outline,
     resolve_tone_outline,
-    union_ideo_box,
 )
+from build.geometry_docs import design_grid_for
 from jczspec.inventory import LEGACY_TONE_ATOMS, TONE_ATOMS, TONE_MN_FROM_LEGACY, UNARY_MARK
 
 REPO = Path(__file__).resolve().parents[2]
@@ -109,13 +109,27 @@ def load_host(base_cfg: dict) -> dict:
     }
 
 
-def ideo_for_atoms(host: dict, atoms: list[str]) -> tuple[float, float, float, float]:
-    letters = [
-        a
-        for a in atoms
-        if a and a != UNARY_MARK and a not in TONE_ATOMS and a not in LEGACY_TONE_ATOMS
-    ]
-    return union_ideo_box(host["gs"], host["cmap"], letters, host["upm"])
+def ideo_for_base(base: str) -> tuple[float, float, float, float]:
+    """Declared design grid for a face (never recomputed from inventory)."""
+    return design_grid_for(base)["font"]
+
+
+def ideo_for_atoms(
+    host: dict,
+    atoms: list[str],
+    *,
+    base: str | None = None,
+) -> tuple[float, float, float, float]:
+    """Return the declared design grid when ``base`` is known.
+
+    ``atoms`` / ``host`` are kept for call-site compatibility; inventory-derived
+    unions are no longer used for placement (memo principle 5).
+    """
+    if base:
+        return ideo_for_base(base)
+    # Fallback for callers without a face id: full em (should not happen in lab).
+    upm = float(host.get("upm") or 1000)
+    return (0.0, 0.0, upm, upm)
 
 
 def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:

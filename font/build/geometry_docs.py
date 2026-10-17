@@ -30,6 +30,11 @@ def designed_path(base: str) -> Path:
     return face_dir(base) / "designed.json"
 
 
+def glyphs_path(base: str) -> Path:
+    """Per-face glyph store: declared design_grid + per-atom design_box."""
+    return face_dir(base) / "glyphs.json"
+
+
 def default_path(base: str) -> Path:
     return face_dir(base) / "default.json"
 
@@ -111,6 +116,71 @@ def load_designed_doc(base: str) -> dict:
     if not rules and not layout:
         return make_l0_doc()
     return join_doc(rules, layout)
+
+
+def load_glyphs_doc(base: str) -> dict:
+    """Load glyph store (design_grid + atoms). Empty dict if missing."""
+    return _read(glyphs_path(base))
+
+
+def write_glyphs_doc(base: str, doc: dict) -> Path:
+    p = glyphs_path(base)
+    _write(p, doc)
+    return p
+
+
+def design_grid_for(base: str) -> dict:
+    """Return the declared design_grid header, or raise if missing/invalid.
+
+    Keys: version (int), font (x0,y0,x1,y1), font_fb (x0,y0,x1,y1), reason (str).
+    """
+    doc = load_glyphs_doc(base)
+    grid = doc.get("design_grid")
+    if not isinstance(grid, dict):
+        raise FileNotFoundError(
+            f"font/rules/{base}/glyphs.json missing design_grid; "
+            "freeze via Phase 1 / change_grid.py"
+        )
+    font = grid.get("font")
+    font_fb = grid.get("font_fb")
+    if not (isinstance(font, (list, tuple)) and len(font) == 4):
+        raise ValueError(f"{base}: design_grid.font must be [x0,y0,x1,y1]")
+    if not (isinstance(font_fb, (list, tuple)) and len(font_fb) == 4):
+        font_fb = font
+    return {
+        "version": int(grid.get("version") or 1),
+        "font": tuple(float(x) for x in font),
+        "font_fb": tuple(float(x) for x in font_fb),
+        "reason": str(grid.get("reason") or ""),
+    }
+
+
+def atom_design_box(base: str, atom: str, *, source: str = "font") -> tuple[float, float, float, float] | None:
+    """Explicit design_box for an atom, or None to mean 'use the design grid'.
+
+    ``source`` is ``font``, ``font_fb``, or ``svg`` (callers resolve the default).
+    """
+    doc = load_glyphs_doc(base)
+    atoms = doc.get("atoms") or {}
+    entry = atoms.get(atom) if isinstance(atoms, dict) else None
+    if not isinstance(entry, dict):
+        return None
+    box = entry.get("design_box")
+    if isinstance(box, (list, tuple)) and len(box) == 4:
+        return tuple(float(x) for x in box)
+    return None
+
+
+def atom_ink_at_set(base: str, atom: str) -> tuple[float, float, float, float] | None:
+    doc = load_glyphs_doc(base)
+    atoms = doc.get("atoms") or {}
+    entry = atoms.get(atom) if isinstance(atoms, dict) else None
+    if not isinstance(entry, dict):
+        return None
+    ink = entry.get("ink_at_set")
+    if isinstance(ink, (list, tuple)) and len(ink) == 4:
+        return tuple(float(x) for x in ink)
+    return None
 
 
 def load_default_doc(base: str) -> dict:

@@ -25,6 +25,7 @@ sys.path.insert(0, str(PKG))
 
 from build.make_fea import generate_fea, atom_tag, var_name, sem_var
 from build.gen_variants import variants_for_inventory
+from build.geometry_docs import design_grid_for
 from build.ot_tables import install_gdef_gpos
 from build.tone_fit import (
     TONE_BOX,
@@ -494,7 +495,12 @@ def resolve_tone_outline(
 
 
 def union_ideo_box(src_gs, src_cmap, atoms: list[str], src_upm: int):
-    """Shared ideographic box = ink union of inventory letters present in the font."""
+    """Inventory ink union + 2% UPM pad.
+
+    Used only for the grid-containment check and for seeding a new face's
+    ``design_grid``. Shipping placement reads the declared constant from
+    ``glyphs.json`` via :func:`design_grid_for` — never this recomputed value.
+    """
     x0 = y0 = 1e9
     x1 = y1 = -1e9
     found = 0
@@ -515,6 +521,40 @@ def union_ideo_box(src_gs, src_cmap, atoms: list[str], src_upm: int):
     # small pad so strokes are not clipped
     pad = src_upm * 0.02
     return (x0 - pad, y0 - pad, x1 + pad, y1 + pad)
+
+
+def assert_ink_inside_grid(
+    src_gs,
+    src_cmap,
+    atoms: list[str],
+    grid: tuple[float, float, float, float],
+    *,
+    label: str,
+) -> None:
+    """Hard gate: every atom's ink must lie inside the declared design grid."""
+    gx0, gy0, gx1, gy1 = grid
+    offenders: list[str] = []
+    for atom in atoms:
+        if not atom or len(atom) != 1:
+            continue
+        cp = ord(atom)
+        if cp not in src_cmap:
+            continue
+        b = glyph_bounds(src_gs, src_cmap[cp])
+        if b is None:
+            continue
+        x0, y0, x1, y1 = b
+        if x0 < gx0 - 1e-6 or y0 < gy0 - 1e-6 or x1 > gx1 + 1e-6 or y1 > gy1 + 1e-6:
+            offenders.append(
+                f"{atom} ink=[{x0:.2f},{y0:.2f},{x1:.2f},{y1:.2f}]"
+            )
+    if offenders:
+        raise RuntimeError(
+            f"design_grid containment failed for {label} "
+            f"grid=[{gx0},{gy0},{gx1},{gy1}]; "
+            f"{len(offenders)} atom(s) outside: {', '.join(offenders[:12])}"
+            + ("…" if len(offenders) > 12 else "")
+        )
 
 
 _PATH_CMD = re.compile(
@@ -852,12 +892,32 @@ def compile_real(
         + [sl.get("unary_mark") or UNARY_MARK]
         + tones
     ))
-    ideo = union_ideo_box(
-        src_gs, src_cmap, [a for a in atoms if a != UNARY_MARK and a not in TONE_ATOM_SET], src_upm
-    )
-    fb_ideo = None
-    if fb_gs is not None and fb_cmap is not None:
-        fb_ideo = union_ideo_box(fb_gs, fb_cmap, [a for a in atoms if a != UNARY_MARK], fb_upm)
+    letter_atoms = [a for a in atoms if a != UNARY_MARK and a not in TONE_ATOM_SET]
+    if base_id:
+        # Declared constant — never recompute from inventory (memo principle 5).
+        grid = design_grid_for(base_id)
+        ideo = grid["font"]
+        fb_ideo = grid["font_fb"]
+        assert_ink_inside_grid(
+            src_gs, src_cmap, letter_atoms, ideo, label=f"{base_id}:font"
+        )
+        if fb_gs is not None and fb_cmap is not None:
+            # Letters only: tones use place_tone_draw, not fb_ideo as src_box.
+            assert_ink_inside_grid(
+                fb_gs,
+                fb_cmap,
+                letter_atoms,
+                fb_ideo,
+                label=f"{base_id}:font_fb",
+            )
+    else:
+        # Legacy / ad-hoc compile without a face id: keep inventory union.
+        ideo = union_ideo_box(src_gs, src_cmap, letter_atoms, src_upm)
+        fb_ideo = None
+        if fb_gs is not None and fb_cmap is not None:
+            fb_ideo = union_ideo_box(
+                fb_gs, fb_cmap, [a for a in atoms if a != UNARY_MARK], fb_upm
+            )
 
     host_hhea = src["hhea"]
     host_os2 = src["OS/2"]
