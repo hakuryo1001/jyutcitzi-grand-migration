@@ -6,6 +6,8 @@ Source font space: y up. Ideograph frame and letter ink are (x0, y0, x1, y1).
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Literal
 
 from build.compile_real import PAD, TUCK, apply_tuck
@@ -328,129 +330,18 @@ def svg_transform_for_tone(
     return {"a": a, "b": 0.0, "c": 0.0, "d": d, "e": e, "f": f}
 
 
+def load_golden_vectors(path: Path | None = None) -> list[dict]:
+    """Load the committed golden file written by ``build/place_golden.py``."""
+    p = path or (Path(__file__).resolve().parents[1] / "build" / "place_golden.json")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+# Back-compat alias used by older imports.
 def golden_vectors() -> list[dict]:
-    """Cases for Python↔JS parity tests."""
-    ideo = (50.0, 40.0, 950.0, 880.0)
-    letter = (200.0, 120.0, 700.0, 800.0)  # smaller ink inside ideo
-    tone_src = (550.0, 680.0, 950.0, 880.0)
-    cases: list[dict] = []
-
-    cells = [
-        (0.0, 0.0, 1.0, 1.0),
-        (0.1, 0.0, 0.4, 1.0),
-        (0.0, 0.0, 0.333333, 0.5),
-        (0.333333, 0.0, 0.333333, 1.0),
-        (0.05, 0.1, 0.3, 0.4),
-        (0.0, 0.5, 0.5, 0.5),
-    ]
-    for cell in cells:
-        ink = stretch_ink(cell, ideo, letter, tuck=True)
-        back = inverse_cell_from_ink(ink, ideo=ideo, letter_ink=letter, tuck=True)
-        cases.append(
-            {
-                "mode": "stretch",
-                "cell": list(cell),
-                "ideo": list(ideo),
-                "letter_ink": list(letter),
-                "tuck": True,
-                "ink": list(ink),
-                "inverse": list(back),
-                "target": list(target_box(cell, tuck=True)),
-                "svg": svg_transform_for_stretch(cell, ideo, tuck=True, stage_size=1000.0),
-            }
-        )
-
-    wrap = (0.35, 0.0, 0.65, 1.0)
-    fit = (0.0, 0.0, 0.80, 1.0)
-    local = (0.0, 0.0, 0.333333, 0.5)
-    cell_w = local_to_cell(local, wrap_inner=wrap, fit=fit, toned=True, kind="slot")
-    cases.append(
-        {
-            "mode": "nest",
-            "local": list(local),
-            "wrap_inner": list(wrap),
-            "fit": list(fit),
-            "toned": True,
-            "cell": list(cell_w),
-            "back_local": list(
-                cell_to_local(cell_w, wrap_inner=wrap, fit=fit, toned=True, kind="slot")
-            ),
-        }
-    )
-
-    tone_cell = (0.84, 0.0, 0.16, 0.30)
-    cases.append(
-        {
-            "mode": "tone",
-            "cell": list(tone_cell),
-            "src_box": list(tone_src),
-            "ink": list(tone_ink(tone_cell, tone_src)),
-            "svg": svg_transform_for_tone(tone_cell, tone_src, stage_size=1000.0),
-        }
-    )
-
-    sem = (0.0, 0.0, 0.33, 1.0)
-    cases.append(
-        {
-            "mode": "sem",
-            "cell": list(sem),
-            "ideo": list(ideo),
-            "letter_ink": list(letter),
-            "ink": list(stretch_ink(sem, ideo, letter, tuck=True)),
-            "svg": svg_transform_for_stretch(sem, ideo, tuck=True),
-        }
-    )
-
-    # Toned wrap: radical nests into FIT; tone stays at cell TONE.
-    sem_bottom = (0.0, 0.67, 1.0, 0.33)
-    sem_cell = local_to_cell(
-        sem_bottom, wrap_inner=None, fit=fit, toned=True, kind="sem"
-    )
-    cases.append(
-        {
-            "mode": "nest",
-            "kind": "sem",
-            "local": list(sem_bottom),
-            "wrap_inner": None,
-            "fit": list(fit),
-            "toned": True,
-            "cell": list(sem_cell),
-            "back_local": list(
-                cell_to_local(
-                    sem_cell, wrap_inner=None, fit=fit, toned=True, kind="sem"
-                )
-            ),
-        }
-    )
-    tone_local = (0.84, 0.0, 0.16, 0.30)
-    wrap_bottom = (0.0, 0.0, 1.0, 0.65)
-    tone_cell = local_to_cell(
-        tone_local, wrap_inner=wrap_bottom, fit=fit, toned=True, kind="tone"
-    )
-    cases.append(
-        {
-            "mode": "nest",
-            "kind": "tone",
-            "local": list(tone_local),
-            "wrap_inner": list(wrap_bottom),
-            "fit": list(fit),
-            "toned": True,
-            "cell": list(tone_cell),
-            "back_local": list(
-                cell_to_local(
-                    tone_cell,
-                    wrap_inner=wrap_bottom,
-                    fit=fit,
-                    toned=True,
-                    kind="tone",
-                )
-            ),
-        }
-    )
-    return cases
+    return load_golden_vectors()
 
 
 if __name__ == "__main__":
     import json
 
-    print(json.dumps(golden_vectors(), indent=2))
+    print(json.dumps(load_golden_vectors(), indent=2))

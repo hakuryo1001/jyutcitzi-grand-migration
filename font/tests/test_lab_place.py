@@ -1,10 +1,15 @@
-"""Golden vectors for Lab v3 place transform (Python ↔ JS)."""
+"""Golden vectors for Lab v3 place transform (Python ↔ JS).
+
+The single source of truth is ``font/build/place_golden.json``, written by
+``font/build/place_golden.py``. Regenerating it must produce no diff.
+"""
 
 from __future__ import annotations
 
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1]
@@ -12,14 +17,17 @@ REPO = PKG.parent
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(REPO))
 
+from build.place_golden import golden_cases, write_golden  # noqa: E402
 from lab.place import (  # noqa: E402
     cell_to_local,
     forward_ink,
-    golden_vectors,
     inverse_cell_from_ink,
+    load_golden_vectors,
     local_to_cell,
     stretch_ink,
 )
+
+GOLDEN = PKG / "build" / "place_golden.json"
 
 
 def _approx(a, b, eps: float = 1e-5) -> bool:
@@ -30,6 +38,28 @@ def _approx(a, b, eps: float = 1e-5) -> bool:
     if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
         return len(a) == len(b) and all(_approx(x, y, eps) for x, y in zip(a, b))
     return a == b
+
+
+def test_golden_regen_no_diff() -> None:
+    """Regenerating place_golden.json must match the committed file exactly."""
+    assert GOLDEN.exists(), f"missing committed golden {GOLDEN}"
+    committed = GOLDEN.read_text(encoding="utf-8")
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / "place_golden.json"
+        write_golden(out)
+        fresh = out.read_text(encoding="utf-8")
+    assert fresh == committed, (
+        "place_golden.json drifted — run: "
+        "PYTHONPATH=font python font/build/place_golden.py"
+    )
+
+
+def test_fit_to_ink_gap_is_one_margin() -> None:
+    cases = [c for c in golden_cases() if c.get("mode") == "fit_to_ink_gap"]
+    assert len(cases) == 1
+    c = cases[0]
+    assert _approx(c["left_gap"], c["expected_left_gap"], 1e-9), c
+    assert _approx(c["design_box"], c["raw_ink"], 1e-12)
 
 
 def test_inverse_roundtrip_stretch() -> None:
@@ -64,7 +94,6 @@ def test_toned_s_bottom_radical_and_tone() -> None:
     tone = (0.84, 0.0, 0.16, 0.30)
 
     sem_cell = local_to_cell(sem, wrap_inner=None, fit=fit, toned=True, kind="sem")
-    # nest(FIT, sem) = (0, 0.67, 0.8, 0.33) — FIT is full-height, width 0.8
     assert _approx(sem_cell, (0.0, 0.67, 0.80, 0.33), 1e-5)
     back_sem = cell_to_local(sem_cell, wrap_inner=None, fit=fit, toned=True, kind="sem")
     assert _approx(back_sem, sem, 1e-5)
@@ -80,12 +109,12 @@ def test_toned_s_bottom_radical_and_tone() -> None:
 
 
 def test_js_port_matches_python() -> None:
-    import tempfile
-
-    gold = golden_vectors()
+    gold = load_golden_vectors()
     js = PKG / "lab" / "ui" / "test_place_golden.mjs"
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
-        json.dump(gold, f)
+        # JS port only needs stretch/nest/tone/sem cases
+        js_cases = [c for c in gold if c.get("mode") != "fit_to_ink_gap"]
+        json.dump(js_cases, f)
         gold_path = Path(f.name)
     proc = subprocess.run(
         ["node", str(js), str(gold_path)],
@@ -114,6 +143,8 @@ def test_forward_ink_never_leaves_cell() -> None:
 
 
 if __name__ == "__main__":
+    test_golden_regen_no_diff()
+    test_fit_to_ink_gap_is_one_margin()
     test_inverse_roundtrip_stretch()
     test_nest_roundtrip()
     test_toned_s_bottom_radical_and_tone()

@@ -115,7 +115,8 @@
       return;
     }
     if (!ol) return;
-    comp.ink = P.stretchInk(cell, this.scene.ideo, ol.ink, comp.tuck !== false);
+    const src = comp.design_box || this.scene.ideo;
+    comp.ink = P.stretchInk(cell, src, ol.ink, comp.tuck !== false);
   };
 
   Stage.prototype.applyLocal = function (comp, local) {
@@ -181,7 +182,8 @@
       if (c.mode === "tone") {
         m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink, { stageSize: STAGE });
       } else {
-        m = P.svgTransformForStretch(c.cell, this.scene.ideo, {
+        const src = c.design_box || this.scene.ideo;
+        m = P.svgTransformForStretch(c.cell, src, {
           tuck: c.tuck !== false,
           stageSize: STAGE,
         });

@@ -27,6 +27,7 @@ from lab.families import (
     tone_cfg,
 )
 from jczspec.semanophores import pair_allowed, thickness_for
+from build.design_box import resolve_design_box
 from lab.outlines import atom_outline, ideo_for_atoms, load_host
 from lab.place import forward_ink, local_to_cell
 
@@ -235,13 +236,22 @@ def build_scene(
             ol = atom_outline(host, atom, is_tone=is_tone)
             outlines[atom] = ol
         mode_fit = "tone" if is_tone or ol.get("mode") == "tone" else "stretch"
+        # Per-atom design_box is the source frame; default equals the design grid.
+        try:
+            dbox = (
+                resolve_design_box(base, atom, source="font")
+                if base and atom
+                else ideo
+            )
+        except Exception:
+            dbox = ideo
         if mode_fit == "tone":
             ink = forward_ink(cell, src_box=tuple(ol["src_box"] or ol["ink"]), mode="tone")
             tuck = False
         else:
             ink = forward_ink(
                 cell,
-                ideo=ideo,
+                ideo=dbox,
                 letter_ink=tuple(ol["ink"]),
                 mode="stretch",
                 tuck=tuck,
@@ -268,6 +278,7 @@ def build_scene(
                 "local": list(local),
                 "cell": list(cell),
                 "ink": list(ink),
+                "design_box": list(dbox),
                 "equal_split": eq,
                 "mode": mode_fit,
                 "tuck": tuck,
