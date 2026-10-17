@@ -29,13 +29,17 @@ from lab.families import (  # noqa: E402
 from build.geometry_docs import (  # noqa: E402
     designed_path,
     ensure_face_pair,
+    glyphs_path,
     join_doc,
     load_default_doc,
+    load_glyphs_doc,
     load_rules_layout,
     split_doc,
     write_designed,
     write_designed_doc,
+    write_glyphs_doc,
 )
+from lab.families import parse_family_key  # noqa: E402
 from lab.inventory_api import lab_inventory  # noqa: E402
 from lab.outlines import batch_outlines  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
@@ -55,13 +59,106 @@ BASES = [
 _LOCK = threading.RLock()
 _BUILDING = False
 
+LAYOUT_ENDPOINTS = {
+    "/api/rules",
+    "/api/set",
+    "/api/delete",
+    "/api/apply",
+    "/api/apply/preview",
+    "/api/scratch/reset-l0",
+}
+GLYPH_ENDPOINTS = {
+    "/api/glyphs",
+    "/api/glyphs/set",
+    "/api/glyphs/delete",
+    "/api/glyphs/apply",
+    "/api/glyphs/apply/preview",
+    "/api/glyphs/reset",
+}
+
 
 def designed_scratch_path(base: str) -> Path:
     return SCRATCH / base / "designed.json"
 
 
+def glyphs_scratch_path(base: str) -> Path:
+    return SCRATCH / base / "glyphs.json"
+
+
 def baseline_path(base: str) -> Path:
     return SCRATCH / base / "baseline.json"
+
+
+def glyphs_baseline_path(base: str) -> Path:
+    return SCRATCH / base / "glyphs_baseline.json"
+
+
+def derive_target_store(endpoint: str, payload: dict) -> str:
+    """Derive the store a write targets from endpoint + payload (not client mode).
+
+    Returns ``layout``, ``glyph``, or ``forbidden``.
+    """
+    if "design_grid" in payload:
+        return "forbidden"
+    key = payload.get("key")
+    if isinstance(key, str):
+        if key == "design_grid" or key.startswith("design_grid."):
+            return "forbidden"
+        if key.startswith("glyph.") or key.startswith("atoms."):
+            return "glyph"
+        if key.endswith(".design_box") or key == "design_box":
+            return "glyph"
+        meta = parse_family_key(key)
+        if meta.get("kind") in (
+            "tone",
+            "fit",
+            "slot",
+            "atom",
+            "sem",
+            "class",
+            "radical",
+        ):
+            return "layout"
+    if "design_box" in payload or (
+        isinstance(payload.get("atoms"), dict) and endpoint in GLYPH_ENDPOINTS
+    ):
+        return "glyph"
+    if endpoint in GLYPH_ENDPOINTS:
+        return "glyph"
+    if endpoint in LAYOUT_ENDPOINTS or endpoint == "/api/build":
+        return "layout"
+    return "layout"
+
+
+def write_store(claimed_mode: str | None, endpoint: str, payload: dict) -> dict | None:
+    """Return an error dict if the claimed mode disagrees with the derived store.
+
+    Returns None when the write is allowed.
+    """
+    target = derive_target_store(endpoint, payload)
+    if target == "forbidden":
+        return {
+            "ok": False,
+            "error": "forbidden",
+            "detail": "design_grid is typography-only; use font/tools/change_grid.py",
+        }
+    mode = (claimed_mode or "").strip().lower()
+    if mode not in ("layout", "glyph"):
+        return {
+            "ok": False,
+            "error": "mode required",
+            "detail": "pass mode=layout or mode=glyph",
+            "derived": target,
+        }
+    if mode != target:
+        return {
+            "ok": False,
+            "error": "mode/store mismatch",
+            "detail": f"claimed mode={mode} but payload targets {target}",
+            "derived": target,
+            "claimed": mode,
+        }
+    return None
 
 
 def load_json(path: Path) -> dict:
@@ -96,9 +193,23 @@ def ensure_scratch(base: str) -> Path:
             )
         else:
             shutil.copy2(designed_path(base), sp)
+    gp = glyphs_scratch_path(base)
+    if not gp.exists():
+        repo_g = glyphs_path(base)
+        if repo_g.exists():
+            shutil.copy2(repo_g, gp)
+        else:
+            gp.write_text(
+                json.dumps({"design_grid": {}, "atoms": {}}, ensure_ascii=False, indent=2)
+                + "\n",
+                encoding="utf-8",
+            )
     bp = baseline_path(base)
     if not bp.exists():
         _write_baseline(base)
+    gbp = glyphs_baseline_path(base)
+    if not gbp.exists():
+        _write_glyphs_baseline(base)
     return d
 
 
@@ -111,10 +222,42 @@ def _write_baseline(base: str) -> None:
     )
 
 
+def _write_glyphs_baseline(base: str) -> None:
+    doc = load_json(glyphs_scratch_path(base))
+    glyphs_baseline_path(base).write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def load_scratch_glyphs(base: str) -> dict:
+    ensure_scratch(base)
+    return load_json(glyphs_scratch_path(base))
+
+
 def scratch_etag(base: str) -> str:
+    """Combined etag (layout + glyph scratch) for multi-tab detection."""
     d = ensure_scratch(base)
     h = hashlib.sha256()
-    p = d / "designed.json"
+    for name in ("designed.json", "glyphs.json"):
+        p = d / name
+        if p.exists():
+            h.update(p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def layout_etag(base: str) -> str:
+    ensure_scratch(base)
+    h = hashlib.sha256()
+    p = designed_scratch_path(base)
+    if p.exists():
+        h.update(p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def glyph_etag(base: str) -> str:
+    ensure_scratch(base)
+    h = hashlib.sha256()
+    p = glyphs_scratch_path(base)
     if p.exists():
         h.update(p.read_bytes())
     return h.hexdigest()[:16]
@@ -198,7 +341,7 @@ def encode_samples(samples: list[str]) -> list[dict]:
 
 
 def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dict:
-    """Write scratch designed.json, compile a slice TTF, return timing + paths."""
+    """Write scratch designed.json + glyphs.json, compile a slice TTF."""
     global _BUILDING
     t0 = time.perf_counter()
     d = ensure_scratch(base)
@@ -206,12 +349,19 @@ def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dic
     (d / "designed.json").write_text(
         json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    glyphs_doc = load_scratch_glyphs(base)
 
     real = designed_path(base)
     backup = d / "designed.json.bak-real"
     if real.exists():
         shutil.copy2(real, backup)
     write_designed_doc(base, doc)
+
+    real_g = glyphs_path(base)
+    backup_g = d / "glyphs.json.bak-real"
+    if real_g.exists():
+        shutil.copy2(real_g, backup_g)
+    write_glyphs_doc(base, glyphs_doc)
 
     out = d / "Lab.ttf"
     report: dict = {}
@@ -245,6 +395,9 @@ def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dic
         if backup.exists():
             shutil.copy2(backup, real)
             backup.unlink(missing_ok=True)
+        if backup_g.exists():
+            shutil.copy2(backup_g, real_g)
+            backup_g.unlink(missing_ok=True)
         _BUILDING = False
 
     elapsed = time.perf_counter() - t0
@@ -341,7 +494,113 @@ def save_scratch(
         json.dumps(join_doc(rules, layout), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    return {"ok": True, "etag": scratch_etag(base)}
+    return {
+        "ok": True,
+        "etag": scratch_etag(base),
+        "layout_etag": layout_etag(base),
+        "glyph_etag": glyph_etag(base),
+    }
+
+
+def save_glyphs_scratch(
+    base: str,
+    doc: dict,
+    *,
+    etag: str | None = None,
+) -> dict:
+    """Write glyph scratch. Rejects any attempt to mutate design_grid."""
+    ensure_scratch(base)
+    current = scratch_etag(base)
+    if etag is not None and etag != current:
+        return {
+            "ok": False,
+            "error": "scratch changed elsewhere",
+            "etag": current,
+        }
+    existing = load_scratch_glyphs(base)
+    # Grid is read-only in the lab — keep the scratch header verbatim.
+    if "design_grid" in existing:
+        doc = dict(doc)
+        doc["design_grid"] = existing["design_grid"]
+    glyphs_scratch_path(base).write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return {
+        "ok": True,
+        "etag": scratch_etag(base),
+        "layout_etag": layout_etag(base),
+        "glyph_etag": glyph_etag(base),
+    }
+
+
+def merge_glyphs_docs(
+    canonical: dict,
+    scratch: dict,
+    baseline: dict,
+) -> tuple[dict, dict]:
+    """Merge-by-atom Apply for the glyph store. design_grid always from canonical."""
+    base_atoms = (baseline.get("atoms") or {}) if isinstance(baseline, dict) else {}
+    scratch_atoms = (scratch.get("atoms") or {}) if isinstance(scratch, dict) else {}
+    canon_atoms = (canonical.get("atoms") or {}) if isinstance(canonical, dict) else {}
+    sets: dict[str, dict] = {}
+    deletes: list[str] = []
+    conflicts: list[str] = []
+    all_keys = set(base_atoms) | set(scratch_atoms) | set(canon_atoms)
+    new_atoms = dict(canon_atoms)
+    for atom in sorted(all_keys):
+        b = base_atoms.get(atom)
+        s = scratch_atoms.get(atom)
+        c = canon_atoms.get(atom)
+        if s is None and b is not None:
+            if c is not None and c != b:
+                conflicts.append(atom)
+            else:
+                deletes.append(atom)
+                new_atoms.pop(atom, None)
+        elif s is not None and s != b:
+            if c is not None and b is not None and c != b and c != s:
+                conflicts.append(atom)
+            else:
+                sets[atom] = s
+                new_atoms[atom] = s
+    out = {
+        "design_grid": canonical.get("design_grid") or scratch.get("design_grid") or {},
+        "atoms": new_atoms,
+    }
+    return out, {"set": sets, "delete": deletes, "conflicts": conflicts}
+
+
+def apply_glyphs_preview(base: str) -> dict:
+    ensure_scratch(base)
+    scratch = load_scratch_glyphs(base)
+    baseline = load_json(glyphs_baseline_path(base))
+    canon = load_glyphs_doc(base)
+    _out, diff = merge_glyphs_docs(canon, scratch, baseline)
+    return {"ok": True, "diff": diff, "etag": scratch_etag(base)}
+
+
+def apply_glyphs_to_repo(base: str, *, force: bool = False) -> dict:
+    ensure_scratch(base)
+    scratch = load_scratch_glyphs(base)
+    baseline = load_json(glyphs_baseline_path(base))
+    canon = load_glyphs_doc(base)
+    new_doc, diff = merge_glyphs_docs(canon, scratch, baseline)
+    if diff.get("conflicts") and not force:
+        return {"ok": False, "error": "conflicts", "diff": diff}
+    # Never let Apply rewrite design_grid from scratch.
+    if canon.get("design_grid"):
+        new_doc["design_grid"] = canon["design_grid"]
+    out = write_glyphs_doc(base, new_doc)
+    glyphs_scratch_path(base).write_text(
+        json.dumps(new_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    _write_glyphs_baseline(base)
+    return {
+        "ok": True,
+        "diff": diff,
+        "applied": [str(out.relative_to(REPO))],
+        "etag": scratch_etag(base),
+    }
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -410,6 +669,7 @@ class Handler(BaseHTTPRequestHandler):
             if cfg.get("letter_source"):
                 host = str((REPO / cfg["letter_source"]).relative_to(REPO))
             rules, layout = load_scratch_rules_layout(base)
+            glyphs = load_scratch_glyphs(base)
             return self._json(
                 200,
                 {
@@ -417,13 +677,19 @@ class Handler(BaseHTTPRequestHandler):
                     "base": base,
                     "rules": rules,
                     "layout": layout,
+                    "glyphs": glyphs,
                     "baseline": load_json(baseline_path(base)),
+                    "glyphs_baseline": load_json(glyphs_baseline_path(base)),
                     "samples": DEFAULT_SAMPLES,
                     "host_letter_source": host,
                     "has_lab_ttf": (SCRATCH / base / "Lab.ttf").exists(),
                     "etag": scratch_etag(base),
+                    "layout_etag": layout_etag(base),
+                    "glyph_etag": glyph_etag(base),
                     "designed_path": f"font/rules/{base}/designed.json",
+                    "glyphs_path": f"font/rules/{base}/glyphs.json",
                     "default_path": f"font/rules/{base}/default.json",
+                    "modes": ["layout", "glyph"],
                 },
             )
 
@@ -496,6 +762,13 @@ class Handler(BaseHTTPRequestHandler):
         if data.get("__error__"):
             return self._json(400, {"error": "bad json"})
 
+        # Mode write guard: every mutating endpoint must declare mode, and the
+        # derived store from endpoint+payload must agree (catches UI bugs).
+        if u.path in LAYOUT_ENDPOINTS or u.path in GLYPH_ENDPOINTS:
+            guard = write_store(data.get("mode"), u.path, data)
+            if guard is not None:
+                return self._json(403, guard)
+
         if u.path == "/api/rules":
             base = data.get("base") or "source-han-sans-regular"
             rules = data.get("rules")
@@ -508,7 +781,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200 if result.get("ok") else 409, result)
 
         if u.path == "/api/set":
-            """Set one geometry key in scratch (autosave helper)."""
+            """Set one layout geometry key in scratch (autosave helper)."""
             base = data.get("base") or "source-han-sans-regular"
             key = data.get("key")
             box = data.get("box")
@@ -548,6 +821,83 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception as e:
                     return self._json(500, {"ok": False, "error": str(e)})
             return self._json(200, result)
+
+        if u.path == "/api/glyphs":
+            base = data.get("base") or "source-han-sans-regular"
+            doc = data.get("glyphs")
+            if not isinstance(doc, dict):
+                return self._json(400, {"error": "glyphs object required"})
+            with _LOCK:
+                result = save_glyphs_scratch(base, doc, etag=data.get("etag"))
+            return self._json(200 if result.get("ok") else 409, result)
+
+        if u.path == "/api/glyphs/set":
+            base = data.get("base") or "source-han-sans-regular"
+            atom = data.get("atom")
+            box = data.get("design_box") or data.get("box")
+            ink = data.get("ink_at_set")
+            if not atom or not isinstance(box, (list, tuple)) or len(box) != 4:
+                return self._json(400, {"error": "atom and design_box[4] required"})
+            with _LOCK:
+                ensure_scratch(base)
+                doc = load_scratch_glyphs(base)
+                atoms = doc.setdefault("atoms", {})
+                entry = dict(atoms.get(atom) or {})
+                entry["design_box"] = [float(x) for x in box]
+                if isinstance(ink, (list, tuple)) and len(ink) == 4:
+                    entry["ink_at_set"] = [float(x) for x in ink]
+                atoms[atom] = entry
+                result = save_glyphs_scratch(base, doc, etag=data.get("etag"))
+            return self._json(200 if result.get("ok") else 409, result)
+
+        if u.path == "/api/glyphs/delete":
+            base = data.get("base") or "source-han-sans-regular"
+            atom = data.get("atom")
+            if not atom:
+                return self._json(400, {"error": "atom required"})
+            with _LOCK:
+                doc = load_scratch_glyphs(base)
+                atoms = doc.get("atoms") or {}
+                if atom in atoms:
+                    del atoms[atom]
+                doc["atoms"] = atoms
+                result = save_glyphs_scratch(base, doc, etag=data.get("etag"))
+            return self._json(200 if result.get("ok") else 409, result)
+
+        if u.path == "/api/glyphs/apply/preview":
+            base = data.get("base") or "source-han-sans-regular"
+            with _LOCK:
+                return self._json(200, apply_glyphs_preview(base))
+
+        if u.path == "/api/glyphs/apply":
+            base = data.get("base") or "source-han-sans-regular"
+            force = bool(data.get("force"))
+            with _LOCK:
+                try:
+                    result = apply_glyphs_to_repo(base, force=force)
+                except Exception as e:
+                    return self._json(500, {"ok": False, "error": str(e)})
+            return self._json(200 if result.get("ok") else 409, result)
+
+        if u.path == "/api/glyphs/reset":
+            base = data.get("base") or "source-han-sans-regular"
+            with _LOCK:
+                ensure_scratch(base)
+                repo = load_glyphs_doc(base)
+                glyphs_scratch_path(base).write_text(
+                    json.dumps(repo, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+                _write_glyphs_baseline(base)
+            return self._json(
+                200,
+                {
+                    "ok": True,
+                    "glyphs": repo,
+                    "etag": scratch_etag(base),
+                    "glyph_etag": glyph_etag(base),
+                },
+            )
 
         if u.path == "/api/build":
             base = data.get("base") or "source-han-sans-regular"

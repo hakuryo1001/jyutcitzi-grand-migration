@@ -268,6 +268,13 @@
       <button type="button" class="help-q" data-help="face" aria-label="Help: Face" aria-expanded="false" title="What Face does">?</button>
     </label>
     <span class="sep-dot" aria-hidden="true"></span>
+    <label class="inline" title="Layout mode writes designed.json; Glyph mode writes glyphs.json">Mode
+      <select id="lab-mode" aria-label="Lab mode">
+        <option value="layout" selected>Layout</option>
+        <option value="glyph">Glyph</option>
+      </select>
+    </label>
+    <button type="button" class="help-q" data-help="mode" aria-label="Help: Mode" aria-expanded="false">?</button>
     <button type="button" id="btn-build" class="secondary" title="Rebuild a scratch Lab.ttf for the overlay only">Check against font</button>
     <button type="button" class="help-q" data-help="build" aria-label="Help: Check against font" aria-expanded="false">?</button>
     <button type="button" id="btn-apply-preview" class="secondary" title="List keys that Save would set or delete">Review changes</button>
@@ -418,8 +425,10 @@
   const $ = (id) => document.getElementById(id);
   let state = {
     base: "source-han-sans-regular",
+    mode: "layout", // write permission: layout → designed.json, glyph → glyphs.json
     rules: {},
     layout: {},
+    glyphs: { design_grid: {}, atoms: {} },
     baseline: null,
     etag: null,
     scene: null,
@@ -483,6 +492,18 @@
   }
 
   async function api(path, opts) {
+    opts = opts || {};
+    // Inject claimed mode into every POST body so the write guard can compare
+    // it with the store derived from the endpoint + payload.
+    if (opts.method && opts.method.toUpperCase() === "POST" && opts.body) {
+      try {
+        const body = typeof opts.body === "string" ? JSON.parse(opts.body) : opts.body;
+        if (body && typeof body === "object" && body.mode == null) {
+          body.mode = state.mode;
+          opts = { ...opts, body: JSON.stringify(body) };
+        }
+      } catch (_) {}
+    }
     const r = await fetch(path, opts);
     const j = await r.json().catch(() => ({}));
     if (!r.ok && j.error) throw Object.assign(new Error(j.error), { body: j, status: r.status });
@@ -514,6 +535,7 @@
     state.base = st.base;
     state.rules = st.rules;
     state.layout = st.layout;
+    state.glyphs = st.glyphs || { design_grid: {}, atoms: {} };
     state.baseline = st.baseline;
     state.etag = st.etag;
     $("base").innerHTML = "";
@@ -1179,11 +1201,24 @@
   };
   $("chk-snap").onchange = () => { stage.snapEnabled = $("chk-snap").checked; };
   $("nudge").onchange = () => { stage.nudgeStep = parseFloat($("nudge").value) || 0.01; };
+  $("lab-mode").onchange = () => {
+    state.mode = $("lab-mode").value === "glyph" ? "glyph" : "layout";
+    document.body.dataset.labMode = state.mode;
+    status(`Mode: ${state.mode}`, "ok");
+    // Selection survives; undo entries from the other mode stay tagged for later.
+    stage.render && stage.render();
+  };
+  document.body.dataset.labMode = state.mode;
   const HELP = {
     face:
       "<strong>Face</strong> — Host letterforms for outlines and the scratch Lab.ttf. " +
       "Default face is <code>source-han-sans-regular</code>. Switching reloads that face’s scratch " +
       "<code>designed.json</code> (phonetic + wrap layout).",
+    mode:
+      "<strong>Mode</strong> — A write permission, not just a view. " +
+      "<em>Layout</em> may write only <code>designed.json</code> (class regions, FIT/TONE, detach). " +
+      "<em>Glyph</em> may write only <code>glyphs.json</code> (<code>design_box</code> per atom). " +
+      "The design grid is typography-only via <code>change_grid.py</code>.",
     build:
       "<strong>Check against font</strong> — Rebuilds a small real font under " +
       "<code>font/lab/scratch/&lt;face&gt;/Lab.ttf</code> for the onion-skin overlay. " +
