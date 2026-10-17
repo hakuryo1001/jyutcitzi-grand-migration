@@ -112,6 +112,47 @@ target store from the endpoint and payload, then compares it with the claimed mo
 - **Glyph mode:** edits `design_box` (scale handle, fit to ink, re-fit for stale
   boxes); slot previews are dashed and read-only.
 
+### How to edit at glyph level
+
+Glyph mode does **not** move layout slots. It edits one atom’s `design_box` in
+`glyphs.json` — how large that letter is treated as on the design grid — so the
+**same** class transform makes it look bigger/smaller in every combination that
+uses it. WRAP / slot checkboxes only pick which combination you are looking at;
+they do not write glyph data.
+
+1. **Stay on Glyph** — Confirm the Glyph tab (status “Mode: glyph”). Layout
+   writes the wrong store.
+2. **Open a combination** — Click a cell in the bottom family grid. That loads
+   the stage scene; it does not choose which store you write.
+3. **Select the letter** — Click the ink of the atom you want. You need a
+   selected component with an `atom`. Until then the UI says “Select a letter
+   to edit its design_box.”
+4. **Read the two boxes**
+   - **Solid** outline + **corner squares**: editable `design_box` (what Glyph
+     mode writes).
+   - **Dashed** rectangle: layout slot preview only — drag does nothing to it
+     here.
+5. **Edit**
+   - Drag a **corner handle** to scale `design_box` (default Aspect lock on).
+     Uncheck Aspect lock only if you need non-uniform scale.
+   - **Fit to ink**: set `design_box` to that letter’s raw ink (no tuck/pad;
+     margin stays in the layout pipeline).
+   - **Re-fit**: same refresh when the letter was redrawn and the box is
+     flagged stale.
+   - Body-drag does **not** move the letter in Glyph mode (selection only).
+6. **Persist** — Scratch updates as you edit. Use Review changes, then Save to
+   repo to write `font/rules/<face>/glyphs.json`.
+
+Smaller `design_box` relative to the grid → letter fills the slot more (looks
+larger). Fit-to-ink is the usual first move for a sparse letter.
+
+Do not resize hoping to change WRAP / left-right regions (use Layout). Do not
+use detach / “Edit this letter only” in Glyph mode. Do not change the design
+grid in the lab — only `font/tools/change_grid.py`.
+
+After a glyph edit, flip a few family cells that reuse the same atom: all
+should show the new fill. Then Review → Save when the scratch diff looks right.
+
 ## What we are not doing
 
 - Not fitting every letter to its own ink by default.

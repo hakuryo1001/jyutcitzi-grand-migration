@@ -275,7 +275,14 @@
   .ink-bounds { stroke: var(--accent); stroke-width: 1.5; }
   .ink-guide { stroke: #8a8e96; stroke-width: 0.75; stroke-dasharray: 2 2; opacity: 0.55; pointer-events: none; }
   .region-bounds { stroke: var(--accent); stroke-width: 1.5; }
-  .handle { fill: var(--accent); stroke: #1a1b1e; stroke-width: 1; cursor: nwse-resize; }
+  .handle {
+    fill: var(--accent);
+    stroke: #f2f0ea;
+    stroke-width: 3;
+    cursor: nwse-resize;
+    pointer-events: all;
+  }
+  .handle:hover { fill: #e0c070; }
   #exception-count { color: var(--muted); font-size: 0.8rem; margin: 0.25rem 0; }
   #class-sheet { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; max-height: 12rem; overflow: auto; }
   #class-sheet .thumb { width: 48px; height: 48px; border: 1px solid var(--line); background: #111; }
@@ -401,7 +408,7 @@
         <span id="glyph-warn" class="help" style="color:var(--accent);margin:0"></span>
       </div>
     </div>
-    <div id="hud-human">Click a family cell, then a letter on the stage.</div>
+    <div id="hud-human">Glyph: click a family cell, then a letter. Corner handles scale design_box; dashed box is the layout slot (read-only).</div>
     <div class="hud" id="hud"></div>
     <div class="hud" id="perf">frame p95: —</div>
     <div class="stage-meta-slot">
@@ -752,13 +759,19 @@
     }
   }
 
+  function emptyHudHint() {
+    return state.mode === "glyph"
+      ? "Glyph: click a family cell, then a letter. Corner handles scale design_box; dashed box is the layout slot (read-only)."
+      : "Layout: click a family cell, then a letter. Drag the solid region handles to edit the class slot.";
+  }
+
   function updateHud() {
     const ids = [...stage.selection];
     updateExceptionCount();
     updateClassSheet();
     if (state.mode === "glyph") updateGlyphModeUI();
     if (!ids.length) {
-      $("hud-human").textContent = "Click a family cell, then a letter on the stage.";
+      $("hud-human").textContent = emptyHudHint();
       $("hud").textContent = "";
       return;
     }
@@ -769,18 +782,30 @@
       const delta = c.local.map((v, i) => (v - base[i]).toFixed(4));
       const role = (c.role || c.kind || "part").replace(/^./, (x) => x.toUpperCase());
       const atom = c.atom ? ` ${c.atom}` : "";
-      humans.push(
-        c.detached
-          ? `${role}${atom} — detached (this letter only)`
-          : `${role}${atom} — shared with this whole family`,
-      );
-      return [
+      if (state.mode === "glyph") {
+        humans.push(
+          `${role}${atom} — edit design_box via corner handles or Fit to ink (body-drag selects only)`,
+        );
+      } else {
+        humans.push(
+          c.detached
+            ? `${role}${atom} — detached (this letter only)`
+            : `${role}${atom} — shared with this whole family`,
+        );
+      }
+      const parts = [
         `${c.label} · ${c.key}${c.detached ? " [detached]" : ""}`,
         `  local  [${c.local.map((x) => x.toFixed(4)).join(", ")}]`,
         `  cell   [${c.cell.map((x) => x.toFixed(4)).join(", ")}]`,
         `  ink    [${c.ink.map((x) => x.toFixed(4)).join(", ")}]`,
         `  Δload  [${delta.join(", ")}]`,
-      ].join("\n");
+      ];
+      if (state.mode === "glyph" && c.design_box) {
+        parts.push(
+          `  design_box [${c.design_box.map((x) => Number(x).toFixed(1)).join(", ")}]`,
+        );
+      }
+      return parts.join("\n");
     });
     $("hud-human").textContent = humans.join(" · ");
     $("hud").textContent = lines.join("\n\n");
@@ -1373,7 +1398,7 @@
     });
     status(`Mode: ${state.mode}`, "ok");
     // Selection survives; undo entries from the other mode stay tagged for later.
-    updateGlyphModeUI();
+    updateHud();
     stage.render && stage.render();
   }
   $("lab-mode").addEventListener("click", (e) => {
@@ -1485,19 +1510,28 @@
       "<strong>Mode</strong> — A write permission, not just a view. " +
       "<em>Layout</em> may write only <code>designed.json</code> (class regions, FIT/TONE, detach). " +
       "<em>Glyph</em> may write only <code>glyphs.json</code> (<code>design_box</code> per atom). " +
-      "The design grid is typography-only via <code>change_grid.py</code>.",
+      "The design grid is typography-only via <code>change_grid.py</code>." +
+      "<br><br><strong>Glyph edit steps</strong> — (1) Glyph tab · (2) pick a family cell · " +
+      "(3) click the letter’s ink · (4) solid box + corner handles = <code>design_box</code>; " +
+      "dashed box = layout slot (read-only) · (5) scale corners or Fit to ink / Re-fit " +
+      "(body-drag selects only; Aspect lock on by default) · (6) Review → Save to repo. " +
+      "Smaller <code>design_box</code> → letter fills the slot more. WRAP/slots only choose " +
+      "which combination you preview — they do not write glyph data.",
+    save:
+      "<strong>Save to repo</strong> — JSON only; no font rebuild and no <code>font/dist/</code>. " +
+      "In <em>Layout</em> mode, three-way merges scratch into " +
+      "<code>font/rules/&lt;face&gt;/designed.json</code> (FIT/TONE, phonetic slots, atom " +
+      "detaches, wrap/radical boxes). In <em>Glyph</em> mode, writes " +
+      "<code>glyphs.json</code> (<code>design_box</code> / <code>ink_at_set</code> per atom). " +
+      "Does not alter sibling <code>default.json</code>. Shipping TTFs need a separate full build later.",
     build:
       "<strong>Check against font</strong> — Rebuilds a small real font under " +
       "<code>font/lab/scratch/&lt;face&gt;/Lab.ttf</code> for the onion-skin overlay. " +
       "Dragging never waits on this; autosave already wrote scratch JSON. Not “Save to repo”.",
     review:
       "<strong>Review changes</strong> — Diff of your scratch vs the load baseline vs repo " +
-      "<code>designed.json</code>: exact keys that would be set or deleted. Does not write the repo.",
-    save:
-      "<strong>Save to repo</strong> — JSON only; no font rebuild and no <code>font/dist/</code>. " +
-      "Three-way merges scratch into <code>font/rules/&lt;face&gt;/designed.json</code> " +
-      "(FIT/TONE, phonetic slots, atom detaches, wrap/radical boxes). " +
-      "Does not alter sibling <code>default.json</code>. Shipping TTFs need a separate full build later.",
+      "(<code>designed.json</code> in Layout, <code>glyphs.json</code> in Glyph): exact keys that " +
+      "would be set or deleted. Does not write the repo.",
   };
 
   function showHelp(key) {

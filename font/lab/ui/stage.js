@@ -7,6 +7,8 @@
   const P = global.JCZPlace;
   const STAGE = 1000;
   const HERO_PX = 420;
+  // ViewBox units: ~30 CSS px at HERO_PX (was 10/2 → ~4 px — nearly ungrabbable).
+  const HANDLE_R = 36;
 
   function el(tag, attrs, kids) {
     const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -244,8 +246,8 @@
           ["nw", r.x, r.y], ["ne", r.x + r.w, r.y],
           ["sw", r.x, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
         ]) {
-          this.layerHandles.appendChild(el("rect", {
-            x: x - 5, y: y - 5, width: 10, height: 10,
+          this.layerHandles.appendChild(el("circle", {
+            cx: x, cy: y, r: HANDLE_R,
             class: "handle", "data-handle": name, "data-id": id, "data-glyph": "1",
           }));
         }
@@ -267,8 +269,8 @@
           ["sw", r.x, r.y + r.h], ["s", r.x + r.w / 2, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
         ];
         for (const [name, x, y] of handles) {
-          this.layerHandles.appendChild(el("rect", {
-            x: x - 5, y: y - 5, width: 10, height: 10,
+          this.layerHandles.appendChild(el("circle", {
+            cx: x, cy: y, r: HANDLE_R,
             class: "handle", "data-handle": name, "data-id": id,
           }));
         }
