@@ -25,6 +25,7 @@ sys.path.insert(0, str(PKG))
 
 from build.make_fea import generate_fea, atom_tag, var_name, sem_var
 from build.gen_variants import variants_for_inventory
+from build.design_box import resolve_design_box, stale_design_boxes
 from build.geometry_docs import design_grid_for
 from build.ot_tables import install_gdef_gpos
 from build.tone_fit import (
@@ -935,6 +936,7 @@ def compile_real(
     uvs_entries: list[tuple[int, int, str]] = []  # (base_cp, vs_cp, glyph_name)
     missing: list[str] = []
     fallbacks: list[str] = []
+    current_ink_for_stale: dict[str, tuple[float, float, float, float]] = {}
 
     glyphs[".notdef"] = empty_glyph()
     adv[".notdef"] = 1000
@@ -1029,19 +1031,41 @@ def compile_real(
             fallbacks.append(f"{atom}:{tag}")
 
         if how == "font":
-            src_box = ideo
+            if base_id:
+                src_box = resolve_design_box(base_id, atom or "?", source="font")
+            else:
+                src_box = ideo
+            ink_now = glyph_bounds(src_gs, ref)
+            if atom and ink_now is not None:
+                current_ink_for_stale[atom] = tuple(float(x) for x in ink_now)
             glyphs[name] = place_glyph(
                 src_gs, ref, box, src_box=src_box, src_upm=src_upm, tuck=tuck,
                 cell_frame=cell_frame, clamp_ymax=tone_clamp,
             )
         elif how == "font_fb":
-            src_box = fb_ideo or (0.0, 0.0, float(fb_upm), float(fb_upm))
+            if base_id:
+                src_box = resolve_design_box(base_id, atom or "?", source="font_fb")
+            else:
+                src_box = fb_ideo or (0.0, 0.0, float(fb_upm), float(fb_upm))
+            ink_now = glyph_bounds(fb_gs, ref)
+            if atom and ink_now is not None:
+                current_ink_for_stale[atom] = tuple(float(x) for x in ink_now)
             glyphs[name] = place_glyph(
                 fb_gs, ref, box, src_box=src_box, src_upm=fb_upm, tuck=tuck,
                 cell_frame=cell_frame, clamp_ymax=tone_clamp,
             )
         else:
-            src_box = svg_ink
+            if base_id:
+                src_box = resolve_design_box(
+                    base_id,
+                    atom or "?",
+                    source="svg",
+                    svg_ink=tuple(svg_ink) if svg_ink else None,
+                )
+            else:
+                src_box = svg_ink
+            if atom and svg_ink is not None:
+                current_ink_for_stale[atom] = tuple(float(x) for x in svg_ink)
             glyphs[name] = place_from_draw(
                 ref, box, src_box=src_box, src_upm=upm_o or 1000, tuck=tuck,
                 cell_frame=cell_frame, clamp_ymax=tone_clamp,
@@ -1209,6 +1233,15 @@ def compile_real(
     out.parent.mkdir(parents=True, exist_ok=True)
     fbld.save(str(out))
     out.with_suffix(".fea").write_text(fea, encoding="utf-8")
+    stale: list[dict] = []
+    if base_id and current_ink_for_stale:
+        stale = stale_design_boxes(base_id, current_ink_for_stale)
+        if stale:
+            print(
+                f"WARNING: {len(stale)} stale design_box(es) in {base_id} "
+                f"(ink diverged from ink_at_set): "
+                + ", ".join(s["atom"] for s in stale[:12])
+            )
     report = {
         "family": family,
         "ps_name": ps,
@@ -1222,6 +1255,7 @@ def compile_real(
         "ideo_box": list(ideo),
         "cell_frame": list(cell_frame),
         "cell_mode": cell_mode,
+        "stale_design_boxes": stale,
         "metrics": {
             "ascent": asc,
             "descent": desc,
