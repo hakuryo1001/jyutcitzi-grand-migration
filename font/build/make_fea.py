@@ -1,0 +1,726 @@
+#!/usr/bin/env python3
+"""FEA for johab composition — full templates U/D-*/RA/NC/CO/CC + narrow wraps."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+PKG = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PKG))
+
+from jczspec.inventory import (
+    INITIAL_MODE,
+    LEGACY_TONE_ATOMS,
+    TONE_ATOMS,
+    TONE_MN_FROM_LEGACY,
+    UNARY_MARK,
+)
+
+from build.gen_variants import CC_ARITIES, CO_HEIGHTS, NC_CODA_NS
+
+
+def atom_tag(atom: str) -> str:
+    return f"u{ord(atom):04X}"
+
+
+def atom_glyph(atom: str) -> str:
+    return f"jcz.L.{atom_tag(atom)}"
+
+
+def var_name(atom: str, template: str, slot: str, wrap: str, *, tf: bool = False) -> str:
+    logical = f"jcz.v.{atom_tag(atom)}.{template}.{slot}.{wrap.replace('-', '_')}"
+    if tf:
+        logical += ".tf"
+    try:
+        from build.gen_variants import NAME_MAP
+
+        return NAME_MAP.get(logical, logical)
+    except Exception:
+        return logical
+
+
+def sem_var(cp: int, wrap: str, inset: str = "k0", *, tf: bool = False) -> str:
+    name = f"jcz.s.{cp:04X}.{wrap}.{inset}"
+    return f"{name}.tf" if tf else name
+
+
+def generate_fea(
+    consonants: list[str],
+    finals: list[str],
+    semanophores: list[dict],
+    templates: list[str] | None = None,
+    wrap_classes: list[str] | None = None,
+    unary_mark: str | None = None,
+    tones: list[str] | None = None,
+    *,
+    skip_seats: bool = False,
+) -> str:
+    templates = templates or ["U", "D-LR", "D-TB", "RA", "NC", "CO", "CC"]
+    wrap_classes = wrap_classes or ["full", "s-left", "s-top"]
+    unary = unary_mark or UNARY_MARK
+    tone_atoms = list(tones or TONE_ATOMS)
+    # Legacy SPUA tone seats share T.mk drawings; include in @T so dual-liga ignore works.
+    legacy_tone_glyphs = [f"jcz.L.legacy.{atom_tag(a)}" for a in LEGACY_TONE_ATOMS]
+    tmpl_set = set(templates)
+    c_tb = [c for c in consonants if INITIAL_MODE.get(c, "lr") == "tb"]
+    c_lr = [c for c in consonants if INITIAL_MODE.get(c, "lr") == "lr"]
+    letters = list(dict.fromkeys(consonants + finals))  # phonetics for unary letter
+
+    t_all = [atom_glyph(a) for a in tone_atoms] + legacy_tone_glyphs
+    lines = [
+        "languagesystem DFLT dflt;",
+        "languagesystem hani dflt;",
+        "",
+        f"@C = [{' '.join(atom_glyph(a) for a in consonants)}];",
+        f"@F = [{' '.join(atom_glyph(a) for a in finals)}];",
+        f"@L = [{' '.join(atom_glyph(a) for a in letters)}];",
+        f"@U = [{atom_glyph(unary)}];",
+        f"@T = [{' '.join(t_all)}];",
+    ]
+    if c_tb:
+        lines.append(f"@C_TB = [{' '.join(atom_glyph(a) for a in c_tb)}];")
+    if c_lr:
+        lines.append(f"@C_LR = [{' '.join(atom_glyph(a) for a in c_lr)}];")
+
+    by_wrap: dict[str, list[tuple[str, int]]] = {}
+    for s in semanophores:
+        w = s["wrap"]
+        gname = f"jcz.sem.{s['cp']:04X}.{w}"
+        by_wrap.setdefault(w, []).append((gname, s["cp"]))
+        # Default wrap also accepts legacy uniXXXX cmap target.
+        if s.get("is_default", True):
+            by_wrap[w].append((f"uni{s['cp']:04X}", s["cp"]))
+    for w, ns in by_wrap.items():
+        # Deduplicate names while keeping order.
+        seen_n: list[str] = []
+        for n, _cp in ns:
+            if n not in seen_n:
+                seen_n.append(n)
+        lines.append(f"@SEM_{w.replace('-', '_')} = [{' '.join(seen_n)}];")
+    lines.append("")
+
+    def sub_class(
+        lookup: str,
+        src_cls: str,
+        atoms: list[str],
+        template: str,
+        slot: str,
+        wrap: str = "full",
+        *,
+        with_tf: bool = True,
+    ) -> None:
+        vnames = [var_name(a, template, slot, wrap) for a in atoms]
+        lines.append(f"@{lookup} = [{' '.join(vnames)}];")
+        lines.append(
+            f"lookup {lookup} useExtension {{ sub {src_cls} by @{lookup}; }} {lookup};"
+        )
+        # Toneful twins: wrap square then nest into FIT; tone sits at cell TONE.
+        if with_tf:
+            tf_names = [var_name(a, template, slot, wrap, tf=True) for a in atoms]
+            tfl = f"{lookup}_tf"
+            lines.append(f"@{tfl} = [{' '.join(tf_names)}];")
+            lines.append(
+                f"lookup {tfl} useExtension {{ sub {src_cls} by @{tfl}; }} {tfl};"
+            )
+
+    def sub_cell(
+        lookup: str,
+        atoms: list[str],
+        template: str,
+        slot: str,
+        w: str = "full",
+        *,
+        tf: bool = False,
+    ) -> None:
+        # Last-slot one-to-one. Tone-fit twins (`.tf`) shrink into FIT; last keeps em.
+        body = " ".join(
+            f"sub {atom_glyph(a)} by {var_name(a, template, slot, w, tf=tf)};"
+            for a in atoms
+        )
+        lines.append(f"lookup {lookup} useExtension {{ {body} }} {lookup};")
+
+    # --- Duals ---
+    def emit_dual(tmpl: str, c_class: str, c_atoms: list[str]) -> None:
+        if not c_atoms or tmpl not in tmpl_set:
+            return
+        for w in wrap_classes:
+            wkey = w.replace("-", "_")
+            sub_class(f"SUB_{tmpl}_on_{wkey}", c_class, c_atoms, tmpl, "on", w)
+            sub_class(f"SUB_{tmpl}_nu_{wkey}", "@F", finals, tmpl, "nu", w)
+            if w == "full":
+                sub_cell(f"SUBC_{tmpl}_nu", finals, tmpl, "nu")
+                sub_cell(f"SUBC_{tmpl}_nu_tf", finals, tmpl, "nu", tf=True)
+
+    if "D-TB" in tmpl_set:
+        emit_dual("D-TB", "@C_TB", c_tb)
+    if "D-LR" in tmpl_set:
+        emit_dual("D-LR", "@C_LR", c_lr)
+
+    # --- RA (nucleus slot is mode-specific: nu_lr / nu_tb) ---
+    def emit_ra(c_class: str, c_atoms: list[str], mode: str) -> None:
+        if not c_atoms or "RA" not in tmpl_set:
+            return
+        tag = c_class[1:]
+        nu_slot = f"nu_{mode}"
+        for w in wrap_classes:
+            wkey = w.replace("-", "_")
+            for slot, atoms, cls in (
+                ("on", c_atoms, c_class),
+                (nu_slot, finals, "@F"),
+                ("co", consonants, "@C"),
+            ):
+                sub_class(f"SUB_RA_{slot}_{wkey}_{tag}", cls, atoms, "RA", slot, w)
+            if w == "full":
+                sub_cell(f"SUBC_RA_co_{tag}", consonants, "RA", "co")
+                sub_cell(f"SUBC_RA_co_{tag}_tf", consonants, "RA", "co", tf=True)
+
+    emit_ra("@C_TB", c_tb, "tb")
+    emit_ra("@C_LR", c_lr, "lr")
+
+    # --- Unary ---
+    if "U" in tmpl_set:
+        for w in wrap_classes:
+            wkey = w.replace("-", "_")
+            sub_class(f"SUB_U_mk_{wkey}", "@U", [unary], "U", "mk", w)
+            sub_class(f"SUB_U_lt_{wkey}", "@L", letters, "U", "lt", w)
+            if w == "full":
+                sub_cell("SUBC_U_lt", letters, "U", "lt")
+                sub_cell("SUBC_U_lt_tf", letters, "U", "lt", tf=True)
+
+    # --- CO ---
+    if "CO" in tmpl_set:
+        for h in CO_HEIGHTS:
+            for w in wrap_classes:
+                wkey = w.replace("-", "_")
+                for i in range(h):
+                    slot = f"h{h}on{i}"
+                    is_last = i == h - 1 and w == "full"
+                    if is_last:
+                        sub_cell(f"SUBC_CO_{slot}", consonants, "CO", slot)
+                        sub_cell(f"SUBC_CO_{slot}_tf", consonants, "CO", slot, tf=True)
+                    else:
+                        sub_class(
+                            f"SUB_CO_{slot}_{wkey}", "@C", consonants, "CO", slot, w
+                        )
+
+    # --- NC ---
+    if "NC" in tmpl_set:
+        for cn in NC_CODA_NS:
+            for w in wrap_classes:
+                wkey = w.replace("-", "_")
+                sub_class(
+                    f"SUB_NC_c{cn}nu_{wkey}", "@F", finals, "NC", f"c{cn}nu", w
+                )
+                for i in range(cn):
+                    slot = f"c{cn}co{i}"
+                    is_last = i == cn - 1 and w == "full"
+                    if is_last:
+                        sub_cell(f"SUBC_NC_{slot}", consonants, "NC", slot)
+                        sub_cell(f"SUBC_NC_{slot}_tf", consonants, "NC", slot, tf=True)
+                    else:
+                        sub_class(
+                            f"SUB_NC_{slot}_{wkey}", "@C", consonants, "NC", slot, w
+                        )
+
+    # --- CC ---
+    if "CC" in tmpl_set:
+        for on_n, co_n in CC_ARITIES:
+            if on_n == 1 and co_n >= 2:
+                lone_modes: list[tuple[str | None, list[str], str]] = [
+                    ("tb", c_tb, "@C_TB"),
+                    ("lr", c_lr, "@C_LR"),
+                ]
+            else:
+                lone_modes = [(None, consonants, "@C")]
+            for mode, onset_atoms, onset_cls in lone_modes:
+                if not onset_atoms and mode is not None:
+                    continue
+                suffix = f"_{mode}" if mode else ""
+                for w in wrap_classes:
+                    wkey = w.replace("-", "_")
+                    for i in range(on_n):
+                        slot = f"o{on_n}c{co_n}on{i}{suffix}"
+                        sub_class(
+                            f"SUB_CC_{slot}_{wkey}",
+                            onset_cls,
+                            onset_atoms,
+                            "CC",
+                            slot,
+                            w,
+                        )
+                    slot_nu = f"o{on_n}c{co_n}nu{suffix}"
+                    if co_n == 0 and w == "full":
+                        sub_cell(f"SUBC_CC_{slot_nu}", finals, "CC", slot_nu)
+                        sub_cell(f"SUBC_CC_{slot_nu}_tf", finals, "CC", slot_nu, tf=True)
+                    else:
+                        sub_class(
+                            f"SUB_CC_{slot_nu}_{wkey}",
+                            "@F",
+                            finals,
+                            "CC",
+                            slot_nu,
+                            w,
+                        )
+                    for i in range(co_n):
+                        slot = f"o{on_n}c{co_n}co{i}{suffix}"
+                        is_last = i == co_n - 1 and w == "full"
+                        if is_last:
+                            sub_cell(f"SUBC_CC_{slot}", consonants, "CC", slot)
+                            sub_cell(
+                                f"SUBC_CC_{slot}_tf", consonants, "CC", slot, tf=True
+                            )
+                        else:
+                            sub_class(
+                                f"SUB_CC_{slot}_{wkey}",
+                                "@C",
+                                consonants,
+                                "CC",
+                                slot,
+                                w,
+                            )
+        # o2c1 short FEA names (mapped onto long slots via NAME_MAP)
+        for w in wrap_classes:
+            wkey = w.replace("-", "_")
+            for slot, atoms, cls in (
+                ("on0", consonants, "@C"),
+                ("on1", consonants, "@C"),
+                ("nu", finals, "@F"),
+                ("co", consonants, "@C"),
+            ):
+                if slot == "co" and w == "full":
+                    sub_cell("SUBC_CC_co", consonants, "CC", "co")
+                    sub_cell("SUBC_CC_co_tf", consonants, "CC", "co", tf=True)
+                else:
+                    sub_class(f"SUB_CC_{slot}_{wkey}", cls, atoms, "CC", slot, w)
+
+    for w, ns in by_wrap.items():
+        wkey = w.replace("-", "_")
+        # One sub per unique (name → variant); names already include wrap.
+        # Toneful twin shrinks the radical into FIT with the phonetic square.
+        seen_n: set[str] = set()
+        parts: list[str] = []
+        parts_tf: list[str] = []
+        for n, cp in ns:
+            if n in seen_n:
+                continue
+            seen_n.add(n)
+            parts.append(f"sub {n} by {sem_var(cp, w)};")
+            parts_tf.append(f"sub {n} by {sem_var(cp, w, tf=True)};")
+        body = " ".join(parts)
+        body_tf = " ".join(parts_tf)
+        lines.append(f"lookup SEMV_{wkey} useExtension {{ {body} }} SEMV_{wkey};")
+        lines.append(
+            f"lookup SEMV_{wkey}_tf useExtension {{ {body_tf} }} SEMV_{wkey}_tf;"
+        )
+
+    # Tone mark overlays: T.mk.full carries the em when toned; wrapped tones adv 0.
+    # Map both Mn and legacy SPUA seats → T.mk variants (by draw identity).
+    for w in wrap_classes:
+        wkey = w.replace("-", "_")
+        body_parts = [
+            f"sub {atom_glyph(a)} by {var_name(a, 'T', 'mk', w)};"
+            for a in tone_atoms
+        ]
+        for leg in LEGACY_TONE_ATOMS:
+            mn = TONE_MN_FROM_LEGACY[leg]
+            body_parts.append(
+                f"sub jcz.L.legacy.{atom_tag(leg)} by {var_name(mn, 'T', 'mk', w)};"
+            )
+        lines.append(
+            f"lookup SUB_T_mk_{wkey} useExtension {{ {' '.join(body_parts)} }} SUB_T_mk_{wkey};"
+        )
+    # Linear letter + Mn (no ZWJ): shrink letter into FIT, tone is carrier.
+    lin_tf = [f"jcz.L.{atom_tag(a)}.tf" for a in letters]
+    lines.append(f"@SUB_LIN_fit = [{' '.join(lin_tf)}];")
+    lines.append("lookup SUB_LIN_fit useExtension { sub @L by @SUB_LIN_fit; } SUB_LIN_fit;")
+    lines.append(
+        f"lookup SUB_U_lin_fit useExtension {{ sub {atom_glyph(unary)} by jcz.L.{atom_tag(unary)}.tf; }} SUB_U_lin_fit;"
+    )
+    lines.append("")
+
+    def tf_lookup(name: str, wrap: str = "full", *, toneful: bool) -> str:
+        """Toneful chains use *.tf (wrap square then FIT; tone at cell TONE)."""
+        del wrap  # wrap no longer gates .tf (kept for call-site clarity)
+        if not toneful:
+            return name
+        return f"{name}_tf"
+
+    def sem_lookup(w: str, *, toneful: bool) -> str:
+        wkey = w.replace("-", "_")
+        return f"SEMV_{wkey}_tf" if toneful else f"SEMV_{wkey}"
+
+    def tone_tail(w: str, *, toneful: bool) -> str:
+        # Mn tone follows the last letter with no joiner.
+        if not toneful:
+            return ""
+        wkey = w.replace("-", "_")
+        return f"@T' lookup SUB_T_mk_{wkey} "
+
+    # Classical dual single-glyph caches (Hangul-syllable analogue).
+    def pre_name(tmpl: str, onset: str, final: str, wrap: str = "full") -> str:
+        wkey = wrap.replace("-", "_")
+        if wrap == "full":
+            return f"jcz.pre.{tmpl}.{atom_tag(onset)}.{atom_tag(final)}"
+        return f"jcz.pre.{tmpl}.{atom_tag(onset)}.{atom_tag(final)}.{wkey}"
+
+    # Classical dual caches: bare duals only (wrapped caches dropped — BoxRegistry).
+    classical_wrap_liga: list[str] = []
+    classical_dual_liga: list[str] = []
+    if "D-TB" in tmpl_set or "D-LR" in tmpl_set:
+        for c in consonants:
+            mode = INITIAL_MODE.get(c, "lr")
+            tmpl = "D-TB" if mode == "tb" else "D-LR"
+            if tmpl not in tmpl_set:
+                continue
+            for f in finals:
+                classical_dual_liga.append(
+                    f"  sub {atom_glyph(c)} jcz.J {atom_glyph(f)} by {pre_name(tmpl, c, f)};"
+                )
+    # ----- ccmp rules (longest / toneful first) -----
+    def dual_rule(tmpl: str, c_class: str, w: str, *, toneful: bool = False) -> str:
+        wkey = w.replace("-", "_")
+        tbit = tone_tail(w, toneful=toneful).strip()
+        on = tf_lookup(f"SUB_{tmpl}_on_{wkey}", w, toneful=toneful)
+        if w == "full":
+            nu = tf_lookup(f"SUBC_{tmpl}_nu", w, toneful=toneful)
+            core = f"sub {c_class}' lookup {on} jcz.J' @F' lookup {nu}"
+            return f"{core} {tbit};" if tbit else f"{core};"
+        nu = tf_lookup(f"SUB_{tmpl}_nu_{wkey}", w, toneful=toneful)
+        return (
+            f"sub {c_class}' lookup {on} "
+            f"jcz.J' @F' lookup {nu} "
+            f"{(tbit + ' ') if tbit else ''}"
+            f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)};"
+        )
+
+    def ra_rule(c_class: str, w: str, mode: str, *, toneful: bool = False) -> str:
+        tag = c_class[1:]
+        wkey = w.replace("-", "_")
+        nu = f"nu_{mode}"
+        tbit = tone_tail(w, toneful=toneful).strip()
+        on = tf_lookup(f"SUB_RA_on_{wkey}_{tag}", w, toneful=toneful)
+        nu_lk = tf_lookup(f"SUB_RA_{nu}_{wkey}_{tag}", w, toneful=toneful)
+        if w == "full":
+            co = tf_lookup(f"SUBC_RA_co_{tag}", w, toneful=toneful)
+            core = (
+                f"sub {c_class}' lookup {on} "
+                f"jcz.J' @F' lookup {nu_lk} "
+                f"jcz.J' @C' lookup {co}"
+            )
+            return f"{core} {tbit};" if tbit else f"{core};"
+        co = tf_lookup(f"SUB_RA_co_{wkey}_{tag}", w, toneful=toneful)
+        return (
+            f"sub {c_class}' lookup {on} "
+            f"jcz.J' @F' lookup {nu_lk} "
+            f"jcz.J' @C' lookup {co} "
+            f"{(tbit + ' ') if tbit else ''}"
+            f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)};"
+        )
+
+    def cc_rule(
+        on_n: int, co_n: int, w: str, *, mode: str | None = None, toneful: bool = False
+    ) -> str:
+        wkey = w.replace("-", "_")
+        suffix = f"_{mode}" if mode else ""
+        onset_cls = {"tb": "@C_TB", "lr": "@C_LR"}.get(mode or "", "@C")
+        tbit = tone_tail(w, toneful=toneful)
+        parts = []
+        for i in range(on_n):
+            slot = f"o{on_n}c{co_n}on{i}{suffix}"
+            lk = tf_lookup(f"SUB_CC_{slot}_{wkey}", w, toneful=toneful)
+            parts.append(f"{onset_cls}' lookup {lk}")
+            parts.append("jcz.J'")
+        slot_nu = f"o{on_n}c{co_n}nu{suffix}"
+        if co_n == 0 and w == "full":
+            nu_lk = tf_lookup(f"SUBC_CC_{slot_nu}", w, toneful=toneful)
+            parts.append(f"@F' lookup {nu_lk}")
+            if tbit:
+                parts.append(tbit.strip())
+        else:
+            nu_lk = tf_lookup(f"SUB_CC_{slot_nu}_{wkey}", w, toneful=toneful)
+            parts.append(f"@F' lookup {nu_lk}")
+            if co_n == 0:
+                if tbit:
+                    parts.append(tbit.strip())
+                parts.append(
+                    f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)}"
+                )
+        for i in range(co_n):
+            parts.append("jcz.J'")
+            slot = f"o{on_n}c{co_n}co{i}{suffix}"
+            if i == co_n - 1 and w == "full":
+                co_lk = tf_lookup(f"SUBC_CC_{slot}", w, toneful=toneful)
+                parts.append(f"@C' lookup {co_lk}")
+                if tbit:
+                    parts.append(tbit.strip())
+            elif i == co_n - 1 and w != "full":
+                co_lk = tf_lookup(f"SUB_CC_{slot}_{wkey}", w, toneful=toneful)
+                parts.append(f"@C' lookup {co_lk}")
+                if tbit:
+                    parts.append(tbit.strip())
+                parts.append(
+                    f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)}"
+                )
+            else:
+                co_lk = tf_lookup(f"SUB_CC_{slot}_{wkey}", w, toneful=toneful)
+                parts.append(f"@C' lookup {co_lk}")
+        return "sub " + " ".join(parts) + ";"
+
+    def emit_cc_rules(w: str, *, toneful: bool) -> None:
+        for on_n, co_n in sorted(CC_ARITIES, key=lambda t: -(t[0] + t[1])):
+            if on_n == 1 and co_n >= 2:
+                if c_tb:
+                    body_ext.append(
+                        "  " + cc_rule(on_n, co_n, w, mode="tb", toneful=toneful)
+                    )
+                if c_lr:
+                    body_ext.append(
+                        "  " + cc_rule(on_n, co_n, w, mode="lr", toneful=toneful)
+                    )
+            else:
+                body_ext.append("  " + cc_rule(on_n, co_n, w, toneful=toneful))
+
+    def co_rule(h: int, w: str, *, toneful: bool = False) -> str:
+        wkey = w.replace("-", "_")
+        tbit = tone_tail(w, toneful=toneful)
+        parts = []
+        for i in range(h):
+            slot = f"h{h}on{i}"
+            if i:
+                parts.append("jcz.J'")
+            if i == h - 1 and w == "full":
+                lk = tf_lookup(f"SUBC_CO_{slot}", w, toneful=toneful)
+                parts.append(f"@C' lookup {lk}")
+                if tbit:
+                    parts.append(tbit.strip())
+            elif i == h - 1:
+                lk = tf_lookup(f"SUB_CO_{slot}_{wkey}", w, toneful=toneful)
+                parts.append(f"@C' lookup {lk}")
+                if tbit:
+                    parts.append(tbit.strip())
+                parts.append(
+                    f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)}"
+                )
+            else:
+                lk = tf_lookup(f"SUB_CO_{slot}_{wkey}", w, toneful=toneful)
+                parts.append(f"@C' lookup {lk}")
+        return "sub " + " ".join(parts) + ";"
+
+    def nc_rule(cn: int, w: str, *, toneful: bool = False) -> str:
+        wkey = w.replace("-", "_")
+        tbit = tone_tail(w, toneful=toneful)
+        nu_lk = tf_lookup(f"SUB_NC_c{cn}nu_{wkey}", w, toneful=toneful)
+        parts = [f"@F' lookup {nu_lk}"]
+        for i in range(cn):
+            parts.append("jcz.J'")
+            slot = f"c{cn}co{i}"
+            if i == cn - 1 and w == "full":
+                lk = tf_lookup(f"SUBC_NC_{slot}", w, toneful=toneful)
+                parts.append(f"@C' lookup {lk}")
+                if tbit:
+                    parts.append(tbit.strip())
+            elif i == cn - 1:
+                lk = tf_lookup(f"SUB_NC_{slot}_{wkey}", w, toneful=toneful)
+                parts.append(f"@C' lookup {lk}")
+                if tbit:
+                    parts.append(tbit.strip())
+                parts.append(
+                    f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)}"
+                )
+            else:
+                lk = tf_lookup(f"SUB_NC_{slot}_{wkey}", w, toneful=toneful)
+                parts.append(f"@C' lookup {lk}")
+        return "sub " + " ".join(parts) + ";"
+
+    def u_rule(w: str, *, toneful: bool = False) -> str:
+        wkey = w.replace("-", "_")
+        tbit = tone_tail(w, toneful=toneful).strip()
+        mk = tf_lookup(f"SUB_U_mk_{wkey}", w, toneful=toneful)
+        if w == "full":
+            lt = tf_lookup("SUBC_U_lt", w, toneful=toneful)
+            core = f"sub @U' lookup {mk} jcz.J' @L' lookup {lt}"
+            return f"{core} {tbit};" if tbit else f"{core};"
+        lt = tf_lookup(f"SUB_U_lt_{wkey}", w, toneful=toneful)
+        return (
+            f"sub @U' lookup {mk} jcz.J' @L' lookup {lt} "
+            f"{(tbit + ' ') if tbit else ''}"
+            f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)};"
+        )
+
+    def o2c1_wrap_rule(w: str, *, toneful: bool) -> str:
+        wkey = w.replace("-", "_")
+        tbit = tone_tail(w, toneful=toneful).strip()
+        a = tf_lookup(f"SUB_CC_on0_{wkey}", w, toneful=toneful)
+        b = tf_lookup(f"SUB_CC_on1_{wkey}", w, toneful=toneful)
+        c = tf_lookup(f"SUB_CC_nu_{wkey}", w, toneful=toneful)
+        d = tf_lookup(f"SUB_CC_co_{wkey}", w, toneful=toneful)
+        return (
+            f"sub @C' lookup {a} jcz.J' @C' lookup {b} "
+            f"jcz.J' @F' lookup {c} jcz.J' @C' lookup {d} "
+            f"{(tbit + ' ') if tbit else ''}"
+            f"jcz.J' @SEM_{wkey}' lookup {sem_lookup(w, toneful=toneful)};"
+        )
+
+    def o2c1_full_rule(*, toneful: bool) -> str:
+        tbit = tone_tail("full", toneful=toneful).strip()
+        a = tf_lookup("SUB_CC_on0_full", w, toneful=toneful)
+        b = tf_lookup("SUB_CC_on1_full", w, toneful=toneful)
+        c = tf_lookup("SUB_CC_nu_full", w, toneful=toneful)
+        co = tf_lookup("SUBC_CC_co", w, toneful=toneful)
+        core = (
+            f"sub @C' lookup {a} jcz.J' @C' lookup {b} "
+            f"jcz.J' @F' lookup {c} jcz.J' @C' lookup {co}"
+        )
+        return f"{core} {tbit};" if tbit else f"{core};"
+
+    # Extended overlays first (toneful then toneless), then classical dual caches.
+    body_ext: list[str] = []
+    body_dual: list[str] = []
+    # Linear letter + tone (no joiner) — before joined chains.
+    body_ext.append(
+        "  sub @U' lookup SUB_U_lin_fit @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;"
+    )
+    body_ext.append(
+        "  sub @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;"
+    )
+    for toneful in (True, False):
+        for w in wrap_classes:
+            if w == "full":
+                continue
+            if "CC" in tmpl_set:
+                emit_cc_rules(w, toneful=toneful)
+                body_ext.append("  " + o2c1_wrap_rule(w, toneful=toneful))
+            if "CO" in tmpl_set:
+                for h in sorted(CO_HEIGHTS, reverse=True):
+                    body_ext.append("  " + co_rule(h, w, toneful=toneful))
+            if "NC" in tmpl_set:
+                for cn in sorted(NC_CODA_NS, reverse=True):
+                    body_ext.append("  " + nc_rule(cn, w, toneful=toneful))
+            if "RA" in tmpl_set:
+                if c_tb:
+                    body_ext.append("  " + ra_rule("@C_TB", w, "tb", toneful=toneful))
+                if c_lr:
+                    body_ext.append("  " + ra_rule("@C_LR", w, "lr", toneful=toneful))
+            if "U" in tmpl_set:
+                body_ext.append("  " + u_rule(w, toneful=toneful))
+            # Toneful duals must run before CLASSICAL_DUAL liga (same feature order).
+            if toneful:
+                if c_tb and "D-TB" in tmpl_set:
+                    body_ext.append(
+                        "  " + dual_rule("D-TB", "@C_TB", w, toneful=True)
+                    )
+                if c_lr and "D-LR" in tmpl_set:
+                    body_ext.append(
+                        "  " + dual_rule("D-LR", "@C_LR", w, toneful=True)
+                    )
+            else:
+                if c_tb and "D-TB" in tmpl_set:
+                    body_dual.append(
+                        "  " + dual_rule("D-TB", "@C_TB", w, toneful=False)
+                    )
+                if c_lr and "D-LR" in tmpl_set:
+                    body_dual.append(
+                        "  " + dual_rule("D-LR", "@C_LR", w, toneful=False)
+                    )
+
+        if "CC" in tmpl_set:
+            emit_cc_rules("full", toneful=toneful)
+            body_ext.append("  " + o2c1_full_rule(toneful=toneful))
+        if "CO" in tmpl_set:
+            for h in sorted(CO_HEIGHTS, reverse=True):
+                body_ext.append("  " + co_rule(h, "full", toneful=toneful))
+        if "NC" in tmpl_set:
+            for cn in sorted(NC_CODA_NS, reverse=True):
+                body_ext.append("  " + nc_rule(cn, "full", toneful=toneful))
+        if "RA" in tmpl_set:
+            if c_tb:
+                body_ext.append("  " + ra_rule("@C_TB", "full", "tb", toneful=toneful))
+            if c_lr:
+                body_ext.append("  " + ra_rule("@C_LR", "full", "lr", toneful=toneful))
+        if "U" in tmpl_set:
+            body_ext.append("  " + u_rule("full", toneful=toneful))
+        if toneful:
+            if c_tb and "D-TB" in tmpl_set:
+                body_ext.append(
+                    "  " + dual_rule("D-TB", "@C_TB", "full", toneful=True)
+                )
+            if c_lr and "D-LR" in tmpl_set:
+                body_ext.append(
+                    "  " + dual_rule("D-LR", "@C_LR", "full", toneful=True)
+                )
+        else:
+            if c_tb and "D-TB" in tmpl_set:
+                body_dual.append(
+                    "  " + dual_rule("D-TB", "@C_TB", "full", toneful=False)
+                )
+            if c_lr and "D-LR" in tmpl_set:
+                body_dual.append(
+                    "  " + dual_rule("D-LR", "@C_LR", "full", toneful=False)
+                )
+
+    # Wrap caches: named liga lookup (all same type).
+    if classical_wrap_liga:
+        lines.append("lookup CLASSICAL_WRAP {")
+        lines.extend(classical_wrap_liga)
+        lines.append("} CLASSICAL_WRAP;")
+        lines.append("")
+
+    # Classical dual liga is inlined in the feature (not a named lookup) so we can
+    # pair it with an ignore that blocks C J F when @T or J @C follows — otherwise
+    # the liga steals prefixes from toneful duals and RA/CC.
+    classical_dual_block: list[str] = []
+    if classical_dual_liga:
+        classical_dual_block.append("  ignore sub @C jcz.J @F' @T;")
+        classical_dual_block.append("  ignore sub @C jcz.J @F' jcz.J @C;")
+        classical_dual_block.extend(classical_dual_liga)
+
+    if not skip_seats:
+        from build.seat_fea import generate_seat_fea, seat_fea_feature_prefix
+
+        seat_block = generate_seat_fea()
+        lines.append(seat_block)
+
+    for feat in ("ccmp", "liga", "rlig"):
+        lines.append(f"feature {feat} {{")
+        if not skip_seats:
+            from build.seat_fea import seat_fea_feature_prefix
+
+            lines.append(seat_fea_feature_prefix().rstrip("\n"))
+        if classical_wrap_liga:
+            lines.append("  lookup CLASSICAL_WRAP;")
+        # Toneful dual overlays (in body_ext) before Hangul-like dual liga.
+        lines.extend(body_ext)
+        lines.extend(classical_dual_block)
+        lines.extend(body_dual)
+        lines.append(f"}} {feat};")
+    fea_text = "\n".join(lines) + "\n"
+    # GDEF will mark every glyph as base; IgnoreMarks/mark-filtering must not appear.
+    if "lookupflag" in fea_text.lower():
+        raise AssertionError(
+            "generated FEA contains lookupflag; unsafe once GDEF classifies all glyphs as base"
+        )
+    return fea_text
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slice", type=Path, default=PKG / "engine" / "full.json")
+    ap.add_argument("-o", type=Path, default=PKG / "dist" / "full" / "jcz.fea")
+    args = ap.parse_args()
+    sl = json.loads(args.slice.read_text(encoding="utf-8"))
+    fea = generate_fea(
+        sl["consonants"], sl["finals"], sl["semanophores"],
+        sl.get("templates"), sl.get("wrap_classes"),
+        sl.get("unary_mark"),
+        sl.get("tones"),
+    )
+    args.o.parent.mkdir(parents=True, exist_ok=True)
+    args.o.write_text(fea, encoding="utf-8")
+    print("wrote", args.o, "bytes", len(fea))
+
+
+if __name__ == "__main__":
+    main()

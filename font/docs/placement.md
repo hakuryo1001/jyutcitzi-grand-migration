@@ -1,0 +1,130 @@
+# Jyutcitzi placement: two layers, one source of truth
+
+Engineering memo, revised · 17 Oct 2026 · Supersedes "Tight ink in component slots"
+
+## Decision
+
+Do not build "Tight ink in component slots" as written. It fixes a lab annoyance by
+changing the transform model, and that breaks two rules this face depends on:
+designers only draw letters, and every member of a class shares one linear transform.
+
+Build this instead:
+
+1. Split placement into two layers with different owners: glyph authoring (designers)
+   and johab layout (the typography team).
+2. Give each atom an optional `design_box`. That is how a letter gets bigger inside
+   the same slot.
+3. Make the lab one tool with one toggle between two modes, one per layer. Each mode
+   can write only its own store.
+
+Existing faces are unchanged by construction, so nothing is migrated. This face will
+be extended by many hands over decades, so stability outranks lab convenience: adding
+or redrawing one letter must never silently move another.
+
+## Terms
+
+- **Atom:** one letter or radical, drawn once.
+- **Design grid:** a declared rectangle per face on which every atom is drawn.
+- **design_box:** the extent an atom is meant to occupy on the design grid. Default:
+  the whole grid.
+- **Class:** the pair (IDC slot, family), for example left-right thin. A class owns
+  one region and one transform.
+- **Region:** where a class's members land in the cell.
+- **Detach:** a per-atom slot override. It is the exception path.
+
+## Principles
+
+1. Designers draw letters. They never position, never think about bounding boxes,
+   never think about combinations.
+2. Layout belongs to the johab class tables. Same class, same transform, applied
+   identically to every member.
+3. Exceptions exist, but they are explicit, counted and reported.
+4. Glyph identity stays (atom, box). No hidden second scale parameter, so the
+   variant budget stays flat.
+5. A number the designer did not author comes from a declared constant, never from
+   whatever else is in the inventory.
+6. One placement spec, with every implementation tested against it.
+
+## Code review findings (17 Oct 2026)
+
+Verified before coding:
+
+1. **`union_ideo_box` was recomputed on every build** from the inventory's ink plus
+   a 2% UPM pad. With `cell.frame: "ideo"` it also became `cell_frame`, so adding a
+   letter moved every glyph. The lab recomputed it a second time
+   (`ideo_for_atoms` / `outlines.py`) over a different atom set — a second drift
+   source. Freezing a declared `design_grid` in `glyphs.json` replaces both.
+2. **SVG atoms already fit their own ink** (`src_box = svg_ink` in
+   `compile_real.py`). That path predates the tight-ink work (11–12 Oct). For
+   parity their default `design_box` is the frozen svg_ink value. A stale-box check
+   (`ink_at_set`) flags a redrawn SVG that would silently stop filling its region.
+3. **`font/build/` was not tracked by git** (`.gitignore` had bare `build/`). The
+   two-store diff story requires the compiler under version control
+   (`/build/` plus `!font/build/`).
+4. **An aborted tight-ink run** left migrated `designed.json` files (parked on
+   `wip/tight-ink-migration`) but the placement code was reverted. Phase 0 audits
+   the three call sites and rebuilds a deterministic parity baseline before any
+   further change.
+
+## Placement pipeline
+
+1. The atom is drawn on the design grid by a designer.
+2. Its `design_box` says which extent counts as the letter. Default: the whole grid.
+3. The class transform `(sx, sy, anchor)` maps `design_box` onto the class region.
+   It is identical for every member of the class.
+4. The region sits in the cell. Tuck and pad are the **only** margin; they live in
+   `cell_box_to_font`, not in `design_box`. Tones, FIT frames and `cell_frame` work
+   as today.
+
+The designer controls step 2 only. The typography team controls step 3 only.
+
+**Fit to ink** returns the atom's raw ink bounds with no added margin. Adding tuck
+or pad into `design_box` would double-inset (the same class of error as
+`old slot × letter_fracs`). After fit-to-ink, the gap between ink and region edge
+equals exactly one tuck (on shared edges) plus pad.
+
+## Two stores
+
+| Store | Holds | Written by | Location |
+| --- | --- | --- | --- |
+| Layout store | Class tables, tone and FIT frames, detach overrides | Layout mode | `designed.json` |
+| Glyph store | Per-atom `design_box`, declared `design_grid` | Glyph mode (grid is typography-only via `change_grid.py`) | `glyphs.json` |
+
+## Grid change procedure
+
+The design grid is versioned. Neither lab mode can write it. The only writer is:
+
+```bash
+PYTHONPATH=font python font/tools/change_grid.py --base <face> --box x0,y0,x1,y1 --reason "…"
+```
+
+That bumps `design_grid.version`, rebuilds the face, emits the full-face diff,
+regenerates the parity and distortion baselines, and appends an entry to
+`font/docs/defects.md`. It is a typography-team-only, full-face change.
+
+## Lab: one tool, two modes
+
+One toolbar toggle. Each mode is a write permission. The save path derives the
+target store from the endpoint and payload, then compares it with the claimed mode.
+
+- **Layout mode:** edits class regions; ink bounds are a thin read-only guide;
+  class contact sheet; detach + exception counts.
+- **Glyph mode:** edits `design_box` (scale handle, fit to ink, re-fit for stale
+  boxes); slot previews are dashed and read-only.
+
+## What we are not doing
+
+- Not fitting every letter to its own ink by default.
+- Not migrating `designed.json`.
+- Not clamping or letterboxing scale. Distortion is reported, not blocked.
+- Not adding a second scale parameter to glyph identity.
+- Not changing tones, FIT, or the johab square.
+- Not building two tools or two switches.
+- Not letting either mode write the other's store.
+
+## Designer contract
+
+A future designer works only in glyph mode and learns one rule: draw the letter at
+the size you intend, on the design grid, with the weight you intend. If it reads
+too small in its class, use "fit to ink" or scale it on the grid. Layout mode, and
+with it every slot, belongs to the typography team.
