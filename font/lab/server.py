@@ -716,6 +716,25 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(500, {"ok": False, "error": str(e), "outlines": {}})
             return self._json(200 if payload.get("ok") else 400, payload)
 
+        if u.path == "/api/placement/warnings":
+            qs = parse_qs(u.query)
+            base = qs.get("base", ["source-han-sans-regular"])[0]
+            atom = qs.get("atom", [None])[0]
+            template = qs.get("template", [None])[0]
+            slot = qs.get("slot", [None])[0]
+            if not atom:
+                return self._json(400, {"ok": False, "error": "atom required"})
+            try:
+                from tools.placement_report import lab_warnings_for_atom
+
+                payload = lab_warnings_for_atom(
+                    base, atom, template or "", slot or ""
+                )
+                payload["ok"] = True
+                return self._json(200, payload)
+            except Exception as e:
+                return self._json(500, {"ok": False, "error": str(e)})
+
         if u.path == "/api/scene":
             qs = parse_qs(u.query)
             base = qs.get("base", ["source-han-sans-regular"])[0]
