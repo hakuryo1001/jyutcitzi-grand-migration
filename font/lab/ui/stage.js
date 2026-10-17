@@ -345,11 +345,29 @@
     const ids = [...this.selection];
     const snapshot = ids.map((id) => {
       const c = this.compById(id);
-      return { id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
+      return {
+        id,
+        local: cloneBox(c.local),
+        cell: cloneBox(c.cell),
+        ink: cloneBox(c.ink),
+        design_box: c.design_box ? cloneBox(c.design_box) : null,
+      };
     });
 
+    // Glyph mode: only scale handles edit design_box; body drag is selection-only.
+    let kind = hit.type === "handle" ? "resize" : "move";
+    if (this.currentMode() === "glyph") {
+      if (hit.type !== "handle") {
+        this.render();
+        if (this.opts.onSelect) this.opts.onSelect(this);
+        e.preventDefault();
+        return;
+      }
+      kind = "glyph-scale";
+    }
+
     this._drag = {
-      kind: hit.type === "handle" ? "resize" : "move",
+      kind,
       handle: hit.handle || null,
       start: unit,
       snapshot,
@@ -403,7 +421,9 @@
       const c = this.compById(snap.id);
       if (!c) continue;
 
-      if (this._drag.kind === "move") {
+      if (this._drag.kind === "glyph-scale") {
+        this.scaleDesignBox(c, snap, this._drag.handle, u, e);
+      } else if (this._drag.kind === "move") {
         // Layout mode edits the class region (cell) directly — no ink inverse.
         let cell = [
           snap.cell[0] + dx,
@@ -429,6 +449,48 @@
     if (c.kind === "tone") return "tone";
     if (c.kind === "sem") return "sem";
     return "slot";
+  };
+
+  Stage.prototype.scaleDesignBox = function (c, snap, handle, u, e) {
+    const grid = this.scene.ideo;
+    const gw = Math.max(grid[2] - grid[0], 1e-9);
+    const gh = Math.max(grid[3] - grid[1], 1e-9);
+    const d0 = snap.design_box || c.design_box || grid;
+    // design_box in unit square (y-down)
+    let ux = (d0[0] - grid[0]) / gw;
+    let uy = (grid[3] - d0[3]) / gh;
+    let uw = (d0[2] - d0[0]) / gw;
+    let uh = (d0[3] - d0[1]) / gh;
+    const x1 = ux + uw, y1 = uy + uh;
+    const cx = ux + uw / 2, cy = uy + uh / 2;
+    let nx = ux, ny = uy, nx1 = x1, ny1 = y1;
+    if (handle.includes("w")) nx = u[0];
+    if (handle.includes("e")) nx1 = u[0];
+    if (handle.includes("n")) ny = u[1];
+    if (handle.includes("s")) ny1 = u[1];
+    let nw = nx1 - nx, nh = ny1 - ny;
+    if (nw < 0) { nx += nw; nw = -nw; }
+    if (nh < 0) { ny += nh; nh = -nh; }
+    // Aspect-locked by default; unlock via host checkbox (opts.aspectLocked).
+    const lock = typeof this.opts.aspectLocked === "function"
+      ? this.opts.aspectLocked()
+      : this.opts.aspectLocked !== false;
+    if (lock && uw > 0 && uh > 0) {
+      const ar = uw / uh;
+      if (nw / nh > ar) nh = nw / ar;
+      else nw = nh * ar;
+      nx = cx - nw / 2;
+      ny = cy - nh / 2;
+    }
+    const unit = P.clampBox([nx, ny, nw, nh]);
+    // Back to font y-up
+    const fx0 = grid[0] + unit[0] * gw;
+    const fx1 = grid[0] + (unit[0] + unit[2]) * gw;
+    const fy1 = grid[3] - unit[1] * gh;
+    const fy0 = grid[3] - (unit[1] + unit[3]) * gh;
+    c.design_box = [fx0, fy0, fx1, fy1];
+    c._designBoxDirty = true;
+    this.recomputeInk(c);
   };
 
   Stage.prototype.applyCell = function (c, cell) {
@@ -558,6 +620,18 @@
       const c = this.compById(s.id);
       return { id: s.id, local: cloneBox(c.local), cell: cloneBox(c.cell), ink: cloneBox(c.ink) };
     });
+    if (this._drag.kind === "glyph-scale") {
+      for (const s of before) {
+        const c = this.compById(s.id);
+        if (c && c._designBoxDirty && this.opts.onDesignBoxEdit) {
+          this.opts.onDesignBoxEdit(c);
+          c._designBoxDirty = false;
+        }
+      }
+      this.pushUndo(before, after);
+      this._drag = null;
+      return;
+    }
     const changed = before.some((s, i) => s.local.some((v, j) => Math.abs(v - after[i].local[j]) > 1e-9));
     if (changed) {
       this.pushUndo(before, after);

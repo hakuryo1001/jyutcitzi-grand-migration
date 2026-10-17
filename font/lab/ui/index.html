@@ -488,8 +488,16 @@
 
   const stage = new JCZStage($("stage-host"), {
     getMode: () => state.mode,
+    aspectLocked: () => $("chk-aspect-lock") ? $("chk-aspect-lock").checked : true,
     onStatus: status,
     onSelect: updateHud,
+    onDesignBoxEdit: async (c) => {
+      if (!c || !c.atom || !c.design_box) return;
+      const ol = (state.scene && state.scene.outlines && state.scene.outlines[c.atom])
+        || state.outlines[c.atom];
+      const ink = (ol && ol.ink) || c.design_box;
+      await writeDesignBox(c.atom, c.design_box.slice(), ink.slice ? ink.slice() : ink);
+    },
     onEdit: onEdit,
     onDrag: () => {
       renderFamilyGridLive();
