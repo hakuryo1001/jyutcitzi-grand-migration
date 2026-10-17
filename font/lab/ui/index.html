@@ -12,6 +12,13 @@
     --accent: #c4a35a; --line: #3a3d44; --fit: #6bd49a; --tone: #d46b6b;
     --warn: #e88; --ok: #6bd49a; --paper: #0e0f11;
   }
+  /* Mode tints: Layout = deep blue, Glyph = deep purple */
+  body[data-lab-mode="layout"] {
+    --bg: #0c1524; --panel: #142033; --paper: #08101c; --line: #2a3a52;
+  }
+  body[data-lab-mode="glyph"] {
+    --bg: #160c24; --panel: #221433; --paper: #10081c; --line: #3a2a52;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -22,12 +29,14 @@
     grid-template-rows: auto auto;
     align-items: start;
     min-height: 100vh;
+    transition: background-color 0.2s ease;
   }
   .top {
     grid-column: 1 / -1;
     background: var(--panel);
     border-bottom: 1px solid var(--line);
     padding: 0.55rem 1rem 0.65rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .top-bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
@@ -101,10 +110,25 @@
     border-radius: 4px; margin: 0.45rem 0 0; font-size: 0.85rem;
   }
   #banner.show { display: block; }
-  .stage-actions {
-    display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+  /* Both mode action rows share one slot so switching modes does not reflow. */
+  .stage-actions-slot {
+    display: grid;
+    grid-template-areas: "actions";
+    align-items: start;
     margin: 0.45rem 0 0.15rem;
+    min-height: 2.1rem;
   }
+  .stage-actions-slot > .stage-actions {
+    grid-area: actions;
+    display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+    margin: 0;
+  }
+  .stage-meta-slot {
+    display: grid;
+    grid-template-areas: "meta";
+    min-height: 1.4rem;
+  }
+  .stage-meta-slot > * { grid-area: meta; }
 
   .workspace { display: contents; }
   .preview {
@@ -255,11 +279,30 @@
   #exception-count { color: var(--muted); font-size: 0.8rem; margin: 0.25rem 0; }
   #class-sheet { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; max-height: 12rem; overflow: auto; }
   #class-sheet .thumb { width: 48px; height: 48px; border: 1px solid var(--line); background: #111; }
-  body[data-lab-mode="glyph"] .layout-only { display: none; }
-  body[data-lab-mode="layout"] .glyph-only { display: none; }
-  body[data-lab-mode="glyph"] .glyph-only { display: flex; }
-  .glyph-only { flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  /* Hide inactive mode chrome without collapsing layout (visibility, not display). */
+  body[data-lab-mode="glyph"] .layout-only,
+  body[data-lab-mode="layout"] .glyph-only {
+    visibility: hidden;
+    pointer-events: none;
+  }
   .slot-preview { stroke: #6a6e78; stroke-width: 1; stroke-dasharray: 5 4; fill: none; opacity: 0.7; pointer-events: none; }
+  .mode-tabs {
+    display: inline-flex; align-items: stretch;
+    border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+    background: var(--bg);
+  }
+  .mode-tabs [role="tab"] {
+    appearance: none; border: none; background: transparent; color: var(--muted);
+    padding: 0.28rem 0.75rem; font: inherit; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; line-height: 1.2;
+  }
+  .mode-tabs [role="tab"] + [role="tab"] { border-left: 1px solid var(--line); }
+  .mode-tabs [role="tab"][aria-selected="true"] {
+    background: var(--accent); color: #1a1b1e;
+  }
+  .mode-tabs [role="tab"]:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1;
+  }
   .marquee { stroke: #5b9fd4; stroke-width: 1; stroke-dasharray: 4 2; fill: rgba(91,159,212,0.08); }
   .detach-badge { fill: var(--accent); font-size: 16px; font-family: system-ui; font-weight: 700; }
 
@@ -278,12 +321,10 @@
       <button type="button" class="help-q" data-help="face" aria-label="Help: Face" aria-expanded="false" title="What Face does">?</button>
     </label>
     <span class="sep-dot" aria-hidden="true"></span>
-    <label class="inline" title="Layout mode writes designed.json; Glyph mode writes glyphs.json">Mode
-      <select id="lab-mode" aria-label="Lab mode">
-        <option value="layout" selected>Layout</option>
-        <option value="glyph">Glyph</option>
-      </select>
-    </label>
+    <div class="mode-tabs" id="lab-mode" role="tablist" aria-label="Lab mode" title="Layout writes designed.json; Glyph writes glyphs.json">
+      <button type="button" role="tab" id="tab-layout" data-mode="layout" aria-selected="true">Layout</button>
+      <button type="button" role="tab" id="tab-glyph" data-mode="glyph" aria-selected="false">Glyph</button>
+    </div>
     <button type="button" class="help-q" data-help="mode" aria-label="Help: Mode" aria-expanded="false">?</button>
     <button type="button" id="btn-build" class="secondary" title="Rebuild a scratch Lab.ttf for the overlay only">Check against font</button>
     <button type="button" class="help-q" data-help="build" aria-label="Help: Check against font" aria-expanded="false">?</button>
@@ -346,22 +387,27 @@
       <div id="compiled-overlay">漢</div>
       <div class="ref-hanzi" title="Host size reference — same pixel size as the stage cell">漢</div>
     </div>
-    <div class="stage-actions layout-only">
-      <button type="button" id="btn-detach" class="secondary" title="Default edits move every glyph in this slot. This locks the change to the selected letter only (badge D).">Edit this letter only</button>
-      <button type="button" id="btn-reattach" class="secondary" title="Remove the per-letter exception; follow the shared slot box again">Share with family again</button>
-      <button type="button" id="btn-reset" class="secondary" title="Put the selection back to boxes from when you opened this glyph">Undo to when loaded</button>
-      <button type="button" id="btn-reset-def" class="secondary" title="Delete scratch override and restore equal-split L0 for the selection">Program default</button>
-    </div>
-    <div class="stage-actions glyph-only" hidden>
-      <button type="button" id="btn-fit-ink" class="secondary" title="Set design_box to the letter's raw ink (no added margin)">Fit to ink</button>
-      <button type="button" id="btn-refit" class="secondary" title="Re-fit a stale design_box after the letter was redrawn">Re-fit</button>
-      <label class="check"><input type="checkbox" id="chk-aspect-lock" checked /> Aspect lock</label>
-      <span id="glyph-warn" class="help" style="color:var(--accent)"></span>
+    <div class="stage-actions-slot">
+      <div class="stage-actions layout-only">
+        <button type="button" id="btn-detach" class="secondary" title="Default edits move every glyph in this slot. This locks the change to the selected letter only (badge D).">Edit this letter only</button>
+        <button type="button" id="btn-reattach" class="secondary" title="Remove the per-letter exception; follow the shared slot box again">Share with family again</button>
+        <button type="button" id="btn-reset" class="secondary" title="Put the selection back to boxes from when you opened this glyph">Undo to when loaded</button>
+        <button type="button" id="btn-reset-def" class="secondary" title="Delete scratch override and restore equal-split L0 for the selection">Program default</button>
+      </div>
+      <div class="stage-actions glyph-only">
+        <button type="button" id="btn-fit-ink" class="secondary" title="Set design_box to the letter's raw ink (no added margin)">Fit to ink</button>
+        <button type="button" id="btn-refit" class="secondary" title="Re-fit a stale design_box after the letter was redrawn">Re-fit</button>
+        <label class="check"><input type="checkbox" id="chk-aspect-lock" checked /> Aspect lock</label>
+        <span id="glyph-warn" class="help" style="color:var(--accent);margin:0"></span>
+      </div>
     </div>
     <div id="hud-human">Click a family cell, then a letter on the stage.</div>
     <div class="hud" id="hud"></div>
     <div class="hud" id="perf">frame p95: —</div>
-    <div id="exception-count" class="layout-only" title="Per-class detach overrides in designed.json">Exceptions: —</div>
+    <div class="stage-meta-slot">
+      <div id="exception-count" class="layout-only" title="Per-class detach overrides in designed.json">Exceptions: —</div>
+      <div id="glyph-meta" class="glyph-only help" style="margin:0.25rem 0" aria-hidden="true">&nbsp;</div>
+    </div>
     <div id="class-sheet" class="layout-only" title="All members of the selected class in one slot"></div>
   </div>
 
@@ -1317,15 +1363,35 @@
   };
   $("chk-snap").onchange = () => { stage.snapEnabled = $("chk-snap").checked; };
   $("nudge").onchange = () => { stage.nudgeStep = parseFloat($("nudge").value) || 0.01; };
-  $("lab-mode").onchange = () => {
-    state.mode = $("lab-mode").value === "glyph" ? "glyph" : "layout";
+  function setLabMode(mode) {
+    state.mode = mode === "glyph" ? "glyph" : "layout";
     document.body.dataset.labMode = state.mode;
+    $("lab-mode").querySelectorAll('[role="tab"]').forEach((tab) => {
+      const on = tab.dataset.mode === state.mode;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
     status(`Mode: ${state.mode}`, "ok");
     // Selection survives; undo entries from the other mode stay tagged for later.
     updateGlyphModeUI();
     stage.render && stage.render();
-  };
-  document.body.dataset.labMode = state.mode;
+  }
+  $("lab-mode").addEventListener("click", (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (!tab || !tab.dataset.mode) return;
+    setLabMode(tab.dataset.mode);
+  });
+  $("lab-mode").addEventListener("keydown", (e) => {
+    const tabs = [...$("lab-mode").querySelectorAll('[role="tab"]')];
+    const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      setLabMode(next.dataset.mode);
+    }
+  });
+  setLabMode(state.mode);
 
   async function updateGlyphModeUI() {
     const warn = $("glyph-warn");
