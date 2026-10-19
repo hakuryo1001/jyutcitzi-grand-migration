@@ -308,10 +308,23 @@
   };
 
   LabExplorer.prototype.wrapHasClasses = function () {
-    if (this.wrap === "full") return false;
+    return this.occupiedThicknesses().length > 0;
+  };
+
+  /** Thicknesses that actually list radicals, in thin / medium / thick order. */
+  LabExplorer.prototype.occupiedThicknesses = function () {
+    const order = ["thin", "medium", "thick"];
     const wrapMeta = (this.inv.wraps || []).find((w) => w.id === this.wrap);
-    if (wrapMeta && wrapMeta.by_class) return true;
-    return this.allSemsForWrap().some((s) => s.thickness);
+    const by = wrapMeta && wrapMeta.by_class;
+    if (by) {
+      const extra = Object.keys(by).filter((k) => order.indexOf(k) < 0);
+      return order.concat(extra).filter((k) => (by[k] || []).length);
+    }
+    const seen = [];
+    for (const s of this.allSemsForWrap()) {
+      if (s.thickness && seen.indexOf(s.thickness) < 0) seen.push(s.thickness);
+    }
+    return order.filter((k) => seen.indexOf(k) >= 0);
   };
 
   /** Mount pickers into DOM hosts. opts: {onChange} */
@@ -434,7 +447,9 @@
         medium: "Medium",
         thick: "Thick",
       };
-      for (const f of ["all", "thin", "medium", "thick"]) {
+      const filters = ["all"].concat(self.occupiedThicknesses());
+      if (filters.indexOf(self.thicknessFilter) < 0) self.thicknessFilter = "all";
+      for (const f of filters) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "chip" + (self.thicknessFilter === f ? " on" : "");
@@ -498,7 +513,7 @@
         const showGroupHeadings =
           self.wrapHasClasses() && self.thicknessFilter === "all";
         if (self.wrapHasClasses()) {
-          const order = ["thin", "medium", "thick"];
+          const order = self.occupiedThicknesses();
           const groups = {};
           for (const s of rows) {
             const t = s.thickness || "other";

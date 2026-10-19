@@ -110,18 +110,42 @@
     border-radius: 4px; margin: 0.45rem 0 0; font-size: 0.85rem;
   }
   #banner.show { display: block; }
+  #family-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+    margin: 0.35rem 0 0.15rem; padding: 0.4rem 0.65rem;
+    background: #2a2d34; border: 1px solid var(--line); border-radius: 4px;
+    font-size: 0.85rem; color: var(--ink);
+  }
+  #family-strip[hidden] { display: none; }
+  #family-strip .strip-msg { flex: 1 1 auto; min-width: 12rem; }
+  #family-strip .split-chips { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  #family-strip .split-chip {
+    font: inherit; font-size: 0.78rem; font-weight: 600;
+    padding: 0.2rem 0.55rem; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--ink); border: 1px solid var(--line);
+  }
+  #family-strip .split-chip.on {
+    background: var(--accent); color: #1a1b1e; border-color: var(--accent);
+  }
+  #family-strip .split-chip:disabled { opacity: 0.45; cursor: default; }
   /* Both mode action rows share one slot so switching modes does not reflow. */
   .stage-actions-slot {
-    display: grid;
-    grid-template-areas: "actions";
-    align-items: start;
     margin: 0.45rem 0 0.15rem;
     min-height: 2.1rem;
+    position: relative;
+    z-index: 2;
   }
   .stage-actions-slot > .stage-actions {
-    grid-area: actions;
     display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
     margin: 0;
+  }
+  /* Inactive mode row is removed, not stacked on top of the live buttons. */
+  body[data-lab-mode="glyph"] .stage-actions.layout-only,
+  body[data-lab-mode="layout"] .stage-actions.glyph-only {
+    display: none;
+  }
+  #btn-phonetic-lock[aria-pressed="true"] {
+    background: var(--accent); color: #1a1b1e; border: none;
   }
   .stage-meta-slot {
     display: grid;
@@ -272,6 +296,13 @@
   .frame-tone.overlap-warn { stroke: #ff4444; stroke-width: 3; stroke-dasharray: none; }
   /* Phonetic region is a guide — must not steal clicks from letters underneath. */
   .frame-inner { stroke: #7eb8c9; stroke-dasharray: 5 3; opacity: 0.85; pointer-events: none; }
+  /* Lock: the dashed square is the only hit target inside the phonetic region. */
+  .stage-svg.phonetic-lock .frame-inner {
+    pointer-events: all;
+    fill: rgba(126, 184, 201, 0.12);
+  }
+  .stage-svg.phonetic-lock .layer-slots .slot-box,
+  .stage-svg.phonetic-lock .layer-ink .ink-g.slot-ink { pointer-events: none; }
   .ink-path { fill: var(--ink); }
   .ink-g.selected .ink-path { fill: #f0e6c8; }
   .ink-bounds { stroke: var(--accent); stroke-width: 1.5; }
@@ -339,7 +370,7 @@
     <button type="button" class="help-q" data-help="build" aria-label="Help: Check against font" aria-expanded="false">?</button>
     <button type="button" id="btn-apply-preview" class="secondary" title="List keys that Save would set or delete">Review changes</button>
     <button type="button" class="help-q" data-help="review" aria-label="Help: Review changes" aria-expanded="false">?</button>
-    <button type="button" id="btn-apply" title="Merge into font/rules/<face>/designed.json only (JSON; no TTF)">Save to repo</button>
+    <button type="button" id="btn-apply" title="Merge into this face’s designed.json and sync shared layout keys to Sans/Serif/PMingLiU (JSON; no TTF)">Save to repo</button>
     <button type="button" class="help-q" data-help="save" aria-label="Help: Save to repo" aria-expanded="false">?</button>
     <span id="status">Ready.</span>
   </div>
@@ -349,8 +380,8 @@
     <div class="manual help wide">
       <ol>
         <li><strong>Autosave (scratch)</strong> — Dragging writes boxes into memory, then into <code>font/lab/scratch/&lt;face&gt;/designed.json</code> (phonetic + wrap layout in one file). Guarded by an etag.</li>
-        <li><strong>Review changes</strong> — Diff of scratch vs load baseline vs repo <code>designed.json</code>. Does not write the repo.</li>
-        <li><strong>Save to repo</strong> — JSON only: three-way merge into <code>font/rules/&lt;face&gt;/designed.json</code>. No font rebuild, no <code>font/dist/</code>. Does not touch sibling <code>default.json</code>.</li>
+        <li><strong>Review changes</strong> — Diff of scratch vs load baseline vs repo <code>designed.json</code>. Shows how many shared layout keys will also update Serif/PMingLiU (or Sans). Does not write the repo.</li>
+        <li><strong>Save to repo</strong> — JSON only: three-way merge into this face’s <code>designed.json</code>, then copies shared layout-structure keys (wrap/phonetic/tone/templates/radicals; not per-letter detaches) to the other lab faces. No font rebuild. Glyph mode stays per-face.</li>
         <li><strong>Program default</strong> — Revert selection (or whole face scratch) to absolute L0 equal-split from <code>default.json</code>.</li>
         <li><strong>Check against font</strong> — Separate scratch <code>Lab.ttf</code> build for the onion-skin overlay only.</li>
       </ol>
@@ -383,6 +414,25 @@
       </div>
     </div>
   </details>
+  <div class="stage-actions-slot">
+    <div class="stage-actions layout-only">
+      <button type="button" id="btn-detach" class="secondary" title="Default edits move every glyph in this slot. This locks the change to the selected letter only (badge D).">Edit this letter only</button>
+      <button type="button" id="btn-reattach" class="secondary" title="Remove the per-letter exception; follow the shared slot box again">Share with family again</button>
+      <button type="button" id="btn-reset" class="secondary" title="Put the selection back to boxes from when you opened this glyph">Undo to when loaded</button>
+      <button type="button" id="btn-reset-def" class="secondary" title="Delete scratch override and restore equal-split L0 for the selection">Program default</button>
+      <button type="button" id="btn-phonetic-lock" class="secondary" aria-pressed="false" title="Clicks inside the phonetic square select only that region, not the letters inside it">Select phonetic region</button>
+    </div>
+    <div class="stage-actions glyph-only">
+      <button type="button" id="btn-fit-ink" class="secondary" title="Set design_box to the letter's raw ink (no added margin)">Fit to ink</button>
+      <button type="button" id="btn-refit" class="secondary" title="Re-fit a stale design_box after the letter was redrawn">Re-fit</button>
+      <label class="check"><input type="checkbox" id="chk-aspect-lock" checked /> Aspect lock</label>
+      <span id="glyph-warn" class="help" style="color:var(--accent);margin:0"></span>
+    </div>
+  </div>
+  <div id="family-strip" hidden>
+    <span class="strip-msg" id="family-strip-msg"></span>
+    <span class="split-chips" id="split-chips" hidden></span>
+  </div>
   <div id="banner"></div>
   <div id="diff-box" hidden></div>
 </div>
@@ -395,20 +445,6 @@
       <div id="stage-host"></div>
       <div id="compiled-overlay">漢</div>
       <div class="ref-hanzi" title="Host size reference — same pixel size as the stage cell">漢</div>
-    </div>
-    <div class="stage-actions-slot">
-      <div class="stage-actions layout-only">
-        <button type="button" id="btn-detach" class="secondary" title="Default edits move every glyph in this slot. This locks the change to the selected letter only (badge D).">Edit this letter only</button>
-        <button type="button" id="btn-reattach" class="secondary" title="Remove the per-letter exception; follow the shared slot box again">Share with family again</button>
-        <button type="button" id="btn-reset" class="secondary" title="Put the selection back to boxes from when you opened this glyph">Undo to when loaded</button>
-        <button type="button" id="btn-reset-def" class="secondary" title="Delete scratch override and restore equal-split L0 for the selection">Program default</button>
-      </div>
-      <div class="stage-actions glyph-only">
-        <button type="button" id="btn-fit-ink" class="secondary" title="Set design_box to the letter's raw ink (no added margin)">Fit to ink</button>
-        <button type="button" id="btn-refit" class="secondary" title="Re-fit a stale design_box after the letter was redrawn">Re-fit</button>
-        <label class="check"><input type="checkbox" id="chk-aspect-lock" checked /> Aspect lock</label>
-        <span id="glyph-warn" class="help" style="color:var(--accent);margin:0"></span>
-      </div>
     </div>
     <div id="hud-human">Glyph: click a family cell, then a letter. Corner handles scale design_box; dashed box is the layout slot (read-only).</div>
     <div class="hud" id="hud"></div>
@@ -544,6 +580,10 @@
   const stage = new JCZStage($("stage-host"), {
     getMode: () => state.mode,
     aspectLocked: () => $("chk-aspect-lock") ? $("chk-aspect-lock").checked : true,
+    phoneticLock: () => {
+      const b = $("btn-phonetic-lock");
+      return b ? b.getAttribute("aria-pressed") === "true" : false;
+    },
     onStatus: status,
     onSelect: updateHud,
     onDesignBoxEdit: async (c) => {
@@ -648,7 +688,7 @@
     stage.setScene(sc, state.rules, state.layout, state.baseline);
     $("sem-warn").style.display = sc.sem_shared_warning ? "block" : "none";
     $("sem-warn").textContent = sc.sem_shared_warning
-      ? "This radical’s box is shared across Sans, Serif, and PMingLiU when you Save to repo. Preview is this face only until then."
+      ? "Layout structure (wrap / phonetic / tone / templates / radicals) syncs to Sans, Serif, and PMingLiU on Save to repo. Preview is this face only until then. Per-letter detaches and glyphs stay local."
       : "";
     if (sc.has_lab_ttf) injectFont(Date.now());
     updateHud();
@@ -767,10 +807,99 @@
       : "Layout: click a family cell, then a letter. Drag the solid region handles to edit the class slot.";
   }
 
+  function shapeLabel(sc) {
+    if (!sc) return "";
+    const tmpl = sc.template || sc.structure || "";
+    const on = sc.onset_n || 0;
+    const co = sc.coda_n || 0;
+    if (tmpl === "D-TB" || tmpl === "D-LR") return tmpl;
+    if (tmpl === "U") return "unary";
+    if (tmpl === "RA") return "c[v]c";
+    if (tmpl === "CO") return `c×${on}`;
+    if (tmpl === "NC") return `[v]c×${co}`;
+    if (tmpl === "CC" || (sc.structure && String(sc.structure).startsWith("CC"))) {
+      return `${"c".repeat(on)}[v]${"c".repeat(co)}`;
+    }
+    if (sc.structure) return sc.structure;
+    return tmpl || "phonetic";
+  }
+
+  function updateFamilyStrip() {
+    const strip = $("family-strip");
+    const msg = $("family-strip-msg");
+    const chips = $("split-chips");
+    const sc = state.scene;
+    if (!sc || state.mode === "glyph") {
+      strip.hidden = true;
+      return;
+    }
+    strip.hidden = false;
+    const wrap = sc.wrap || "full";
+    const th = sc.thickness || null;
+    const shape = shapeLabel(sc);
+    if (wrap !== "full" && th) {
+      msg.textContent = `You're editing ${shape} · semanophore ${wrap}-${th}`;
+    } else if (wrap !== "full") {
+      msg.textContent = `You're editing ${shape} · wrap ${wrap}`;
+    } else {
+      msg.textContent = `You're editing the ${shape} phonetic structure`;
+    }
+    const split = sc.split;
+    const presets = (split && split.presets) || ["1:3", "1:2", "1:1"];
+    const canChips = !!(split && wrap !== "full" && th);
+    chips.hidden = !canChips;
+    chips.innerHTML = "";
+    if (!canChips) return;
+    const active = split.active_chip;
+    for (const ratio of presets) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "split-chip" + (ratio === active ? " on" : "");
+      btn.textContent = ratio;
+      btn.title = `Set ${wrap}-${th} to sem:phonetic ${ratio}`;
+      btn.onclick = () => applySplitChip(ratio);
+      chips.appendChild(btn);
+    }
+  }
+
+  async function applySplitChip(ratio) {
+    const sc = state.scene;
+    if (!sc || !sc.thickness || !sc.wrap) return;
+    clearTimeout(state._saveTimer);
+    try {
+      const r = await api("/api/split", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          base: state.base,
+          wrap: sc.wrap,
+          thickness: sc.thickness,
+          ratio,
+          etag: state.etag,
+          mode: "layout",
+        }),
+      });
+      if (r.error === "scratch changed elsewhere") {
+        banner("scratch changed elsewhere — reload before saving", true);
+        return;
+      }
+      state.etag = r.etag;
+      await loadState();
+      const row = currentActiveRow();
+      if (row) await loadSceneFromRow(row);
+      state.gridScenes.clear();
+      renderFamilyGridLive();
+      status(`Split ${sc.wrap}-${sc.thickness} → ${ratio}`, "ok");
+    } catch (e) {
+      status(e.message, "err");
+    }
+  }
+
   function updateHud() {
     const ids = [...stage.selection];
     updateExceptionCount();
     updateClassSheet();
+    updateFamilyStrip();
     if (state.mode === "glyph") updateGlyphModeUI();
     if (!ids.length) {
       $("hud-human").textContent = emptyHudHint();
@@ -790,11 +919,23 @@
         );
       } else if (c.kind === "inner") {
         const th = c.thickness || (state.scene && state.scene.thickness);
-        humans.push(
-          th
-            ? `Phonetic region (${th}) — shared edge only; does not change other thicknesses`
-            : "Phonetic region — drag the shared edge into the sem band; sem box stays put",
-        );
+        const wrap = (state.scene && state.scene.wrap) || "";
+        const freeInner = wrap === "s-cap" || wrap === "s-cup"
+          || wrap === "s-surrounding" || wrap.endsWith("-cover")
+          || wrap.endsWith("-support") || wrap.endsWith("-parentheses");
+        if (freeInner) {
+          humans.push(
+            th
+              ? `Phonetic region (${th}) — freely resizable; does not change other thicknesses`
+              : "Phonetic region — drag any edge/corner; sem box stays put",
+          );
+        } else {
+          humans.push(
+            th
+              ? `Phonetic region (${th}) — shared edge only; does not change other thicknesses`
+              : "Phonetic region — drag the shared edge into the sem band; sem box stays put",
+          );
+        }
       } else {
         const th = (state.scene && state.scene.thickness) || null;
         const wrap = (state.scene && state.scene.wrap) || "full";
@@ -852,6 +993,8 @@
         layout.slots[m[1]] = layout.slots[m[1]] || {};
         layout.slots[m[1]].classes = layout.slots[m[1]].classes || {};
         layout.slots[m[1]].classes[m[2]] = box;
+        if (layout.slots[m[1]].split) delete layout.slots[m[1]].split[m[2]];
+        if (state.scene && state.scene.split) state.scene.split.active_chip = null;
       }
     } else if (key.startsWith("layout.slots.") && key.includes(".phonetic.")) {
       // layout.slots.<wrap>.phonetic.<thickness>.<Template.slot>
@@ -865,19 +1008,39 @@
         layout.slots[wrap].phonetic[thickness][tmplSlot] = box;
       }
     } else if (key.startsWith("layout.slots.") && key.includes(".inners.")) {
+      // layout.slots.<wrap>.inners.<thickness>[.<structure>]
       const m = key.match(/^layout\.slots\.(.+)\.inners\.(.+)$/);
       if (m) {
-        const wrap = m[1], thickness = m[2];
+        const wrap = m[1];
+        const rest = m[2];
+        const dot = rest.indexOf(".");
+        const thickness = dot >= 0 ? rest.slice(0, dot) : rest;
+        const structure = dot >= 0 ? rest.slice(dot + 1) : null;
         layout.slots = layout.slots || {};
         layout.slots[wrap] = layout.slots[wrap] || {};
         layout.slots[wrap].inners = layout.slots[wrap].inners || {};
-        layout.slots[wrap].inners[thickness] = box;
+        if (structure) {
+          let byTh = layout.slots[wrap].inners[thickness];
+          if (Array.isArray(byTh) && byTh.length === 4) {
+            byTh = { "*": byTh.slice() };
+            layout.slots[wrap].inners[thickness] = byTh;
+          } else if (!byTh || Array.isArray(byTh)) {
+            byTh = {};
+            layout.slots[wrap].inners[thickness] = byTh;
+          }
+          byTh[structure] = box;
+        } else {
+          layout.slots[wrap].inners[thickness] = box;
+        }
+        // Custom drag clears chip highlight.
+        if (layout.slots[wrap].split) delete layout.slots[wrap].split[thickness];
         if (
           state.scene &&
           state.scene.wrap === wrap &&
           (state.scene.thickness || null) === thickness
         ) {
           state.scene.wrap_inner = box.slice();
+          if (state.scene.split) state.scene.split.active_chip = null;
         }
       }
     } else if (key.startsWith("layout.slots.") && key.endsWith(".sem")) {
@@ -902,6 +1065,15 @@
       rules.templates[tmpl].atoms[slot] = rules.templates[tmpl].atoms[slot] || {};
       rules.templates[tmpl].atoms[slot][atom] = box;
     } else if (key.includes(".")) {
+      // Shared template slots are full-cell only. Wrapped scenes write class_phonetic keys.
+      const wrap = state.scene && state.scene.wrap;
+      const th = state.scene && state.scene.thickness;
+      if (wrap && wrap !== "full" && th) {
+        const [tmpl, slot] = key.split(".");
+        const phonKey = `layout.slots.${wrap}.phonetic.${th}.${tmpl}.${slot}`;
+        writeKey(phonKey, box);
+        return;
+      }
       const [tmpl, slot] = key.split(".");
       rules.templates = rules.templates || {};
       rules.templates[tmpl] = rules.templates[tmpl] || {};
@@ -1048,30 +1220,30 @@
       const w = sc.wrap;
       const th = c.thickness || sc.thickness;
       const s = state.layout.slots && state.layout.slots[w];
-      if (th && s && s.inners && s.inners[th]) return s.inners[th].slice();
+      if (th && s && s.inners) {
+        const entry = s.inners[th];
+        if (Array.isArray(entry) && entry.length === 4) return entry.slice();
+        if (entry && typeof entry === "object") {
+          const structure =
+            (c.key && (c.key.match(/\.inners\.[^.]+\.(.+)$/) || [])[1]) ||
+            sc.structure;
+          if (structure && Array.isArray(entry[structure])) {
+            return entry[structure].slice();
+          }
+          if (Array.isArray(entry["*"])) return entry["*"].slice();
+        }
+      }
       if (s && s.inner) return s.inner.slice();
       if (sc.wrap_inner) return sc.wrap_inner.slice();
       return c.local.slice();
     }
-    // Thickness-scoped phonetic slot
+    // Thickness-scoped phonetic slot — never inherit shared templates.*.slots.
     if (c.key && c.key.includes(".phonetic.")) {
       const m = c.key.match(/^layout\.slots\.(.+)\.phonetic\.(.+)\.(.+)$/);
       if (m) {
         const s = state.layout.slots && state.layout.slots[m[1]];
         const box = s && s.phonetic && s.phonetic[m[2]] && s.phonetic[m[2]][m[3]];
         if (box) return box.slice();
-      }
-      // Fall through to template slot if present on the key's Template.slot tail
-      const tail = c.key.split(".phonetic.")[1];
-      if (tail) {
-        const parts = tail.split(".");
-        // thickness.Template.slot
-        if (parts.length >= 3) {
-          const tmpl = parts[1], slot = parts.slice(2).join(".");
-          const cfg = state.rules.templates && state.rules.templates[tmpl];
-          const box = cfg && cfg.slots && cfg.slots[slot];
-          if (box) return box.slice();
-        }
       }
       return c.local.slice();
     }
@@ -1268,8 +1440,17 @@
         const thickness = row.thickness || null;
         const wrap = row.wrap || "full";
         let key = c.key;
-        if (thickness) key = `layout.slots.${wrap}.inners.${thickness}`;
-        else if (wrap !== "full") key = `layout.slots.${wrap}.inner`;
+        const structure =
+          (tmplScene && tmplScene.structure) ||
+          (state.scene && state.scene.structure) ||
+          null;
+        if (thickness && structure) {
+          key = `layout.slots.${wrap}.inners.${thickness}.${structure}`;
+        } else if (thickness) {
+          key = `layout.slots.${wrap}.inners.${thickness}`;
+        } else if (wrap !== "full") {
+          key = `layout.slots.${wrap}.inner`;
+        }
         out.push(Object.assign({}, c, { thickness, key }));
         continue;
       }
@@ -1620,11 +1801,12 @@
       "which combination you preview — they do not write glyph data.",
     save:
       "<strong>Save to repo</strong> — JSON only; no font rebuild and no <code>font/dist/</code>. " +
-      "In <em>Layout</em> mode, three-way merges scratch into " +
-      "<code>font/rules/&lt;face&gt;/designed.json</code> (FIT/TONE, phonetic slots, atom " +
-      "detaches, wrap/radical boxes). In <em>Glyph</em> mode, writes " +
-      "<code>glyphs.json</code> (<code>design_box</code> / <code>ink_at_set</code> per atom). " +
-      "Does not alter sibling <code>default.json</code>. Shipping TTFs need a separate full build later.",
+      "In <em>Layout</em> mode, three-way merges scratch into this face’s " +
+      "<code>designed.json</code>, then propagates shared layout-structure keys " +
+      "(FIT/TONE, template slots, wrap sem/inner/classes/phonetic/split/radicals) to " +
+      "Sans, Serif, and PMingLiU. Per-letter atom detaches stay on this face only. " +
+      "In <em>Glyph</em> mode, writes only this face’s <code>glyphs.json</code>. " +
+      "Does not alter <code>default.json</code>. Shipping TTFs need a separate full build later.",
     build:
       "<strong>Check against font</strong> — Rebuilds a small real font under " +
       "<code>font/lab/scratch/&lt;face&gt;/Lab.ttf</code> for the onion-skin overlay. " +
@@ -1632,7 +1814,8 @@
     review:
       "<strong>Review changes</strong> — Diff of your scratch vs the load baseline vs repo " +
       "(<code>designed.json</code> in Layout, <code>glyphs.json</code> in Glyph): exact keys that " +
-      "would be set or deleted. Does not write the repo.",
+      "would be set or deleted. Layout review also reports sibling faces that Save will update. " +
+      "Does not write the repo.",
   };
 
   function showHelp(key) {
@@ -1663,29 +1846,44 @@
 
   $("btn-reset").onclick = () => stage.resetSelection(false);
   $("btn-reset-def").onclick = async () => {
-    if (![...stage.selection].length) {
-      status("Select a letter on the stage first", "err");
+    const sc = state.scene;
+    if (!sc) {
+      status("Load a glyph first", "err");
       return;
     }
-    for (const id of stage.selection) {
-      const c = stage.compById(id);
-      const keys = [c.key, c.atom_key].filter(Boolean);
-      for (const key of keys) {
-        try {
-          const r = await api("/api/delete", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ base: state.base, key, etag: state.etag }),
-          });
-          if (r.etag) state.etag = r.etag;
-        } catch (_) {}
+    // Cancel pending autosave so stale in-memory rules cannot overwrite the reset.
+    clearTimeout(state._saveTimer);
+    try {
+      const r = await api("/api/reset-family", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          base: state.base,
+          wrap: sc.wrap || "full",
+          thickness: sc.thickness || null,
+          template: sc.template || null,
+          onset_n: sc.onset_n || 0,
+          coda_n: sc.coda_n || 0,
+          etag: state.etag,
+          mode: "layout",
+        }),
+      });
+      if (r.error === "scratch changed elsewhere") {
+        banner("scratch changed elsewhere — reload before saving", true);
+        return;
       }
+      state.etag = r.etag;
+      if (r.rules) state.rules = r.rules;
+      if (r.layout) state.layout = r.layout;
+      await loadState();
+      state.gridScenes.clear();
+      const row = currentActiveRow();
+      if (row) await loadSceneFromRow(row);
+      else stage.resetSelection(true);
+      status("Family restored to program default", "ok");
+    } catch (e) {
+      status(e.message, "err");
     }
-    await loadState();
-    const row = currentActiveRow();
-    if (row) await loadSceneFromRow(row);
-    else stage.resetSelection(true);
-    status("Selection restored to program default (L0)", "ok");
   };
 
   $("btn-reset-face-l0").onclick = async () => {
@@ -1709,6 +1907,17 @@
     } catch (e) {
       status(e.message, "err");
     }
+  };
+  $("btn-phonetic-lock").onclick = () => {
+    const btn = $("btn-phonetic-lock");
+    const on = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) {
+      if (stage.compById("inner")) stage.selection = new Set(["inner"]);
+      else status("This wrap has no phonetic region", "err");
+    }
+    stage.render();
+    if (stage.opts.onSelect) stage.opts.onSelect(stage);
   };
   $("btn-detach").onclick = () => {
     for (const id of stage.selection) {
@@ -1758,8 +1967,17 @@
       body: JSON.stringify({ base: state.base }),
     });
     $("diff-box").hidden = false;
-    $("diff-box").textContent = JSON.stringify(r.diff, null, 2);
-    status("Review ready — see change list below", "ok");
+    const also = (r.also_faces || []).join(", ") || "—";
+    const n = r.shared_key_count || 0;
+    $("diff-box").textContent =
+      JSON.stringify(r.diff, null, 2) +
+      `\n\n// also_faces: ${also}\n// shared_key_count: ${n}`;
+    status(
+      n
+        ? `Review ready — ${n} shared key(s) will also update ${also}`
+        : "Review ready — see change list below",
+      "ok",
+    );
   };
   $("btn-apply").onclick = async () => {
     syncDirtyFromStage((state.scene.components || []).filter((c) => c._dirty).map((c) => c.id));
@@ -1774,7 +1992,10 @@
       body: JSON.stringify({ base: state.base }),
     });
     $("diff-box").hidden = false;
-    $("diff-box").textContent = JSON.stringify(prev.diff, null, 2);
+    const alsoPrev = (prev.also_faces || []).join(", ") || "—";
+    $("diff-box").textContent =
+      JSON.stringify(prev.diff, null, 2) +
+      `\n\n// also_faces: ${alsoPrev}\n// shared_key_count: ${prev.shared_key_count || 0}`;
     if (prev.diff.conflicts && prev.diff.conflicts.length) {
       if (!confirm("Conflicts:\n" + prev.diff.conflicts.join("\n") + "\nForce save?")) return;
     }
@@ -1789,7 +2010,14 @@
     if (!r.ok) { status(r.error || "save failed", "err"); return; }
     state.etag = r.etag;
     stage.clearUndo();
-    status("Saved to repo", "ok");
+    const also = (r.also_faces || []).join(", ");
+    const n = r.shared_key_count || 0;
+    status(
+      n && also
+        ? `Saved to repo (+ ${n} shared key(s) → ${also})`
+        : "Saved to repo",
+      "ok",
+    );
     await loadState();
   };
 

@@ -21,9 +21,13 @@ sys.path.insert(0, str(REPO))
 from jczspec import parse_syllable, to_johab  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
 from lab.families import (  # noqa: E402
+    apply_key_diff,
     delete_key,
     flatten_geometry_keys,
+    is_shared_layout_key,
     merge_geometry,
+    parse_family_key,
+    reset_family,
     set_key,
 )
 from build.geometry_docs import (  # noqa: E402
@@ -39,7 +43,7 @@ from build.geometry_docs import (  # noqa: E402
     write_designed_doc,
     write_glyphs_doc,
 )
-from lab.families import parse_family_key  # noqa: E402
+from build.splits import set_split, SPLIT_WRAPS  # noqa: E402
 from lab.inventory_api import lab_inventory  # noqa: E402
 from lab.outlines import batch_outlines  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
@@ -63,6 +67,8 @@ LAYOUT_ENDPOINTS = {
     "/api/rules",
     "/api/set",
     "/api/delete",
+    "/api/split",
+    "/api/reset-family",
     "/api/apply",
     "/api/apply/preview",
     "/api/scratch/reset-l0",
@@ -418,6 +424,21 @@ def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dic
     }
 
 
+def _shared_diff_keys(diff: dict) -> tuple[dict[str, list], list[str]]:
+    """Filter merge diff to layout-structure keys that sync across faces."""
+    sets = {
+        k: v
+        for k, v in (diff.get("set") or {}).items()
+        if is_shared_layout_key(k)
+    }
+    deletes = [k for k in (diff.get("delete") or []) if is_shared_layout_key(k)]
+    return sets, deletes
+
+
+def _also_faces(base: str) -> list[str]:
+    return [b for b in BASES if b != base]
+
+
 def apply_preview(base: str) -> dict:
     """Diff scratch vs load baseline without writing."""
     ensure_scratch(base)
@@ -434,11 +455,18 @@ def apply_preview(base: str) -> dict:
         baseline_rules,
         baseline_layout,
     )
-    return {"ok": True, "diff": diff, "etag": scratch_etag(base)}
+    shared_sets, shared_deletes = _shared_diff_keys(diff)
+    return {
+        "ok": True,
+        "diff": diff,
+        "also_faces": _also_faces(base),
+        "shared_key_count": len(shared_sets) + len(shared_deletes),
+        "etag": scratch_etag(base),
+    }
 
 
 def apply_to_repo(base: str, *, force: bool = False) -> dict:
-    """Merge-by-key Apply into font/rules/<face>/designed.json only (JSON, no TTF)."""
+    """Merge-by-key Apply into designed.json for this face and sync shared keys to siblings."""
     d = ensure_scratch(base)
     for _ in range(600):
         if not _BUILDING:
@@ -467,10 +495,31 @@ def apply_to_repo(base: str, *, force: bool = False) -> dict:
         encoding="utf-8",
     )
     _write_baseline(base)
+
+    applied = [str(out.relative_to(REPO))]
+    shared_sets, shared_deletes = _shared_diff_keys(diff)
+    also = _also_faces(base)
+    if shared_sets or shared_deletes:
+        for other in also:
+            ensure_face_pair(other)
+            o_rules, o_layout = load_rules_layout(other)
+            apply_key_diff(o_rules, o_layout, shared_sets, shared_deletes)
+            o_out = write_designed(other, o_rules, o_layout)
+            applied.append(str(o_out.relative_to(REPO)))
+            ensure_scratch(other)
+            designed_scratch_path(other).write_text(
+                json.dumps(join_doc(o_rules, o_layout), ensure_ascii=False, indent=2)
+                + "\n",
+                encoding="utf-8",
+            )
+            _write_baseline(other)
+
     return {
         "ok": True,
         "diff": diff,
-        "applied": [str(out.relative_to(REPO))],
+        "applied": applied,
+        "also_faces": also,
+        "shared_key_count": len(shared_sets) + len(shared_deletes),
         "etag": scratch_etag(base),
     }
 
@@ -831,6 +880,73 @@ class Handler(BaseHTTPRequestHandler):
                 result = save_scratch(base, rules, layout, etag=data.get("etag"))
             code = 200 if result.get("ok") else 409
             return self._json(code, result)
+
+        if u.path == "/api/split":
+            """Apply a 1:3 / 1:2 / 1:1 chip to one (wrap, thickness) family."""
+            base = data.get("base") or "source-han-sans-regular"
+            wrap = data.get("wrap")
+            thickness = data.get("thickness")
+            ratio = data.get("ratio")
+            if wrap not in SPLIT_WRAPS or not thickness or not ratio:
+                return self._json(
+                    400, {"error": "wrap, thickness, and ratio required"}
+                )
+            with _LOCK:
+                ensure_scratch(base)
+                current = scratch_etag(base)
+                etag = data.get("etag")
+                if etag is not None and etag != current:
+                    return self._json(
+                        409,
+                        {
+                            "ok": False,
+                            "error": "scratch changed elsewhere",
+                            "etag": current,
+                        },
+                    )
+                rules, layout = load_scratch_rules_layout(base)
+                try:
+                    set_split(layout, wrap, thickness, ratio)
+                except ValueError as e:
+                    return self._json(400, {"error": str(e)})
+                result = save_scratch(base, rules, layout, etag=None)
+            return self._json(200, result)
+
+        if u.path == "/api/reset-family":
+            """Program-default the active semanophore family / phonetic structure."""
+            base = data.get("base") or "source-han-sans-regular"
+            wrap = data.get("wrap") or "full"
+            thickness = data.get("thickness")
+            template = data.get("template")
+            onset_n = int(data.get("onset_n") or 0)
+            coda_n = int(data.get("coda_n") or 0)
+            with _LOCK:
+                ensure_scratch(base)
+                current = scratch_etag(base)
+                etag = data.get("etag")
+                if etag is not None and etag != current:
+                    return self._json(
+                        409,
+                        {
+                            "ok": False,
+                            "error": "scratch changed elsewhere",
+                            "etag": current,
+                        },
+                    )
+                rules, layout = load_scratch_rules_layout(base)
+                reset_family(
+                    rules,
+                    layout,
+                    wrap=wrap,
+                    thickness=thickness,
+                    template=template,
+                    onset_n=onset_n,
+                    coda_n=coda_n,
+                )
+                result = save_scratch(base, rules, layout, etag=None)
+                result["rules"] = rules
+                result["layout"] = layout
+            return self._json(200, result)
 
         if u.path == "/api/scratch/reset-l0":
             base = data.get("base") or "source-han-sans-regular"

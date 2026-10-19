@@ -75,10 +75,16 @@ TONE_MODE["full"] = "nest"
 SEM_OVERRIDES: dict[tuple[str, str], tuple[float, float, float, float]] = {}
 # Thickness class sem boxes: (wrap, thin|medium|thick) → box.
 CLASS_SEM: dict[tuple[str, str], tuple[float, float, float, float]] = {}
+# Thickness class phonetic inners: (wrap, thin|medium|thick) → box.
+CLASS_INNER: dict[tuple[str, str], tuple[float, float, float, float]] = {}
+# Thickness-scoped phonetic slot overrides: (wrap, thickness, "Template.slot") → box.
+CLASS_PHONETIC: dict[tuple[str, str, str], tuple[float, float, float, float]] = {}
 
 _WRAP_DEFAULT = dict(WRAP)
 _SEM_BOX_DEFAULT = dict(SEM_BOX)
 _TONE_MODE_DEFAULT = dict(TONE_MODE)
+
+THICKNESSES = ("thin", "medium", "thick")
 
 
 def _q05(x: float) -> float:
@@ -127,6 +133,18 @@ def _load_wrapslots_geometry() -> None:
                 SEM_OVERRIDES[(rad, slot)] = tuple(ov)  # type: ignore
 
 
+def _seed_split_classes(layout: dict | None) -> None:
+    """Fill CLASS_SEM / CLASS_INNER from split presets (starting or stored)."""
+    from build.splits import SPLIT_WRAPS, effective_ratio, boxes_for_ratio
+
+    for wrap in SPLIT_WRAPS:
+        for th in THICKNESSES:
+            ratio = effective_ratio(layout, wrap, th)
+            sem, inner = boxes_for_ratio(wrap, ratio)
+            CLASS_SEM.setdefault((wrap, th), sem)
+            CLASS_INNER.setdefault((wrap, th), inner)
+
+
 def apply_layout_overlay(layout: dict | None = None, *, base: str | None = None) -> None:
     """Overlay SEM_BOX / WRAP / TONE_MODE from designed.json#layout (or legacy)."""
     if layout is None:
@@ -137,8 +155,12 @@ def apply_layout_overlay(layout: dict | None = None, *, base: str | None = None)
         except Exception:
             path = PKG.parent / "data" / "semanophores" / "layout.json"
             if not path.exists():
-                return
-            layout = json.loads(path.read_text(encoding="utf-8"))
+                layout = {}
+            else:
+                layout = json.loads(path.read_text(encoding="utf-8"))
+    if layout is None:
+        layout = {}
+    _seed_split_classes(layout)
     if not layout:
         return
     for slot, cfg in (layout.get("slots") or {}).items():
@@ -161,11 +183,23 @@ def apply_layout_overlay(layout: dict | None = None, *, base: str | None = None)
         for thickness, box in (cfg.get("classes") or {}).items():
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 CLASS_SEM[(slot, str(thickness))] = tuple(float(x) for x in box)
+        for thickness, box in (cfg.get("inners") or {}).items():
+            if isinstance(box, (list, tuple)) and len(box) == 4:
+                CLASS_INNER[(slot, str(thickness))] = tuple(float(x) for x in box)
+            # Nested structure maps are lab-only; family-level inner is the flat box.
+        for thickness, slots_map in (cfg.get("phonetic") or {}).items():
+            if not isinstance(slots_map, dict):
+                continue
+            for tmpl_slot, box in slots_map.items():
+                if isinstance(box, (list, tuple)) and len(box) == 4:
+                    CLASS_PHONETIC[(slot, str(thickness), str(tmpl_slot))] = tuple(
+                        float(x) for x in box
+                    )
 
 
 def reload_geometry(*, base: str | None = None) -> None:
     """Reset wrap geometry, load wrapslots, then overlay designed.json#layout."""
-    global SEM_OVERRIDES, CLASS_SEM
+    global SEM_OVERRIDES, CLASS_SEM, CLASS_INNER, CLASS_PHONETIC
     WRAP.clear()
     WRAP.update(_WRAP_DEFAULT)
     SEM_BOX.clear()
@@ -174,6 +208,8 @@ def reload_geometry(*, base: str | None = None) -> None:
     TONE_MODE.update(_TONE_MODE_DEFAULT)
     SEM_OVERRIDES = {}
     CLASS_SEM = {}
+    CLASS_INNER = {}
+    CLASS_PHONETIC = {}
     _load_wrapslots_geometry()
     apply_layout_overlay(base=base)
 
@@ -386,6 +422,39 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
             physical[n] = row
             out.append(row)
 
+    from build.splits import SPLIT_WRAPS as _SPLIT_WRAPS
+
+    def _wrap_targets(wrap: str) -> list[tuple[str, str | None]]:
+        """(wkey_suffix, thickness|None) for emission. Split wraps emit per thickness."""
+        if wrap in _SPLIT_WRAPS:
+            return [(f"{wrap.replace('-', '_')}_{th}", th) for th in THICKNESSES]
+        return [(wrap.replace("-", "_"), None)]
+
+    def _resolve_phonetic_box(
+        template: str,
+        slot: str,
+        default_box: tuple[float, float, float, float],
+        *,
+        wrap: str,
+        thickness: str | None,
+        atom: str | None,
+    ) -> tuple[float, float, float, float]:
+        if wrap != "full" and thickness:
+            hit = CLASS_PHONETIC.get((wrap, thickness, f"{template}.{slot}"))
+            if hit is not None:
+                return hit
+            # Thickness family never inherits shared templates.*.slots.
+            if atom:
+                cfg = template_cfgs.get(template) or {}
+                atoms = (cfg.get("atoms") or {}).get(slot) or {}
+                abox = atoms.get(atom) if isinstance(atoms, dict) else None
+                if isinstance(abox, (list, tuple)) and len(abox) == 4:
+                    return tuple(float(x) for x in abox)  # type: ignore[return-value]
+            return default_box
+        return resolve_slot_box(
+            template, slot, default_box, template_cfgs, atom=atom
+        )
+
     def add_var(
         atom: str,
         template: str,
@@ -394,13 +463,27 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
         box,
         *,
         cell_end: bool = False,
+        thickness: str | None = None,
     ) -> None:
-        box = resolve_slot_box(template, slot, tuple(box), template_cfgs, atom=atom)
-        wkey = wrap.replace("-", "_")
+        local = _resolve_phonetic_box(
+            template,
+            slot,
+            tuple(box),
+            wrap=wrap,
+            thickness=thickness,
+            atom=atom,
+        )
         # Last slot of an unwrapped toneless block carries the em.
         # Tone-fit twins (.tf) always advance 0 — T.mk.full is the toned carrier.
         advance = 1000 if cell_end and wrap == "full" else 0
-        placed = wrap_box(box, WRAP[wrap])
+        if thickness and (wrap, thickness) in CLASS_INNER:
+            region = CLASS_INNER[(wrap, thickness)]
+        else:
+            region = WRAP[wrap]
+        placed = wrap_box(local, region)
+        wkey = wrap.replace("-", "_")
+        if thickness:
+            wkey = f"{wkey}_{thickness}"
         logical = f"jcz.v.{atom_tag(atom)}.{template}.{slot}.{wkey}"
         phys = registry.physical_name(atom, placed, tf=False)
         # Preserve advance on the physical glyph (max wins if shared).
@@ -411,6 +494,7 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
             "template": template,
             "slot": slot,
             "wrap": wrap,
+            "thickness": thickness,
             "box": list(registry.round_box(placed)),
             "advance": advance,
             "box_id": registry.get_id(placed),
@@ -432,6 +516,7 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                 "template": template,
                 "slot": slot,
                 "wrap": wrap,
+                "thickness": thickness,
                 "box": list(registry.round_box(fit_box)),
                 "advance": 0,
                 "tone_fit": True,
@@ -439,6 +524,20 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
             }
             _emit_physical(row_tf)
             name_map[logical_tf] = phys_tf
+
+    def add_var_wraps(
+        atom: str,
+        template: str,
+        slot: str,
+        wrap: str,
+        box,
+        *,
+        cell_end: bool = False,
+    ) -> None:
+        for _wkey, th in _wrap_targets(wrap):
+            add_var(
+                atom, template, slot, wrap, box, cell_end=cell_end, thickness=th
+            )
 
     # --- Classical duals ---
     if "D-TB" in templates or "D-LR" in templates:
@@ -451,24 +550,29 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                 atoms = [c] if slot == "on" else finals
                 for w in wraps:
                     for a in atoms:
-                        add_var(a, tmpl, slot, w, box, cell_end=(slot == "nu"))
+                        add_var_wraps(
+                            a, tmpl, slot, w, box, cell_end=(slot == "nu")
+                        )
 
     # --- Remaining-axis ---
-    # TB: classical dual in left 2/3 + coda column.
-    # LR: equal thirds (⿲), not nested ⿰⿰ — nu_lr / nu_tb must not share a glyph name.
+    # TB: classical dual in left 2/3 + coda column (on_tb / nu_tb).
+    # LR: equal thirds (⿲), not nested ⿰⿰ — on / nu_lr must not share a glyph name.
     if "RA" in templates:
         for c in consonants:
             mode = INITIAL_MODE.get(c, "lr")
             for slot, inner in dual_slots(mode):
                 box = nest(RA_LEFT, inner)
                 atoms = [c] if slot == "on" else finals
-                slot_name = slot if slot == "on" else f"nu_{mode}"
+                if slot == "on":
+                    slot_name = "on_tb" if mode == "tb" else "on"
+                else:
+                    slot_name = f"nu_{mode}"
                 for w in wraps:
                     for a in atoms:
-                        add_var(a, "RA", slot_name, w, box)
+                        add_var_wraps(a, "RA", slot_name, w, box)
             for w in wraps:
                 for a in consonants:
-                    add_var(a, "RA", "co", w, RA_CODA, cell_end=True)
+                    add_var_wraps(a, "RA", "co", w, RA_CODA, cell_end=True)
 
     # --- Unary ---
     if "U" in templates:
@@ -477,10 +581,10 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
             box = slt.box
             for w in wraps:
                 if slot == "mk":
-                    add_var(unary, "U", slot, w, box)
+                    add_var_wraps(unary, "U", slot, w, box)
                 else:
                     for a in letters:
-                        add_var(a, "U", slot, w, box, cell_end=True)
+                        add_var_wraps(a, "U", slot, w, box, cell_end=True)
 
     # --- CO (consonant-only stacks) ---
     if "CO" in templates:
@@ -490,7 +594,7 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                 last = slt.index == h - 1
                 for w in wraps:
                     for a in consonants:
-                        add_var(a, "CO", slot, w, slt.box, cell_end=last)
+                        add_var_wraps(a, "CO", slot, w, slt.box, cell_end=last)
 
     # --- NC (nucleus + coda stack) ---
     if "NC" in templates:
@@ -506,7 +610,7 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                     last = slt.index == cn - 1
                 for w in wraps:
                     for a in atoms:
-                        add_var(a, "NC", slot, w, slt.box, cell_end=last)
+                        add_var_wraps(a, "NC", slot, w, slt.box, cell_end=last)
 
     # --- CC (onset stack | nucleus | coda stack) ---
     # Lone onset (o1c2 / o1c3): tb nests dual in left 2/3; lr keeps equal thirds.
@@ -542,7 +646,7 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                         last = slt.index == co_n - 1
                     for w in wraps:
                         for a in atoms:
-                            add_var(a, "CC", slot, w, slt.box, cell_end=last)
+                            add_var_wraps(a, "CC", slot, w, slt.box, cell_end=last)
         # Map o2c1 short FEA names onto the long o2c1 slot boxes (no extra glyphs).
         for slt in slots_for_template("CC", onset_n=2, coda_n=1, nucleus=True):
             if slt.role == "onset":
@@ -555,13 +659,13 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                 short, long = "co", "o2c1co0"
                 atoms = consonants
             for w in wraps:
-                wkey = w.replace("-", "_")
-                for a in atoms:
-                    for tf in ("", ".tf"):
-                        logical_short = f"jcz.v.{atom_tag(a)}.CC.{short}.{wkey}{tf}"
-                        logical_long = f"jcz.v.{atom_tag(a)}.CC.{long}.{wkey}{tf}"
-                        if logical_long in name_map:
-                            name_map[logical_short] = name_map[logical_long]
+                for wkey, _th in _wrap_targets(w):
+                    for a in atoms:
+                        for tf in ("", ".tf"):
+                            logical_short = f"jcz.v.{atom_tag(a)}.CC.{short}.{wkey}{tf}"
+                            logical_long = f"jcz.v.{atom_tag(a)}.CC.{long}.{wkey}{tf}"
+                            if logical_long in name_map:
+                                name_map[logical_short] = name_map[logical_long]
 
     # Tone mark overlays: always at cell TONE (outermost). T.mk.full is the
     # toned-cluster carrier (advance 1000); wrapped T.mk.* stay advance 0

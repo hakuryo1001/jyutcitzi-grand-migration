@@ -104,7 +104,10 @@
     };
   };
 
-  /** Shared edge of the phonetic region that faces the sem (partition wraps). */
+  /**
+   * Shared edge of the phonetic region that faces the sem (side partition wraps).
+   * Cap/cup return null so the phonetic square gets full handles and can shrink.
+   */
   Stage.prototype.innerSharedEdge = function () {
     const w = (this.scene && this.scene.wrap) || "";
     return ({
@@ -112,8 +115,6 @@
       "s-right": "e",
       "s-top": "n",
       "s-bottom": "s",
-      "s-cap": "n",
-      "s-cup": "s",
     })[w] || null;
   };
 
@@ -173,6 +174,12 @@
     }
   };
 
+  Stage.prototype.phoneticLocked = function () {
+    const f = this.opts.phoneticLock;
+    if (typeof f === "function") return !!f();
+    return !!this.opts.phoneticLock;
+  };
+
   Stage.prototype.render = function () {
     const t0 = performance.now();
     while (this.layerInk.firstChild) this.layerInk.removeChild(this.layerInk.firstChild);
@@ -182,6 +189,11 @@
     while (this.layerGuides.firstChild) this.layerGuides.removeChild(this.layerGuides.firstChild);
 
     if (!this.scene) return;
+    const glyphModeEarly = this.currentMode() === "glyph";
+    this.svg.classList.toggle(
+      "phonetic-lock",
+      this.phoneticLocked() && !glyphModeEarly,
+    );
     const comps = this.scene.components || [];
     const outlines = this.scene.outlines || {};
 
@@ -219,7 +231,10 @@
       }
       const g = el("g", {
         transform: P.matrixAttr(m),
-        class: "ink-g" + (this.selection.has(c.id) ? " selected" : "") + (c.detached ? " detached" : ""),
+        class: "ink-g"
+          + (c.kind === "slot" ? " slot-ink" : "")
+          + (this.selection.has(c.id) ? " selected" : "")
+          + (c.detached ? " detached" : ""),
         "data-id": c.id,
       });
       g.appendChild(el("path", { d: ol.d, class: "ink-path" }));
@@ -299,19 +314,20 @@
           x: r.x, y: r.y, width: r.w, height: r.h,
           class: "region-bounds", fill: "none",
         }));
-        // Phonetic region: only the shared edge that faces the sem.
-        if (c.kind === "inner") {
-          const edge = this.innerSharedEdge();
+        // Side partition wraps: only the shared edge that faces the sem.
+        // Cap/cup/surround (no shared edge): all eight handles so the square can shrink.
+        const sharedEdge = c.kind === "inner" ? this.innerSharedEdge() : null;
+        if (c.kind === "inner" && sharedEdge) {
           const pts = {
             n: [r.x + r.w / 2, r.y],
             s: [r.x + r.w / 2, r.y + r.h],
             w: [r.x, r.y + r.h / 2],
             e: [r.x + r.w, r.y + r.h / 2],
           };
-          if (edge && pts[edge]) {
+          if (pts[sharedEdge]) {
             this.layerHandles.appendChild(el("circle", {
-              cx: pts[edge][0], cy: pts[edge][1], r: HANDLE_R,
-              class: "handle", "data-handle": edge, "data-id": id,
+              cx: pts[sharedEdge][0], cy: pts[sharedEdge][1], r: HANDLE_R,
+              class: "handle", "data-handle": sharedEdge, "data-id": id,
             }));
           }
         } else {
@@ -432,7 +448,7 @@
       const hComp = this.compById(hit.id);
       if (hComp && hComp.kind === "inner") {
         const edge = this.innerSharedEdge();
-        if (!edge || hit.handle !== edge) {
+        if (edge && hit.handle !== edge) {
           this.render();
           if (this.opts.onSelect) this.opts.onSelect(this);
           e.preventDefault();
@@ -583,7 +599,8 @@
 
   Stage.prototype.resizeFromHandle = function (c, snap, handle, u, e) {
     const shift = e.shiftKey;
-    // Phonetic region: pin the three non-shared edges; ignore alt (would unpin).
+    // Side-wrap phonetic region: single shared-edge handle keeps other edges fixed.
+    // Cap/cup/surround have full handles; alt still ignored on inners (no center unpin).
     const alt = c.kind === "inner" ? false : e.altKey;
     // Always resize the class region (cell). Ink is a read-only guide.
     const base = snap.cell.slice();
@@ -739,7 +756,21 @@
           this.layout.slots[wrap] = this.layout.slots[wrap] || {};
           if (th) {
             this.layout.slots[wrap].inners = this.layout.slots[wrap].inners || {};
-            this.layout.slots[wrap].inners[th] = c.local.slice();
+            // Prefer structure-scoped key from the component when present.
+            const key = c.key || "";
+            const m = key.match(/\.inners\.[^.]+\.(.+)$/);
+            if (m) {
+              const byTh = this.layout.slots[wrap].inners[th];
+              if (!byTh || Array.isArray(byTh)) {
+                this.layout.slots[wrap].inners[th] = {};
+              }
+              this.layout.slots[wrap].inners[th][m[1]] = c.local.slice();
+            } else {
+              this.layout.slots[wrap].inners[th] = c.local.slice();
+            }
+            if (this.layout.slots[wrap].split) {
+              delete this.layout.slots[wrap].split[th];
+            }
           } else {
             this.layout.slots[wrap].inner = c.local.slice();
           }

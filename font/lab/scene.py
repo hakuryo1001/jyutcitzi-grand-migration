@@ -19,13 +19,14 @@ from jczspec.families import classify_family, template_for
 from jczspec.inventory import INITIAL_MODE, UNARY_MARK
 from jczspec.parse import SyllableParse
 from lab.families import (
-    PARTITION_WRAPS,
+    INNER_FRAME_WRAPS,
     class_inner_key,
     class_phonetic_key,
     default_local,
     equal_split_default,
     family_key,
     get_local,
+    structure_id,
     template_cfgs,
     tone_cfg,
     wrap_inner as resolve_wrap_inner,
@@ -48,7 +49,7 @@ def _slot_name_for(template: str, role: str, index: int, *, onset_n: int, coda_n
         return "on" if role == "onset" else "nu"
     if template == "RA":
         if role == "onset":
-            return "on"
+            return "on_tb" if mode == "tb" else "on"
         if role == "nucleus":
             return "nu_tb" if mode == "tb" else "nu_lr"
         return "co"
@@ -350,10 +351,16 @@ def build_scene(
             )
             c["detached"] = _has_radical_override(layout, wrap_s, sem)
 
-    # Phonetic region frame (partition wraps) — may overlap sem; letters nest into it.
-    # Per-thickness when classified (thin/medium/thick); else slot-level.
-    if has_sem and wrap_s in PARTITION_WRAPS:
-        inner_key = class_inner_key(wrap_s, thickness)
+    # Phonetic region frame — may overlap sem; letters nest into it.
+    # Per-thickness (+ phonetic structure) when classified; else slot-level.
+    # s-surrounding has no shared partition edge; the frame is still selectable.
+    if has_sem and wrap_s in INNER_FRAME_WRAPS:
+        sid = (
+            structure_id(tmpl, onset_n=onset_n, coda_n=coda_n)
+            if thickness and wrap_s != "full"
+            else None
+        )
+        inner_key = class_inner_key(wrap_s, thickness, sid)
         local_inner = get_local(rules, layout, inner_key)
         inner_cell = local_to_cell(
             local_inner,
@@ -534,6 +541,36 @@ def build_scene(
         sibling_scenes.extend(synth)
         sib_romans = [s["roman"] for s in sibling_scenes]
 
+    from build.splits import (
+        PRESET_LABELS,
+        SPLIT_WRAPS,
+        effective_ratio,
+        match_preset,
+        starting_ratio,
+        stored_ratio,
+    )
+
+    split_info = None
+    if has_sem and wrap_s in SPLIT_WRAPS and thickness:
+        stored = stored_ratio(layout, wrap_s, thickness)
+        sem_comp = next((c for c in components if c.get("id") == "sem"), None)
+        if stored:
+            active_chip = stored
+        elif sem_comp:
+            # Highlight when boxes match a preset; None after a custom drag.
+            active_chip = match_preset(wrap_s, sem_comp["local"])
+        else:
+            active_chip = starting_ratio(thickness)
+        split_info = {
+            "wraps": sorted(SPLIT_WRAPS),
+            "presets": list(PRESET_LABELS),
+            "starting": starting_ratio(thickness),
+            "stored": stored,
+            "effective": effective_ratio(layout, wrap_s, thickness),
+            "active_chip": active_chip,
+            "structure": structure_id(tmpl, onset_n=onset_n, coda_n=coda_n),
+        }
+
     return {
         "ok": True,
         "roman": label_roman,
@@ -558,6 +595,8 @@ def build_scene(
         "sibling_scenes": sibling_scenes,
         "unary_hardcoded": tmpl == "U",
         "sem_shared_warning": has_sem,
+        "structure": structure_id(tmpl, onset_n=onset_n, coda_n=coda_n),
+        "split": split_info,
     }
 
 

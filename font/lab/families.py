@@ -8,6 +8,7 @@ from typing import Any
 from build.gen_variants import (
     RA_CODA,
     RA_LEFT,
+    SEM_BOX,
     WRAP,
     _derived_inner,
     apply_layout_overlay,
@@ -15,6 +16,14 @@ from build.gen_variants import (
     nest,
     resolve_slot_box,
     wrap_box,
+)
+from build.splits import (
+    SPLIT_WRAPS,
+    clear_split,
+    inner_box_for,
+    sem_box_for,
+    set_split,
+    stored_ratio,
 )
 from build.tone_fit import DEFAULT_FIT, DEFAULT_GAP, DEFAULT_TONE
 from jczspec.families import slots_for_template
@@ -129,6 +138,16 @@ def default_local(template: str, slot: str) -> tuple[float, float, float, float]
 PARTITION_WRAPS = frozenset(
     {"s-left", "s-right", "s-top", "s-bottom", "s-cap", "s-cup"}
 )
+# Same frame, plus surrounds / covers / support / parentheses (no shared partition edge).
+INNER_FRAME_WRAPS = PARTITION_WRAPS | frozenset(
+    {
+        "s-surrounding",
+        "s-top-left-cover",
+        "s-top-right-cover",
+        "s-bottom-left-support",
+        "s-left-parentheses",
+    }
+)
 
 
 def parse_family_key(key: str) -> dict[str, Any]:
@@ -137,8 +156,10 @@ def parse_family_key(key: str) -> dict[str, Any]:
     Slot keys: ``CC.o2c3on0``. Atom keys: ``CC.o2c3on0@厶``.
     Sem: ``layout.slots.s-left.sem``.
     Inner: ``layout.slots.s-left.inner`` or ``…inners.thin`` (phonetic region).
+    Structure inner: ``…inners.thin.D-TB``.
     Class sem: ``layout.slots.s-left.classes.thin``.
     Class phonetic: ``layout.slots.s-left.phonetic.thin.D-TB.on``.
+    Split chip: ``layout.slots.s-left.split.thin``.
     Radical: ``layout.slots.s-left.radicals.亻``.
     """
     if key == "tone.box":
@@ -165,17 +186,30 @@ def parse_family_key(key: str) -> dict[str, Any]:
             "template": tmpl,
             "slot": slot,
         }
+    if key.startswith("layout.slots.") and ".split." in key:
+        rest = key[len("layout.slots.") :]
+        wrap, _, thickness = rest.partition(".split.")
+        return {"kind": "split", "wrap": wrap, "thickness": thickness}
     if key.startswith("layout.slots.") and ".inners." in key:
         rest = key[len("layout.slots.") :]
-        wrap, _, thickness = rest.partition(".inners.")
-        return {"kind": "inner", "wrap": wrap, "thickness": thickness}
+        wrap, _, rest2 = rest.partition(".inners.")
+        # inners.<thickness> or inners.<thickness>.<structure>
+        if "." in rest2:
+            thickness, _, structure = rest2.partition(".")
+            return {
+                "kind": "inner",
+                "wrap": wrap,
+                "thickness": thickness,
+                "structure": structure,
+            }
+        return {"kind": "inner", "wrap": wrap, "thickness": rest2, "structure": None}
     if key.startswith("layout.slots.") and ".classes." in key:
         rest = key[len("layout.slots.") :]
         wrap, _, thickness = rest.partition(".classes.")
         return {"kind": "class", "wrap": wrap, "thickness": thickness}
     if key.startswith("layout.slots.") and key.endswith(".inner"):
         wrap = key[len("layout.slots.") : -len(".inner")]
-        return {"kind": "inner", "wrap": wrap, "thickness": None}
+        return {"kind": "inner", "wrap": wrap, "thickness": None, "structure": None}
     if key.startswith("layout.slots.") and key.endswith(".sem"):
         wrap = key[len("layout.slots.") : -len(".sem")]
         return {"kind": "sem", "wrap": wrap}
@@ -193,10 +227,31 @@ def class_phonetic_key(wrap: str, thickness: str, template: str, slot: str) -> s
     return f"layout.slots.{wrap}.phonetic.{thickness}.{template}.{slot}"
 
 
-def class_inner_key(wrap: str, thickness: str | None) -> str:
+def class_inner_key(
+    wrap: str, thickness: str | None, structure: str | None = None
+) -> str:
     if thickness:
+        if structure:
+            return f"layout.slots.{wrap}.inners.{thickness}.{structure}"
         return f"layout.slots.{wrap}.inners.{thickness}"
     return f"layout.slots.{wrap}.inner"
+
+
+def split_key(wrap: str, thickness: str) -> str:
+    return f"layout.slots.{wrap}.split.{thickness}"
+
+
+def structure_id(template: str, *, onset_n: int = 0, coda_n: int = 0) -> str:
+    """Stable phonetic-structure id for thickness-scoped inners."""
+    if template in ("D-LR", "D-TB", "U", "RA"):
+        return template
+    if template == "CO":
+        return f"CO.h{onset_n}"
+    if template == "NC":
+        return f"NC.c{coda_n}"
+    if template == "CC":
+        return f"CC.o{onset_n}c{coda_n}"
+    return template
 
 
 def family_key(template: str, slot: str, atom: str | None = None) -> str:
@@ -219,12 +274,48 @@ def template_cfgs(rules: dict) -> dict[str, dict]:
     return {k: v for k, v in raw.items() if isinstance(v, dict)}
 
 
+def _valid_unit_box(box: Any) -> tuple[float, float, float, float] | None:
+    if not (isinstance(box, (list, tuple)) and len(box) == 4):
+        return None
+    x, y, w, h = (float(v) for v in box)
+    if 0.0 <= x <= 1.0 and 0.0 <= y <= 1.0 and 0.0 < w <= 1.0 and 0.0 < h <= 1.0:
+        return (x, y, w, h)
+    return None
+
+
+def _inners_lookup(
+    slots: dict, thickness: str | None, structure: str | None
+) -> Any:
+    inners = slots.get("inners") or {}
+    if not thickness:
+        return None
+    by_th = inners.get(thickness)
+    if structure:
+        # Nested map: inners.thin.D-TB → box, or flat key "thin.D-TB".
+        # "*" is the thickness default kept when one structure is edited.
+        if isinstance(by_th, dict) and structure in by_th:
+            return by_th[structure]
+        flat = inners.get(f"{thickness}.{structure}")
+        if flat is not None:
+            return flat
+        if isinstance(by_th, dict) and "*" in by_th:
+            return by_th["*"]
+    if isinstance(by_th, (list, tuple)) and len(by_th) == 4:
+        return by_th
+    if isinstance(by_th, dict) and "*" in by_th:
+        return by_th["*"]
+    return None if isinstance(by_th, dict) else by_th
+
+
 def is_overridden(rules: dict, layout: dict, key: str) -> bool:
     meta = parse_family_key(key)
     if meta["kind"] == "tone":
         return True
     if meta["kind"] == "fit":
         return True
+    if meta["kind"] == "split":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        return stored_ratio(layout, wrap, thickness) is not None
     if meta["kind"] == "sem":
         wrap = meta["wrap"]
         slots = (layout.get("slots") or {}).get(wrap) or {}
@@ -232,34 +323,33 @@ def is_overridden(rules: dict, layout: dict, key: str) -> bool:
     if meta["kind"] == "inner":
         wrap = meta["wrap"]
         thickness = meta.get("thickness")
+        structure = meta.get("structure")
         slots = (layout.get("slots") or {}).get(wrap) or {}
         if thickness:
-            box = (slots.get("inners") or {}).get(thickness)
-        else:
-            box = slots.get("inner")
-        return isinstance(box, (list, tuple)) and len(box) == 4
+            box = _inners_lookup(slots, thickness, structure)
+            return _valid_unit_box(box) is not None
+        return _valid_unit_box(slots.get("inner")) is not None
     if meta["kind"] == "class":
         wrap, thickness = meta["wrap"], meta["thickness"]
+        if stored_ratio(layout, wrap, thickness) is not None:
+            return True
         classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes") or {}
-        box = classes.get(thickness)
-        return isinstance(box, (list, tuple)) and len(box) == 4
+        return _valid_unit_box(classes.get(thickness)) is not None
     if meta["kind"] == "class_phonetic":
         wrap, thickness = meta["wrap"], meta["thickness"]
         tmpl, slot = meta["template"], meta["slot"]
         phon = ((layout.get("slots") or {}).get(wrap) or {}).get("phonetic") or {}
         by_th = phon.get(thickness) or {}
-        box = by_th.get(f"{tmpl}.{slot}")
-        return isinstance(box, (list, tuple)) and len(box) == 4
+        return _valid_unit_box(by_th.get(f"{tmpl}.{slot}")) is not None
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
         rads = ((layout.get("slots") or {}).get(wrap) or {}).get("radicals") or {}
-        box = rads.get(radical)
-        return isinstance(box, (list, tuple)) and len(box) == 4
+        return _valid_unit_box(rads.get(radical)) is not None
     if meta["kind"] == "atom":
         cfg = (rules.get("templates") or {}).get(meta["template"]) or {}
         atoms = (cfg.get("atoms") or {}).get(meta["slot"]) or {}
         box = atoms.get(meta["atom"]) if isinstance(atoms, dict) else None
-        return isinstance(box, (list, tuple)) and len(box) == 4
+        return _valid_unit_box(box) is not None
     if meta["kind"] == "slot":
         cfg = (rules.get("templates") or {}).get(meta["template"]) or {}
         slots = cfg.get("slots") or {}
@@ -283,61 +373,65 @@ def get_local(rules: dict, layout: dict, key: str) -> tuple[float, float, float,
     if meta["kind"] == "radical":
         wrap, radical = meta["wrap"], meta["radical"]
         rads = ((layout.get("slots") or {}).get(wrap) or {}).get("radicals") or {}
-        box = rads.get(radical)
-        if isinstance(box, (list, tuple)) and len(box) == 4:
-            return tuple(float(x) for x in box)  # type: ignore
-        # fall through to wrap sem (class resolution needs an explicit class key)
+        box = _valid_unit_box(rads.get(radical))
+        if box is not None:
+            return box
+        # Prefer thickness class when radical is listed under a class key caller.
         return get_local(rules, layout, f"layout.slots.{wrap}.sem")
     if meta["kind"] == "class":
         wrap, thickness = meta["wrap"], meta["thickness"]
         classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes") or {}
-        box = classes.get(thickness)
-        if isinstance(box, (list, tuple)) and len(box) == 4:
-            x, y, w, h = (float(v) for v in box)
-            # Reject corrupted drags (e.g. sem moved with kind=slot → x<0, w>1).
-            if 0.0 <= x <= 1.0 and 0.0 <= y <= 1.0 and 0.0 < w <= 1.0 and 0.0 < h <= 1.0:
-                return (x, y, w, h)
+        box = _valid_unit_box(classes.get(thickness))
+        if box is not None:
+            return box
+        # Split wraps: program default is the family's split (never sibling / slot sem).
+        if wrap in SPLIT_WRAPS and thickness:
+            return sem_box_for(layout, wrap, thickness)
+        apply_layout_overlay(layout)
+        if wrap in SEM_BOX:
+            return tuple(SEM_BOX[wrap])  # type: ignore
         return get_local(rules, layout, f"layout.slots.{wrap}.sem")
     if meta["kind"] == "sem":
         wrap = meta["wrap"]
         apply_layout_overlay(layout)
-        from build.gen_variants import SEM_BOX
-
+        slots = (layout.get("slots") or {}).get(wrap) or {}
+        box = _valid_unit_box(slots.get("sem"))
+        if box is not None:
+            return box
         if wrap in SEM_BOX:
             return tuple(SEM_BOX[wrap])  # type: ignore
-        slots = (layout.get("slots") or {}).get(wrap) or {}
-        if "sem" in slots:
-            return tuple(float(x) for x in slots["sem"])  # type: ignore
         return (0.0, 0.0, 0.33, 1.0)
     if meta["kind"] == "inner":
         wrap = meta["wrap"]
         thickness = meta.get("thickness")
+        structure = meta.get("structure")
         slots = (layout.get("slots") or {}).get(wrap) or {}
         box = None
         if thickness:
-            box = (slots.get("inners") or {}).get(thickness)
-        if not (isinstance(box, (list, tuple)) and len(box) == 4):
-            box = slots.get("inner")
-        if isinstance(box, (list, tuple)) and len(box) == 4:
-            x, y, w, h = (float(v) for v in box)
-            if 0.0 <= x <= 1.0 and 0.0 <= y <= 1.0 and 0.0 < w <= 1.0 and 0.0 < h <= 1.0:
-                return (x, y, w, h)
-        # Absent → derive from class sem (if any) else slot sem + gap.
-        if thickness:
+            box = _valid_unit_box(_inners_lookup(slots, thickness, structure))
+            if box is not None:
+                return box
+            # Thickness-scoped: never fall through to shared slot.inner.
+            if wrap in SPLIT_WRAPS:
+                return inner_box_for(layout, wrap, thickness)
+            # Derive from this thickness's class sem (+ gap for non-split wraps).
             sem = get_local(rules, layout, f"layout.slots.{wrap}.classes.{thickness}")
             gap = float(slots.get("gap", 0.02))
             return _derived_inner(list(sem), gap, wrap)
+        box = _valid_unit_box(slots.get("inner"))
+        if box is not None:
+            return box
         return wrap_inner(layout, wrap)
     if meta["kind"] == "class_phonetic":
         wrap, thickness = meta["wrap"], meta["thickness"]
         tmpl, slot = meta["template"], meta["slot"]
         phon = ((layout.get("slots") or {}).get(wrap) or {}).get("phonetic") or {}
         by_th = phon.get(thickness) or {}
-        box = by_th.get(f"{tmpl}.{slot}")
-        if isinstance(box, (list, tuple)) and len(box) == 4:
-            return tuple(float(x) for x in box)  # type: ignore
-        default = default_local(tmpl, slot)
-        return resolve_slot_box(tmpl, slot, default, template_cfgs(rules))
+        box = _valid_unit_box(by_th.get(f"{tmpl}.{slot}"))
+        if box is not None:
+            return box
+        # Never inherit shared templates.<tmpl>.slots — equal-split only.
+        return default_local(tmpl, slot)
     if meta["kind"] == "atom":
         tmpl, slot, atom = meta["template"], meta["slot"], meta["atom"]
         default = default_local(tmpl, slot)
@@ -355,10 +449,23 @@ def equal_split_default(key: str) -> tuple[float, float, float, float]:
         return DEFAULT_TONE
     if meta["kind"] == "fit":
         return DEFAULT_FIT
-    if meta["kind"] in ("sem", "radical", "class"):
+    if meta["kind"] == "class":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        if wrap in SPLIT_WRAPS and thickness:
+            return sem_box_for({}, wrap, thickness)
+        if wrap in SEM_BOX:
+            return tuple(SEM_BOX[wrap])  # type: ignore
+        return (0.0, 0.0, 0.33, 1.0)
+    if meta["kind"] in ("sem", "radical"):
+        wrap = meta.get("wrap") or "s-left"
+        if wrap in SEM_BOX:
+            return tuple(SEM_BOX[wrap])  # type: ignore
         return (0.0, 0.0, 0.33, 1.0)
     if meta["kind"] == "inner":
         wrap = meta.get("wrap") or "s-left"
+        thickness = meta.get("thickness")
+        if wrap in SPLIT_WRAPS and thickness:
+            return inner_box_for({}, wrap, thickness)
         return tuple(WRAP.get(wrap, (0.0, 0.0, 1.0, 1.0)))  # type: ignore
     if meta["kind"] == "class_phonetic":
         return default_local(meta["template"], meta["slot"])
@@ -417,9 +524,25 @@ def local_to_cell(
     return placed
 
 
-def set_key(rules: dict, layout: dict, key: str, box: list[float] | tuple[float, ...]) -> None:
-    box = [float(x) for x in box]
+def set_key(
+    rules: dict,
+    layout: dict,
+    key: str,
+    box: list[float] | tuple[float, ...] | list[str] | str,
+) -> None:
     meta = parse_family_key(key)
+    # Split chips store a ratio label ("1:2"), not a unit box — handle before float().
+    if meta["kind"] == "split":
+        wrap, thickness = meta["wrap"], meta["thickness"]
+        ratio = None
+        if isinstance(box, str):
+            ratio = box
+        elif isinstance(box, (list, tuple)) and box and isinstance(box[0], str):
+            ratio = box[0]
+        if ratio:
+            set_split(layout, wrap, thickness, ratio)
+        return
+    box = [float(x) for x in box]
     if meta["kind"] == "tone":
         rules.setdefault("tone", {})["box"] = box
         return
@@ -433,17 +556,36 @@ def set_key(rules: dict, layout: dict, key: str, box: list[float] | tuple[float,
     if meta["kind"] == "inner":
         wrap = meta["wrap"]
         thickness = meta.get("thickness")
+        structure = meta.get("structure")
         slot_cfg = layout.setdefault("slots", {}).setdefault(wrap, {})
         if thickness:
-            slot_cfg.setdefault("inners", {})[thickness] = box
+            inners = slot_cfg.setdefault("inners", {})
+            if structure:
+                by_th = inners.get(thickness)
+                if isinstance(by_th, (list, tuple)) and len(by_th) == 4:
+                    # One region for the thickness; this shape peels off.
+                    by_th = {"*": [float(x) for x in by_th]}
+                    inners[thickness] = by_th
+                elif not isinstance(by_th, dict):
+                    by_th = {}
+                    inners[thickness] = by_th
+                by_th[structure] = box
+            else:
+                inners[thickness] = box
+            # Custom drag leaves the chip unselected.
+            split = slot_cfg.get("split")
+            if isinstance(split, dict):
+                split.pop(thickness, None)
         else:
             slot_cfg["inner"] = box
         return
     if meta["kind"] == "class":
         wrap, thickness = meta["wrap"], meta["thickness"]
-        layout.setdefault("slots", {}).setdefault(wrap, {}).setdefault("classes", {})[
-            thickness
-        ] = box
+        slot_cfg = layout.setdefault("slots", {}).setdefault(wrap, {})
+        slot_cfg.setdefault("classes", {})[thickness] = box
+        split = slot_cfg.get("split")
+        if isinstance(split, dict):
+            split.pop(thickness, None)
         return
     if meta["kind"] == "class_phonetic":
         wrap, thickness = meta["wrap"], meta["thickness"]
@@ -482,6 +624,9 @@ def delete_key(rules: dict, layout: dict, key: str) -> None:
     if meta["kind"] == "fit":
         rules.setdefault("tone", {})["fit"] = list(DEFAULT_FIT)
         return
+    if meta["kind"] == "split":
+        clear_split(layout, meta["wrap"], meta["thickness"])
+        return
     if meta["kind"] == "sem":
         wrap = meta["wrap"]
         slots = (layout.get("slots") or {}).get(wrap)
@@ -491,12 +636,20 @@ def delete_key(rules: dict, layout: dict, key: str) -> None:
     if meta["kind"] == "inner":
         wrap = meta["wrap"]
         thickness = meta.get("thickness")
+        structure = meta.get("structure")
         slots = (layout.get("slots") or {}).get(wrap)
         if not isinstance(slots, dict):
             return
         if thickness:
             inners = slots.get("inners")
-            if isinstance(inners, dict) and thickness in inners:
+            if not isinstance(inners, dict):
+                return
+            if structure:
+                by_th = inners.get(thickness)
+                if isinstance(by_th, dict):
+                    by_th.pop(structure, None)
+                inners.pop(f"{thickness}.{structure}", None)
+            elif thickness in inners:
                 del inners[thickness]
         elif "inner" in slots:
             del slots["inner"]
@@ -506,6 +659,9 @@ def delete_key(rules: dict, layout: dict, key: str) -> None:
         classes = ((layout.get("slots") or {}).get(wrap) or {}).get("classes")
         if isinstance(classes, dict) and thickness in classes:
             del classes[thickness]
+        split = ((layout.get("slots") or {}).get(wrap) or {}).get("split")
+        if isinstance(split, dict):
+            split.pop(thickness, None)
         return
     if meta["kind"] == "class_phonetic":
         wrap, thickness = meta["wrap"], meta["thickness"]
@@ -540,6 +696,41 @@ def delete_key(rules: dict, layout: dict, key: str) -> None:
                 del cfg["mark"]
             if slot == "lt" and "letter" in cfg:
                 del cfg["letter"]
+
+
+def reset_family(
+    rules: dict,
+    layout: dict,
+    *,
+    wrap: str,
+    thickness: str | None,
+    template: str | None = None,
+    onset_n: int = 0,
+    coda_n: int = 0,
+) -> None:
+    """Program-default the active semanophore family (and its structure letter slots)."""
+    if wrap and wrap != "full" and thickness:
+        clear_split(layout, wrap, thickness)
+        if wrap in SPLIT_WRAPS:
+            # Starting split is implicit after clear; no stored chip needed.
+            pass
+        else:
+            delete_key(rules, layout, f"layout.slots.{wrap}.classes.{thickness}")
+            delete_key(rules, layout, class_inner_key(wrap, thickness))
+        phon = ((layout.get("slots") or {}).get(wrap) or {}).get("phonetic")
+        if isinstance(phon, dict):
+            phon.pop(thickness, None)
+        if template:
+            sid = structure_id(template, onset_n=onset_n, coda_n=coda_n)
+            delete_key(rules, layout, class_inner_key(wrap, thickness, sid))
+    elif template:
+        # Full-cell: clear shared template slots for this structure only.
+        cfg = (rules.get("templates") or {}).get(template)
+        if isinstance(cfg, dict):
+            cfg.pop("slots", None)
+            if template == "U":
+                cfg.pop("mark", None)
+                cfg.pop("letter", None)
 
 
 def delete_unary_pair(rules: dict, which: str) -> None:
@@ -583,7 +774,8 @@ def shape_families(
         add("onset", family_key(tmpl, "on"), f"onset [c] · {tmpl}.on · {mode}")
         add("nucleus", family_key(tmpl, "nu"), f"nucleus [v] · {tmpl}.nu")
     elif fam == "remaining-axis" or template == "RA":
-        add("onset", "RA.on", "onset [c] · RA.on")
+        on = "on_tb" if mode == "tb" else "on"
+        add("onset", f"RA.{on}", f"onset [c] · RA.{on}")
         nu = "nu_tb" if mode == "tb" else "nu_lr"
         add("nucleus", f"RA.{nu}", f"nucleus [v] · RA.{nu}")
         add("coda", "RA.co", "coda [c] · RA.co")
@@ -607,7 +799,7 @@ def shape_families(
         add("fit", "tone.fit", "phonetic FIT · tone.fit")
     if has_sem and wrap and wrap != "full":
         add("sem", f"layout.slots.{wrap}.sem", f"sem [s] · {wrap}.sem")
-        if wrap in PARTITION_WRAPS:
+        if wrap in INNER_FRAME_WRAPS:
             add("inner", f"layout.slots.{wrap}.inner", f"phonetic region · {wrap}.inner")
     return out
 
@@ -689,6 +881,12 @@ def flatten_geometry_keys(rules: dict, layout: dict) -> dict[str, list[float]]:
         for thickness, box in (cfg.get("inners") or {}).items():
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 out[f"layout.slots.{wrap}.inners.{thickness}"] = list(box)
+            elif isinstance(box, dict):
+                for structure, sbox in box.items():
+                    if isinstance(sbox, (list, tuple)) and len(sbox) == 4:
+                        out[f"layout.slots.{wrap}.inners.{thickness}.{structure}"] = list(
+                            sbox
+                        )
         for thickness, box in (cfg.get("classes") or {}).items():
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 out[f"layout.slots.{wrap}.classes.{thickness}"] = list(box)
@@ -700,10 +898,31 @@ def flatten_geometry_keys(rules: dict, layout: dict) -> dict[str, list[float]]:
                     out[f"layout.slots.{wrap}.phonetic.{thickness}.{tmpl_slot}"] = list(
                         box
                     )
+        for thickness, ratio in (cfg.get("split") or {}).items():
+            if isinstance(ratio, str):
+                out[f"layout.slots.{wrap}.split.{thickness}"] = [ratio]  # type: ignore
         for radical, box in (cfg.get("radicals") or {}).items():
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 out[f"layout.slots.{wrap}.radicals.{radical}"] = list(box)
     return out
+
+
+def is_shared_layout_key(key: str) -> bool:
+    """True for layout-structure keys that sync across lab faces (not atom detaches)."""
+    return "@" not in key
+
+
+def apply_key_diff(
+    rules: dict,
+    layout: dict,
+    sets: dict[str, list],
+    deletes: list[str],
+) -> None:
+    """Apply set/delete key ops in place."""
+    for k, box in sets.items():
+        set_key(rules, layout, k, box)
+    for k in deletes:
+        delete_key(rules, layout, k)
 
 
 def merge_geometry(
@@ -743,10 +962,7 @@ def merge_geometry(
 
     new_rules = deepcopy(canonical_rules)
     new_layout = deepcopy(canonical_layout)
-    for k, box in sets.items():
-        set_key(new_rules, new_layout, k, box)
-    for k in deletes:
-        delete_key(new_rules, new_layout, k)
+    apply_key_diff(new_rules, new_layout, sets, deletes)
 
     return new_rules, new_layout, {"set": sets, "delete": deletes, "conflicts": conflicts}
 
