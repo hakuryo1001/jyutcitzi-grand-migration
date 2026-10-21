@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>JCZ Lab v3</title>
+<title>JCZ Lab · Explorer</title>
 <script src="/ui/place.js"></script>
 <script src="/ui/stage.js"></script>
 <script src="/ui/explorer.js"></script>
@@ -326,23 +326,31 @@
     pointer-events: none;
   }
   .slot-preview { stroke: #6a6e78; stroke-width: 1; stroke-dasharray: 5 4; fill: none; opacity: 0.7; pointer-events: none; }
-  .mode-tabs {
+  .mode-tabs, .page-tabs {
     display: inline-flex; align-items: stretch;
     border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
     background: var(--bg);
   }
-  .mode-tabs [role="tab"] {
+  .mode-tabs [role="tab"],
+  .page-tabs .page-tab {
     appearance: none; border: none; background: transparent; color: var(--muted);
     padding: 0.28rem 0.75rem; font: inherit; font-size: 0.85rem; font-weight: 500;
-    cursor: pointer; line-height: 1.2;
+    cursor: pointer; line-height: 1.2; text-decoration: none;
   }
-  .mode-tabs [role="tab"] + [role="tab"] { border-left: 1px solid var(--line); }
-  .mode-tabs [role="tab"][aria-selected="true"] {
+  .mode-tabs [role="tab"] + [role="tab"],
+  .page-tabs .page-tab + .page-tab { border-left: 1px solid var(--line); }
+  .mode-tabs [role="tab"][aria-selected="true"],
+  .page-tabs .page-tab[aria-current="page"] {
     background: var(--accent); color: #1a1b1e;
   }
-  .mode-tabs [role="tab"]:focus-visible {
+  .mode-tabs [role="tab"]:focus-visible,
+  .page-tabs .page-tab:focus-visible {
     outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1;
   }
+  .page-tabs .page-tab:hover:not([aria-current="page"]) {
+    color: var(--ink); background: #1e2430;
+  }
+  .top-bar .page-tabs { margin-right: 0.15rem; }
   .marquee { stroke: #5b9fd4; stroke-width: 1; stroke-dasharray: 4 2; fill: rgba(91,159,212,0.08); }
   .detach-badge { fill: var(--accent); font-size: 16px; font-family: system-ui; font-weight: 700; }
 
@@ -355,13 +363,18 @@
 <body>
 <div class="top">
   <div class="top-bar">
-    <h1>Lab v3</h1>
+    <h1>Lab</h1>
+    <nav class="page-tabs" aria-label="Lab view">
+      <a class="page-tab" href="/" aria-current="page" title="Browse families by ticking slots and letters">Explorer</a>
+      <a class="page-tab" href="/typer" title="Type jyutping and build a line of up to 14 characters">Typer</a>
+    </nav>
+    <span class="sep-dot" aria-hidden="true"></span>
     <label class="inline" for="base">Face
       <select id="base"></select>
       <button type="button" class="help-q" data-help="face" aria-label="Help: Face" aria-expanded="false" title="What Face does">?</button>
     </label>
     <span class="sep-dot" aria-hidden="true"></span>
-    <div class="mode-tabs" id="lab-mode" role="tablist" aria-label="Lab mode" title="Layout writes designed.json; Glyph writes glyphs.json">
+    <div class="mode-tabs" id="lab-mode" role="tablist" aria-label="Edit mode" title="Layout writes designed.json; Glyph writes glyphs.json">
       <button type="button" role="tab" id="tab-layout" data-mode="layout" aria-selected="true">Layout</button>
       <button type="button" role="tab" id="tab-glyph" data-mode="glyph" aria-selected="false">Glyph</button>
     </div>

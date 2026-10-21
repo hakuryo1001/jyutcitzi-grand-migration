@@ -637,5 +637,61 @@
     this._renderSems = renderSems;
   };
 
+  /**
+   * Drive pickers from one syllable’s atoms (type-bar / scene).
+   * Lights slots + the matching consonant / final / tone chips only.
+   */
+  LabExplorer.prototype.applySyllable = function (opts) {
+    opts = opts || {};
+    const onset = (opts.onset || []).filter(Boolean);
+    const coda = (opts.coda || []).filter(Boolean);
+    const nucleus = opts.nucleus || "";
+    const tone = opts.tone || "";
+    const on = onset.length;
+    const co = coda.length;
+
+    if (!on && nucleus && !co) {
+      this.slots = [false, false, false, true, false, false, false];
+    } else if (on && !nucleus && !co) {
+      this.slots = [on > 0, on > 1, on > 2, false, false, false, false];
+    } else {
+      this.slots = [
+        on > 0,
+        on > 1,
+        on > 2,
+        !!nucleus,
+        co > 0,
+        co > 1,
+        co > 2,
+      ];
+    }
+
+    // Onset and coda both draw from the consonant inventory.
+    this.selectedC = new Set([...onset, ...coda]);
+    this.selectedV = new Set();
+    this.selectedVC = new Set();
+    if (nucleus) {
+      const inV = (this.inv.finals_v || []).some((f) => f.atom === nucleus);
+      if (inV) this.selectedV.add(nucleus);
+      else this.selectedVC.add(nucleus);
+    }
+    this.selectedTones = tone ? new Set([tone]) : new Set();
+
+    if (opts.wrap != null) this.wrap = opts.wrap || "full";
+    if (opts.sem !== undefined) {
+      this.selectedSems = opts.sem ? new Set([opts.sem]) : new Set();
+    }
+    if (this.wrap === "full") this.selectedSems.clear();
+
+    if (this._renderSlots) {
+      this._renderSlots();
+      this._remountLetters();
+      this._renderWrap();
+      this._renderSems({ focusChar: opts.sem || null });
+    }
+    this.page = 0;
+    if (this.opts.onChange) this.opts.onChange(this);
+  };
+
   global.LabExplorer = LabExplorer;
 })(typeof globalThis !== "undefined" ? globalThis : window);

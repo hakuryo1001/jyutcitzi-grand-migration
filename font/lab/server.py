@@ -688,6 +688,11 @@ class Handler(BaseHTTPRequestHandler):
         # Static UI assets
         if u.path in ("/", "/index.html"):
             return self._send(200, (UI / "index.html").read_bytes(), "text/html; charset=utf-8")
+        if u.path in ("/typer", "/typer.html"):
+            return self._send(200, (UI / "typer.html").read_bytes(), "text/html; charset=utf-8")
+        # Old bookmark: /line → typer
+        if u.path in ("/line", "/line.html"):
+            return self._send(200, (UI / "typer.html").read_bytes(), "text/html; charset=utf-8")
         if u.path.startswith("/ui/"):
             rel = u.path[len("/ui/") :]
             fp = (UI / rel).resolve()
@@ -747,6 +752,54 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, lab_inventory())
             except Exception as e:
                 return self._json(500, {"ok": False, "error": str(e)})
+
+        if u.path == "/api/parse":
+            qs = parse_qs(u.query)
+            raw = (qs.get("q", [""])[0] or "").strip()
+            if not raw:
+                return self._json(200, {"ok": True, "q": "", "parses": []})
+            if any(ch.isspace() for ch in raw):
+                return self._json(
+                    400,
+                    {"ok": False, "error": "one syllable (no spaces)", "q": raw, "parses": []},
+                )
+            try:
+                parses = parse_syllable(raw, dual=True)
+            except Exception as e:
+                return self._json(500, {"ok": False, "error": str(e), "q": raw, "parses": []})
+            out = []
+            for i, p in enumerate(parses):
+                out.append(
+                    {
+                        "index": i,
+                        "onset": list(p.onset),
+                        "nucleus": p.nucleus or "",
+                        "coda": list(p.coda),
+                        "tone": p.tone or "",
+                        "is_syllabic": bool(p.is_syllabic),
+                        "kind": p.kind,
+                        "roman_onset": p.roman_onset,
+                        "roman_final": p.roman_final,
+                        "roman_coda": p.roman_coda,
+                        "letters": p.letters,
+                        "glyph_id": p.glyph_id,
+                        "label": (
+                            "".join(p.onset)
+                            + (p.nucleus or "")
+                            + "".join(p.coda)
+                            + (p.tone or "")
+                        ),
+                    }
+                )
+            return self._json(
+                200 if out else 400,
+                {
+                    "ok": bool(out),
+                    "q": raw.lower(),
+                    "parses": out,
+                    "error": None if out else f"no parse for {raw!r}",
+                },
+            )
 
         if u.path == "/api/outlines":
             qs = parse_qs(u.query)
