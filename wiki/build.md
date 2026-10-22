@@ -39,12 +39,13 @@ Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored). Dist 
 ### Install on macOS (TextEdit / Squirrel)
 
 ```bash
-swift font/tools/install_macos_fonts.swift font   # from repo root; copies dist → ~/Library/Fonts + registers
+swift font/tools/install_macos_fonts.swift font   # from repo root; copies dist → ~/Library/Fonts + registers (user scope → Font Book User)
+swift font/tools/install_macos_fonts.swift font --uninstall   # unregister + delete; prefer this over hand-delete
 ```
 
 Quit/reopen TextEdit. Squirrel already lists `Jyutcitzi Johab Sans` in [`rime/squirrel.custom.yaml`](../rime/squirrel.custom.yaml) — a **font-only** change does **not** need `python rime/tools/build_dicts.py` or Deploy.
 
-**Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (it unregisters, copies, registers) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
+The installer registers the **user** (and persistent) scope so the three families show under Font Book → User, not only as a session-only registration. **Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (or `--uninstall` then install) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
 
 Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer).
 

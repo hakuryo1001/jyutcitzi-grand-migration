@@ -1,5 +1,5 @@
 {
-  "description": "Full phonetic johab inventory; 424 radical-slot semanophores (424 defaults + 0 VS alternates)",
+  "description": "Full phonetic johab inventory; 429 radical-slot semanophores (429 defaults + 0 VS alternates)",
   "consonants": [
     "比",
     "并",
@@ -128,7 +128,7 @@
     {
       "char": "㔾",
       "cp": 13630,
-      "wrap": "s-left",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -329,6 +329,13 @@
       "is_default": true
     },
     {
+      "char": "丽",
+      "cp": 20029,
+      "wrap": "s-top",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "丿",
       "cp": 20031,
       "wrap": "s-left",
@@ -353,6 +360,13 @@
       "char": "乐",
       "cp": 20048,
       "wrap": "s-left",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
+      "char": "乑",
+      "cp": 20049,
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -462,13 +476,6 @@
       "is_default": true
     },
     {
-      "char": "产",
-      "cp": 20135,
-      "wrap": "s-top-left-cover",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "京",
       "cp": 20140,
       "wrap": "s-left",
@@ -525,6 +532,13 @@
       "is_default": true
     },
     {
+      "char": "仐",
+      "cp": 20176,
+      "wrap": "s-bottom",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "仑",
       "cp": 20177,
       "wrap": "s-right",
@@ -553,6 +567,13 @@
       "is_default": true
     },
     {
+      "char": "伞",
+      "cp": 20254,
+      "wrap": "s-bottom",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "來",
       "cp": 20358,
       "wrap": "s-left",
@@ -563,6 +584,13 @@
       "char": "倉",
       "cp": 20489,
       "wrap": "s-left",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
+      "char": "傘",
+      "cp": 20632,
+      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -679,13 +707,6 @@
       "is_default": true
     },
     {
-      "char": "几",
-      "cp": 20960,
-      "wrap": "s-cap",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "凵",
       "cp": 20981,
       "wrap": "s-bottom",
@@ -784,6 +805,13 @@
       "is_default": true
     },
     {
+      "char": "医",
+      "cp": 21307,
+      "wrap": "s-left",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "十",
       "cp": 21313,
       "wrap": "s-bottom",
@@ -856,13 +884,6 @@
     {
       "char": "厂",
       "cp": 21378,
-      "wrap": "s-top-left-cover",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "厃",
-      "cp": 21379,
       "wrap": "s-top-left-cover",
       "vs_cp": null,
       "is_default": true
@@ -941,6 +962,13 @@
       "char": "司",
       "cp": 21496,
       "wrap": "s-bottom",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
+      "char": "吅",
+      "cp": 21509,
+      "wrap": "s-top",
       "vs_cp": null,
       "is_default": true
     },
@@ -1190,13 +1218,6 @@
       "is_default": true
     },
     {
-      "char": "尸",
-      "cp": 23608,
-      "wrap": "s-top-left-cover",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "屮",
       "cp": 23662,
       "wrap": "s-left",
@@ -1214,13 +1235,6 @@
       "char": "山",
       "cp": 23665,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "屵",
-      "cp": 23669,
-      "wrap": "s-top-left-cover",
       "vs_cp": null,
       "is_default": true
     },
@@ -1442,16 +1456,9 @@
       "is_default": true
     },
     {
-      "char": "戶",
-      "cp": 25142,
-      "wrap": "s-top-left-cover",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "户",
       "cp": 25143,
-      "wrap": "s-top-left-cover",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -2156,13 +2163,6 @@
       "is_default": true
     },
     {
-      "char": "耂",
-      "cp": 32770,
-      "wrap": "s-top-left-cover",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "而",
       "cp": 32780,
       "wrap": "s-bottom",
@@ -2464,6 +2464,13 @@
       "is_default": true
     },
     {
+      "char": "軍",
+      "cp": 36557,
+      "wrap": "s-right",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "辛",
       "cp": 36763,
       "wrap": "s-left",
@@ -2585,6 +2592,13 @@
     {
       "char": "隹",
       "cp": 38585,
+      "wrap": "s-right",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
+      "char": "集",
+      "cp": 38598,
       "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
@@ -2865,7 +2879,7 @@
     {
       "char": "齒",
       "cp": 40786,
-      "wrap": "s-left",
+      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -2884,6 +2898,13 @@
       "is_default": true
     },
     {
+      "char": "龷",
+      "cp": 40887,
+      "wrap": "s-top",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "龹",
       "cp": 40889,
       "wrap": "s-top",
@@ -2894,6 +2915,13 @@
       "char": "𠂆",
       "cp": 131206,
       "wrap": "s-top-left-cover",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
+      "char": "𠂔",
+      "cp": 131220,
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3006,6 +3034,13 @@
       "char": "𫧇",
       "cp": 178631,
       "wrap": "s-right",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
+      "char": "𫩏",
+      "cp": 178767,
+      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },

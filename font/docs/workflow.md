@@ -52,9 +52,9 @@ This bumps `design_grid.version`, rebuilds the face, refreshes `_parity_baseline
 ### Install rebuilt faces on macOS
 
 1. Rebuild → oracle green → sheet (above).
-2. From repo root: `swift font/tools/install_macos_fonts.swift font` (command SSoT: [wiki/build.md](../../wiki/build.md)).
+2. From repo root: `swift font/tools/install_macos_fonts.swift font` (command SSoT: [wiki/build.md](../../wiki/build.md)). That registers the user scope so Font Book → User lists the families.
 3. Confirm the installer prints three family → `~/Library/Fonts/…` lines; quit/reopen TextEdit / Squirrel.
-4. If Font Book shows a ghost (“already installed”, grey Replace) after a manual delete: quit Font Book and re-run the installer — do not delete-only.
+4. To remove: `swift font/tools/install_macos_fonts.swift font --uninstall`. If Font Book shows a ghost (“already installed”, grey Replace) after a manual delete: quit Font Book and re-run uninstall or install — do not delete-only.
 
 A font rebuild does **not** require RIME `build_dicts` or Deploy.
 

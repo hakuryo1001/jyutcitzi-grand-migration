@@ -43,4 +43,4 @@ Encoder: [`../jczspec/`](../jczspec/). Legacy Jyutping sources stay under [`../o
 
 Same tone keys as before (`v`/`x`/`q`, optional `QWER` marks). Apostrophe `'` separates syllables. `R` → `々`.
 
-**Semanophores:** type a syllable as usual (`maa1`). Plain johab/IDS candidates come first; the Lua filter then lists every radical-slot wrap (comment shows `⿰女 · s-left`, etc.). Pick one to commit letters+ZWJ+radical[+VS]. Requires the current johab face (cmap14 for alternate slots).
+**Semanophores:** type a syllable as usual (`maa1`). Order is: (1) every semanophore-less jyutcitzi candidate (composed seat / letters+ZWJ / linear, plus a second parse when the code has one); (2) every radical-slot wrap on each composed form (comment shows `⿰女 · s-left`, etc.); (3) imported hanzi from `jyut6ping3`. Linear is not wrapped. Pick a wrap to commit letters+ZWJ+radical[+VS]. Requires the current johab face (cmap14 for alternate slots).

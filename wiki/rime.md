@@ -38,4 +38,4 @@ Encoder: [`jczspec`](../jczspec/). Legacy Jyutping sources: [`old-code/jyutcitzi
 
 ## Typing notes
 
-Same tone keys as before (`v`/`x`/`q`). Digits **1–8** commit combining marks (U+0315, U+0301, …). `R` → `々`. Semanophore attach in the IME is not in this version.
+Same tone keys as before (`v`/`x`/`q`). Digits **1–8** commit combining marks (U+0315, U+0301, …). `R` → `々`. Semanophore wraps: after every plain johab/IDS candidate and **before** imported hanzi, `jcz_wrap_filter` lists every classified radical on each composed form (see [`rime/README.md`](../rime/README.md)).
