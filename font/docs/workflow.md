@@ -56,7 +56,7 @@ This bumps `design_grid.version`, rebuilds the face, refreshes `_parity_baseline
 3. Confirm the installer prints three family → `~/Library/Fonts/…` lines; quit/reopen TextEdit / Squirrel.
 4. To remove: `swift font/tools/install_macos_fonts.swift font --uninstall`. If Font Book shows a ghost (“already installed”, grey Replace) after a manual delete: quit Font Book and re-run uninstall or install — do not delete-only.
 
-A font rebuild does **not** require RIME `build_dicts` or Deploy.
+A font rebuild does **not** require RIME `build_dicts` or Deploy. When schemas, dictionaries, or the wrap filter change, run `python rime/tools/build_dicts.py` (if tables changed) then `python rime/tools/install_macos_rime.py` — that syncs `jcz_*` into `~/Library/Rime` beside classical schemas (see [wiki/build.md](../../wiki/build.md)).
 
 To see what any combination does now, read `wiki/geometry.md`. To change it, follow the annotation to the JSON key.
 

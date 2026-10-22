@@ -53,9 +53,12 @@ Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8
 
 ```bash
 python rime/tools/build_dicts.py
+python rime/tools/install_macos_rime.py   # macOS: copy jcz_* + lua into ~/Library/Rime, merge customs, Deploy
+# python rime/tools/install_macos_rime.py --dry-run
+# python rime/tools/install_macos_rime.py --no-deploy
 ```
 
-Writes `rime/jcz_johab_ids*.dict.yaml` and `rime/jcz_johab*.dict.yaml` (plus `jcz_core.lettered.dict.yaml`). Sources: frozen `old-code/jyutcitzi-code/rime/src` + `jczspec`. The `jcz_` prefix avoids colliding with classical `jyutcitzi_web` / `jyutcitzi_font` installs.
+Writes `rime/jcz_johab_ids*.dict.yaml` and `rime/jcz_johab*.dict.yaml` (plus `jcz_core.lettered.dict.yaml`). Sources: frozen `old-code/jyutcitzi-code/rime/src` + `jczspec`. The `jcz_` prefix avoids colliding with classical `jyutcitzi_web` / `jyutcitzi_font` installs. The installer never overwrites classical files or replaces an existing `default.custom.yaml` / `squirrel.custom.yaml` wholesale — it merges the johab schema ids and prepends `Jyutcitzi Johab Sans`. If `jyut6ping3*.yaml` is absent from the user folder, it copies them from Squirrel SharedSupport (johab dicts import Cantonese); Deploy failure exits non-zero. Font rebuilds still use only the Swift installer above; they do not need this step.
 
 ## Encoder tests
 

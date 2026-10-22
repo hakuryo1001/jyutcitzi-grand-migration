@@ -35,7 +35,7 @@ Example — English *strengths* → `sdwenfs`:
 | --- | --- | --- |
 | IDS (interchange) | `ids` | IDC sequence for 比+乍, plus Unicode tone mark |
 | Johab decomposed | `johab` spelling | SPUA-B(比) + ZWJ + SPUA-B(乍) + Mn(tone 1) |
-| Johab IME commit (closed set) | `johab` seat | one algebraic SPUA-B seat + Mn(tone 1) |
+| Johab IME commit | `johab` spelling | SPUA-B letters + ZWJ + Mn(tone 1). Not an algebraic seat — CoreText will not ligate a seat expansion |
 | Linear letters | (bare) | SPUA letters + Mn tone (no joiner) |
 
 Decomposed johab is interchange (export, search, tokenizer input). Closed-set seats are a local alias under `compose` / `decompose` ([`spec/seat_indexes.json`](../spec/seat_indexes.json)); copy out of our web surface yields the decomposed form. Extended and wrapped squares are never seated.

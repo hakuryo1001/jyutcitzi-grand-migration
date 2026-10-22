@@ -1,0 +1,308 @@
+{
+  "sdw": {
+    "johab_commit": [
+      "􏀊‍􏀄‍􏀒"
+    ],
+    "johab_zwj": [
+      "􏀊‍􏀄‍􏀒"
+    ],
+    "johab_linear": [
+      "􏀊􏀄􏀒"
+    ],
+    "ids": [
+      "⿳厶大禾"
+    ]
+  },
+  "sdw1": {
+    "johab_commit": [
+      "􏀊‍􏀄‍􏀒̕"
+    ],
+    "johab_zwj": [
+      "􏀊‍􏀄‍􏀒̕"
+    ],
+    "johab_linear": [
+      "􏀊􏀄􏀒̕"
+    ],
+    "ids": [
+      "⿳厶大禾̕"
+    ]
+  },
+  "sdw2": {
+    "johab_commit": [
+      "􏀊‍􏀄‍􏀒́"
+    ],
+    "johab_zwj": [
+      "􏀊‍􏀄‍􏀒́"
+    ],
+    "johab_linear": [
+      "􏀊􏀄􏀒́"
+    ],
+    "ids": [
+      "⿳厶大禾́"
+    ]
+  },
+  "maa": {
+    "johab_commit": [
+      "􉁲"
+    ],
+    "johab_zwj": [
+      "􏀂‍􏀔"
+    ],
+    "johab_linear": [
+      "􏀂􏀔"
+    ],
+    "ids": [
+      "⿱文乍"
+    ]
+  },
+  "maa1": {
+    "johab_commit": [
+      "􉁲̕"
+    ],
+    "johab_zwj": [
+      "􏀂‍􏀔̕"
+    ],
+    "johab_linear": [
+      "􏀂􏀔̕"
+    ],
+    "ids": [
+      "⿱文乍̕"
+    ]
+  },
+  "maa2": {
+    "johab_commit": [
+      "􉁲́"
+    ],
+    "johab_zwj": [
+      "􏀂‍􏀔́"
+    ],
+    "johab_linear": [
+      "􏀂􏀔́"
+    ],
+    "ids": [
+      "⿱文乍́"
+    ]
+  },
+  "kis": {
+    "johab_commit": [
+      "􊟊"
+    ],
+    "johab_zwj": [
+      "􏀍‍􏀯‍􏀊"
+    ],
+    "johab_linear": [
+      "􏀍􏀯􏀊"
+    ],
+    "ids": [
+      "⿰⿱臼子厶"
+    ]
+  },
+  "kis1": {
+    "johab_commit": [
+      "􊟊̕"
+    ],
+    "johab_zwj": [
+      "􏀍‍􏀯‍􏀊̕"
+    ],
+    "johab_linear": [
+      "􏀍􏀯􏀊̕"
+    ],
+    "ids": [
+      "⿰⿱臼子厶̕"
+    ]
+  },
+  "kis2": {
+    "johab_commit": [
+      "􊟊́"
+    ],
+    "johab_zwj": [
+      "􏀍‍􏀯‍􏀊́"
+    ],
+    "johab_linear": [
+      "􏀍􏀯􏀊́"
+    ],
+    "ids": [
+      "⿰⿱臼子厶́"
+    ]
+  },
+  "paas": {
+    "johab_commit": [
+      "􉘳"
+    ],
+    "johab_zwj": [
+      "􏀁‍􏀔‍􏀊"
+    ],
+    "johab_linear": [
+      "􏀁􏀔􏀊"
+    ],
+    "ids": [
+      "⿲并乍厶"
+    ]
+  },
+  "paas1": {
+    "johab_commit": [
+      "􉘳̕"
+    ],
+    "johab_zwj": [
+      "􏀁‍􏀔‍􏀊̕"
+    ],
+    "johab_linear": [
+      "􏀁􏀔􏀊̕"
+    ],
+    "ids": [
+      "⿲并乍厶̕"
+    ]
+  },
+  "paas2": {
+    "johab_commit": [
+      "􉘳́"
+    ],
+    "johab_zwj": [
+      "􏀁‍􏀔‍􏀊́"
+    ],
+    "johab_linear": [
+      "􏀁􏀔􏀊́"
+    ],
+    "ids": [
+      "⿲并乍厶́"
+    ]
+  },
+  "gw": {
+    "johab_commit": [
+      "􋍑"
+    ],
+    "johab_zwj": [
+      "􏁍‍􏀐"
+    ],
+    "johab_linear": [
+      "􏁍􏀐"
+    ],
+    "ids": [
+      "⿱⺍古"
+    ]
+  },
+  "gw1": {
+    "johab_commit": [
+      "􋍑̕"
+    ],
+    "johab_zwj": [
+      "􏁍‍􏀐̕"
+    ],
+    "johab_linear": [
+      "􏁍􏀐̕"
+    ],
+    "ids": [
+      "⿱⺍古̕"
+    ]
+  },
+  "gw2": {
+    "johab_commit": [
+      "􋍑́"
+    ],
+    "johab_zwj": [
+      "􏁍‍􏀐́"
+    ],
+    "johab_linear": [
+      "􏁍􏀐́"
+    ],
+    "ids": [
+      "⿱⺍古́"
+    ]
+  },
+  "ng": {
+    "johab_commit": [
+      "􋍐"
+    ],
+    "johab_zwj": [
+      "􏁍‍􏀏"
+    ],
+    "johab_linear": [
+      "􏁍􏀏"
+    ],
+    "ids": [
+      "⿱⺍乂"
+    ]
+  },
+  "ng1": {
+    "johab_commit": [
+      "􋍐̕"
+    ],
+    "johab_zwj": [
+      "􏁍‍􏀏̕"
+    ],
+    "johab_linear": [
+      "􏁍􏀏̕"
+    ],
+    "ids": [
+      "⿱⺍乂̕"
+    ]
+  },
+  "ng2": {
+    "johab_commit": [
+      "􋍐́"
+    ],
+    "johab_zwj": [
+      "􏁍‍􏀏́"
+    ],
+    "johab_linear": [
+      "􏁍􏀏́"
+    ],
+    "ids": [
+      "⿱⺍乂́"
+    ]
+  },
+  "sdwenfs": {
+    "johab_commit": [
+      "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊",
+      "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊"
+    ],
+    "johab_zwj": [
+      "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊",
+      "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊"
+    ],
+    "johab_linear": [
+      "􏀊􏀄􏀒􏀪􏀃􏀊",
+      "􏀊􏀄􏀒􏀦􏀆􏀃􏀊"
+    ],
+    "ids": [
+      "⿲⿳厶大禾円⿱夫厶",
+      "⿲⿳厶大禾旡⿳乃夫厶"
+    ]
+  },
+  "sdwenfs1": {
+    "johab_commit": [
+      "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊̕",
+      "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊̕"
+    ],
+    "johab_zwj": [
+      "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊̕",
+      "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊̕"
+    ],
+    "johab_linear": [
+      "􏀊􏀄􏀒􏀪􏀃􏀊̕",
+      "􏀊􏀄􏀒􏀦􏀆􏀃􏀊̕"
+    ],
+    "ids": [
+      "⿲⿳厶大禾円⿱夫厶̕",
+      "⿲⿳厶大禾旡⿳乃夫厶̕"
+    ]
+  },
+  "sdwenfs2": {
+    "johab_commit": [
+      "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊́",
+      "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊́"
+    ],
+    "johab_zwj": [
+      "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊́",
+      "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊́"
+    ],
+    "johab_linear": [
+      "􏀊􏀄􏀒􏀪􏀃􏀊́",
+      "􏀊􏀄􏀒􏀦􏀆􏀃􏀊́"
+    ],
+    "ids": [
+      "⿲⿳厶大禾円⿱夫厶́",
+      "⿲⿳厶大禾旡⿳乃夫厶́"
+    ]
+  }
+}

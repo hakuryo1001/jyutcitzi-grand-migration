@@ -28,6 +28,17 @@ swift font/tools/install_macos_fonts.swift font   # from repo root
 
 Then quit/reopen TextEdit (and Squirrel if open). A **font-only** rebuild does not need `build_dicts` or RIME Deploy.
 
+### macOS: sync johab RIME beside classical schemas
+
+When schemas, dicts, or Lua wrap data change (not for a font-only rebuild):
+
+```bash
+python rime/tools/build_dicts.py                  # only when tables / wrap inventory changed
+python rime/tools/install_macos_rime.py           # copy jcz_* + lua; merge customs; Deploy
+```
+
+Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or replace `default.custom.yaml` / `squirrel.custom.yaml` wholesale.
+
 ## Invariants
 
 1. **One carrier, and it is last.** Exactly one glyph in a composed cluster has advance 1000; it is the last glyph. Toneless: last phonetic. Toned: the tone. Wrapped: the semanophore.
@@ -56,6 +67,7 @@ Then quit/reopen TextEdit (and Squirrel if open). A **font-only** rebuild does n
 - Point install scripts at stale `JyutcitziJohab-Regular.ttf` — dist faces are `*Sans*`, `*Serif*`, `*Pmingliu*`.
 - Treat Font Book “Install” as the only install path; after a rebuild use the swift installer and verify families resolve.
 - Redeploy RIME dicts to pick up a **font** rebuild (encoding unchanged; reinstall the TTF + relaunch apps).
+- Offer an algebraic seat (`U+109000+`, `to_johab_commit`) as a johab IME candidate. The commit is **letters + ZWJ** (`to_johab`). A seat is an empty glyph; CoreText does not ligate the `ccmp` expansion, so the letters sit apart. Menu order (exact syllable, `v` tone ladder, `x` wraps, linear, then honzi): [wiki/rime.md](wiki/rime.md).
 
 ## History (two lines)
 
