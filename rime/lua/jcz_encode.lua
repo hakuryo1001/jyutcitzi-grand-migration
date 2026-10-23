@@ -367,7 +367,9 @@ function M.to_johab_linear(parse)
   local atoms = phonetic_atoms(parse)
   local chars = {}
   for _, a in ipairs(atoms) do
-    chars[#chars + 1] = letter_char(a)
+    if a ~= D.UNARY then
+      chars[#chars + 1] = a
+    end
   end
   if parse.tone and parse.tone ~= "" then
     chars[#chars + 1] = parse.tone

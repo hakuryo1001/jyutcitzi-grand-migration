@@ -155,11 +155,15 @@ def main() -> int:
     seat = to_johab_commit(p)
     radical = encode_semanophore("氵", "s-left")
     ded = chr(dedicated_joiner_cp())
+    p_shou = parse_syllable("shou", dual=True)[0]
+    shou = to_johab_commit(p_shou)
+    she = encode_semanophore("舍", "s-left")
 
     cases = [
         ("bare_seat", seat),
         ("seat_zwj_rad", seat + JCZ_JOINER_ZWJ + radical),
         ("seat_ded_rad", seat + ded + radical),
+        ("shou_zwj_she", shou + JCZ_JOINER_ZWJ + she),
     ]
 
     fails = 0

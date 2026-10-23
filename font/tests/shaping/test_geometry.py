@@ -25,7 +25,7 @@ sys.path.insert(0, str(PKG))
 from build.tone_fit import load_tone_config, nest  # noqa: E402
 from jczspec import parse_syllable, to_johab  # noqa: E402
 from jczspec.inventory import LEGACY_TONE_ATOMS, TONE_ATOMS, TONE_DRAW_ATOM  # noqa: E402
-from jczspec.johab import letter_char, to_johab_linear  # noqa: E402
+from jczspec.johab import letter_char  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
 
 FONTS = [
@@ -349,10 +349,12 @@ def build_corpus() -> list[dict]:
                     }
                 )
     p = parse_syllable("aa1", dual=True)[0]
+    from jczspec.inventory import UNARY_MARK
+
     cases.append(
         {
             "label": "linear-aa1",
-            "text": to_johab_linear(p),
+            "text": letter_char(UNARY_MARK) + letter_char(p.nucleus) + p.tone,
             "tone": p.tone,
             "kind": "linear",
             "parity": False,

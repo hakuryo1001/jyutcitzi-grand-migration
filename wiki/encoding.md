@@ -36,7 +36,7 @@ Example — English *strengths* → `sdwenfs`:
 | IDS (interchange) | `ids` | IDC sequence for 比+乍, plus Unicode tone mark |
 | Johab decomposed | `johab` spelling | SPUA-B(比) + ZWJ + SPUA-B(乍) + Mn(tone 1) |
 | Johab IME commit | `johab` spelling | Closed-set: algebraic seat (`U+109000+`, `to_johab_commit`) + Mn(tone). Open clusters: SPUA-B letters + ZWJ + Mn. Seats expand under `ccmp`/`liga`/`rlig` then the same wrap chains — see [rime.md](rime.md) |
-| Linear letters | (bare) | SPUA letters + Mn tone (no joiner) |
+| Linear letters | (bare) | Hanzi letters + Mn tone (no joiner, no `⺍`) |
 
 Decomposed johab is interchange (export, search, tokenizer input). Closed-set seats are a local alias under `compose` / `decompose` ([`spec/seat_indexes.json`](../spec/seat_indexes.json)); copy out of our web surface yields the decomposed form. Extended and wrapped squares are never seated.
 

@@ -17,7 +17,7 @@ Monosyllables come from `lua_translator@jcz_spell` for the **exact** code typed.
 
 A composed johab candidate is an **algebraic seat** (`U+109000+`, `to_johab_commit`) whenever the parse is closed-set (classical dual, remaining-axis, nucleus-coda, unary). Tone is an Mn mark appended with no joiner. Open clusters (e.g. `sdw`) have no seat and fall back to **SPUA-B letters joined by `U+200D` (ZWJ)**.
 
-A wrap is that commit text plus another ZWJ and the radical (plus VS when the radical’s default slot is a different wrap). Linear is the same letters with no joiner and never wrapped.
+A wrap is that commit text plus another ZWJ and the radical (plus VS when the radical’s default slot is a different wrap). Linear is the hanzi letters themselves (`禾`, `円`, `乍`, …) with no joiner, no `⺍`, and never wrapped. A tone, when present, stays the Mn mark.
 
 Seats expand under `ccmp`/`liga`/`rlig` into letters + ZWJ, then the same wrap chains apply. CoreText and HarfBuzz must both shape seat and seat+wrap runs to width 1000 with the carrier last — asserted by `font/tests/shaping/test_coretext.py`.
 

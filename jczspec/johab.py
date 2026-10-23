@@ -183,12 +183,24 @@ def to_johab_linear(
     *,
     wrapped_semanophore: str | tuple[str, str] | None = None,
 ) -> str:
-    """SPUA-B letters (+ Mn tone) with no joiner — always-uncomposed commit form."""
-    # Linear: phonetics then tone then radical (no ZWJ). Keep encode_semanophore.
+    """Hanzi letters (+ Mn tone) with no joiner and no unary mark.
+
+    Linear orthography is the letters themselves (禾, 円, 乍, …), not SPUA
+    seats and not ⺍. Composed commits stay on to_johab / to_johab_commit.
+    """
     ch, wrap = _normalize_wrap_arg(wrapped_semanophore)
     chars: list[str] = []
     for a in _block_atoms(parse, wrapped_semanophore=None):
-        chars.append(_encode_atom(a, wrapped_semanophore=None))
+        if a == UNARY_MARK:
+            continue
+        if a in TONE_ATOMS:
+            chars.append(a)
+        elif a in TONE_MN_FROM_LEGACY:
+            chars.append(TONE_MN_FROM_LEGACY[a])
+        elif a in LEGACY_TONE_ATOMS:
+            chars.append(TONE_MN_FROM_LEGACY.get(a, a))
+        else:
+            chars.append(a)
     if ch:
         from .wrap_encode import encode_semanophore
 
