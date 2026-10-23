@@ -29,41 +29,42 @@ def test_repo_count_matches_variants() -> None:
 
 
 def test_share_region_drops_own_glyphs() -> None:
+    """Copying s-cap thin onto thick (same hole) drops the thin-U exclusive glyphs."""
     rules, layout = load_rules_layout(BASE)
     cap = (layout.get("slots") or {}).get("s-cap") or {}
     inners = cap.get("inners") or {}
-    thin = inners.get("thin") or {}
-    thick = inners.get("thick") or {}
-    if not isinstance(thin, dict) or not isinstance(thick, dict):
-        raise AssertionError("s-cap thin/thick inners missing")
-    if "D-TB" not in thin or "D-TB" not in thick:
-        raise AssertionError("s-cap D-TB region missing")
-    if list(thin["D-TB"]) == list(thick["D-TB"]):
-        raise AssertionError("s-cap thin D-TB already equals thick")
+    thin = inners.get("thin")
+    thick = inners.get("thick")
+    if not (isinstance(thin, list) and isinstance(thick, list)):
+        raise AssertionError("s-cap thin/thick should be flat boxes")
+    if list(thin) == list(thick):
+        raise AssertionError("s-cap thin already equals thick")
     before = budget_payload(
         base=BASE,
         scratch_layout=layout,
         scratch_rules=rules,
         repo_layout=layout,
         repo_rules=rules,
-        etag="before",
-        selected={"wrap": "s-cap", "thickness": "thin", "structure": "D-TB"},
+        etag="before-share",
+        selected={"wrap": "s-cap", "thickness": "thin", "structure": "U"},
     )
     own = before["region"]["own_glyphs"]
     assert own > 0, before["region"]
     scratch_l = deepcopy(layout)
-    scratch_l["slots"]["s-cap"]["inners"]["thin"]["D-TB"] = list(thick["D-TB"])
+    scratch_l["slots"]["s-cap"]["inners"]["thin"] = list(thick)
     after = budget_payload(
         base=BASE,
         scratch_layout=scratch_l,
         scratch_rules=rules,
         repo_layout=layout,
         repo_rules=rules,
-        etag="after",
-        selected={"wrap": "s-cap", "thickness": "thin", "structure": "D-TB"},
+        etag="after-share",
+        selected={"wrap": "s-cap", "thickness": "thin", "structure": "U"},
     )
     dropped = before["scratch_glyphs"] - after["scratch_glyphs"]
-    assert dropped == own, (dropped, own, after["region"])
+    assert dropped > 0, (dropped, before["scratch_glyphs"], after["scratch_glyphs"])
+    assert after["region"]["own_glyphs"] == 0, after["region"]
+    assert dropped >= own, (dropped, own)
 
 
 if __name__ == "__main__":

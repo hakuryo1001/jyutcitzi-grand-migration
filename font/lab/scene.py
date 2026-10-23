@@ -10,6 +10,7 @@ from build.gen_variants import (
     TONE_MODE,
     WRAP,
     apply_layout_overlay,
+    family_id_for,
     reload_geometry,
     resolve_slot_box,
 )
@@ -33,6 +34,7 @@ from lab.families import (
 )
 from jczspec.semanophores import pair_allowed, thickness_for
 from build.design_box import resolve_design_box
+from build.geometry_docs import design_box_scope
 from lab.outlines import atom_outline, ideo_for_atoms, load_host
 from lab.place import forward_ink, local_to_cell
 
@@ -141,6 +143,7 @@ def build_scene(
     nucleus: str | None = None,
     coda: list[str] | None = None,
     tone: str | None = None,
+    glyphs: dict | None = None,
 ) -> dict[str, Any]:
     """Return stage payload: components, ideo, outlines cache, siblings, meta.
 
@@ -248,15 +251,25 @@ def build_scene(
             ol = atom_outline(host, atom, is_tone=is_tone)
             outlines[atom] = ol
         mode_fit = "tone" if is_tone or ol.get("mode") == "tone" else "stretch"
-        # Per-atom design_box is the source frame; default equals the design grid.
+        fam_id = family_id_for(template, slot) if kind == "slot" else None
         try:
             dbox = (
-                resolve_design_box(base, atom, source="font")
+                resolve_design_box(
+                    base, atom, source="font", family=fam_id, doc=glyphs
+                )
                 if base and atom
                 else ideo
             )
         except Exception:
             dbox = ideo
+        try:
+            scope = (
+                design_box_scope(base, atom, family=fam_id, doc=glyphs)
+                if base and atom
+                else "grid"
+            )
+        except Exception:
+            scope = "grid"
         if mode_fit == "tone":
             ink = forward_ink(cell, src_box=tuple(ol["src_box"] or ol["ink"]), mode="tone")
             tuck = False
@@ -291,6 +304,8 @@ def build_scene(
                 "cell": list(cell),
                 "ink": list(ink),
                 "design_box": list(dbox),
+                "design_box_scope": scope,
+                "family": fam_id,
                 "equal_split": eq,
                 "mode": mode_fit,
                 "tuck": tuck,
@@ -512,6 +527,7 @@ def build_scene(
             wrap=wrap_s if has_sem else "full",
             sem=sem if has_sem else None,
             siblings=0,
+            glyphs=glyphs,
         )
         if not sub.get("ok"):
             continue

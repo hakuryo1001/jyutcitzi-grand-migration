@@ -124,9 +124,9 @@ def test_designed_unary_and_structure_regions() -> None:
     s_left_u = tuple(
         float(x) for x in designed["layout"]["slots"]["s-left"]["inners"]["thin"]["U"]
     )
-    s_cap_u = tuple(
-        float(x) for x in designed["layout"]["slots"]["s-cap"]["inners"]["thin"]["U"]
-    )
+    s_cap_thin = designed["layout"]["slots"]["s-cap"]["inners"]["thin"]
+    assert isinstance(s_cap_thin, list) and len(s_cap_thin) == 4, s_cap_thin
+    s_cap_u = tuple(float(x) for x in s_cap_thin)
     s_left_thin_sem = tuple(
         float(x) for x in designed["layout"]["slots"]["s-left"]["classes"]["thin"]
     )
@@ -189,6 +189,7 @@ def test_designed_unary_and_structure_regions() -> None:
 
     assert _approx(resolve_class_inner("s-left", "thin", "U"), s_left_u)
     assert _approx(resolve_class_inner("s-cap", "thin", "U"), s_cap_u)
+    assert _approx(resolve_class_inner("s-cap", "thin", "CC.o3c1"), s_cap_u)
 
     expect_left = wrap_box(letter, s_left_u)
     lt_left = [

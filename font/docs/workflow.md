@@ -6,7 +6,7 @@
 2. **All ink stays in the cell.** Phonetic ⊂ FIT/inner; tone ⊂ TONE; sem ⊂ sem box; pairwise clearance ≥ gap.
 3. **The engine moves nothing.** GDEF (all glyphs class 1) + no-op GPOS under `mark`/`mkmk`/`kern` so Mn fallback never runs.
 4. **Geometry is data.** Layout boxes live in `font/rules/<base>/{default,designed}.json`. Per-atom `design_box` and the declared `design_grid` live in `font/rules/<base>/glyphs.json`. `default.json` is absolute L0; Lab **Save to repo** writes only `designed.json` (layout mode) or `glyphs.json` (glyph mode). The design grid is typography-only via `font/tools/change_grid.py`. Code only nests. See [placement.md](placement.md) (including **How to edit at glyph level**) and generated `wiki/geometry.md`.
-5. **Glyph identity is (atom, box).** `BoxRegistry` dedupes variants; names are logical → physical. One `design_box` per atom keeps the count flat.
+5. **Glyph identity is (atom, box, source frame).** `BoxRegistry` dedupes variants; names are logical → physical. Most specific `design_box` wins (family, then face-wide, then the design grid). The source frame is keyed only when a family override differs from face-wide; with no overrides, names and count stay identical.
 6. **Nothing ships without the oracle and the sheet.** Position oracle green + contact sheet inspected + budget report.
 
 ## Recipes

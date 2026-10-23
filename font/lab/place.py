@@ -104,6 +104,38 @@ def stretch_ink(
     return ink_from_target(target_box(cell, tuck=tuck), fracs)
 
 
+def design_box_for_ink(
+    visual: Box,
+    cell: Box,
+    raw_ink: Rect,
+    *,
+    tuck: bool = True,
+) -> Rect:
+    """Source frame that stretch-places ``raw_ink`` onto ``visual`` in ``cell``.
+
+    Inverse of ``stretch_ink(cell, design_box, raw_ink)``. A larger painted box
+    yields a smaller design_box. Does not clamp to the cell or the unit square.
+    """
+    px, py, pw, ph = target_box(cell, tuck=tuck)
+    ix, iy, iw, ih = visual
+    lx0, ly0, lx1, ly1 = (float(v) for v in raw_ink)
+    pw = max(float(pw), 1e-9)
+    ph = max(float(ph), 1e-9)
+    fl = (float(ix) - px) / pw
+    ft = (float(iy) - py) / ph
+    fw = max(float(iw), 1e-9) / pw
+    fh = max(float(ih), 1e-9) / ph
+    lw = max(lx1 - lx0, 1e-9)
+    lh = max(ly1 - ly0, 1e-9)
+    sw = lw / fw
+    sh = lh / fh
+    sx0 = lx0 - fl * sw
+    sx1 = sx0 + sw
+    sy1 = ly1 + ft * sh
+    sy0 = sy1 - sh
+    return (sx0, sy0, sx1, sy1)
+
+
 def tone_ink(cell: Box, src: Rect) -> Box:
     """Tight ink for tone marks: uniform scale, top-right aligned (no tuck/pad)."""
     tx0, ty0, tw, th = cell

@@ -439,6 +439,7 @@
     </div>
     <div class="stage-actions glyph-only">
       <button type="button" id="btn-fit-ink" class="secondary" title="Set design_box to the letter's raw ink (no added margin)">Fit to ink</button>
+      <button type="button" id="btn-use-face" class="secondary" title="Drop this family's size; other families keep theirs">Use face-wide size</button>
       <button type="button" id="btn-refit" class="secondary" title="Re-fit a stale design_box after the letter was redrawn">Re-fit</button>
       <label class="check"><input type="checkbox" id="chk-aspect-lock" checked /> Aspect lock</label>
       <span id="glyph-warn" class="help" style="color:var(--accent);margin:0"></span>
@@ -461,7 +462,7 @@
       <div id="compiled-overlay">漢</div>
       <div class="ref-hanzi" title="Host size reference — same pixel size as the stage cell">漢</div>
     </div>
-    <div id="hud-human">Glyph: click a family cell, then a letter. Corner handles scale design_box; dashed box is the layout slot (read-only).</div>
+    <div id="hud-human">Glyph: click a family cell, then a letter. Handles sit on the painted letter — corners scale both axes, edges one axis. Drag out to enlarge, in to shrink. Dashed box is the layout slot (read-only).</div>
     <div class="hud" id="hud"></div>
     <div class="help" id="region-cost" hidden></div>
     <div id="share-region" class="btn-row" hidden></div>
@@ -608,12 +609,12 @@
       const ol = (state.scene && state.scene.outlines && state.scene.outlines[c.atom])
         || state.outlines[c.atom];
       const ink = (ol && ol.ink) || c.design_box;
-      await writeDesignBox(c.atom, c.design_box.slice(), ink.slice ? ink.slice() : ink);
+      await writeDesignBox(c.atom, c.design_box.slice(), ink.slice ? ink.slice() : ink, c.family);
     },
     onEdit: onEdit,
     onDrag: () => {
       renderFamilyGridLive();
-      updateHud();
+      updateHud({ skipWarnings: true });
     },
     onRender: () => {
       $("perf").textContent = `frame p95: ${stage.p95FrameMs().toFixed(2)} ms`;
@@ -820,7 +821,7 @@
 
   function emptyHudHint() {
     return state.mode === "glyph"
-      ? "Glyph: click a family cell, then a letter. Corner handles scale design_box; dashed box is the layout slot (read-only)."
+      ? "Glyph: click a family cell, then a letter. Handles sit on the painted letter — corners scale both axes, edges one axis. Drag out to enlarge, in to shrink. Dashed box is the layout slot (read-only)."
       : "Layout: click a family cell, then a letter. Drag the solid region handles to edit the class slot.";
   }
 
@@ -960,12 +961,12 @@
     }
   }
 
-  function updateHud() {
+  function updateHud(opts) {
     const ids = [...stage.selection];
     updateExceptionCount();
     updateClassSheet();
     updateFamilyStrip();
-    if (state.mode === "glyph") updateGlyphModeUI();
+    if (state.mode === "glyph" && !(opts && opts.skipWarnings)) updateGlyphModeUI();
     if (!ids.length) {
       $("hud-human").textContent = emptyHudHint();
       $("hud").textContent = "";
@@ -981,7 +982,7 @@
       const atom = c.atom ? ` ${c.atom}` : "";
       if (state.mode === "glyph") {
         humans.push(
-          `${role}${atom} — edit design_box via corner handles or Fit to ink (body-drag selects only)`,
+          `${role}${atom} — ${familyHudLabel(c)} override — other families unchanged`,
         );
       } else if (c.kind === "inner") {
         const th = c.thickness || (state.scene && state.scene.thickness);
@@ -1176,6 +1177,7 @@
   }
 
   function scheduleAutosave() {
+    if (state.mode === "glyph") return;
     clearTimeout(state._saveTimer);
     state._saveTimer = setTimeout(async () => {
       try {
@@ -1323,11 +1325,48 @@
     return c.local.slice();
   }
 
+  function familyHudLabel(c) {
+    const fam = (c && c.family) || "";
+    if (fam === "classical") return "classical dual";
+    if (fam === "RA") return "remaining-axis";
+    if (fam === "U") return "unary";
+    if (fam.startsWith("NC.")) return "nucleus-coda";
+    if (fam.startsWith("CO.")) return "CO stack";
+    if (fam.startsWith("CC.")) return "cluster";
+    return fam || "face-wide";
+  }
+
+  function countFamilyOverrides(atom) {
+    const g = state.glyphs && state.glyphs.atoms && state.glyphs.atoms[atom];
+    const fams = g && g.families;
+    if (!fams) return 0;
+    return Object.keys(fams).filter((k) => fams[k] && fams[k].design_box).length;
+  }
+
+  function srcBoxForAtom(atom, family) {
+    const ideo = (state.scene && state.scene.ideo) || [0, 0, 1000, 1000];
+    if (!atom) return ideo;
+    const comps = (stage && stage.scene && stage.scene.components) || [];
+    const live = comps.find((c) => {
+      if (c.atom !== atom || !c.design_box) return false;
+      if (family == null || family === "") return true;
+      return c.family === family;
+    });
+    if (live && live.design_box) return live.design_box;
+    const g = state.glyphs && state.glyphs.atoms && state.glyphs.atoms[atom];
+    if (g) {
+      if (family && g.families && g.families[family] && g.families[family].design_box) {
+        return g.families[family].design_box;
+      }
+      if (g.design_box) return g.design_box;
+    }
+    return ideo;
+  }
+
   function remapComponents(comps, tmplScene) {
     const sc = tmplScene || state.scene;
     if (!sc) return comps;
     const outlines = outlineCache();
-    const ideo = (state.scene && state.scene.ideo) || sc.ideo;
     return comps.map((c) => {
       const local = slotLocalFromRules(c, sc);
       const out = Object.assign({}, c, { local: local.slice() });
@@ -1350,8 +1389,11 @@
       }
       const ol = outlines[out.atom];
       if (out.mode === "tone" && ol) out.ink = JCZPlace.toneInk(out.cell, ol.src_box || ol.ink);
-      else if (ol) out.ink = JCZPlace.stretchInk(out.cell, ideo, ol.ink, out.tuck !== false);
-      else out.ink = out.cell.slice();
+      else if (ol) {
+        out.ink = JCZPlace.stretchInk(
+          out.cell, srcBoxForAtom(out.atom, out.family), ol.ink, out.tuck !== false,
+        );
+      } else out.ink = out.cell.slice();
       return out;
     });
   }
@@ -1378,7 +1420,7 @@
       if (!ol || !ol.d) continue;
       let m;
       if (c.mode === "tone") m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink);
-      else m = P.svgTransformForStretch(c.cell, ideo, { tuck: c.tuck !== false });
+      else m = P.svgTransformForStretch(c.cell, srcBoxForAtom(c.atom, c.family), { tuck: c.tuck !== false });
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       g.setAttribute("transform", P.matrixAttr(m));
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -1767,7 +1809,12 @@
   });
   setLabMode(state.mode);
 
-  async function updateGlyphModeUI() {
+  let _glyphWarnTimer = 0;
+  function updateGlyphModeUI() {
+    clearTimeout(_glyphWarnTimer);
+    _glyphWarnTimer = setTimeout(_fetchGlyphWarnings, 250);
+  }
+  async function _fetchGlyphWarnings() {
     const warn = $("glyph-warn");
     if (state.mode !== "glyph") {
       if (warn) warn.textContent = "";
@@ -1795,13 +1842,18 @@
         );
       }
       bits.push(`class exceptions: ${w.exceptions_in_class}`);
+      const nFam = countFamilyOverrides(c.atom);
+      if (nFam) bits.push(`${c.atom}: ${nFam} family override(s)`);
+      if (c.design_box_scope === "family") {
+        bits.push(`${familyHudLabel(c)} override — other families unchanged`);
+      }
       if (warn) warn.textContent = bits.join(" · ");
     } catch (e) {
       if (warn) warn.textContent = e.message || "";
     }
   }
 
-  async function writeDesignBox(atom, box, ink) {
+  async function writeDesignBox(atom, box, ink, family) {
     const r = await api("/api/glyphs/set", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1809,6 +1861,7 @@
         base: state.base,
         mode: "glyph",
         atom,
+        family: family || undefined,
         design_box: box,
         ink_at_set: ink || box,
         etag: state.etag,
@@ -1817,15 +1870,28 @@
     if (r.etag) state.etag = r.etag;
     state.glyphs = state.glyphs || { atoms: {} };
     state.glyphs.atoms = state.glyphs.atoms || {};
-    state.glyphs.atoms[atom] = {
-      design_box: box,
-      ink_at_set: ink || box,
-    };
-    // Refresh scene so previews use the new design_box.
-    const row = currentActiveRow();
-    if (row) await loadSceneFromRow(row);
+    const prev = state.glyphs.atoms[atom] || {};
+    if (family) {
+      const fams = Object.assign({}, prev.families || {});
+      fams[family] = { design_box: box, ink_at_set: ink || box };
+      state.glyphs.atoms[atom] = Object.assign({}, prev, { families: fams });
+    } else {
+      state.glyphs.atoms[atom] = Object.assign({}, prev, {
+        design_box: box,
+        ink_at_set: ink || box,
+      });
+    }
+    const comps = (stage && stage.scene && stage.scene.components) || [];
+    for (const c of comps) {
+      if (c.atom !== atom) continue;
+      if (family && c.family !== family) continue;
+      c.design_box = box.slice();
+      c.design_box_scope = family ? "family" : "face";
+    }
+    renderFamilyGridLive();
     await updateGlyphModeUI();
-    status(`design_box updated for ${atom}`, "ok");
+    const where = family ? `${atom} (${familyHudLabel({ family })})` : atom;
+    status(`design_box updated for ${where}`, "ok");
   }
 
   $("btn-fit-ink").onclick = async () => {
@@ -1843,7 +1909,45 @@
       return;
     }
     const box = ol.ink.slice();
-    await writeDesignBox(c.atom, box, box);
+    await writeDesignBox(c.atom, box, box, c.family);
+  };
+
+  $("btn-use-face").onclick = async () => {
+    if (state.mode !== "glyph") return;
+    const id = [...stage.selection][0];
+    const c = id ? stage.compById(id) : null;
+    if (!c || !c.atom || !c.family) {
+      status("Select a letter in a structure family first", "err");
+      return;
+    }
+    const r = await api("/api/glyphs/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        base: state.base,
+        mode: "glyph",
+        atom: c.atom,
+        family: c.family,
+        etag: state.etag,
+      }),
+    });
+    if (r.etag) state.etag = r.etag;
+    const prev = (state.glyphs.atoms && state.glyphs.atoms[c.atom]) || {};
+    if (prev.families) {
+      const fams = Object.assign({}, prev.families);
+      delete fams[c.family];
+      state.glyphs.atoms[c.atom] = Object.assign({}, prev, { families: fams });
+    }
+    const face = srcBoxForAtom(c.atom, null);
+    const comps = (stage && stage.scene && stage.scene.components) || [];
+    for (const o of comps) {
+      if (o.atom !== c.atom || o.family !== c.family) continue;
+      o.design_box = face.slice();
+      o.design_box_scope = prev.design_box ? "face" : "grid";
+    }
+    renderFamilyGridLive();
+    await updateGlyphModeUI();
+    status(`reverted ${c.atom} ${familyHudLabel(c)} to face-wide size`, "ok");
   };
 
   $("btn-refit").onclick = async () => {
@@ -1858,14 +1962,15 @@
     mode:
       "<strong>Mode</strong> — A write permission, not just a view. " +
       "<em>Layout</em> may write only <code>designed.json</code> (class regions, FIT/TONE, detach). " +
-      "<em>Glyph</em> may write only <code>glyphs.json</code> (<code>design_box</code> per atom). " +
+      "<em>Glyph</em> may write only <code>glyphs.json</code> (<code>design_box</code> for this structure family). " +
       "The design grid is typography-only via <code>change_grid.py</code>." +
       "<br><br><strong>Glyph edit steps</strong> — (1) Glyph tab · (2) pick a family cell · " +
-      "(3) click the letter’s ink · (4) solid box + corner handles = <code>design_box</code>; " +
-      "dashed box = layout slot (read-only) · (5) scale corners or Fit to ink / Re-fit " +
-      "(body-drag selects only; Aspect lock on by default) · (6) Review → Save to repo. " +
-      "Smaller <code>design_box</code> → letter fills the slot more. WRAP/slots only choose " +
-      "which combination you preview — they do not write glyph data.",
+      "(3) click the letter’s ink · (4) solid box + corner handles sit on the painted letter; " +
+      "dashed box = layout slot (read-only) · (5) drag a corner out to enlarge, in to shrink " +
+      "(an edge moves one axis; Aspect lock is corners only) " +
+      "or Fit to ink / Re-fit (body-drag selects only; Aspect lock on by default) · " +
+      "(6) Review → Save to repo. The saved number is the source frame in <code>glyphs.json</code>. " +
+      "WRAP/slots only choose which combination you preview — they do not write glyph data.",
     save:
       "<strong>Save to repo</strong> — JSON only; no font rebuild and no <code>font/dist/</code>. " +
       "In <em>Layout</em> mode, three-way merges scratch into this face’s " +
@@ -2021,7 +2126,63 @@
     const row = currentActiveRow();
     if (row) await loadSceneFromRow(row);
   };
+  function glyphDiffAtomCount(diff) {
+    if (!diff) return 0;
+    const setN = diff.set ? Object.keys(diff.set).length : 0;
+    const delN = Array.isArray(diff.delete) ? diff.delete.length : 0;
+    return setN + delN;
+  }
+
+  async function reviewGlyphChanges() {
+    const r = await api("/api/glyphs/apply/preview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base: state.base, mode: "glyph" }),
+    });
+    $("diff-box").hidden = false;
+    $("diff-box").textContent = JSON.stringify(r.diff, null, 2);
+    const n = glyphDiffAtomCount(r.diff);
+    const path = `font/rules/${state.base}/glyphs.json`;
+    status(
+      n ? `Review ready — ${n} atom(s) in ${path}` : "Review ready — no glyph changes",
+      "ok",
+    );
+  }
+
+  async function saveGlyphsToRepo() {
+    const prev = await api("/api/glyphs/apply/preview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base: state.base, mode: "glyph" }),
+    });
+    $("diff-box").hidden = false;
+    $("diff-box").textContent = JSON.stringify(prev.diff, null, 2);
+    if (prev.diff && prev.diff.conflicts && prev.diff.conflicts.length) {
+      if (!confirm("Conflicts:\n" + prev.diff.conflicts.join("\n") + "\nForce save?")) return;
+    }
+    const r = await api("/api/glyphs/apply", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        base: state.base,
+        mode: "glyph",
+        force: !!(prev.diff && prev.diff.conflicts && prev.diff.conflicts.length),
+      }),
+    });
+    if (!r.ok) { status(r.error || "save failed", "err"); return; }
+    state.etag = r.etag;
+    stage.clearUndo();
+    const n = glyphDiffAtomCount(r.diff);
+    const path = `font/rules/${state.base}/glyphs.json`;
+    status(n ? `Saved ${n} atom(s) to ${path}` : `Saved to ${path}`, "ok");
+    await loadState();
+  }
+
   $("btn-apply-preview").onclick = async () => {
+    if (state.mode === "glyph") {
+      await reviewGlyphChanges();
+      return;
+    }
     syncDirtyFromStage((state.scene.components || []).filter((c) => c._dirty).map((c) => c.id));
     await api("/api/rules", {
       method: "POST",
@@ -2053,6 +2214,10 @@
     );
   };
   $("btn-apply").onclick = async () => {
+    if (state.mode === "glyph") {
+      await saveGlyphsToRepo();
+      return;
+    }
     syncDirtyFromStage((state.scene.components || []).filter((c) => c._dirty).map((c) => c.id));
     await api("/api/rules", {
       method: "POST",

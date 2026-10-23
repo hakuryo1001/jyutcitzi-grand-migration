@@ -113,6 +113,30 @@ class TestModeWriteGuard(unittest.TestCase):
         self.assertEqual(after["design_grid"], before)
         self.assertIn("丁", after["atoms"])
 
+    def test_family_override_does_not_clobber_face_box(self) -> None:
+        l0 = self._layout_hash()
+        doc = lab_server.load_scratch_glyphs(self.base)
+        atoms = doc.setdefault("atoms", {})
+        atoms["丩"] = {
+            "design_box": [0.0, 0.0, 1000.0, 1000.0],
+            "families": {
+                "classical": {
+                    "design_box": [200.0, 40.0, 400.0, 960.0],
+                    "ink_at_set": [200.0, 40.0, 400.0, 960.0],
+                }
+            },
+        }
+        result = lab_server.save_glyphs_scratch(self.base, doc)
+        self.assertTrue(result["ok"])
+        self.assertEqual(self._layout_hash(), l0)
+        saved = lab_server.load_scratch_glyphs(self.base)
+        entry = saved["atoms"]["丩"]
+        self.assertEqual(entry["design_box"], [0.0, 0.0, 1000.0, 1000.0])
+        self.assertEqual(
+            entry["families"]["classical"]["design_box"],
+            [200.0, 40.0, 400.0, 960.0],
+        )
+
     def test_toggle_modes_no_edits_no_diff(self) -> None:
         # Loading both stores and re-saving unchanged content must be a no-op.
         l0 = self._layout_hash()

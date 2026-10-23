@@ -358,8 +358,10 @@ def test_bottom_left_support_is_two_thicknesses() -> None:
     layout = json.loads(json.dumps(doc.get("layout") or {}))
     inners = layout["slots"]["s-bottom-left-support"]["inners"]
     assert "medium" not in inners
-    # baa is D-TB. Thin is per-shape; thick is still one region for every shape.
-    thin_dtb = list(inners["thin"]["D-TB"])
+    # One hole per thickness (daily unary / majority dual). Scene key still
+    # names the phonetic structure; get_local falls through to the flat box.
+    assert isinstance(inners["thin"], list) and len(inners["thin"]) == 4
+    thin_box = list(inners["thin"])
     thick_region = list(inners["thick"])
 
     thin = build_scene(
@@ -374,7 +376,7 @@ def test_bottom_left_support_is_two_thicknesses() -> None:
     inner_thick = next(c for c in thick["components"] if c["id"] == "inner")
     assert inner_thin["key"] == "layout.slots.s-bottom-left-support.inners.thin.D-TB"
     assert inner_thick["key"] == "layout.slots.s-bottom-left-support.inners.thick.D-TB"
-    assert inner_thin["local"] == thin_dtb
+    assert inner_thin["local"] == thin_box
     assert inner_thick["local"] == thick_region
     assert inner_thin["local"] != inner_thick["local"]
     assert next(c["key"] for c in thin["components"] if c["id"] == "sem").endswith(".classes.thin")
@@ -382,7 +384,7 @@ def test_bottom_left_support_is_two_thicknesses() -> None:
 
     set_key(rules, layout, inner_thick["key"], [0.2, 0.2, 0.5, 0.5])
     assert get_local(rules, layout, inner_thick["key"]) == (0.2, 0.2, 0.5, 0.5)
-    assert list(get_local(rules, layout, inner_thin["key"])) == thin_dtb
+    assert list(get_local(rules, layout, inner_thin["key"])) == thin_box
     other = "layout.slots.s-bottom-left-support.inners.thick.U"
     assert list(get_local(rules, layout, other)) == thick_region
 

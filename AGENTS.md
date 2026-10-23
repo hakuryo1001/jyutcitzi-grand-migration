@@ -45,7 +45,7 @@ Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or repla
 2. **All ink stays in the cell.** Every glyph draws inside the 1000-unit cell; tone ⊂ TONE box; phonetic ⊂ FIT/inner.
 3. **The engine moves nothing.** GDEF marks all glyphs as base; GPOS has a no-op under `mark`/`mkmk`/`kern` so shapers do not fallback-position Mn tones.
 4. **Geometry is data.** Layout boxes live in `font/rules/<base>/{default,designed}.json`. Per-atom `design_box` and the declared `design_grid` live in `font/rules/<base>/glyphs.json`. Code only nests. See [font/docs/placement.md](font/docs/placement.md).
-5. **Glyph identity is (atom, box).** Variants dedupe by geometry, not by template/slot name. One `design_box` per atom keeps the count flat.
+5. **Glyph identity is (atom, box, source frame).** Variants dedupe by geometry, not by template/slot name. Most specific `design_box` wins: family override, then face-wide, then the design grid. The source frame is part of the key only when a family override differs from face-wide; with no overrides, names and count stay identical.
 6. **Nothing ships without the oracle and the sheet.** Position oracle green + contact sheet regenerated and inspected + budget report.
 
 ## Definition of done

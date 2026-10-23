@@ -1035,7 +1035,9 @@ def compile_real(
 
         if how == "font":
             if base_id:
-                src_box = resolve_design_box(base_id, atom or "?", source="font")
+                src_box = resolve_design_box(
+                    base_id, atom or "?", source="font", family=g.get("family")
+                )
             else:
                 src_box = ideo
             ink_now = glyph_bounds(src_gs, ref)
@@ -1047,7 +1049,9 @@ def compile_real(
             )
         elif how == "font_fb":
             if base_id:
-                src_box = resolve_design_box(base_id, atom or "?", source="font_fb")
+                src_box = resolve_design_box(
+                    base_id, atom or "?", source="font_fb", family=g.get("family")
+                )
             else:
                 src_box = fb_ideo or (0.0, 0.0, float(fb_upm), float(fb_upm))
             ink_now = glyph_bounds(fb_gs, ref)
@@ -1064,6 +1068,7 @@ def compile_real(
                     atom or "?",
                     source="svg",
                     svg_ink=tuple(svg_ink) if svg_ink else None,
+                    family=g.get("family"),
                 )
             else:
                 src_box = svg_ink

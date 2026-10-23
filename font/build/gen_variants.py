@@ -94,6 +94,22 @@ _TONE_MODE_DEFAULT = dict(TONE_MODE)
 THICKNESSES = ("thin", "medium", "thick")
 
 
+def family_id_for(template: str, slot: str = "") -> str | None:
+    """Structure-family id for a phonetic variant. None = face-wide only.
+
+    D-LR and D-TB share ``classical``. LIN / T (and anything else) stay face-wide.
+    """
+    if template in ("LIN", "T"):
+        return None
+    if template in ("D-LR", "D-TB"):
+        return "classical"
+    if template in ("RA", "U"):
+        return template
+    if template in ("CO", "NC", "CC"):
+        return structure_id_for(template, slot)
+    return None
+
+
 def structure_id_for(template: str, slot: str) -> str:
     """Match lab ``structure_id`` from template + variant slot name."""
     if template in ("D-LR", "D-TB", "U", "RA", "T", "LIN"):
@@ -442,6 +458,26 @@ def dual_slots(mode: str):
     return [("on", (0, 0, 0.5, 1)), ("nu", (0.5, 0, 0.5, 1))]
 
 
+def source_frame_key(
+    base: str | None,
+    atom: str,
+    family: str | None,
+) -> tuple[float, float, float, float] | None:
+    """Resolved family src frame when it differs from face-wide; else None."""
+    if not base or not family or not atom:
+        return None
+    from build.design_box import resolve_design_box
+
+    try:
+        fam_box = resolve_design_box(base, atom, source="font", family=family)
+        face_box = resolve_design_box(base, atom, source="font", family=None)
+    except Exception:
+        return None
+    if fam_box == face_box:
+        return None
+    return fam_box
+
+
 def variants_for_inventory(
     sl: dict,
     *,
@@ -623,6 +659,7 @@ def variants_for_inventory(
         # Last slot of an unwrapped toneless block carries the em.
         # Tone-fit twins (.tf) always advance 0 — T.mk.full is the toned carrier.
         advance = 1000 if cell_end and wrap == "full" else 0
+        fam = family_id_for(template, slot)
         structure = structure_id_for(template, slot) if thickness else None
         region = resolve_class_inner(wrap, thickness, structure)
         placed = wrap_box(local, region)
@@ -630,10 +667,11 @@ def variants_for_inventory(
         if thickness:
             wkey = f"{wkey}_{thickness}"
         logical = f"jcz.v.{atom_tag(atom)}.{template}.{slot}.{wkey}"
+        src_box = source_frame_key(base, atom, fam)
         # Carrier (adv 1000) and wrapped (adv 0) must not share a physical glyph
         # when geometry coincides — see BoxRegistry.physical_name(carrier=…).
         phys = registry.physical_name(
-            atom, placed, tf=False, carrier=(advance == 1000)
+            atom, placed, tf=False, carrier=(advance == 1000), src_box=src_box
         )
         row = {
             "name": phys,
@@ -643,6 +681,7 @@ def variants_for_inventory(
             "slot": slot,
             "wrap": wrap,
             "thickness": thickness,
+            "family": fam,
             "box": list(registry.round_box(placed)),
             "advance": advance,
             "box_id": registry.get_id(placed),
@@ -657,7 +696,9 @@ def variants_for_inventory(
         if template != "T":
             fit_box = nest_fit(FIT_BOX, placed)
             logical_tf = f"{logical}.tf"
-            phys_tf = registry.physical_name(atom, fit_box, tf=True)
+            phys_tf = registry.physical_name(
+                atom, fit_box, tf=True, src_box=src_box
+            )
             row_tf = {
                 "name": phys_tf,
                 "kind": "variant",
@@ -666,6 +707,7 @@ def variants_for_inventory(
                 "slot": slot,
                 "wrap": wrap,
                 "thickness": thickness,
+                "family": fam,
                 "box": list(registry.round_box(fit_box)),
                 "advance": 0,
                 "tone_fit": True,

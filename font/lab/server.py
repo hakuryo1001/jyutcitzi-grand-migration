@@ -887,6 +887,7 @@ class Handler(BaseHTTPRequestHandler):
             siblings = int(qs.get("siblings", ["0"])[0] or 0)
             ensure_scratch(base)
             rules, layout = load_scratch_rules_layout(base)
+            glyphs_doc = load_scratch_glyphs(base)
             try:
                 scene = build_scene(
                     roman,
@@ -900,6 +901,7 @@ class Handler(BaseHTTPRequestHandler):
                     nucleus=nucleus,
                     coda=coda or None,
                     tone=tone,
+                    glyphs=glyphs_doc,
                 )
             except Exception as e:
                 return self._json(500, {"ok": False, "error": str(e)})
@@ -1064,6 +1066,7 @@ class Handler(BaseHTTPRequestHandler):
             atom = data.get("atom")
             box = data.get("design_box") or data.get("box")
             ink = data.get("ink_at_set")
+            family = data.get("family") or None
             if not atom or not isinstance(box, (list, tuple)) or len(box) != 4:
                 return self._json(400, {"error": "atom and design_box[4] required"})
             with _LOCK:
@@ -1071,25 +1074,64 @@ class Handler(BaseHTTPRequestHandler):
                 doc = load_scratch_glyphs(base)
                 atoms = doc.setdefault("atoms", {})
                 entry = dict(atoms.get(atom) or {})
-                entry["design_box"] = [float(x) for x in box]
-                if isinstance(ink, (list, tuple)) and len(ink) == 4:
-                    entry["ink_at_set"] = [float(x) for x in ink]
+                written = [float(x) for x in box]
+                ink_written = (
+                    [float(x) for x in ink]
+                    if isinstance(ink, (list, tuple)) and len(ink) == 4
+                    else None
+                )
+                if family:
+                    fams = dict(entry.get("families") or {})
+                    fe = dict(fams.get(family) or {})
+                    fe["design_box"] = written
+                    if ink_written is not None:
+                        fe["ink_at_set"] = ink_written
+                    fams[family] = fe
+                    entry["families"] = fams
+                else:
+                    entry["design_box"] = written
+                    if ink_written is not None:
+                        entry["ink_at_set"] = ink_written
                 atoms[atom] = entry
                 result = save_glyphs_scratch(base, doc, etag=data.get("etag"))
+            from tools.placement_report import report_for_base
+
+            report_for_base.cache_clear()
             return self._json(200 if result.get("ok") else 409, result)
 
         if u.path == "/api/glyphs/delete":
             base = data.get("base") or "source-han-sans-regular"
             atom = data.get("atom")
+            family = data.get("family") or None
             if not atom:
                 return self._json(400, {"error": "atom required"})
             with _LOCK:
                 doc = load_scratch_glyphs(base)
                 atoms = doc.get("atoms") or {}
-                if atom in atoms:
+                if family:
+                    entry = atoms.get(atom)
+                    if isinstance(entry, dict):
+                        fams = dict(entry.get("families") or {})
+                        fams.pop(family, None)
+                        if fams:
+                            entry["families"] = fams
+                        else:
+                            entry.pop("families", None)
+                        if (
+                            not entry.get("design_box")
+                            and not entry.get("families")
+                            and not entry.get("ink_at_set")
+                        ):
+                            del atoms[atom]
+                        else:
+                            atoms[atom] = entry
+                elif atom in atoms:
                     del atoms[atom]
                 doc["atoms"] = atoms
                 result = save_glyphs_scratch(base, doc, etag=data.get("etag"))
+            from tools.placement_report import report_for_base
+
+            report_for_base.cache_clear()
             return self._json(200 if result.get("ok") else 409, result)
 
         if u.path == "/api/glyphs/apply/preview":

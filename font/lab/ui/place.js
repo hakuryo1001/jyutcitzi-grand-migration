@@ -85,6 +85,27 @@
     return inkFromTarget(targetBox(cell, tuck !== false), letterFracs(ideo, letterInk));
   }
 
+  function designBoxForInk(visual, cell, rawInk, tuck) {
+    const [px, py, pw0, ph0] = targetBox(cell, tuck !== false);
+    const [ix, iy, iw, ih] = visual;
+    const [lx0, ly0, lx1, ly1] = rawInk;
+    const pw = Math.max(pw0, 1e-9);
+    const ph = Math.max(ph0, 1e-9);
+    const fl = (ix - px) / pw;
+    const ft = (iy - py) / ph;
+    const fw = Math.max(iw, 1e-9) / pw;
+    const fh = Math.max(ih, 1e-9) / ph;
+    const lw = Math.max(lx1 - lx0, 1e-9);
+    const lh = Math.max(ly1 - ly0, 1e-9);
+    const sw = lw / fw;
+    const sh = lh / fh;
+    const sx0 = lx0 - fl * sw;
+    const sx1 = sx0 + sw;
+    const sy1 = ly1 + ft * sh;
+    const sy0 = sy1 - sh;
+    return [sx0, sy0, sx1, sy1];
+  }
+
   function toneInk(cell, src) {
     const [tx0, ty0, tw, th] = cell;
     const tx1 = tx0 + tw;
@@ -253,6 +274,7 @@
     targetBox,
     letterFracs,
     stretchInk,
+    designBoxForInk,
     toneInk,
     forwardInk,
     inverseCellFromInk,
