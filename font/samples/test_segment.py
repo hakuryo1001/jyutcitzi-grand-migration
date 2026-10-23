@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Python twin of font/samples/segment.js — one square per wrap.
+
+Usage (from repo root):
+  python font/samples/test_segment.py
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+
+from jczspec import parse_syllable
+from jczspec.johab import JCZ_JOINER_ZWJ, to_johab
+from jczspec.syllable_seat import to_johab_commit
+
+ZWJ = JCZ_JOINER_ZWJ
+MN = frozenset(
+    ["\u0315", "\u0301", "\u0300", "\u0308", "\u030b", "\u3099", "\u0304", "\u030e"]
+)
+VS1 = "\ufe00"
+# Extra wrap atoms in data/semanophores/all.json (SIP / TIP).
+EXT_RADICAL = "\U00030002"  # 𰀂
+
+
+def is_whitespace(ch: str) -> bool:
+    return ch in (" ", "\n", "\t")
+
+
+def is_vs(ch: str) -> bool:
+    if not ch:
+        return False
+    cp = ord(ch)
+    return 0xFE00 <= cp <= 0xFE0F
+
+
+def is_seat(ch: str) -> bool:
+    if not ch:
+        return False
+    cp = ord(ch)
+    return 0x109000 <= cp < 0x10F000
+
+
+def is_letter_or_radical(ch: str) -> bool:
+    if not ch:
+        return False
+    if ch == ZWJ or ch in MN or is_whitespace(ch) or is_vs(ch) or is_seat(ch):
+        return False
+    cp = ord(ch)
+    if 0x10F000 <= cp <= 0x10FFFF:
+        return True
+    if cp == 0x3007:
+        return True
+    if 0x2E80 <= cp <= 0x2FDF:
+        return True
+    if 0x31C0 <= cp <= 0x31EF:
+        return True
+    if 0x3400 <= cp <= 0x4DBF:
+        return True
+    if 0x4E00 <= cp <= 0x9FFF:
+        return True
+    if 0xF900 <= cp <= 0xFAFF:
+        return True
+    if 0x20000 <= cp <= 0x2EE5F:
+        return True
+    if 0x30000 <= cp <= 0x323AF:
+        return True
+    return False
+
+
+def _consume_wrap_tail(chars: list[str], i: int, buf: str) -> tuple[int, str]:
+    if (
+        i < len(chars)
+        and chars[i] == ZWJ
+        and i + 1 < len(chars)
+        and is_letter_or_radical(chars[i + 1])
+    ):
+        buf += chars[i] + chars[i + 1]
+        i += 2
+        if i < len(chars) and is_vs(chars[i]):
+            buf += chars[i]
+            i += 1
+        while i < len(chars) and chars[i] in MN:
+            buf += chars[i]
+            i += 1
+    return i, buf
+
+
+def _consume_mn(chars: list[str], i: int, buf: str) -> tuple[int, str]:
+    while i < len(chars) and chars[i] in MN:
+        buf += chars[i]
+        i += 1
+    return i, buf
+
+
+def segment_squares(text: str) -> list[dict[str, str]]:
+    units: list[dict[str, str]] = []
+    chars = list(text)
+    i = 0
+    while i < len(chars):
+        ch = chars[i]
+        if is_whitespace(ch):
+            units.append({"type": "ws", "text": ch})
+            i += 1
+            continue
+        if is_letter_or_radical(ch):
+            buf = ch
+            i += 1
+            while i < len(chars):
+                if (
+                    chars[i] == ZWJ
+                    and i + 1 < len(chars)
+                    and is_letter_or_radical(chars[i + 1])
+                ):
+                    buf += chars[i] + chars[i + 1]
+                    i += 2
+                    if i < len(chars) and is_vs(chars[i]):
+                        buf += chars[i]
+                        i += 1
+                    continue
+                if chars[i] in MN:
+                    buf += chars[i]
+                    i += 1
+                    continue
+                break
+            i, buf = _consume_wrap_tail(chars, i, buf)
+            units.append({"type": "square", "text": buf})
+            continue
+        if is_seat(ch):
+            buf = ch
+            i += 1
+            i, buf = _consume_mn(chars, i, buf)
+            i, buf = _consume_wrap_tail(chars, i, buf)
+            i, buf = _consume_mn(chars, i, buf)
+            units.append({"type": "square", "text": buf})
+            continue
+        units.append({"type": "other", "text": ch})
+        i += 1
+    return units
+
+
+def _squares(text: str) -> list[str]:
+    return [u["text"] for u in segment_squares(text) if u["type"] == "square"]
+
+
+def _commit(syl: str) -> str:
+    return to_johab_commit(parse_syllable(syl, dual=True)[0])
+
+
+def _johab(syl: str, wrap: str | tuple[str, str] | None = None) -> str:
+    return to_johab(parse_syllable(syl, dual=True)[0], wrapped_semanophore=wrap)
+
+
+def test_baa_seat() -> None:
+    text = _commit("baa")
+    assert is_seat(text), text
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
+def test_baa1_seat_mn() -> None:
+    text = _commit("baa1")
+    assert is_seat(text[0]) and any(c in MN for c in text), text
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
+def test_sdw_cluster() -> None:
+    text = _johab("sdw")
+    assert ZWJ in text
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
+def test_baa_zwj_person() -> None:
+    text = _commit("baa") + ZWJ + "亻"
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
+def test_shou_zwj_she() -> None:
+    text = _johab("shou", wrap="舍")
+    assert "舍" in text and ZWJ in text
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
+def test_vs_wrap() -> None:
+    text = _commit("baa") + ZWJ + "女" + VS1
+    squares = _squares(text)
+    assert squares == [text], squares
+    assert VS1 in squares[0]
+
+
+def test_extension_radical() -> None:
+    assert is_letter_or_radical(EXT_RADICAL)
+    text = _johab("sdw") + ZWJ + EXT_RADICAL
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
+def test_two_squares_stay_two() -> None:
+    a = _commit("baa")
+    b = _commit("baa1")
+    squares = _squares(a + b)
+    assert squares == [a, b], squares
+    wrapped = a + ZWJ + "亻"
+    squares = _squares(wrapped + " " + b)
+    assert squares == [wrapped, b], squares
+
+
+def main() -> int:
+    fails = 0
+    for fn in (
+        test_baa_seat,
+        test_baa1_seat_mn,
+        test_sdw_cluster,
+        test_baa_zwj_person,
+        test_shou_zwj_she,
+        test_vs_wrap,
+        test_extension_radical,
+        test_two_squares_stay_two,
+    ):
+        try:
+            fn()
+            print("PASS", fn.__name__)
+        except Exception as e:
+            print("FAIL", fn.__name__, e)
+            fails += 1
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
