@@ -626,14 +626,6 @@ def variants_for_inventory(
             hit = CLASS_PHONETIC.get((wrap, thickness, f"{template}.{slot}"))
             if hit is not None:
                 return hit
-            # Thickness family never inherits shared templates.*.slots.
-            if atom:
-                cfg = template_cfgs.get(template) or {}
-                atoms = (cfg.get("atoms") or {}).get(slot) or {}
-                abox = atoms.get(atom) if isinstance(atoms, dict) else None
-                if isinstance(abox, (list, tuple)) and len(abox) == 4:
-                    return tuple(float(x) for x in abox)  # type: ignore[return-value]
-            return default_box
         return resolve_slot_box(
             template, slot, default_box, template_cfgs, atom=atom
         )

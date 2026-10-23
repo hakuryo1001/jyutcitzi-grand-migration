@@ -17,6 +17,7 @@ sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(REPO))
 
 from build.compile_real import PAD, TUCK, apply_tuck  # noqa: E402
+from build.geometry_docs import cell_tuck_for  # noqa: E402
 from build.design_box import fit_to_ink  # noqa: E402
 from lab.place import (  # noqa: E402
     cell_to_local,
@@ -50,10 +51,10 @@ def _fit_to_ink_gap_case() -> dict:
     fracs = letter_fracs(design_box, design_box)
     target = target_box(cell, tuck=True)
     ink_unit = ink_from_target(target, fracs)
-    tucked = apply_tuck(cell)
+    tucked = apply_tuck(cell, tuck=cell_tuck_for(None))
     # Expected: ink_unit == pad(tucked); gap on left = tuck + pad*tucked_w
     left_gap = ink_unit[0] - cell[0]
-    expected_left = TUCK + PAD * tucked[2]
+    expected_left = cell_tuck_for(None) + PAD * tucked[2]
     return {
         "mode": "fit_to_ink_gap",
         "cell": list(cell),

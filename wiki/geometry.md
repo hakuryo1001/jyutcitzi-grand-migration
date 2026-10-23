@@ -237,7 +237,7 @@ then regenerate. Every number below is annotated with its source.
 
 ## Wrap slots
 
-- **s-left** (`⿰`) sem=`[0.0, 0.0, 0.33, 1.0]` inner=`[0.35, 0.0, 0.65, 1.0]` tone_mode=`nest` count=179
+- **s-left** (`⿰`) sem=`[0.0, 0.0, 0.33, 1.0]` inner=`[0.35, 0.0, 0.65, 1.0]` tone_mode=`nest` count=178
 - **s-right** (`⿰`) sem=`[0.67, 0.0, 0.33, 1.0]` inner=`[0.0, 0.0, 0.65, 1.0]` tone_mode=`nest` count=76
 - **s-top** (`⿱`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`nest` count=41
 - **s-bottom** (`⿱`) sem=`[0.0, 0.67, 1.0, 0.33]` inner=`[0.0, 0.0, 1.0, 0.65]` tone_mode=`nest` count=120

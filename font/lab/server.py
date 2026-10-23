@@ -47,6 +47,7 @@ from build.splits import set_split, SPLIT_WRAPS  # noqa: E402
 from lab.budget_count import budget_payload  # noqa: E402
 from lab.inventory_api import lab_inventory  # noqa: E402
 from lab.outlines import batch_outlines  # noqa: E402
+from lab.fit_preview import preview_fits  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
 from lab.semanophore_compose import compose as compose_semanophore  # noqa: E402
 from lab.semanophore_compose import compose_tokens as compose_semanophore_tokens  # noqa: E402
@@ -916,6 +917,11 @@ class Handler(BaseHTTPRequestHandler):
         data = self._read_json()
         if data.get("__error__"):
             return self._json(400, {"error": "bad json"})
+
+        if u.path == "/api/fit":
+            # Read-only. Cheap affine batch — do not open fonts or compile.
+            result = preview_fits(data)
+            return self._json(200 if result.get("ok") else 400, result)
 
         if u.path == "/api/semanophore-compose":
             if "tokens" in data:

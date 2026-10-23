@@ -26,7 +26,7 @@ sys.path.insert(0, str(PKG))
 from build.make_fea import generate_fea, atom_tag, var_name, sem_var
 from build.gen_variants import variants_for_inventory
 from build.design_box import resolve_design_box, stale_design_boxes
-from build.geometry_docs import design_grid_for
+from build.geometry_docs import cell_tuck_for, design_grid_for, load_designed_doc
 from build.ot_tables import install_gdef_gpos
 from build.tone_fit import (
     TONE_BOX,
@@ -49,7 +49,10 @@ from jczspec.johab import JCZ_JOINER_ZWJ_CP, dedicated_joiner_cp, letter_cp
 
 UPM, ASC, DESC = 1000, 880, -120
 PAD = 0.005
-TUCK = 0.015  # unit-square inset on shared edges (intimate, not fused)
+DEFAULT_TUCK = 0.015  # unit-square inset on shared edges; negative = overlap
+TUCK = DEFAULT_TUCK
+WEIGHT_K = 0.0
+WEIGHT_STEM = 0.0
 TONE_ASC_MARGIN = 8  # keep T.mk under typo ascender (USE_TYPO_METRICS clips)
 
 # Tone marks committed by johab / RIME (horizontal + vertical sets).
@@ -129,20 +132,47 @@ def font_sample_text() -> str:
     return "  ".join(parts)
 
 
-def apply_tuck(box: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
-    """Pull shared edges inward by TUCK of the em (unit square)."""
+def set_tuck(value: float | None) -> None:
+    """Publish face tuck into the module alias used by apply_tuck / Lab."""
+    global TUCK
+    TUCK = DEFAULT_TUCK if value is None else float(value)
+
+
+def set_weight_comp(k: float = 0.0, stem: float = 0.0) -> None:
+    """Publish designed.json weightComp into place_from_draw."""
+    global WEIGHT_K, WEIGHT_STEM
+    WEIGHT_K = max(0.0, float(k))
+    WEIGHT_STEM = max(0.0, float(stem))
+
+
+def load_weight_comp(base: str | None) -> tuple[float, float]:
+    if not base:
+        return 0.0, 0.0
+    try:
+        wc = load_designed_doc(base).get("weightComp") or {}
+    except Exception:
+        return 0.0, 0.0
+    return float(wc.get("k") or 0.0), float(wc.get("stem") or 0.0)
+
+
+def apply_tuck(
+    box: tuple[float, float, float, float],
+    tuck: float | None = None,
+) -> tuple[float, float, float, float]:
+    """Pull shared edges inward by tuck (unit square). Negative tuck overlaps."""
+    t = TUCK if tuck is None else float(tuck)
     x, y, w, h = box
     tx, ty, tw, th = x, y, w, h
     if x > 1e-6:
-        tx += TUCK
-        tw -= TUCK
+        tx += t
+        tw -= t
     if x + w < 1.0 - 1e-6:
-        tw -= TUCK
+        tw -= t
     if y > 1e-6:
-        ty += TUCK
-        th -= TUCK
+        ty += t
+        th -= t
     if y + h < 1.0 - 1e-6:
-        th -= TUCK
+        th -= t
     tw = max(tw, 0.05)
     th = max(th, 0.05)
     return (tx, ty, tw, th)
@@ -218,6 +248,29 @@ def ideo_unit_box_to_font(
     return cell_box_to_font(box, ideo, tuck=False, clamp_ymax=clamp_ymax)
 
 
+def _thicken_x(glyph, d: float):
+    """Union glyph with a copy shifted by *d* in x, then recenter by -d/2."""
+    if d <= 0:
+        return glyph
+    try:
+        import pathops
+    except ImportError:
+        return glyph
+    a = pathops.Path()
+    try:
+        glyph.draw(a.getPen(), None)
+    except Exception:
+        return glyph
+    b = a.transform(1, 0, 0, 1, d, 0)
+    try:
+        united = pathops.op(a, b, pathops.PathOp.UNION)
+    except Exception:
+        return glyph
+    pen = TTGlyphPen(None)
+    united.draw(TransformPen(pen, Transform(1, 0, 0, 1, -d / 2.0, 0)))
+    return pen.glyph()
+
+
 def place_from_draw(
     draw_fn,
     box,
@@ -243,10 +296,21 @@ def place_from_draw(
     sw, sh = max(sx1 - sx0, 1e-6), max(sy1 - sy0, 1e-6)
     tw, th = max(tx1 - tx0, 1e-6), max(ty1 - ty0, 1e-6)
     sx, sy = tw / sw, th / sh
+    d = 0.0
+    if WEIGHT_K > 0 and WEIGHT_STEM > 0 and sy > sx:
+        d = WEIGHT_K * WEIGHT_STEM * (sy - sx) / sy
+        if d > 0 and tw > 2 * d + 8:
+            tx0 += d
+            tx1 -= d
+            tw = max(tx1 - tx0, 1e-6)
+            sx = tw / sw
     t = Transform(sx, 0, 0, sy, tx0 - sx0 * sx, ty0 - sy0 * sy)
     ttpen = TTGlyphPen(None)
     draw_fn(TransformPen(Cu2QuPen(ttpen, max_err=1.0), t))
-    return ttpen.glyph()
+    glyph = ttpen.glyph()
+    if d > 0:
+        return _thicken_x(glyph, d)
+    return glyph
 
 
 def place_tone_draw(draw_fn, target, src_box) -> object:
@@ -870,6 +934,8 @@ def compile_real(
     tone_cfg = load_tone_config(base_id)
     apply_config(tone_cfg)
     assert_tone_fit(fit=tone_cfg["fit"], tone=tone_cfg["box"], gap=tone_cfg["gap"])
+    set_tuck(cell_tuck_for(base_id) if base_id else None)
+    set_weight_comp(*load_weight_comp(base_id))
     raw_tones = list(sl.get("tones") or TONE_ATOMS)
     tones: list[str] = []
     for t in raw_tones:

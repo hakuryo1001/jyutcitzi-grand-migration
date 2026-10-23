@@ -1,0 +1,26 @@
+{
+  "placement_engine": "v2",
+  "optical_schema": 1,
+  "source_revision": "1e0e3a45955e03833f48644923790c028e56e07a",
+  "face": "pmingliu",
+  "fit_policy": "stretch",
+  "policy_definition": {
+    "kind": "stretch",
+    "max_anisotropy": null
+  },
+  "specimen_set": "stage1b-v1",
+  "trial": "ink-stretch",
+  "quota": {
+    "aspect_narrow_lt": 0.75,
+    "aspect_wide_gt": 1.25,
+    "occupancy_sparse_lt": 0.2,
+    "occupancy_full_gt": 0.5,
+    "representative": "1 atom per nonempty (aspect, occupancy) cell; extra stack context for one square/typical",
+    "currently_good": {
+      "source-han-serif-regular": 6,
+      "source-han-sans-regular": 4,
+      "pmingliu": 4
+    },
+    "seed": 20261024
+  }
+}

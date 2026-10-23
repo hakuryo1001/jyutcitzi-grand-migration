@@ -480,11 +480,12 @@ function M.wrap_ids(core, radical, wrap, idc)
 end
 
 function M.with_tone(parse, digit)
+  local key = tonumber(digit) or digit
   local copy = {
     onset = parse.onset,
     nucleus = parse.nucleus,
     coda = parse.coda,
-    tone = D.tones[digit] or "",
+    tone = D.tones[key] or "",
     is_syllabic = parse.is_syllabic,
     kind = parse.kind,
   }
@@ -521,5 +522,6 @@ function M.split_suffix(input)
   return s:sub(1, i), n_x, n_v
 end
 
+M.family = family
 M.data = D
 return M

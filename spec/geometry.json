@@ -10,7 +10,8 @@
   "cells": {
     "pmingliu": {
       "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "tuck": -0.02,
       "source": "font/rules/pmingliu/designed.json#cell"
     },
     "pmingliu-kage": {
@@ -23,12 +24,14 @@
     },
     "source-han-sans-regular": {
       "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "tuck": -0.02,
       "source": "font/rules/source-han-sans-regular/designed.json#cell"
     },
     "source-han-serif-regular": {
       "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "tuck": -0.02,
       "source": "font/rules/source-han-serif-regular/designed.json#cell"
     }
   },
@@ -3144,29 +3147,9 @@
         "釒",
         "阝",
         "飠",
-        "彳",
-        "弓",
-        "日",
-        "貝",
-        "月",
-        "爻",
-        "片",
-        "牙",
-        "牛",
-        "爿",
-        "歹",
-        "木",
-        "豕",
-        "女",
-        "山",
-        "巾",
-        "玄",
-        "目",
-        "見",
-        "丨",
-        "丿",
         "車",
         "虫",
+        "木",
         "羊",
         "土",
         "亲",
@@ -3202,6 +3185,27 @@
         "乐",
         "歺",
         "民",
+        "彳",
+        "弓",
+        "日",
+        "貝",
+        "月",
+        "舍",
+        "爻",
+        "片",
+        "牙",
+        "牛",
+        "爿",
+        "歹",
+        "豕",
+        "女",
+        "山",
+        "巾",
+        "玄",
+        "目",
+        "見",
+        "丨",
+        "丿",
         "甘",
         "由",
         "申",
@@ -3305,14 +3309,12 @@
         "竜",
         "帝",
         "𡰪",
-        "𬔖",
         "𰀂",
-        "𰀉",
         "㕦",
         "𦚏",
         "丄"
       ],
-      "count": 179,
+      "count": 178,
       "by_class": {
         "thin": [
           "亻",
@@ -3329,29 +3331,9 @@
           "飠"
         ],
         "medium": [
-          "彳",
-          "弓",
-          "日",
-          "貝",
-          "月",
-          "爻",
-          "片",
-          "牙",
-          "牛",
-          "爿",
-          "歹",
-          "木",
-          "豕",
-          "女",
-          "山",
-          "巾",
-          "玄",
-          "目",
-          "見",
-          "丨",
-          "丿",
           "車",
           "虫",
+          "木",
           "羊",
           "土",
           "亲",
@@ -3387,6 +3369,27 @@
           "乐",
           "歺",
           "民",
+          "彳",
+          "弓",
+          "日",
+          "貝",
+          "月",
+          "舍",
+          "爻",
+          "片",
+          "牙",
+          "牛",
+          "爿",
+          "歹",
+          "豕",
+          "女",
+          "山",
+          "巾",
+          "玄",
+          "目",
+          "見",
+          "丨",
+          "丿",
           "甘",
           "由",
           "申",
@@ -3493,9 +3496,7 @@
           "竜",
           "帝",
           "𡰪",
-          "𬔖",
           "𰀂",
-          "𰀉",
           "㕦",
           "𦚏",
           "丄"
@@ -4290,7 +4291,13 @@
         },
         "split": {
           "medium": "1:2"
-        }
+        },
+        "inner": [
+          0.29,
+          0.0,
+          0.71,
+          1.0
+        ]
       },
       "s-right": {
         "sem": [
@@ -4305,7 +4312,13 @@
         "subclasses": [],
         "split": {
           "thin": "1:3"
-        }
+        },
+        "inner": [
+          0.0,
+          0.0,
+          0.71,
+          1.0
+        ]
       },
       "s-top": {
         "sem": [
@@ -4360,7 +4373,13 @@
               0.3
             ]
           }
-        }
+        },
+        "inner": [
+          0.0,
+          0.29,
+          1.0,
+          0.71
+        ]
       },
       "s-bottom": {
         "sem": [
@@ -4377,7 +4396,13 @@
           "medium": "1:3",
           "thick": "1:2",
           "thin": "1:3"
-        }
+        },
+        "inner": [
+          0.0,
+          0.0,
+          1.0,
+          0.71
+        ]
       },
       "s-surrounding": {
         "sem": [

@@ -1,4 +1,5 @@
--- Exact-syllable translator: composed → (semanophore) → linear; v narrows tones;
+-- Exact-syllable translator. Classical dual first. With x: wraps of that
+-- dual, then other wraps, then bare composed, then linear. v narrows tones.
 -- N x's pick wrap_families[N]. Composed johab commits a seat when one exists.
 -- Wired as: lua_translator@jcz_spell ahead of script_translator.
 
@@ -49,13 +50,37 @@ local function lookup_honzi(env, code, start_pos, end_pos, seen)
   end
 end
 
+local function prefer_classical(parses)
+  local classed, rest = {}, {}
+  for _, p in ipairs(parses) do
+    if enc.family(p) == "classical" then
+      classed[#classed + 1] = p
+    else
+      rest[#rest + 1] = p
+    end
+  end
+  local out = {}
+  for _, p in ipairs(classed) do
+    out[#out + 1] = p
+  end
+  for _, p in ipairs(rest) do
+    out[#out + 1] = p
+  end
+  return out
+end
+
 local function init(env)
-  env.mem = Memory(env.engine, env.engine.schema)
   local sid = ""
   if env.engine and env.engine.schema then
     sid = env.engine.schema.schema_id or ""
   end
   env.ids_mode = sid == "jcz_johab_ids"
+  -- librime 1.7.3 (Squirrel) has no Memory; honzi then comes from script_translator.
+  if Memory then
+    env.mem = Memory(env.engine, env.engine.schema)
+  else
+    env.mem = nil
+  end
 end
 
 local function fini(env)
@@ -76,7 +101,7 @@ local function translate(input, seg, env)
     return
   end
 
-  local parses = enc.parse_syllable(stem, true)
+  local parses = prefer_classical(enc.parse_syllable(stem, true))
   if #parses == 0 then
     return
   end
@@ -94,9 +119,11 @@ local function translate(input, seg, env)
     end
   end
 
-  -- Tier 1: composed (toneless, or tones N–8). Dual parses stay in this tier.
-  -- Commit a seat when one exists; letters+ZWJ otherwise (open clusters).
-  local composed_bases = {} -- seat/zwj/ids cores for wrapping (toneless or per-tone)
+  -- Collect composed (classical first). Yield order depends on whether x
+  -- asked for wraps: wraps of the classical base, then other wraps, then
+  -- bare composed, then linear, then honzi.
+  local composed_bases = {}
+  local composed_cands = {}
   local function emit_composed(parse, comment)
     local text
     local wrap_base
@@ -109,7 +136,9 @@ local function translate(input, seg, env)
     end
     if not seen[text] then
       seen[text] = true
-      yield(Candidate("jcz_spell", start_pos, end_pos, text, comment or ""))
+      composed_cands[#composed_cands + 1] = Candidate(
+        "jcz_spell", start_pos, end_pos, text, comment or ""
+      )
     end
     if not seen["__base:" .. wrap_base] then
       seen["__base:" .. wrap_base] = true
@@ -130,9 +159,10 @@ local function translate(input, seg, env)
     end
   end
 
-  -- Tier 2: semanophore wraps. n_x picks wrap_families[n_x] (1 = first family).
+  -- Semanophore wraps. n_x picks wrap_families[n_x] (1 = first family).
   local families = D.wrap_families or {}
   local family = (n_x >= 1 and n_x <= #families) and families[n_x] or nil
+  local wrap_cands = {}
   if family then
     local wraps = family.items or {}
     local wrap_name = family.wrap or ""
@@ -149,13 +179,22 @@ local function translate(input, seg, env)
         if not seen[text] then
           seen[text] = true
           local cmt = comment_wrap(wrap_name, w.char, wrap_idc)
-          yield(Candidate("jcz_wrap", start_pos, end_pos, text, cmt))
+          wrap_cands[#wrap_cands + 1] = Candidate(
+            "jcz_wrap", start_pos, end_pos, text, cmt
+          )
         end
       end
     end
   end
 
-  -- Tier 3: linear (toneless always), johab only.
+  for _, c in ipairs(wrap_cands) do
+    yield(c)
+  end
+  for _, c in ipairs(composed_cands) do
+    yield(c)
+  end
+
+  -- Linear (toneless always), johab only.
   if not ids_mode then
     for _, p in ipairs(parses) do
       local lin = enc.to_johab_linear({

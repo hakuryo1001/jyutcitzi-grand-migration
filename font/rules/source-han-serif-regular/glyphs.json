@@ -13,7 +13,13 @@
       993.0,
       891.0
     ],
-    "reason": "frozen from union_ideo_box at e6017e3 (font_fb includes tone atoms, matching prior compile)"
+    "svg": [
+      11.0,
+      16.0,
+      997.0,
+      987.0
+    ],
+    "reason": "frozen from union_ideo_box at e6017e3 (font_fb includes tone atoms, matching prior compile). svg is font shifted +120 in y (chars/ SVG em vs font em)."
   },
   "atoms": {
     "丩": {
@@ -29,7 +35,23 @@
         760.0,
         954.0
       ],
-      "source": "svg"
+      "source": "svg",
+      "families": {
+        "classical": {
+          "design_box": [
+            127.73299272789545,
+            42.999999999999886,
+            850.9272984103276,
+            954.0
+          ],
+          "ink_at_set": [
+            238.0,
+            43.0,
+            760.0,
+            954.0
+          ]
+        }
+      }
     },
     "亾": {
       "design_box": [
@@ -195,36 +217,6 @@
         830.0
       ]
     },
-    "夫": {
-      "design_box": [
-        19.33488362108369,
-        -104.0,
-        740.2318110279057,
-        867.0
-      ],
-      "ink_at_set": [
-        42.0,
-        -79.0,
-        964.0,
-        835.0
-      ],
-      "families": {
-        "CC.o2c0": {
-          "design_box": [
-            4.640157884021768,
-            -118.6441361293356,
-            747.4393938803984,
-            881.856810305488
-          ],
-          "ink_at_set": [
-            42.0,
-            -79.0,
-            964.0,
-            835.0
-          ]
-        }
-      }
-    },
     "并": {
       "design_box": [
         44.0,
@@ -243,7 +235,7 @@
           "design_box": [
             44.0,
             -81.0,
-            742.7370377075725,
+            943.0964071479808,
             841.0
           ],
           "ink_at_set": [
@@ -254,20 +246,6 @@
           ]
         }
       }
-    },
-    "忄": {
-      "design_box": [
-        63.75,
-        41.0,
-        485.94642857142856,
-        959.0
-      ],
-      "ink_at_set": [
-        63.75,
-        41.0,
-        485.94642857142856,
-        959.0
-      ]
     }
   }
 }

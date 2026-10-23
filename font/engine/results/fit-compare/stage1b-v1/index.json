@@ -1,0 +1,46 @@
+{
+  "placement_engine": "v2",
+  "specimen_set": "stage1b-v1",
+  "source_revision": "1e0e3a45955e03833f48644923790c028e56e07a",
+  "faces": [
+    "source-han-serif-regular",
+    "source-han-sans-regular",
+    "pmingliu"
+  ],
+  "trials": [
+    "legacy",
+    "ink-stretch",
+    "proportional",
+    "adaptive-1.1",
+    "adaptive-1.2",
+    "adaptive-1.4"
+  ],
+  "stages_2_to_5": "gated",
+  "source-han-serif-regular": {
+    "n_specimens": 22,
+    "categories": {
+      "known_failure": 10,
+      "representative": 4,
+      "currently_good": 6,
+      "special": 2
+    }
+  },
+  "source-han-sans-regular": {
+    "n_specimens": 20,
+    "categories": {
+      "known_failure": 10,
+      "representative": 4,
+      "currently_good": 4,
+      "special": 2
+    }
+  },
+  "pmingliu": {
+    "n_specimens": 21,
+    "categories": {
+      "known_failure": 10,
+      "representative": 5,
+      "currently_good": 4,
+      "special": 2
+    }
+  }
+}

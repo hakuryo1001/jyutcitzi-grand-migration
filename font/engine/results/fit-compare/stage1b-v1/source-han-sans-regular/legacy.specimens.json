@@ -1,0 +1,1030 @@
+[
+  {
+    "id": "known_failure:faa:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "classical D-LR.on faa",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": "faa",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:faat:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "classical D-LR.on faat",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": "faat",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:ffaa:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "cluster CC.o2c0on0 ffaa",
+    "family": "CC.o2c0",
+    "template": "CC",
+    "slot": "o2c0on0",
+    "roman": "ffaa",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      15.3765,
+      397.38482500000003,
+      485.9235,
+      862.650175
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "CC.o2c0"
+    },
+    "note": "",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.48014999999999997,
+      9.13455,
+      447.320425
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:haa:亾",
+    "face": "source-han-sans-regular",
+    "atom": "亾",
+    "category": "known_failure",
+    "structural_context": "classical D-LR.on haa",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": "haa",
+    "source_ink": [
+      117.0,
+      -23.0,
+      943.0,
+      818.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:faas:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "remaining-axis RA.on faas",
+    "family": "RA",
+    "template": "RA",
+    "slot": "on",
+    "roman": "faas",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      14.559833333333334,
+      -99.155,
+      323.4068333333333,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "RA"
+    },
+    "note": "",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.31514999999999993,
+      0.0,
+      0.0,
+      0.99,
+      10.462883333333334,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:sm:五",
+    "face": "source-han-sans-regular",
+    "atom": "五",
+    "category": "known_failure",
+    "structural_context": "co CO.h2on1 sm",
+    "family": "CO.h2",
+    "template": "CO",
+    "slot": "h2on1",
+    "roman": "sm",
+    "source_ink": [
+      60.0,
+      -21.0,
+      943.0,
+      740.0
+    ],
+    "target": [
+      17.9,
+      -101.650175,
+      988.1,
+      363.61517499999997
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "CO.h2"
+    },
+    "note": "",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.99,
+      0.0,
+      0.0,
+      0.48014999999999997,
+      5.029999999999999,
+      -51.71457500000001
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:ei:⺍",
+    "face": "source-han-sans-regular",
+    "atom": "⺍",
+    "category": "known_failure",
+    "structural_context": "unary U.mk ei",
+    "family": "U",
+    "template": "U",
+    "slot": "mk",
+    "roman": "ei",
+    "source_ink": [
+      79.0,
+      561.0,
+      916.0,
+      932.0
+    ],
+    "target": [
+      58.4812692401886,
+      575.4903415213776,
+      933.655426545334,
+      811.1779627541351
+    ],
+    "legacy_override": {
+      "present": true,
+      "scope": "face",
+      "family": "U"
+    },
+    "note": "",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      1.0456083121925273,
+      0.0,
+      0.0,
+      0.6352766070963816,
+      -24.121787423021054,
+      219.10016494030748
+    ],
+    "legacy_source_frame": [
+      79.0,
+      561.0,
+      916.0,
+      932.0
+    ]
+  },
+  {
+    "id": "known_failure:synth:D-LR.on:丨",
+    "face": "source-han-sans-regular",
+    "atom": "丨",
+    "category": "known_failure",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      459.0,
+      -76.0,
+      538.0,
+      836.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "thin stroke in a side slot",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:synth:D-LR.on:口",
+    "face": "source-han-sans-regular",
+    "atom": "口",
+    "category": "known_failure",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      131.0,
+      -52.0,
+      873.0,
+      733.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "dense form in a side slot",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "known_failure:synth:U.lt:𠄡",
+    "face": "source-han-sans-regular",
+    "atom": "五",
+    "category": "known_failure",
+    "structural_context": "synthetic U.lt",
+    "family": "U",
+    "template": "U",
+    "slot": "lt",
+    "roman": null,
+    "source_ink": [
+      60.0,
+      -21.0,
+      943.0,
+      740.0
+    ],
+    "target": [
+      17.9,
+      -100.681175,
+      988.1,
+      556.446175
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "U"
+    },
+    "note": "legacy 𠄡; falls back to 五 if the outline is missing; outline from 五",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.99,
+      0.0,
+      0.0,
+      0.67815,
+      5.029999999999999,
+      -30.15357499999999
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "representative:narrow:typical:丩",
+    "face": "source-han-sans-regular",
+    "atom": "丩",
+    "category": "representative",
+    "structural_context": "synthetic D-LR.on [narrow/typical]",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      203.0,
+      -76.0,
+      695.0,
+      835.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "stratum narrow/typical",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "representative:square:full:会",
+    "face": "source-han-sans-regular",
+    "atom": "会",
+    "category": "representative",
+    "structural_context": "synthetic RA.on [square/full]",
+    "family": "RA",
+    "template": "RA",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      46.0,
+      -76.0,
+      960.0,
+      836.0
+    ],
+    "target": [
+      14.559833333333334,
+      -99.155,
+      323.4068333333333,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "RA"
+    },
+    "note": "stratum square/full",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.31514999999999993,
+      0.0,
+      0.0,
+      0.99,
+      10.462883333333334,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "representative:wide:typical:⺍",
+    "face": "source-han-sans-regular",
+    "atom": "⺍",
+    "category": "representative",
+    "structural_context": "synthetic D-TB.on [wide/typical]",
+    "family": "classical",
+    "template": "D-TB",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      79.0,
+      561.0,
+      916.0,
+      932.0
+    ],
+    "target": [
+      17.9,
+      397.38482500000003,
+      988.1,
+      862.650175
+    ],
+    "legacy_override": {
+      "present": true,
+      "scope": "face",
+      "family": "classical"
+    },
+    "note": "stratum wide/typical",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      1.1591397849462366,
+      0.0,
+      0.0,
+      1.2540845013477089,
+      -73.6720430107527,
+      -306.1565802560646
+    ],
+    "legacy_source_frame": [
+      79.0,
+      561.0,
+      916.0,
+      932.0
+    ]
+  },
+  {
+    "id": "representative:stack:丩",
+    "face": "source-han-sans-regular",
+    "atom": "丩",
+    "category": "representative",
+    "structural_context": "synthetic CC.o2c0on0",
+    "family": "CC",
+    "template": "CC",
+    "slot": "o2c0on0",
+    "roman": null,
+    "source_ink": [
+      203.0,
+      -76.0,
+      695.0,
+      835.0
+    ],
+    "target": [
+      15.3765,
+      397.38482500000003,
+      485.9235,
+      862.650175
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "CC"
+    },
+    "note": "extra stack context CC.o2c0",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.48014999999999997,
+      9.13455,
+      447.320425
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "currently_good:丩",
+    "face": "source-han-sans-regular",
+    "atom": "丩",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      203.0,
+      -76.0,
+      695.0,
+      835.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "currently_good:会",
+    "face": "source-han-sans-regular",
+    "atom": "会",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      46.0,
+      -76.0,
+      960.0,
+      836.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "currently_good:朮",
+    "face": "source-han-sans-regular",
+    "atom": "朮",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      43.0,
+      -77.0,
+      935.0,
+      836.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "currently_good:压",
+    "face": "source-han-sans-regular",
+    "atom": "压",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      36.0,
+      -78.0,
+      952.0,
+      789.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "legacy",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "legacy-stretch",
+    "policy_definition": {
+      "kind": "legacy-stretch",
+      "source": "design_box_or_grid"
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.48014999999999997,
+      0.0,
+      0.0,
+      0.99,
+      9.13455,
+      3.8049999999999926
+    ],
+    "legacy_source_frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ]
+  },
+  {
+    "id": "special:wrap:s-left",
+    "face": "source-han-sans-regular",
+    "atom": "亻",
+    "category": "special",
+    "structural_context": "wrap s-left baa1",
+    "family": null,
+    "template": "s-left",
+    "slot": "sem",
+    "roman": "baa1",
+    "source_ink": null,
+    "target": null,
+    "legacy_override": {
+      "present": false,
+      "scope": "n/a",
+      "family": null
+    },
+    "note": "legacy renderer; wrap geometry unchanged",
+    "renderer": "legacy_wrap",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": null,
+    "policy_definition": null,
+    "cap_engaged": null,
+    "transform": null
+  },
+  {
+    "id": "special:tone:ei1",
+    "face": "source-han-sans-regular",
+    "atom": "̕",
+    "category": "special",
+    "structural_context": "tone ei1",
+    "family": null,
+    "template": "T",
+    "slot": "tone",
+    "roman": "ei1",
+    "source_ink": null,
+    "target": null,
+    "legacy_override": {
+      "present": false,
+      "scope": "n/a",
+      "family": null
+    },
+    "note": "legacy renderer; tone fitter unchanged",
+    "renderer": "legacy_tone",
+    "decision": "",
+    "trial": "legacy",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": null,
+    "policy_definition": null,
+    "cap_engaged": null,
+    "transform": null
+  }
+]

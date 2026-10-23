@@ -39,14 +39,14 @@ Live interchange joiner stays `U+200D`. The dedicated SPUA joiner remains a cmap
 
 | Keys | Order |
 | --- | --- |
-| `sdw` | toneless composed, then linear, then honzi |
-| `sdwv` | composed tones 1–8, then linear, then honzi |
-| `sdwvv` | composed tones 2–8, then linear, then honzi |
-| `sdwx` | toneless composed, then **s-left** wraps, then linear, then honzi |
-| `sdwxx` | toneless composed, then **s-right** wraps, then linear, then honzi |
-| `sdwxxxx` | toneless composed, then **s-bottom** wraps, then linear, then honzi |
-| `sdwxv` / `sdwvx` | composed tones 1–8, then s-left wraps with those tones, then linear, then honzi |
-| `sdwxxv` / `sdwvxx` | composed tones 1–8, then s-right wraps with those tones, then linear, then honzi |
+| `sdw` | toneless composed (classical dual first), then linear, then honzi |
+| `sdwv` | composed tones 1–8 (classical dual of tone N first), then linear, then honzi |
+| `sdwvv` | composed tones 2–8 (classical dual of tone 2 first), then linear, then honzi |
+| `sdwx` | **s-left** wraps of the classical dual, other wraps, composed, linear, honzi |
+| `sdwxx` | **s-right** wraps of the classical dual, other wraps, composed, linear, honzi |
+| `sdwxxxx` | **s-bottom** wraps of the classical dual, other wraps, composed, linear, honzi |
+| `sdwxv` / `sdwvx` | s-left wraps of the classical dual (tones 1–8), other wraps, composed, linear, honzi |
+| `sdwxxv` / `sdwvxx` | s-right wraps of the classical dual (tones 1–8), other wraps, composed, linear, honzi |
 
 `x` ladder (family index = number of `x`s; more `x`s than families → no wrap tier):
 
@@ -66,10 +66,12 @@ Within a family, radicals run thin → medium → thick in file order.
 
 Tiers, when the keys call for them:
 
-1. Composed jyutcitzi (toneless, or tones N–8 once `v` is typed).
-2. Composed jyutcitzi with semanophore (only when `1 ≤ n_x ≤ #families`).
+1. Composed jyutcitzi with semanophore (only when `1 ≤ n_x ≤ #families`). Classical-dual wraps first.
+2. Composed jyutcitzi (toneless, or tones N–8 once `v` is typed). Classical dual first.
 3. Linear jyutcitzi — always, toneless, never wrapped, after the composed tiers.
 4. Honzi — always last.
+
+Without `x`, tier 1 is skipped and the classical dual is still candidate 1.
 
 Phrases and lettered tables stay composed-only (seats). The IDS schema uses the same key rules and emits IDS instead of seats / letters + ZWJ.
 

@@ -189,7 +189,8 @@ def test_explicit_inner_overlaps_sem_without_changing_sem() -> None:
 
     # 灬 is thin on s-bottom — starting split 1:3 (sem height 1/4 at bottom).
     thin_sem, thin_inner = boxes_for_ratio("s-bottom", "1:3")
-    thick_sem, thick_inner = boxes_for_ratio("s-bottom", "1:1")
+    # designed.json stores s-bottom thick as 1:2 (not the unset starting 1:1).
+    thick_sem, thick_inner = boxes_for_ratio("s-bottom", "1:2")
     thin_inner_key = "layout.slots.s-bottom.inners.thin"
     assert get_local(rules, layout, "layout.slots.s-bottom.classes.thin") == thin_sem
     assert get_local(rules, layout, thin_inner_key) == thin_inner

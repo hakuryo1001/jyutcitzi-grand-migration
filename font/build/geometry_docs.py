@@ -20,6 +20,7 @@ LEGACY_LAYOUT = REPO / "data" / "semanophores" / "layout.json"
 _DEFAULT_FIT = [0.0, 0.0, 0.80, 1.0]
 _DEFAULT_TONE = [0.84, 0.0, 0.16, 0.30]
 _DEFAULT_GAP = 0.04
+DEFAULT_TUCK = 0.015
 
 
 def face_dir(base: str) -> Path:
@@ -90,7 +91,8 @@ def make_l0_doc(layout_seed: dict | None = None) -> dict:
         "level": "L0",
         "cell": {
             "frame": "ideo",
-            "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+            "tuck": DEFAULT_TUCK,
+            "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
         },
         "templates": templates,
         "weightComp": {"model": "linear-in-scale", "k": 0.0},
@@ -104,6 +106,19 @@ def make_l0_doc(layout_seed: dict | None = None) -> dict:
         },
         "layout": layout if layout else {"slots": {}},
     }
+
+
+def cell_tuck_for(base: str | None = None) -> float:
+    """Shared-edge tuck from designed.json#cell.tuck; default +0.015."""
+    if not base:
+        return DEFAULT_TUCK
+    try:
+        cell = load_designed_doc(base).get("cell") or {}
+    except Exception:
+        return DEFAULT_TUCK
+    if isinstance(cell, dict) and "tuck" in cell:
+        return float(cell["tuck"])
+    return DEFAULT_TUCK
 
 
 def load_designed_doc(base: str) -> dict:
@@ -132,7 +147,7 @@ def write_glyphs_doc(base: str, doc: dict) -> Path:
 def design_grid_for(base: str) -> dict:
     """Return the declared design_grid header, or raise if missing/invalid.
 
-    Keys: version (int), font (x0,y0,x1,y1), font_fb (x0,y0,x1,y1), reason (str).
+    Keys: version (int), font, font_fb, optional svg (each x0,y0,x1,y1), reason.
     """
     doc = load_glyphs_doc(base)
     grid = doc.get("design_grid")
@@ -147,12 +162,16 @@ def design_grid_for(base: str) -> dict:
         raise ValueError(f"{base}: design_grid.font must be [x0,y0,x1,y1]")
     if not (isinstance(font_fb, (list, tuple)) and len(font_fb) == 4):
         font_fb = font
-    return {
+    out = {
         "version": int(grid.get("version") or 1),
         "font": tuple(float(x) for x in font),
         "font_fb": tuple(float(x) for x in font_fb),
         "reason": str(grid.get("reason") or ""),
     }
+    svg = grid.get("svg")
+    if isinstance(svg, (list, tuple)) and len(svg) == 4:
+        out["svg"] = tuple(float(x) for x in svg)
+    return out
 
 
 def _as_box(val: Any) -> tuple[float, float, float, float] | None:

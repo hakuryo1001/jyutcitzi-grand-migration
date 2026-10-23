@@ -14,6 +14,8 @@ from build.gen_variants import (
     reload_geometry,
     resolve_slot_box,
 )
+from build.compile_real import set_tuck
+from build.geometry_docs import cell_tuck_for
 from build.tone_fit import DEFAULT_FIT
 from jczspec import parse_syllable
 from jczspec.families import classify_family, template_for
@@ -151,6 +153,7 @@ def build_scene(
     """
     reload_geometry()
     apply_layout_overlay(layout)
+    set_tuck(cell_tuck_for(base))
 
     p: SyllableParse | None = None
     if roman:

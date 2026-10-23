@@ -1,5 +1,5 @@
 {
-  "description": "Full phonetic johab inventory; 429 radical-slot semanophores (429 defaults + 0 VS alternates)",
+  "description": "Full phonetic johab inventory; 428 radical-slot semanophores (428 defaults + 0 VS alternates)",
   "consonants": [
     "比",
     "并",
@@ -2240,6 +2240,13 @@
       "is_default": true
     },
     {
+      "char": "舍",
+      "cp": 33293,
+      "wrap": "s-left",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "舛",
       "cp": 33307,
       "wrap": "s-bottom",
@@ -3045,22 +3052,8 @@
       "is_default": true
     },
     {
-      "char": "𬔖",
-      "cp": 181526,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "𰀂",
       "cp": 196610,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "𰀉",
-      "cp": 196617,
       "wrap": "s-left",
       "vs_cp": null,
       "is_default": true

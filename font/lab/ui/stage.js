@@ -42,6 +42,7 @@
     this.compiledOpacity = 0.35;
     this.showCompiled = false;
     this.snapEnabled = true;
+    this.fitById = {};
     this._drag = null;
     this._marquee = null;
     this._raf = 0;
@@ -83,6 +84,7 @@
     this.rules = rules;
     this.layout = layout;
     this.baseline = baseline;
+    this.fitById = {};
     this.selection.clear();
     // Recompute cells from locals so place.js is authoritative (wrap-then-FIT).
     for (const c of scene.components || []) {
@@ -132,8 +134,21 @@
       return;
     }
     if (!ol) return;
+    const preview = this.fitById && this.fitById[comp.id];
+    if (preview && preview.transform && preview.image && this.scene.ideo) {
+      comp.ink = P.fontRectToUnit(preview.image, this.scene.ideo);
+      return;
+    }
     const src = comp.design_box || this.scene.ideo;
     comp.ink = P.stretchInk(cell, src, ol.ink, comp.tuck !== false);
+  };
+
+  Stage.prototype.setFitOverlay = function (byId) {
+    this.fitById = byId || {};
+    if (this.scene && this.scene.components) {
+      for (const c of this.scene.components) this.recomputeInk(c);
+    }
+    this.render();
   };
 
   Stage.prototype.applyLocal = function (comp, local) {
@@ -221,8 +236,11 @@
       if (!ol || !ol.d) continue;
 
       let m;
+      const preview = this.fitById && this.fitById[c.id];
       if (c.mode === "tone") {
         m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink, { stageSize: STAGE });
+      } else if (preview && preview.transform && this.scene.ideo) {
+        m = P.svgTransformFromFontAffine(preview.transform, this.scene.ideo, STAGE);
       } else {
         const src = c.design_box || this.scene.ideo;
         m = P.svgTransformForStretch(c.cell, src, {

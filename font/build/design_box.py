@@ -42,7 +42,7 @@ def resolve_design_box(
     Most specific first: family override, then face-wide ``design_box``.
     Otherwise:
     - font / font_fb → declared design_grid
-    - svg → frozen svg_ink (must be provided or pre-seeded)
+    - svg → design_grid.svg if declared, else frozen svg_ink
     """
     explicit = atom_design_box(base, atom, source=source, family=family, doc=doc)
     if explicit is not None:
@@ -52,6 +52,8 @@ def resolve_design_box(
         return grid["font"]
     if source == "font_fb":
         return grid["font_fb"]
+    if source == "svg" and grid.get("svg") is not None:
+        return grid["svg"]
     if svg_ink is not None:
         return tuple(float(x) for x in svg_ink)
     return grid["font"]
@@ -64,7 +66,11 @@ def _grid_from_doc(doc: dict, base: str) -> dict:
         fb = grid.get("font_fb")
         if not (isinstance(fb, (list, tuple)) and len(fb) == 4):
             fb = font
-        return {"font": font, "font_fb": tuple(float(x) for x in fb)}
+        out = {"font": font, "font_fb": tuple(float(x) for x in fb)}
+        svg = grid.get("svg")
+        if isinstance(svg, (list, tuple)) and len(svg) == 4:
+            out["svg"] = tuple(float(x) for x in svg)
+        return out
     return design_grid_for(base)
 
 

@@ -145,6 +145,48 @@ def test_override_splits_classical_not_ra() -> None:
     assert not any(_SRC_RE.search(n) for n in ra_names)
 
 
+SVG_GRID = (11.0, 16.0, 997.0, 987.0)
+SVG_INK = (64.0, 41.0, 486.0, 959.0)
+
+
+def test_svg_grid_when_declared() -> None:
+    doc = {
+        "design_grid": {
+            "version": 1,
+            "font": list(GRID),
+            "font_fb": list(GRID),
+            "svg": list(SVG_GRID),
+            "reason": "test",
+        },
+        "atoms": {},
+    }
+    assert resolve_design_box(
+        BASE, "忄", source="svg", svg_ink=SVG_INK, doc=doc
+    ) == SVG_GRID
+
+
+def test_svg_ink_when_grid_svg_absent() -> None:
+    assert resolve_design_box(
+        BASE, "忄", source="svg", svg_ink=SVG_INK, doc=DOC
+    ) == SVG_INK
+
+
+def test_explicit_box_beats_svg_grid() -> None:
+    doc = {
+        "design_grid": {
+            "version": 1,
+            "font": list(GRID),
+            "font_fb": list(GRID),
+            "svg": list(SVG_GRID),
+            "reason": "test",
+        },
+        "atoms": {"忄": {"design_box": list(FACE)}},
+    }
+    assert resolve_design_box(
+        BASE, "忄", source="svg", svg_ink=SVG_INK, doc=doc
+    ) == FACE
+
+
 def test_scene_classical_uses_family_box() -> None:
     rules = load_designed_doc(BASE)
     layout = rules.get("layout") or {}
@@ -195,6 +237,9 @@ def main() -> int:
         test_source_frame_key_when_override_differs,
         test_no_override_names_have_no_src_suffix,
         test_override_splits_classical_not_ra,
+        test_svg_grid_when_declared,
+        test_svg_ink_when_grid_svg_absent,
+        test_explicit_box_beats_svg_grid,
         test_scene_classical_uses_family_box,
     ):
         try:

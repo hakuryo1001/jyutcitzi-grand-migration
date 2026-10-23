@@ -252,6 +252,59 @@
     return `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`;
   }
 
+  function composeAffine(first, second) {
+    // Apply first, then second. Axis-aligned (b = c = 0).
+    return {
+      a: second.a * first.a,
+      b: 0,
+      c: 0,
+      d: second.d * first.d,
+      e: second.a * first.e + second.e,
+      f: second.d * first.f + second.f,
+    };
+  }
+
+  function fontToStage(frame, stageSize) {
+    const fx0 = frame[0], fy0 = frame[1], fx1 = frame[2], fy1 = frame[3];
+    const fw = fx1 - fx0, fh = fy1 - fy0;
+    const S = stageSize == null ? 1000 : stageSize;
+    return {
+      a: S / fw,
+      b: 0,
+      c: 0,
+      d: -S / fh,
+      e: -fx0 * S / fw,
+      f: fy1 * S / fh,
+    };
+  }
+
+  function svgTransformFromFontAffine(tf, frame, stageSize) {
+    const first = Array.isArray(tf)
+      ? { a: tf[0], b: tf[1], c: tf[2], d: tf[3], e: tf[4], f: tf[5] }
+      : tf;
+    return composeAffine(first, fontToStage(frame, stageSize));
+  }
+
+  function fontRectToUnit(rect, frame) {
+    const fx0 = frame[0], fy0 = frame[1], fx1 = frame[2], fy1 = frame[3];
+    const fw = fx1 - fx0, fh = fy1 - fy0;
+    const left = (rect[0] - fx0) / fw;
+    const right = (rect[2] - fx0) / fw;
+    const top = (fy1 - rect[3]) / fh;
+    const bot = (fy1 - rect[1]) / fh;
+    return [left, top, right - left, bot - top];
+  }
+
+  function applyAffine(tf, x, y) {
+    const a = Array.isArray(tf) ? tf[0] : tf.a;
+    const b = Array.isArray(tf) ? tf[1] : tf.b;
+    const c = Array.isArray(tf) ? tf[2] : tf.c;
+    const d = Array.isArray(tf) ? tf[3] : tf.d;
+    const e = Array.isArray(tf) ? tf[4] : tf.e;
+    const f = Array.isArray(tf) ? tf[5] : tf.f;
+    return [a * x + b * y + e, c * x + d * y + f];
+  }
+
   function boxesOverlapStrict(a, b, eps) {
     eps = eps == null ? 1e-6 : eps;
     const ax = a[0], ay = a[1], aw = a[2], ah = a[3];
@@ -284,6 +337,11 @@
     cellToLocal,
     svgTransformForStretch,
     svgTransformForTone,
+    svgTransformFromFontAffine,
+    composeAffine,
+    fontToStage,
+    fontRectToUnit,
+    applyAffine,
     matrixAttr,
     boxesOverlapStrict,
   };

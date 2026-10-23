@@ -318,6 +318,10 @@
   }
   .handle:hover { fill: #e0c070; }
   #exception-count { color: var(--muted); font-size: 0.8rem; margin: 0.25rem 0; }
+  #placement-inspector { margin: 0.4rem 0; padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+  #placement-inspector table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 0.25rem; }
+  #placement-inspector th, #placement-inspector td { text-align: left; padding: 0.12rem 0.3rem; vertical-align: top; }
+  #placement-inspector th { color: var(--muted); font-weight: 500; width: 9rem; }
   #class-sheet { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; max-height: 12rem; overflow: auto; }
   #class-sheet .thumb { width: 48px; height: 48px; border: 1px solid var(--line); background: #111; }
   /* Hide inactive mode chrome without collapsing layout (visibility, not display). */
@@ -381,6 +385,16 @@
       <button type="button" role="tab" id="tab-glyph" data-mode="glyph" aria-selected="false">Glyph</button>
     </div>
     <button type="button" class="help-q" data-help="mode" aria-label="Help: Mode" aria-expanded="false">?</button>
+    <label class="inline" for="fit-trial" title="Unsaved preview. Session only; not written to designed.json">Fit trial
+      <select id="fit-trial">
+        <option value="">off (legacy paint)</option>
+        <option value="stretch">ink-stretch</option>
+        <option value="proportional">proportional</option>
+        <option value="adaptive-1.1">adaptive-1.1</option>
+        <option value="adaptive-1.2">adaptive-1.2</option>
+        <option value="adaptive-1.4">adaptive-1.4</option>
+      </select>
+    </label>
     <button type="button" id="btn-build" class="secondary" title="Rebuild a scratch Lab.ttf for the overlay only">Check against font</button>
     <button type="button" class="help-q" data-help="build" aria-label="Help: Check against font" aria-expanded="false">?</button>
     <button type="button" id="btn-apply-preview" class="secondary" title="List keys that Save would set or delete">Review changes</button>
@@ -464,6 +478,10 @@
     </div>
     <div id="hud-human">Glyph: click a family cell, then a letter. Handles sit on the painted letter — corners scale both axes, edges one axis. Drag out to enlarge, in to shrink. Dashed box is the layout slot (read-only).</div>
     <div class="hud" id="hud"></div>
+    <div id="placement-inspector" class="help" hidden>
+      <strong>Placement inspector</strong>
+      <table id="inspector-table"></table>
+    </div>
     <div class="help" id="region-cost" hidden></div>
     <div id="share-region" class="btn-row" hidden></div>
     <div class="hud" id="perf">frame p95: —</div>
@@ -565,6 +583,9 @@
     idleTimer: null,
     gridScenes: new Map(), // shapeKey → template scene for live paint
     outlines: {}, // shared atom → outline cache for stage + family grid
+    fitTrial: "",
+    fitOverlay: null,
+    _fitTimer: null,
   };
 
   function mergeOutlines(src) {
@@ -615,6 +636,7 @@
     onDrag: () => {
       renderFamilyGridLive();
       updateHud({ skipWarnings: true });
+      scheduleFitOverlay();
     },
     onRender: () => {
       $("perf").textContent = `frame p95: ${stage.p95FrameMs().toFixed(2)} ms`;
@@ -709,6 +731,7 @@
       ? "Layout structure (wrap / phonetic / tone / templates / radicals) syncs to Sans, Serif, and PMingLiU on Save to repo. Preview is this face only until then. Per-letter detaches and glyphs stay local."
       : "";
     if (sc.has_lab_ttf) injectFont(Date.now());
+    await applyFitOverlay();
     updateHud();
     // Refresh highlight + live thumbs; do not reload page[0] over this selection
     const page = state.explorer && state.explorer.pageSlice();
@@ -722,6 +745,103 @@
       renderFamilyGridLive();
     }
     status(`Editing ${sc.roman || row.label} · ${sc.template} · ${sc.mode || ""}`, "ok");
+  }
+
+  function scheduleFitOverlay() {
+    if (state._fitTimer) clearTimeout(state._fitTimer);
+    state._fitTimer = setTimeout(() => {
+      applyFitOverlay().catch((e) => status(e.message, "err"));
+    }, 40);
+  }
+
+  async function applyFitOverlay() {
+    const policy = state.fitTrial || ($("fit-trial") && $("fit-trial").value) || "";
+    state.fitTrial = policy;
+    if (!policy || !state.scene) {
+      state.fitOverlay = null;
+      stage.setFitOverlay({});
+      updateInspector();
+      return;
+    }
+    const sc = state.scene;
+    const items = [];
+    for (const c of sc.components || []) {
+      if (c.kind !== "slot" || c.mode === "tone" || !c.atom) continue;
+      const ol = (sc.outlines && sc.outlines[c.atom]) || state.outlines[c.atom];
+      if (!ol || !ol.ink) continue;
+      items.push({
+        id: c.id,
+        source_ink: ol.ink,
+        cell: c.cell,
+        tuck: c.tuck !== false,
+      });
+    }
+    if (!items.length) {
+      state.fitOverlay = null;
+      stage.setFitOverlay({});
+      updateInspector();
+      return;
+    }
+    const payload = await api("/api/fit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        policy,
+        anchor: ["center", "center"],
+        cell_frame: sc.ideo,
+        policy_origin: "session trial",
+        items,
+      }),
+    });
+    if (!payload.ok) {
+      status(payload.error || "fit preview failed", "err");
+      return;
+    }
+    const byId = {};
+    for (const rec of payload.items || []) {
+      if (rec.id) byId[rec.id] = rec;
+    }
+    state.fitOverlay = payload;
+    stage.setFitOverlay(byId);
+    updateInspector();
+  }
+
+  function updateInspector() {
+    const box = $("placement-inspector");
+    const table = $("inspector-table");
+    if (!box || !table) return;
+    const ids = stage.selection ? [...stage.selection] : [];
+    const c = ids.length ? stage.compById(ids[0]) : null;
+    if (!c || !c.atom) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    const preview = (stage.fitById && stage.fitById[c.id]) || null;
+    const overlay = state.fitOverlay;
+    const fam = c.family || "";
+    const atoms = ((state.glyphs || {}).atoms || {})[c.atom] || {};
+    const famBox = fam && atoms.families && atoms.families[fam] && atoms.families[fam].design_box;
+    const faceBox = atoms.design_box;
+    let legacy = "absent";
+    if (famBox) legacy = `present in ${fam}`;
+    else if (faceBox) legacy = "present (face-wide)";
+    const rows = [
+      ["Face", state.base],
+      ["Class", "unclassified"],
+      ["Class origin", "none"],
+      ["Policy", preview ? preview.policy : (overlay && overlay.policy) || "legacy paint"],
+      ["Policy from", overlay ? (overlay.policy_origin || "session trial") : "—"],
+      ["Source", preview ? "computed ink" : "grid or design_box"],
+      ["Optical correction", "none"],
+      ["Legacy override", legacy],
+      ["Engine", preview ? preview.placement_engine : "legacy"],
+      ["Affine", preview && preview.transform
+        ? preview.transform.map((x) => Number(x).toFixed(4)).join(", ")
+        : "—"],
+      ["Cap engaged", preview ? String(preview.cap_engaged) : "—"],
+    ];
+    table.innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
   }
 
   function injectFont(bust) {
@@ -966,6 +1086,7 @@
     updateExceptionCount();
     updateClassSheet();
     updateFamilyStrip();
+    updateInspector();
     if (state.mode === "glyph" && !(opts && opts.skipWarnings)) updateGlyphModeUI();
     if (!ids.length) {
       $("hud-human").textContent = emptyHudHint();
@@ -1791,6 +1912,12 @@
     // Selection survives; undo entries from the other mode stay tagged for later.
     updateHud();
     stage.render && stage.render();
+  }
+  if ($("fit-trial")) {
+    $("fit-trial").onchange = () => {
+      state.fitTrial = $("fit-trial").value;
+      applyFitOverlay().catch((e) => status(e.message, "err"));
+    };
   }
   $("lab-mode").addEventListener("click", (e) => {
     const tab = e.target.closest('[role="tab"]');
