@@ -6,7 +6,7 @@
 schema:
   schema_id: jcz_johab_ids
   name: 粵切字 (IDS 互通版)
-  version: "3"
+  version: "4"
 
 engine:
   processors:
@@ -22,6 +22,7 @@ engine:
     - punct_segmentor
   translators:
     - punct_translator
+    - lua_translator@jcz_spell
     - script_translator
   filters:
     - lua_filter@jcz_wrap_filter
@@ -29,15 +30,7 @@ engine:
 translator:
   dictionary: jcz_johab_ids
   spelling_hints: 8
-  preedit_format:
-    - xform/([aeioumngptkR])vv/$1⁴/
-    - xform/([aeioumngptkR])VV/$1⁴/
-    - xform/([aeioumngptkR])xx/$1⁵/
-    - xform/([aeioumngptkR])qq/$1⁶/
-    - xform/([aeioumngptkR])v/$1¹/
-    - xform/([aeioumngptkR])V/$1¹/
-    - xform/([aeioumngptkR])x/$1²/
-    - xform/([aeioumngptkR])q/$1³/
+  enable_completion: false
 
 punctuator:
   import_preset: default
@@ -52,18 +45,11 @@ punctuator:
   full_shape: *symtable
 
 speller:
-  alphabet: zyxwvutsrqponmlkjihgfedcbaRV
+  alphabet: zyxwvutsrqponmlkjihgfedcbaR
   delimiter: " '"
   algebra:
-    - derive/([123456])//
-    - xform/2/x/
-    - xform/5/xx/
-    - xform/3/q/
-    - xform/6/qq/
-    - xform/1/v/
-    - xform/4/vv/
-    - xform/7/V/
-    - xform/8/VV/
+    # Strip dictionary tone digits so plain maa still finds honzi maa1–maa6.
+    - derive/([12345678])//
     - derive/wl/r/
     - derive/^jy?([aeiou])/y$1/
     - derive/^jyu/ju/
@@ -72,6 +58,3 @@ speller:
     - derive/eoi$/eoy/
     - derive/eo/oe/
     - derive/oe(ng|k)$/eo$1/
-    - derive/aa$/a/
-    - abbrev/^([a-z]).+$/$1/
-    - abbrev/^([a-z]{2}).+$/$1/

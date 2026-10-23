@@ -1,0 +1,8 @@
+{
+  "scene_load_ms": 51.68,
+  "strip_glyphs": 13,
+  "drag_frame_ms_p50": 0.054,
+  "drag_frame_ms_p95": 0.061,
+  "drag_frame_ms_max": 0.071,
+  "note": "Python recompute of stretch ink+svg for hero+12 siblings; browser SVG mutate is typically faster"
+}

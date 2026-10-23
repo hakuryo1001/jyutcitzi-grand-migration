@@ -28,13 +28,24 @@ swift font/tools/install_macos_fonts.swift font   # from repo root
 
 Then quit/reopen TextEdit (and Squirrel if open). A **font-only** rebuild does not need `build_dicts` or RIME Deploy.
 
+### macOS: sync johab RIME beside classical schemas
+
+When schemas, dicts, or Lua wrap data change (not for a font-only rebuild):
+
+```bash
+python rime/tools/build_dicts.py                  # only when tables / wrap inventory changed
+python rime/tools/install_macos_rime.py           # copy jcz_* + lua; merge customs; Deploy
+```
+
+Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or replace `default.custom.yaml` / `squirrel.custom.yaml` wholesale.
+
 ## Invariants
 
 1. **One carrier, and it is last.** Exactly one glyph in a composed cluster has advance 1000; it is the last glyph. Toneless: last phonetic. Toned: the tone. Wrapped: the semanophore.
 2. **All ink stays in the cell.** Every glyph draws inside the 1000-unit cell; tone ⊂ TONE box; phonetic ⊂ FIT/inner.
 3. **The engine moves nothing.** GDEF marks all glyphs as base; GPOS has a no-op under `mark`/`mkmk`/`kern` so shapers do not fallback-position Mn tones.
-4. **Geometry is data.** Boxes live in `font/rules/<base>/rules.json` and `data/semanophores/layout.json`. Code only nests.
-5. **Glyph identity is (atom, box).** Variants dedupe by geometry, not by template/slot name.
+4. **Geometry is data.** Layout boxes live in `font/rules/<base>/{default,designed}.json`. Per-atom `design_box` and the declared `design_grid` live in `font/rules/<base>/glyphs.json`. Code only nests. See [font/docs/placement.md](font/docs/placement.md).
+5. **Glyph identity is (atom, box).** Variants dedupe by geometry, not by template/slot name. One `design_box` per atom keeps the count flat.
 6. **Nothing ships without the oracle and the sheet.** Position oracle green + contact sheet regenerated and inspected + budget report.
 
 ## Definition of done
@@ -49,13 +60,14 @@ Then quit/reopen TextEdit (and Squirrel if open). A **font-only** rebuild does n
 
 - Rewrite `data/semanophores/all.json` in place (`check-semanophores --fix` writes a copy).
 - Change tone/seat **encoding** (`jczspec`, `spec/seat_indexes.json`, RIME dicts) to fix a **rendering** problem.
-- Add a new mechanism when the fix is a number in `rules.json` / `layout.json`.
+- Add a new mechanism when the fix is a number in `designed.json` (or `default.json` for L0).
 - Edit generated FEA or `font/dist/` by hand.
 - Copy constants between modules — load from JSON / `tone_fit` loader.
 - Delete TTFs from `~/Library/Fonts/` without unregistering / re-running the swift installer (creates Font Book ghosts; Replace greys out).
 - Point install scripts at stale `JyutcitziJohab-Regular.ttf` — dist faces are `*Sans*`, `*Serif*`, `*Pmingliu*`.
 - Treat Font Book “Install” as the only install path; after a rebuild use the swift installer and verify families resolve.
 - Redeploy RIME dicts to pick up a **font** rebuild (encoding unchanged; reinstall the TTF + relaunch apps).
+- Commit letters + ZWJ when a closed-set seat exists. The IME uses **`to_johab_commit`** (seat + Mn tone when closed-set; letters + ZWJ fallback for open clusters). N `x`s pick wrap family N. Menu order: [wiki/rime.md](wiki/rime.md).
 
 ## History (two lines)
 

@@ -1,0 +1,59 @@
+{
+  "classified": {
+    "⿰": {
+      "s-left": {
+        "thin": [],
+        "medium": [],
+        "thick": []
+      },
+      "s-right": {
+        "thin": [],
+        "medium": [],
+        "thick": []
+      }
+    },
+    "⿱": {
+      "s-top": {
+        "thin": [],
+        "medium": [],
+        "thick": []
+      },
+      "s-bottom": {
+        "thin": [],
+        "medium": [],
+        "thick": []
+      }
+    },
+    "⿴": {
+      "s-surrounding": []
+    },
+    "⿵": {
+      "s-cap": {
+        "thin": [],
+        "medium": [],
+        "thick": []
+      }
+    },
+    "⿸": {
+      "s-top-left-cover": {
+        "thin": [],
+        "medium": [],
+        "thick": []
+      }
+    },
+    "⿹": {
+      "s-top-right-cover": {
+        "thin": [],
+        "medium": [],
+        "thick": []
+      }
+    },
+    "⿺": {
+      "s-bottom-left-support": {
+        "thin": [],
+        "thick": []
+      }
+    }
+  },
+  "unclassified": []
+}

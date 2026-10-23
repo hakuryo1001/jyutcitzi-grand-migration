@@ -1,4 +1,5 @@
 -- Jyutcitzi johab / IDS Lua entry. Copy next to schemas in the Rime user folder.
--- Filters live under lua/ and are required as `jcz_wrap_filter`.
+-- Modules live under lua/ and are required as `jcz_spell` / `jcz_wrap_filter`.
 
+jcz_spell = require("jcz_spell")
 jcz_wrap_filter = require("jcz_wrap_filter")

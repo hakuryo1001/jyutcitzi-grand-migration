@@ -48,10 +48,12 @@ def cmd_enumerate_slots(_: argparse.Namespace) -> int:
 
 
 def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
+    from .semanophores import load_classified_inventory
+
     path_in = REPO / "data" / "semanophores" / "all.json"
     layout_path = REPO / "data" / "semanophores" / "layout.json"
-    raw = path_in.read_text(encoding="utf-8")
-    data = json.loads(raw)
+    data = json.loads(path_in.read_text(encoding="utf-8"))
+    classified = load_classified_inventory(path_in)
     layout = {}
     if layout_path.exists():
         layout = json.loads(layout_path.read_text(encoding="utf-8")).get("slots", {})
@@ -111,34 +113,36 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
     }
     slots = []
     unique = set()
-    for idc, groups in data["classified"].items():
-        for slot, radicals in groups.items():
-            rads = [r.strip() for r in radicals if r and str(r).strip()]
-            unique.update(rads)
-            cfg = layout.get(slot, {})
-            sem = cfg.get("sem", DEFAULT_SEM.get(slot, [0, 0, 0.33, 1]))
-            gap = float(cfg.get("gap", 0.02))
-            tone_mode = cfg.get("tone_mode", "nest")
-            if "inner" in cfg:
-                inner = cfg["inner"]
-            elif layout:
-                inner = derived_inner(sem, gap, slot)
-            else:
-                inner = INNER.get(slot, INNER["full"])
-            slots.append(
-                {
-                    "idc": idc,
-                    "slot": slot,
-                    "radicals": rads,
-                    "count": len(rads),
-                    "sem": sem,
-                    "gap": gap,
-                    "inner": inner,
-                    "tone_mode": tone_mode,
-                    "radicals_overrides": cfg.get("radicals", {}),
-                    "subclasses": cfg.get("subclasses", []),
-                }
-            )
+    for row in classified["slots"]:
+        slot = row["slot"]
+        idc = row["idc"]
+        rads = list(row["radicals"])
+        unique.update(rads)
+        cfg = layout.get(slot, {})
+        sem = cfg.get("sem", DEFAULT_SEM.get(slot, [0, 0, 0.33, 1]))
+        gap = float(cfg.get("gap", 0.02))
+        tone_mode = cfg.get("tone_mode", "nest")
+        if "inner" in cfg:
+            inner = cfg["inner"]
+        elif layout:
+            inner = derived_inner(sem, gap, slot)
+        else:
+            inner = INNER.get(slot, INNER["full"])
+        slots.append(
+            {
+                "idc": idc,
+                "slot": slot,
+                "radicals": rads,
+                "count": len(rads),
+                "by_class": row.get("by_class"),
+                "sem": sem,
+                "gap": gap,
+                "inner": inner,
+                "tone_mode": tone_mode,
+                "radicals_overrides": cfg.get("radicals", {}),
+                "subclasses": cfg.get("subclasses", []),
+            }
+        )
     unc = [r.strip() for r in data.get("unclassified", []) if r and str(r).strip()]
     unique.update(unc)
     out = {
@@ -176,10 +180,13 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
             f"({sum(1 for r in rows if r['is_default'])} defaults + "
             f"{sum(1 for r in rows if not r['is_default'])} VS alternates)"
         )
+        # Match classified slots from all.json (keep "full" first).
+        slot_ids = [s["slot"] for s in slots]
+        full["wrap_classes"] = ["full"] + slot_ids
         full_path.write_text(
             json.dumps(full, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        print(f"synced semanophores={len(rows)} -> {full_path}")
+        print(f"synced semanophores={len(rows)} wrap_classes={full['wrap_classes']} -> {full_path}")
     return 0
 
 
@@ -211,28 +218,30 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
     from .families import enumerate_shapes, slots_for_template
     from .inventory import INITIAL_MODE
 
-    # Tone / cell configs per base
+    # Tone / cell / layout from designed.json (legacy rules.json + layout.json shim)
     rules_root = REPO / "font" / "rules"
     tones = {}
     cells = {}
-    for base_dir in sorted(rules_root.glob("*/rules.json")):
-        data = json.loads(base_dir.read_text(encoding="utf-8"))
-        name = base_dir.parent.name
-        if "tone" in data:
-            tones[name] = {
-                **data["tone"],
-                "source": f"font/rules/{name}/rules.json#tone",
-            }
-        cell = data.get("cell") or {"frame": "ideo"}
-        cells[name] = {
-            **cell,
-            "source": f"font/rules/{name}/rules.json#cell",
-        }
-
-    layout_path = REPO / "data" / "semanophores" / "layout.json"
     layout = {}
-    if layout_path.exists():
-        layout = json.loads(layout_path.read_text(encoding="utf-8"))
+    for face_dir in sorted(p for p in rules_root.iterdir() if p.is_dir()):
+        designed = face_dir / "designed.json"
+        legacy = face_dir / "rules.json"
+        src = designed if designed.exists() else legacy
+        if not src.exists():
+            continue
+        data = json.loads(src.read_text(encoding="utf-8"))
+        name = face_dir.name
+        rel = f"font/rules/{name}/{src.name}"
+        if "tone" in data:
+            tones[name] = {**data["tone"], "source": f"{rel}#tone"}
+        cell = data.get("cell") or {"frame": "ideo"}
+        cells[name] = {**cell, "source": f"{rel}#cell"}
+        if not layout and isinstance(data.get("layout"), dict):
+            layout = data["layout"]
+    if not layout:
+        layout_path = REPO / "data" / "semanophores" / "layout.json"
+        if layout_path.exists():
+            layout = json.loads(layout_path.read_text(encoding="utf-8"))
 
     wrapslots_path = SPEC / "wrapslots.json"
     wraps = json.loads(wrapslots_path.read_text(encoding="utf-8")) if wrapslots_path.exists() else {}

@@ -6,7 +6,7 @@ There are **no** middle-dot delimiters in candidates. The retired precomposed-se
 
 File stems use the `jcz_` prefix (`jcz_johab`, `jcz_johab_ids`, `jcz_core.lettered`) so they do not overwrite a classical install that already has `jyutcitzi_web`, `jyutcitzi_font`, or `jyutcitzi_core.lettered`.
 
-Johab monosyllables offer composed (closed-set algebraic seat + Mn tone, or letters+ZWJ for extended) and linear (SPUA, no joiner) candidates. Pair with a current **Jyutcitzi Johab** face so the composed pick shows Hangul-like squares.
+Monosyllables come from `lua_translator@jcz_spell` (exact parse): composed letters+ZWJ (never an algebraic seat), optional wraps, then linear. Pair with a current **Jyutcitzi Johab** face so the composed pick shows Hangul-like squares. Menu order: [../wiki/rime.md](../wiki/rime.md).
 
 ## Schemas
 
@@ -20,27 +20,41 @@ Dual orthographic parses (e.g. `sdwenfs`) appear as separate candidates.
 ## Install
 
 1. Install [RIME Cantonese](https://github.com/rime/rime-cantonese) (provides `jyut6ping3` / `jyut6ping3.phrase`).
-2. Install a johab face from [`../font/dist/`](../font/dist/). **Do not** mix old BMP/SPUA-A jyutcitzi fonts with goetsu-siauzy.
-3. Copy every `jcz_*` YAML file from this directory into your Rime user folder. **Do not** overwrite an existing `default.custom.yaml`, `squirrel.custom.yaml`, or classical `jyutcitzi_*` file.
-4. Also copy [`rime.lua`](rime.lua) and the whole [`lua/`](lua/) directory (contains `jcz_wrap_filter.lua` + generated `jcz_wrap_data.lua`). Squirrel’s librime-lua loads `rime.lua` from the user folder.
-5. Edit your existing `default.custom.yaml` and add `jcz_johab` and `jcz_johab_ids` beside any classical schemas (e.g. `jyutcitzi_web`, `jyutcitzi_font`), then Deploy.
-6. On macOS, prepend `Jyutcitzi Johab Sans` to the font faces already listed in `squirrel.custom.yaml` (keep the classical faces for the old keyboards).
+2. Install a johab face from [`../font/dist/`](../font/dist/) — on macOS: `swift font/tools/install_macos_fonts.swift font` (font only; not this step).
+3. On macOS, sync this directory into `~/Library/Rime` **beside** any classical install:
 
-The sample [`default.custom.yaml`](default.custom.yaml) in this directory is for a johab-only install. Beside classical schemas, merge the new ids into the list instead of copying the sample over.
+```bash
+# from repo root (after build_dicts when tables changed)
+python rime/tools/install_macos_rime.py
+python rime/tools/install_macos_rime.py --dry-run    # print plan only
+python rime/tools/install_macos_rime.py --no-deploy  # copy/merge; Deploy yourself
+```
+
+The installer overwrites every `jcz_*.yaml` plus `lua/jcz_wrap_*.lua`, ensures `rime.lua` exports `jcz_wrap_filter`, merges `jcz_johab` / `jcz_johab_ids` into an existing `default.custom.yaml`, and prepends `Jyutcitzi Johab Sans` on the Squirrel face keys. It never touches classical `jyutcitzi_*`, `installation.yaml`, `user.yaml`, `build/`, or `sync/`. Johab dicts import `jyut6ping3` / `jyut6ping3.phrase`; if those YAML sources are missing from the user folder, the installer copies them from Squirrel SharedSupport (`…/Squirrel.app/Contents/SharedSupport/`). Then it runs Squirrel’s `rime_deployer --build` unless `--no-deploy`. A failed Deploy exits non-zero (files may still be in place).
+
+The sample [`default.custom.yaml`](default.custom.yaml) / [`squirrel.custom.yaml`](squirrel.custom.yaml) in this directory are johab-only references. Do **not** copy them over a live classical-plus-johab folder — use the installer.
 
 ## Rebuild dictionaries
 
 ```bash
 # from repo root, with jczspec installed (pip install -e .)
 python rime/tools/build_dicts.py
+python rime/tools/install_macos_rime.py   # copy regenerated tables + Deploy
 ```
 
-Also regenerates `lua/jcz_wrap_data.lua`. After copying into the user folder, Deploy.
+Also regenerates `lua/jcz_wrap_data.lua`, `lua/jcz_spell_data.lua`, and encode fixtures. The installer copies whatever is already under `rime/`; it does not run `build_dicts` itself.
 
 Encoder: [`../jczspec/`](../jczspec/). Legacy Jyutping sources stay under [`../old-code/`](../old-code/).
 
 ## Typing notes
 
-Same tone keys as before (`v`/`x`/`q`, optional `QWER` marks). Apostrophe `'` separates syllables. `R` → `々`.
+The menu is the **exact** syllable typed (no 1-/2-letter abbrev, no prefix completion). Apostrophe `'` separates syllables. `R` → `々`. Optional `QWERASD` punctuator marks still insert tone glyphs directly.
 
-**Semanophores:** type a syllable as usual (`maa1`). Plain johab/IDS candidates come first; the Lua filter then lists every radical-slot wrap (comment shows `⿰女 · s-left`, etc.). Pick one to commit letters+ZWJ+radical[+VS]. Requires the current johab face (cmap14 for alternate slots).
+| Keys | Candidates (then linear, then honzi) |
+| --- | --- |
+| `sdw` | toneless composed `sdw` |
+| `sdwv` / `sdwvv` | composed tones 1–8 / 2–8 |
+| `sdwx` | toneless composed, then every semanophore wrap |
+| `sdwxv` / `sdwvx` | composed tones 1–8, then those wraps with those tones |
+
+`v` is the only tone key: **N** `v`s means tones **N–8**. `x` is the semanophore selector only (no tone). Linear jyutcitzi is always last among jyutcitzi; imported hanzi from `jyut6ping3` stay after that. Dual parses (e.g. `sdwenfs`) stay inside the composed tier. Requires the current johab face (cmap14 for alternate wrap slots).
