@@ -74,4 +74,4 @@ cd font/engine/spike && python build_spike.py && python test_shaping.py
 PYTHONPATH=font python font/lab/server.py   # http://127.0.0.1:8765/
 ```
 
-The lab edits a scratch `designed.json` under `font/lab/scratch/<base>/` (phonetic + wrap layout in one file). **Check against font** compiles a tiny TTF for onion-skin. **Save to repo** merges into `font/rules/<base>/designed.json` only (JSON; no TTF rebuild). Sibling `default.json` is absolute L0 and is never overwritten by Save. Scratch never rewrites `data/semanophores/all.json`.
+The lab edits a scratch `designed.json` under `font/lab/scratch/<base>/` (phonetic + wrap layout in one file). **Check against font** compiles a tiny TTF for onion-skin. **Save to repo** merges into `font/rules/<base>/designed.json` only (JSON; no TTF rebuild). Sibling `default.json` is absolute L0 and is never overwritten by Save. Scratch never rewrites `data/semanophores/all.json`. The Semanophores tab previews phonetic-free compounds, including lab-local enclosure insets, and does not write scratch or `all.json`.

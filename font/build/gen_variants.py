@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1]
@@ -77,14 +78,93 @@ SEM_OVERRIDES: dict[tuple[str, str], tuple[float, float, float, float]] = {}
 CLASS_SEM: dict[tuple[str, str], tuple[float, float, float, float]] = {}
 # Thickness class phonetic inners: (wrap, thin|medium|thick) → box.
 CLASS_INNER: dict[tuple[str, str], tuple[float, float, float, float]] = {}
+# Structure-scoped inners: (wrap, thickness, structure_id) → box (lab maps).
+CLASS_INNER_STRUCTURE: dict[
+    tuple[str, str, str], tuple[float, float, float, float]
+] = {}
 # Thickness-scoped phonetic slot overrides: (wrap, thickness, "Template.slot") → box.
 CLASS_PHONETIC: dict[tuple[str, str, str], tuple[float, float, float, float]] = {}
+# Wraps that emit thin/medium/thick glyphs (side splits + any with thickness data).
+THICKNESS_WRAPS: set[str] = set()
 
 _WRAP_DEFAULT = dict(WRAP)
 _SEM_BOX_DEFAULT = dict(SEM_BOX)
 _TONE_MODE_DEFAULT = dict(TONE_MODE)
 
 THICKNESSES = ("thin", "medium", "thick")
+
+
+def structure_id_for(template: str, slot: str) -> str:
+    """Match lab ``structure_id`` from template + variant slot name."""
+    if template in ("D-LR", "D-TB", "U", "RA", "T", "LIN"):
+        return template
+    if template == "CO":
+        if len(slot) >= 2 and slot[0] == "h" and slot[1].isdigit():
+            n = ""
+            for ch in slot[1:]:
+                if ch.isdigit():
+                    n += ch
+                else:
+                    break
+            return f"CO.h{n}" if n else "CO"
+        return "CO"
+    if template == "NC":
+        if len(slot) >= 2 and slot[0] == "c" and slot[1].isdigit():
+            n = ""
+            for ch in slot[1:]:
+                if ch.isdigit():
+                    n += ch
+                else:
+                    break
+            return f"NC.c{n}" if n else "NC"
+        return "NC"
+    if template == "CC":
+        # o2c3on0 / o1c2nu_tb / …
+        if slot.startswith("o") and "c" in slot[1:]:
+            rest = slot[1:]
+            o_digits = ""
+            i = 0
+            while i < len(rest) and rest[i].isdigit():
+                o_digits += rest[i]
+                i += 1
+            if i < len(rest) and rest[i] == "c":
+                i += 1
+                c_digits = ""
+                while i < len(rest) and rest[i].isdigit():
+                    c_digits += rest[i]
+                    i += 1
+                if o_digits and c_digits:
+                    return f"CC.o{o_digits}c{c_digits}"
+        return "CC"
+    return template
+
+
+def resolve_class_inner(
+    wrap: str,
+    thickness: str | None,
+    structure: str | None = None,
+) -> tuple[float, float, float, float]:
+    """Lab order: structure → * → flat thickness inner → WRAP[wrap]."""
+    if thickness:
+        if structure:
+            hit = CLASS_INNER_STRUCTURE.get((wrap, thickness, structure))
+            if hit is not None:
+                return hit
+            star = CLASS_INNER_STRUCTURE.get((wrap, thickness, "*"))
+            if star is not None:
+                return star
+        flat = CLASS_INNER.get((wrap, thickness))
+        if flat is not None:
+            return flat
+    return tuple(WRAP.get(wrap, (0.0, 0.0, 1.0, 1.0)))  # type: ignore[return-value]
+
+
+def _wrap_has_thickness_geometry(cfg: dict) -> bool:
+    for key in ("classes", "inners", "phonetic", "split"):
+        v = cfg.get(key)
+        if isinstance(v, dict) and v:
+            return True
+    return False
 
 
 def _q05(x: float) -> float:
@@ -184,9 +264,17 @@ def apply_layout_overlay(layout: dict | None = None, *, base: str | None = None)
             if isinstance(box, (list, tuple)) and len(box) == 4:
                 CLASS_SEM[(slot, str(thickness))] = tuple(float(x) for x in box)
         for thickness, box in (cfg.get("inners") or {}).items():
+            th = str(thickness)
             if isinstance(box, (list, tuple)) and len(box) == 4:
-                CLASS_INNER[(slot, str(thickness))] = tuple(float(x) for x in box)
-            # Nested structure maps are lab-only; family-level inner is the flat box.
+                CLASS_INNER[(slot, th)] = tuple(float(x) for x in box)
+            elif isinstance(box, dict):
+                for structure, sbox in box.items():
+                    if not (isinstance(sbox, (list, tuple)) and len(sbox) == 4):
+                        continue
+                    placed = tuple(float(x) for x in sbox)
+                    CLASS_INNER_STRUCTURE[(slot, th, str(structure))] = placed
+                    if structure == "*":
+                        CLASS_INNER[(slot, th)] = placed
         for thickness, slots_map in (cfg.get("phonetic") or {}).items():
             if not isinstance(slots_map, dict):
                 continue
@@ -195,11 +283,13 @@ def apply_layout_overlay(layout: dict | None = None, *, base: str | None = None)
                     CLASS_PHONETIC[(slot, str(thickness), str(tmpl_slot))] = tuple(
                         float(x) for x in box
                     )
+        if _wrap_has_thickness_geometry(cfg):
+            THICKNESS_WRAPS.add(slot)
 
 
-def reload_geometry(*, base: str | None = None) -> None:
+def reload_geometry(*, base: str | None = None, layout: dict | None = None) -> None:
     """Reset wrap geometry, load wrapslots, then overlay designed.json#layout."""
-    global SEM_OVERRIDES, CLASS_SEM, CLASS_INNER, CLASS_PHONETIC
+    global SEM_OVERRIDES, CLASS_SEM, CLASS_INNER, CLASS_INNER_STRUCTURE, CLASS_PHONETIC
     WRAP.clear()
     WRAP.update(_WRAP_DEFAULT)
     SEM_BOX.clear()
@@ -209,9 +299,64 @@ def reload_geometry(*, base: str | None = None) -> None:
     SEM_OVERRIDES = {}
     CLASS_SEM = {}
     CLASS_INNER = {}
+    CLASS_INNER_STRUCTURE = {}
     CLASS_PHONETIC = {}
+    THICKNESS_WRAPS.clear()
+    from build.splits import SPLIT_WRAPS as _SPLIT_WRAPS
+
+    THICKNESS_WRAPS.update(_SPLIT_WRAPS)
     _load_wrapslots_geometry()
-    apply_layout_overlay(base=base)
+    if layout is not None:
+        apply_layout_overlay(layout)
+    else:
+        apply_layout_overlay(base=base)
+
+
+def reachable_thickness_map(
+    sl: dict,
+    *,
+    atom_ok: Callable[[str], bool] | None = None,
+) -> tuple[dict[tuple[str, str], list[str]], list[tuple[str, str, str]]]:
+    """(wrap, thickness) → radicals that have an outline; plus dropped triples."""
+    try:
+        from jczspec.semanophores import thickness_for as _thickness_for
+    except Exception:  # pragma: no cover
+        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+            return None
+
+    present: dict[tuple[str, str], list[str]] = {}
+    dropped: list[tuple[str, str, str]] = []
+    for s in sl.get("semanophores") or []:
+        w = s.get("wrap")
+        ch = s.get("char")
+        if not w or not ch:
+            continue
+        th = _thickness_for(ch, w)
+        if not th:
+            continue
+        if atom_ok is not None and not atom_ok(ch):
+            dropped.append((w, th, ch))
+            continue
+        present.setdefault((w, th), []).append(ch)
+    # A dropped triple whose (wrap, th) still has another present radical is kept.
+    dropped = [t for t in dropped if (t[0], t[1]) not in present]
+    return present, dropped
+
+
+def wrap_targets_for(
+    wrap: str,
+    present: dict[tuple[str, str], list[str]] | None = None,
+) -> list[tuple[str, str | None]]:
+    """(wkey_suffix, thickness|None) for emission."""
+    if wrap in THICKNESS_WRAPS:
+        ths = (
+            [th for th in THICKNESSES if (wrap, th) in (present or {})]
+            if present is not None
+            else list(THICKNESSES)
+        )
+        if ths:
+            return [(f"{wrap.replace('-', '_')}_{th}", th) for th in ths]
+    return [(wrap.replace("-", "_"), None)]
 
 
 reload_geometry()
@@ -297,17 +442,40 @@ def dual_slots(mode: str):
     return [("on", (0, 0, 0.5, 1)), ("nu", (0.5, 0, 0.5, 1))]
 
 
-def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
+def variants_for_inventory(
+    sl: dict,
+    *,
+    base: str | None = None,
+    layout: dict | None = None,
+    rules: dict | None = None,
+    atom_ok: Callable[[str], bool] | None = None,
+) -> list[dict]:
     """Full (or slice) variant enumeration. Alias: variants_for_slice.
 
     Carrier rule: toneless full-wrap last phonetic has advance 1000; toned chains
     give advance 1000 to T.mk.full (``.tf`` twins always advance 0).
     """
-    reload_geometry(base=base)
-    if base:
-        apply_config(load_tone_config(base))
+    reload_geometry(base=base, layout=layout)
+    if rules is not None:
+        template_cfgs = {
+            k: v for k, v in (rules.get("templates") or {}).items() if isinstance(v, dict)
+        }
+        cfg = load_tone_config(base) if base else {}
+        tone = rules.get("tone") if isinstance(rules.get("tone"), dict) else None
+        if tone:
+            if "fit" in tone:
+                cfg["fit"] = tuple(float(x) for x in tone["fit"])
+            if "box" in tone:
+                cfg["box"] = tuple(float(x) for x in tone["box"])
+            if "gap" in tone:
+                cfg["gap"] = float(tone["gap"])
+        if cfg:
+            apply_config(cfg)
+    else:
+        if base:
+            apply_config(load_tone_config(base))
+        template_cfgs = load_template_slot_overrides(base)
     assert_tone_fit()
-    template_cfgs = load_template_slot_overrides(base)
     consonants = list(sl["consonants"])
     finals = list(sl["finals"])
     wraps = list(sl.get("wrap_classes") or ["full", "s-left", "s-top"])
@@ -361,20 +529,14 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
         add_linear(unary)
     # Live Mn tones: cmap at real codepoints. Linear Mn seats advance 0;
     # T.mk.full (below) is the toned-cluster carrier (advance 1000).
+    # Legacy SPUA seats share these glyphs via cmap (compile_real).
     for a in tones:
         add_linear(a, advance=0, cp=ord(a), box=list(TONE_BOX))
-    # Legacy SPUA tone seats: advance 0; FEA maps them like Mn into T.mk.full (carrier).
-    for a in LEGACY_TONE_ATOMS:
-        out.append({
-            "name": f"jcz.L.legacy.{atom_tag(a)}",
-            "kind": "linear",
-            "atom": a,
-            "cp": letter_cp(a),
-            "box": list(TONE_BOX),
-            "advance": 0,
-            "draw_atom": a,
-        })
     # Zero-advance linear unary mark (used in linear unary + Mn chains).
+    # Box from designed.json templates.U (same mark the composed unary uses).
+    lin_mk = resolve_slot_box(
+        "U", "mk", (0.0, 0.0, 1.0, 0.3), template_cfgs
+    )
     out.append({
         "name": f"jcz.L.{atom_tag(unary)}.tf",
         "kind": "variant",
@@ -382,7 +544,7 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
         "template": "LIN",
         "slot": "mk",
         "wrap": "full",
-        "box": [0, 0, 1, 0.22],
+        "box": list(lin_mk),
         "advance": 0,
         "tone_fit": True,
     })
@@ -402,19 +564,6 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
             "box": [0, 0, 1, 1],
             "advance": 1000,
         })
-        # Legacy uniXXXX alias for default wraps (older FEA / samples).
-        if s.get("is_default", True):
-            out.append({
-                "name": f"uni{s['cp']:04X}",
-                "kind": "sem_base",
-                "atom": s["char"],
-                "cp": s["cp"],
-                "wrap": w,
-                "is_default": True,
-                "alias_of": f"jcz.sem.{s['cp']:04X}.{w}",
-                "box": [0, 0, 1, 1],
-                "advance": 1000,
-            })
 
     def _emit_physical(row: dict) -> None:
         n = row["name"]
@@ -422,13 +571,11 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
             physical[n] = row
             out.append(row)
 
-    from build.splits import SPLIT_WRAPS as _SPLIT_WRAPS
+    present_th, dropped_th = reachable_thickness_map(sl, atom_ok=atom_ok)
 
     def _wrap_targets(wrap: str) -> list[tuple[str, str | None]]:
-        """(wkey_suffix, thickness|None) for emission. Split wraps emit per thickness."""
-        if wrap in _SPLIT_WRAPS:
-            return [(f"{wrap.replace('-', '_')}_{th}", th) for th in THICKNESSES]
-        return [(wrap.replace("-", "_"), None)]
+        """(wkey_suffix, thickness|None). Only thicknesses that have a radical."""
+        return wrap_targets_for(wrap, present_th)
 
     def _resolve_phonetic_box(
         template: str,
@@ -476,17 +623,18 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
         # Last slot of an unwrapped toneless block carries the em.
         # Tone-fit twins (.tf) always advance 0 — T.mk.full is the toned carrier.
         advance = 1000 if cell_end and wrap == "full" else 0
-        if thickness and (wrap, thickness) in CLASS_INNER:
-            region = CLASS_INNER[(wrap, thickness)]
-        else:
-            region = WRAP[wrap]
+        structure = structure_id_for(template, slot) if thickness else None
+        region = resolve_class_inner(wrap, thickness, structure)
         placed = wrap_box(local, region)
         wkey = wrap.replace("-", "_")
         if thickness:
             wkey = f"{wkey}_{thickness}"
         logical = f"jcz.v.{atom_tag(atom)}.{template}.{slot}.{wkey}"
-        phys = registry.physical_name(atom, placed, tf=False)
-        # Preserve advance on the physical glyph (max wins if shared).
+        # Carrier (adv 1000) and wrapped (adv 0) must not share a physical glyph
+        # when geometry coincides — see BoxRegistry.physical_name(carrier=…).
+        phys = registry.physical_name(
+            atom, placed, tf=False, carrier=(advance == 1000)
+        )
         row = {
             "name": phys,
             "kind": "variant",
@@ -500,6 +648,7 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
             "box_id": registry.get_id(placed),
         }
         if phys in physical:
+            # Same carrier/non-carrier class: advances should already match.
             physical[phys]["advance"] = max(physical[phys]["advance"], advance)
         else:
             _emit_physical(row)
@@ -669,15 +818,23 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
 
     # Tone mark overlays: always at cell TONE (outermost). T.mk.full is the
     # toned-cluster carrier (advance 1000); wrapped T.mk.* stay advance 0
-    # (semanophore carries after the wrap square nests into FIT).
+    # and share one physical glyph per tone (same box, same advance).
     for w in wraps:
         for a in tones:
             wkey = w.replace("-", "_")
             mode = TONE_MODE.get(w, "nest")
             placed = tuple(TONE_BOX)
             adv = 1000 if w == "full" else 0
-            out.append({
-                "name": f"jcz.v.{atom_tag(a)}.T.mk.{wkey}",
+            # One physical glyph per tone for every wrap (same box, advance 0);
+            # full wrap keeps its own carrier (advance 1000).
+            phys = (
+                f"jcz.v.{atom_tag(a)}.T.mk.full"
+                if adv == 1000
+                else f"jcz.v.{atom_tag(a)}.T.mk.wrap"
+            )
+            logical = f"jcz.v.{atom_tag(a)}.T.mk.{wkey}"
+            row = {
+                "name": phys,
                 "kind": "variant",
                 "atom": a,
                 "template": "T",
@@ -686,7 +843,10 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
                 "box": list(placed),
                 "advance": adv,
                 "tone_mode": mode if w != "full" else "nest",
-            })
+            }
+            if phys not in physical:
+                _emit_physical(row)
+            name_map[logical] = phys
 
     try:
         from jczspec.semanophores import thickness_for as _thickness_for
@@ -742,6 +902,9 @@ def variants_for_inventory(sl: dict, *, base: str | None = None) -> list[dict]:
         "kind": "meta",
         "name_map": NAME_MAP,
         "box_registry": registry.dump(),
+        "dropped_thickness": [
+            {"wrap": w, "thickness": th, "radical": ch} for w, th, ch in dropped_th
+        ],
         "advance": 0,
     })
     return result

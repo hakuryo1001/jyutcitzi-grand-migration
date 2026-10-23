@@ -56,7 +56,7 @@ Non-classical, extended jyutcitzi writes foreign loanwords whose phonology does 
 
 A block admits only one final glyph. Two finals cannot be mashed into one square; a vowel that follows a previous vowel starts a new block.
 
-Onset and coda may each be a consonant cluster of up to three stacked letters (as in *structs* → `sdwaks` → `sdw / a / ks`). The maximal shape is therefore `ccc-[vc]-ccc`. That is inelegant, but it avoids an ad hoc extra restriction. The system is an abugida under strong pressure to decay into an alphabet; `ccc-[vc]-ccc` may well give way in the long run. `**gw` / `kw*`* (古 / 夸) are whole-slot letters only — the entire onset or the entire coda — never stack atoms beside other consonants (`sgw` → 厶丩禾).
+Onset and coda may each be a consonant cluster of up to three stacked letters (as in *structs* → `sdwaks` → `sdw / a / ks`). The maximal shape is therefore `ccc-[vc]-ccc`. That is inelegant, but it avoids an ad hoc extra restriction. The system is an abugida under strong pressure to decay into an alphabet; `ccc-[vc]-ccc` may well give way in the long run. `**gw` / `kw`** (古 / 夸) are whole-slot letters only — the entire onset or the entire coda — never stack atoms beside other consonants (`sgw` → 厶丩禾).
 
 Where a word can be spelled either `ccc-[vc]-cc` or `ccc-[v]-ccc`, both parses are valid. That freedom is meant to deepen the orthography.
 
@@ -271,4 +271,12 @@ python3 rime/tools/install_macos_rime.py
 ```
 
 Font-only changes need steps 1–2 (quit/reopen TextEdit / Squirrel). Schema or dictionary changes need step 3. The RIME installer does not overwrite classical `jyutcitzi_*` or replace your `default.custom.yaml` / `squirrel.custom.yaml` wholesale. If `jyut6ping3*.yaml` is missing from the user folder, it copies those tables from Squirrel SharedSupport (needed because johab dicts import Cantonese); a failed Deploy exits non-zero.
+
+To turn on the lab, from the repo root (venv activated):
+
+```bash
+PYTHONPATH=font python3 font/lab/server.py
+```
+
+Then open http://127.0.0.1:8765/ . Layout edits stay in scratch until you save them; details are in [wiki/build.md](wiki/build.md).
 

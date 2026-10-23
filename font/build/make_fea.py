@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1]
@@ -13,14 +14,17 @@ sys.path.insert(0, str(PKG))
 
 from jczspec.inventory import (
     INITIAL_MODE,
-    LEGACY_TONE_ATOMS,
     TONE_ATOMS,
-    TONE_MN_FROM_LEGACY,
     UNARY_MARK,
 )
 
-from build.gen_variants import CC_ARITIES, CO_HEIGHTS, NC_CODA_NS, THICKNESSES
-from build.splits import SPLIT_WRAPS
+from build.gen_variants import (
+    CC_ARITIES,
+    CO_HEIGHTS,
+    NC_CODA_NS,
+    reachable_thickness_map,
+    wrap_targets_for,
+)
 
 
 def atom_tag(atom: str) -> str:
@@ -65,10 +69,10 @@ def sem_var(cp: int, wrap: str, inset: str = "k0", *, tf: bool = False) -> str:
     return f"{name}.tf" if tf else name
 
 
-def wrap_thicknesses(wrap: str) -> list[str | None]:
-    if wrap in SPLIT_WRAPS:
-        return list(THICKNESSES)
-    return [None]
+def wrap_thicknesses(
+    wrap: str, present: dict[tuple[str, str], list[str]] | None = None
+) -> list[str | None]:
+    return [th for _wkey, th in wrap_targets_for(wrap, present)]
 
 
 def generate_fea(
@@ -81,19 +85,22 @@ def generate_fea(
     tones: list[str] | None = None,
     *,
     skip_seats: bool = False,
+    atom_ok: Callable[[str], bool] | None = None,
 ) -> str:
     templates = templates or ["U", "D-LR", "D-TB", "RA", "NC", "CO", "CC"]
     wrap_classes = wrap_classes or ["full", "s-left", "s-top"]
     unary = unary_mark or UNARY_MARK
     tone_atoms = list(tones or TONE_ATOMS)
-    # Legacy SPUA tone seats share T.mk drawings; include in @T so dual-liga ignore works.
-    legacy_tone_glyphs = [f"jcz.L.legacy.{atom_tag(a)}" for a in LEGACY_TONE_ATOMS]
+    # Legacy SPUA tone seats share the Mn glyph via cmap; @T is Mn only.
     tmpl_set = set(templates)
     c_tb = [c for c in consonants if INITIAL_MODE.get(c, "lr") == "tb"]
     c_lr = [c for c in consonants if INITIAL_MODE.get(c, "lr") == "lr"]
     letters = list(dict.fromkeys(consonants + finals))  # phonetics for unary letter
 
-    t_all = [atom_glyph(a) for a in tone_atoms] + legacy_tone_glyphs
+    t_all = [atom_glyph(a) for a in tone_atoms]
+    present_th, _dropped = reachable_thickness_map(
+        {"semanophores": semanophores}, atom_ok=atom_ok
+    )
     lines = [
         "languagesystem DFLT dflt;",
         "languagesystem hani dflt;",
@@ -122,13 +129,9 @@ def generate_fea(
         w = s["wrap"]
         gname = f"jcz.sem.{s['cp']:04X}.{w}"
         by_wrap.setdefault(w, []).append((gname, s["cp"]))
-        if s.get("is_default", True):
-            by_wrap[w].append((f"uni{s['cp']:04X}", s["cp"]))
         th = _thickness_for(s["char"], w)
-        if th and w in SPLIT_WRAPS:
+        if th:
             by_wrap_th.setdefault((w, th), []).append((gname, s["cp"]))
-            if s.get("is_default", True):
-                by_wrap_th[(w, th)].append((f"uni{s['cp']:04X}", s["cp"]))
     for w, ns in by_wrap.items():
         seen_n: list[str] = []
         for n, _cp in ns:
@@ -144,6 +147,14 @@ def generate_fea(
             lines.append(
                 f"@SEM_{wrap_key(w, th)} = [{' '.join(seen_n)}];"
             )
+    # Union of every SEM class — classical dual liga ignore guard.
+    sem_any: list[str] = []
+    for w, ns in by_wrap.items():
+        for n, _cp in ns:
+            if n not in sem_any:
+                sem_any.append(n)
+    if sem_any:
+        lines.append(f"@SEM_ANY = [{' '.join(sem_any)}];")
     lines.append("")
 
     def sub_class(
@@ -197,7 +208,7 @@ def generate_fea(
         if not c_atoms or tmpl not in tmpl_set:
             return
         for w in wrap_classes:
-            for th in wrap_thicknesses(w):
+            for th in wrap_thicknesses(w, present_th):
                 wkey = wrap_key(w, th)
                 sub_class(
                     f"SUB_{tmpl}_on_{wkey}",
@@ -234,7 +245,7 @@ def generate_fea(
         on_slot = "on_tb" if mode == "tb" else "on"
         nu_slot = f"nu_{mode}"
         for w in wrap_classes:
-            for th in wrap_thicknesses(w):
+            for th in wrap_thicknesses(w, present_th):
                 wkey = wrap_key(w, th)
                 for slot, atoms, cls in (
                     (on_slot, c_atoms, c_class),
@@ -260,7 +271,7 @@ def generate_fea(
     # --- Unary ---
     if "U" in tmpl_set:
         for w in wrap_classes:
-            for th in wrap_thicknesses(w):
+            for th in wrap_thicknesses(w, present_th):
                 wkey = wrap_key(w, th)
                 sub_class(
                     f"SUB_U_mk_{wkey}", "@U", [unary], "U", "mk", w, thickness=th
@@ -276,7 +287,7 @@ def generate_fea(
     if "CO" in tmpl_set:
         for h in CO_HEIGHTS:
             for w in wrap_classes:
-                for th in wrap_thicknesses(w):
+                for th in wrap_thicknesses(w, present_th):
                     wkey = wrap_key(w, th)
                     for i in range(h):
                         slot = f"h{h}on{i}"
@@ -301,7 +312,7 @@ def generate_fea(
     if "NC" in tmpl_set:
         for cn in NC_CODA_NS:
             for w in wrap_classes:
-                for th in wrap_thicknesses(w):
+                for th in wrap_thicknesses(w, present_th):
                     wkey = wrap_key(w, th)
                     sub_class(
                         f"SUB_NC_c{cn}nu_{wkey}",
@@ -346,7 +357,7 @@ def generate_fea(
                     continue
                 suffix = f"_{mode}" if mode else ""
                 for w in wrap_classes:
-                    for th in wrap_thicknesses(w):
+                    for th in wrap_thicknesses(w, present_th):
                         wkey = wrap_key(w, th)
                         for i in range(on_n):
                             slot = f"o{on_n}c{co_n}on{i}{suffix}"
@@ -403,7 +414,7 @@ def generate_fea(
                                 )
         # o2c1 short FEA names (mapped onto long slots via NAME_MAP)
         for w in wrap_classes:
-            for th in wrap_thicknesses(w):
+            for th in wrap_thicknesses(w, present_th):
                 wkey = wrap_key(w, th)
                 for slot, atoms, cls in (
                     ("on0", consonants, "@C"),
@@ -453,11 +464,6 @@ def generate_fea(
             f"sub {atom_glyph(a)} by {var_name(a, 'T', 'mk', w)};"
             for a in tone_atoms
         ]
-        for leg in LEGACY_TONE_ATOMS:
-            mn = TONE_MN_FROM_LEGACY[leg]
-            body_parts.append(
-                f"sub jcz.L.legacy.{atom_tag(leg)} by {var_name(mn, 'T', 'mk', w)};"
-            )
         lines.append(
             f"lookup SUB_T_mk_{wkey} useExtension {{ {' '.join(body_parts)} }} SUB_T_mk_{wkey};"
         )
@@ -511,7 +517,7 @@ def generate_fea(
     # ----- ccmp rules (longest / toneful first) -----
     def sem_class(w: str, thickness: str | None) -> str:
         """Glyph class for the trailing radical in a wrap chain."""
-        if thickness and w in SPLIT_WRAPS:
+        if thickness and (w, thickness) in present_th:
             return f"@SEM_{wrap_key(w, thickness)}"
         return f"@SEM_{w.replace('-', '_')}"
 
@@ -764,13 +770,17 @@ def generate_fea(
     # Extended overlays first (toneful then toneless), then classical dual caches.
     body_ext: list[str] = []
     body_dual: list[str] = []
-    # Linear letter + tone (no joiner) — before joined chains.
-    body_ext.append(
-        "  sub @U' lookup SUB_U_lin_fit @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;"
-    )
-    body_ext.append(
-        "  sub @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;"
-    )
+    # Linear letter+tone (no joiner) must run AFTER joined wrap/full chains.
+    # HarfBuzz skips Default_Ignorable ZWJ during matching, so a leading linear
+    # rule would steal U J L T J SEM (and U J L T) as if they were U L T.
+    linear_tone_rules = [
+        "  ignore sub @U @L' @T' jcz.J @SEM_ANY;"
+        if sem_any
+        else None,
+        "  ignore sub @L' @T' jcz.J @SEM_ANY;" if sem_any else None,
+        "  sub @U' lookup SUB_U_lin_fit @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;",
+        "  sub @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;",
+    ]
     def thickness_ok(w: str, th: str | None) -> bool:
         if th is None:
             return True
@@ -780,7 +790,7 @@ def generate_fea(
         for w in wrap_classes:
             if w == "full":
                 continue
-            for th in wrap_thicknesses(w):
+            for th in wrap_thicknesses(w, present_th):
                 if not thickness_ok(w, th):
                     continue
                 if "CC" in tmpl_set:
@@ -817,37 +827,31 @@ def generate_fea(
                     body_ext.append(
                         "  " + u_rule(w, toneful=toneful, thickness=th)
                     )
-                # Toneful duals must run before CLASSICAL_DUAL liga.
-                if toneful:
-                    if c_tb and "D-TB" in tmpl_set:
-                        body_ext.append(
-                            "  "
-                            + dual_rule(
-                                "D-TB", "@C_TB", w, toneful=True, thickness=th
-                            )
+                # Wrapped duals (toneful and toneless) must run before CLASSICAL_DUAL
+                # liga. The liga consumes C J F before the trailing J + radical is
+                # seen, so toneless wraps used to land as jcz.pre.* + bare radical.
+                if c_tb and "D-TB" in tmpl_set:
+                    body_ext.append(
+                        "  "
+                        + dual_rule(
+                            "D-TB",
+                            "@C_TB",
+                            w,
+                            toneful=toneful,
+                            thickness=th,
                         )
-                    if c_lr and "D-LR" in tmpl_set:
-                        body_ext.append(
-                            "  "
-                            + dual_rule(
-                                "D-LR", "@C_LR", w, toneful=True, thickness=th
-                            )
+                    )
+                if c_lr and "D-LR" in tmpl_set:
+                    body_ext.append(
+                        "  "
+                        + dual_rule(
+                            "D-LR",
+                            "@C_LR",
+                            w,
+                            toneful=toneful,
+                            thickness=th,
                         )
-                else:
-                    if c_tb and "D-TB" in tmpl_set:
-                        body_dual.append(
-                            "  "
-                            + dual_rule(
-                                "D-TB", "@C_TB", w, toneful=False, thickness=th
-                            )
-                        )
-                    if c_lr and "D-LR" in tmpl_set:
-                        body_dual.append(
-                            "  "
-                            + dual_rule(
-                                "D-LR", "@C_LR", w, toneful=False, thickness=th
-                            )
-                        )
+                    )
 
         if "CC" in tmpl_set:
             emit_cc_rules("full", toneful=toneful)
@@ -884,6 +888,10 @@ def generate_fea(
                     "  " + dual_rule("D-LR", "@C_LR", "full", toneful=False)
                 )
 
+    for rule in linear_tone_rules:
+        if rule:
+            body_ext.append(rule)
+
     # Wrap caches: named liga lookup (all same type).
     if classical_wrap_liga:
         lines.append("lookup CLASSICAL_WRAP {")
@@ -892,12 +900,16 @@ def generate_fea(
         lines.append("")
 
     # Classical dual liga is inlined in the feature (not a named lookup) so we can
-    # pair it with an ignore that blocks C J F when @T or J @C follows — otherwise
-    # the liga steals prefixes from toneful duals and RA/CC.
+    # pair it with an ignore that blocks C J F when @T, J @C, or J @SEM_ANY follows —
+    # otherwise the liga steals prefixes from toneful duals, RA/CC, and wraps.
     classical_dual_block: list[str] = []
     if classical_dual_liga:
         classical_dual_block.append("  ignore sub @C jcz.J @F' @T;")
         classical_dual_block.append("  ignore sub @C jcz.J @F' jcz.J @C;")
+        if sem_any:
+            classical_dual_block.append(
+                "  ignore sub @C jcz.J @F' jcz.J @SEM_ANY;"
+            )
         classical_dual_block.extend(classical_dual_liga)
 
     if not skip_seats:

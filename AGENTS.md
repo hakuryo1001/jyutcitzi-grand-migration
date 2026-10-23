@@ -67,7 +67,7 @@ Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or repla
 - Point install scripts at stale `JyutcitziJohab-Regular.ttf` — dist faces are `*Sans*`, `*Serif*`, `*Pmingliu*`.
 - Treat Font Book “Install” as the only install path; after a rebuild use the swift installer and verify families resolve.
 - Redeploy RIME dicts to pick up a **font** rebuild (encoding unchanged; reinstall the TTF + relaunch apps).
-- Offer an algebraic seat (`U+109000+`, `to_johab_commit`) as a johab IME candidate. The commit is **letters + ZWJ** (`to_johab`). A seat is an empty glyph; CoreText does not ligate the `ccmp` expansion, so the letters sit apart. Menu order (exact syllable, `v` tone ladder, `x` wraps, linear, then honzi): [wiki/rime.md](wiki/rime.md).
+- Commit letters + ZWJ when a closed-set seat exists. The IME uses **`to_johab_commit`** (seat + Mn tone when closed-set; letters + ZWJ fallback for open clusters). N `x`s pick wrap family N. Menu order: [wiki/rime.md](wiki/rime.md).
 
 ## History (two lines)
 

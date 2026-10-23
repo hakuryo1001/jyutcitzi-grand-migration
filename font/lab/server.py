@@ -44,9 +44,12 @@ from build.geometry_docs import (  # noqa: E402
     write_glyphs_doc,
 )
 from build.splits import set_split, SPLIT_WRAPS  # noqa: E402
+from lab.budget_count import budget_payload  # noqa: E402
 from lab.inventory_api import lab_inventory  # noqa: E402
 from lab.outlines import batch_outlines  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
+from lab.semanophore_compose import compose as compose_semanophore  # noqa: E402
+from lab.semanophore_compose import compose_tokens as compose_semanophore_tokens  # noqa: E402
 from lab.slice_manifest import DEFAULT_SAMPLES, build_slice_manifest  # noqa: E402
 
 UI = PKG / "lab" / "ui"
@@ -693,6 +696,8 @@ class Handler(BaseHTTPRequestHandler):
         # Old bookmark: /line → typer
         if u.path in ("/line", "/line.html"):
             return self._send(200, (UI / "typer.html").read_bytes(), "text/html; charset=utf-8")
+        if u.path in ("/semanophores", "/semanophores.html"):
+            return self._send(200, (UI / "semanophores.html").read_bytes(), "text/html; charset=utf-8")
         if u.path.startswith("/ui/"):
             rel = u.path[len("/ui/") :]
             fp = (UI / rel).resolve()
@@ -746,6 +751,33 @@ class Handler(BaseHTTPRequestHandler):
                     "modes": ["layout", "glyph"],
                 },
             )
+
+        if u.path == "/api/budget":
+            qs = parse_qs(u.query)
+            base = qs.get("base", ["source-han-sans-regular"])[0]
+            ensure_scratch(base)
+            scratch_r, scratch_l = load_scratch_rules_layout(base)
+            repo_r, repo_l = load_rules_layout(base)
+            selected = None
+            if qs.get("wrap"):
+                selected = {
+                    "wrap": qs.get("wrap", [""])[0],
+                    "thickness": qs.get("thickness", [None])[0] or None,
+                    "structure": qs.get("structure", [None])[0] or None,
+                }
+            try:
+                payload = budget_payload(
+                    base=base,
+                    scratch_layout=scratch_l,
+                    scratch_rules=scratch_r,
+                    repo_layout=repo_l,
+                    repo_rules=repo_r,
+                    etag=scratch_etag(base),
+                    selected=selected,
+                )
+            except Exception as e:
+                return self._json(500, {"ok": False, "error": str(e)})
+            return self._json(200, payload)
 
         if u.path == "/api/inventory":
             try:
@@ -882,6 +914,14 @@ class Handler(BaseHTTPRequestHandler):
         data = self._read_json()
         if data.get("__error__"):
             return self._json(400, {"error": "bad json"})
+
+        if u.path == "/api/semanophore-compose":
+            if "tokens" in data:
+                result = compose_semanophore_tokens(data.get("tokens"))
+            else:
+                result = compose_semanophore(data.get("tree"))
+            result["seq"] = data.get("seq")
+            return self._json(200 if result.get("ok") else 400, result)
 
         # Mode write guard: every mutating endpoint must declare mode, and the
         # derived store from endpoint+payload must agree (catches UI bugs).

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from unittest import mock
@@ -11,7 +12,20 @@ REPO = PKG.parent
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(REPO))
 
-from build.gen_variants import resolve_slot_box, variants_for_inventory  # noqa: E402
+from build.geometry_docs import load_default_doc, load_designed_doc  # noqa: E402
+from build.gen_variants import (  # noqa: E402
+    resolve_class_inner,
+    resolve_slot_box,
+    variants_for_inventory,
+    wrap_box,
+)
+from jczspec.semanophores import thickness_for  # noqa: E402
+
+BASE = "source-han-sans-regular"
+
+
+def _approx(a, b, tol: float = 1e-3) -> bool:
+    return all(abs(float(x) - float(y)) <= tol for x, y in zip(a, b, strict=True))
 
 
 def test_resolve_slot_box_override() -> None:
@@ -42,7 +56,7 @@ def test_variants_honor_d_lr_on_override() -> None:
             "wrap_classes": ["full"],
             "unary_mark": "⺍",
         }
-        glyphs = variants_for_inventory(sl, base="source-han-sans-regular")
+        glyphs = variants_for_inventory(sl, base=BASE)
     ons = [
         g
         for g in glyphs
@@ -96,6 +110,130 @@ def test_absent_atom_falls_through() -> None:
     )
 
 
+def test_default_json_l0_unary_mark_unchanged() -> None:
+    """Canonical L0 mark stays [0,0,1,0.3]; Save never writes default.json."""
+    assert load_default_doc(BASE)["templates"]["U"]["mark"] == [0, 0, 1, 0.3]
+
+
+def test_designed_unary_and_structure_regions() -> None:
+    """Emitted boxes follow designed.json unary + structure inners + class sem."""
+    designed = load_designed_doc(BASE)
+    u_cfg = designed["templates"]["U"]
+    mark = tuple(float(x) for x in u_cfg["mark"])
+    letter = tuple(float(x) for x in u_cfg["letter"])
+    s_left_u = tuple(
+        float(x) for x in designed["layout"]["slots"]["s-left"]["inners"]["thin"]["U"]
+    )
+    s_cap_u = tuple(
+        float(x) for x in designed["layout"]["slots"]["s-cap"]["inners"]["thin"]["U"]
+    )
+    s_left_thin_sem = tuple(
+        float(x) for x in designed["layout"]["slots"]["s-left"]["classes"]["thin"]
+    )
+    assert s_left_u == (0.25, 0.0, 0.75, 1.0)
+
+    full = json.loads((PKG / "engine" / "full.json").read_text(encoding="utf-8"))
+    thin_left = next(
+        s
+        for s in full["semanophores"]
+        if s["wrap"] == "s-left" and thickness_for(s["char"], "s-left") == "thin"
+    )
+    thin_cap = next(
+        (
+            s
+            for s in full["semanophores"]
+            if s["wrap"] == "s-cap" and thickness_for(s["char"], "s-cap") == "thin"
+        ),
+        None,
+    )
+    sems = [thin_left]
+    if thin_cap is not None:
+        sems.append(thin_cap)
+    sl = {
+        "consonants": ["并"],
+        "finals": ["乍"],
+        "semanophores": sems,
+        "templates": ["U", "D-LR", "D-TB"],
+        "wrap_classes": ["full", "s-left", "s-cap"],
+        "unary_mark": "⺍",
+        "tones": list(full.get("tones") or []),
+    }
+    glyphs = variants_for_inventory(sl, base=BASE)
+
+    mk_full = [
+        g
+        for g in glyphs
+        if g.get("template") == "U"
+        and g.get("slot") == "mk"
+        and g.get("wrap") == "full"
+        and not g.get("tone_fit")
+    ]
+    assert mk_full and _approx(mk_full[0]["box"], mark), mk_full[0]["box"]
+
+    lt_full = [
+        g
+        for g in glyphs
+        if g.get("template") == "U"
+        and g.get("slot") == "lt"
+        and g.get("wrap") == "full"
+        and not g.get("tone_fit")
+    ]
+    assert lt_full and _approx(lt_full[0]["box"], letter), lt_full[0]["box"]
+
+    lin_mk = [
+        g
+        for g in glyphs
+        if g.get("template") == "LIN" and g.get("slot") == "mk" and g.get("tone_fit")
+    ]
+    assert lin_mk and _approx(lin_mk[0]["box"], mark), lin_mk[0]["box"]
+
+    assert _approx(resolve_class_inner("s-left", "thin", "U"), s_left_u)
+    assert _approx(resolve_class_inner("s-cap", "thin", "U"), s_cap_u)
+
+    expect_left = wrap_box(letter, s_left_u)
+    lt_left = [
+        g
+        for g in glyphs
+        if g.get("template") == "U"
+        and g.get("slot") == "lt"
+        and g.get("wrap") == "s-left"
+        and g.get("thickness") == "thin"
+        and not g.get("tone_fit")
+    ]
+    assert lt_left and _approx(lt_left[0]["box"], expect_left), (
+        lt_left[0]["box"] if lt_left else None,
+        expect_left,
+    )
+
+    expect_cap = wrap_box(letter, s_cap_u)
+    lt_cap = [
+        g
+        for g in glyphs
+        if g.get("template") == "U"
+        and g.get("slot") == "lt"
+        and g.get("wrap") == "s-cap"
+        and g.get("thickness") == "thin"
+        and not g.get("tone_fit")
+    ]
+    assert lt_cap and _approx(lt_cap[0]["box"], expect_cap, tol=2e-3), (
+        lt_cap[0]["box"] if lt_cap else None,
+        expect_cap,
+    )
+
+    sem_left = [
+        g
+        for g in glyphs
+        if g.get("kind") == "sem_var"
+        and g.get("wrap") == "s-left"
+        and g.get("atom") == thin_left["char"]
+        and not g.get("tone_fit")
+    ]
+    assert sem_left and _approx(sem_left[0]["box"], s_left_thin_sem), (
+        sem_left[0]["box"] if sem_left else None,
+        s_left_thin_sem,
+    )
+
+
 if __name__ == "__main__":
     test_resolve_slot_box_override()
     test_resolve_u_mark_letter()
@@ -103,4 +241,6 @@ if __name__ == "__main__":
     test_absent_override_keeps_equal_split()
     test_atom_override_beats_slot()
     test_absent_atom_falls_through()
+    test_default_json_l0_unary_mark_unchanged()
+    test_designed_unary_and_structure_regions()
     print("ok")

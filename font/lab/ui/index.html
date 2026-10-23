@@ -6,6 +6,7 @@
 <script src="/ui/place.js"></script>
 <script src="/ui/stage.js"></script>
 <script src="/ui/explorer.js"></script>
+<script src="/ui/budget.js"></script>
 <style>
   :root {
     --bg: #1a1b1e; --panel: #24262b; --ink: #e8e6e3; --muted: #9a9690;
@@ -367,6 +368,7 @@
     <nav class="page-tabs" aria-label="Lab view">
       <a class="page-tab" href="/" aria-current="page" title="Browse families by ticking slots and letters">Explorer</a>
       <a class="page-tab" href="/typer" title="Type jyutping and build a line of up to 14 characters">Typer</a>
+      <a class="page-tab" href="/semanophores" title="Combine classified radicals into a phonetic-free compound">Semanophores</a>
     </nav>
     <span class="sep-dot" aria-hidden="true"></span>
     <label class="inline" for="base">Face
@@ -461,6 +463,8 @@
     </div>
     <div id="hud-human">Glyph: click a family cell, then a letter. Corner handles scale design_box; dashed box is the layout slot (read-only).</div>
     <div class="hud" id="hud"></div>
+    <div class="help" id="region-cost" hidden></div>
+    <div id="share-region" class="btn-row" hidden></div>
     <div class="hud" id="perf">frame p95: —</div>
     <div class="stage-meta-slot">
       <div id="exception-count" class="layout-only" title="Per-class detach overrides in designed.json">Exceptions: —</div>
@@ -908,6 +912,54 @@
     }
   }
 
+  function hideRegionCost() {
+    const cost = $("region-cost");
+    const share = $("share-region");
+    if (cost) { cost.hidden = true; cost.textContent = ""; }
+    if (share) { share.hidden = true; share.innerHTML = ""; }
+  }
+
+  async function refreshRegionCost(ids) {
+    const cost = $("region-cost");
+    const share = $("share-region");
+    const inner = (ids || []).map((id) => stage.compById(id)).find((c) => c && c.kind === "inner");
+    if (!inner) {
+      hideRegionCost();
+      return;
+    }
+    const sel = LabBudget.parseInnerKey(inner.key) || {
+      wrap: state.scene && state.scene.wrap,
+      thickness: inner.thickness || (state.scene && state.scene.thickness),
+      structure: null,
+    };
+    try {
+      const b = await LabBudget.fetchBudget(state.base, sel);
+      if (cost) {
+        const own = b.region ? b.region.own_glyphs : 0;
+        cost.hidden = false;
+        cost.textContent = "This region: " + own.toLocaleString() + " glyphs of its own";
+      }
+      LabBudget.renderNearby(share, b.nearby, async (row) => {
+        await api("/api/set", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            base: state.base,
+            key: inner.key,
+            box: row.box,
+            etag: state.etag,
+          }),
+        }).then((r) => { state.etag = r.etag; });
+        status("Copied box from " + row.key, "ok");
+        const rowEl = currentActiveRow && currentActiveRow();
+        if (rowEl) await loadSceneFromRow(rowEl);
+        else await loadState();
+      });
+    } catch (e) {
+      hideRegionCost();
+    }
+  }
+
   function updateHud() {
     const ids = [...stage.selection];
     updateExceptionCount();
@@ -917,6 +969,7 @@
     if (!ids.length) {
       $("hud-human").textContent = emptyHudHint();
       $("hud").textContent = "";
+      hideRegionCost();
       return;
     }
     const humans = [];
@@ -976,6 +1029,7 @@
     });
     $("hud-human").textContent = humans.join(" · ");
     $("hud").textContent = lines.join("\n\n");
+    refreshRegionCost(ids);
   }
 
   function writeKey(key, box) {
@@ -1982,9 +2036,15 @@
     $("diff-box").hidden = false;
     const also = (r.also_faces || []).join(", ") || "—";
     const n = r.shared_key_count || 0;
+    let glyphNote = "";
+    try {
+      const b = await LabBudget.fetchBudget(state.base);
+      glyphNote = "\n// " + LabBudget.glyphLine(b);
+    } catch (e) { /* budget is advisory */ }
     $("diff-box").textContent =
       JSON.stringify(r.diff, null, 2) +
-      `\n\n// also_faces: ${also}\n// shared_key_count: ${n}`;
+      `\n\n// also_faces: ${also}\n// shared_key_count: ${n}` +
+      glyphNote;
     status(
       n
         ? `Review ready — ${n} shared key(s) will also update ${also}`
@@ -2012,6 +2072,15 @@
     if (prev.diff.conflicts && prev.diff.conflicts.length) {
       if (!confirm("Conflicts:\n" + prev.diff.conflicts.join("\n") + "\nForce save?")) return;
     }
+    try {
+      const b = await LabBudget.fetchBudget(state.base);
+      if (LabBudget.overCap(b)) {
+        if (!confirm(
+          LabBudget.glyphLine(b) +
+          "\nScratch plus reserve would pass 65,535. Save anyway?"
+        )) return;
+      }
+    } catch (e) { /* advisory */ }
     const r = await api("/api/apply", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

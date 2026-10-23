@@ -1,11 +1,14 @@
--- Exact-syllable translator: composed → (semanophore) → linear; v narrows tones; x wraps.
+-- Exact-syllable translator: composed → (semanophore) → linear; v narrows tones;
+-- N x's pick wrap_families[N]. Composed johab commits a seat when one exists.
 -- Wired as: lua_translator@jcz_spell ahead of script_translator.
 
 local enc = require("jcz_encode")
 local D = enc.data
 
-local function comment_wrap(wrap, radical, idc)
-  return string.format("%s%s · %s", idc, radical, wrap)
+local function comment_wrap(wrap, _radical, _idc)
+  -- Family name only. The candidate text is the composed wrap; do not append
+  -- IDC + radical (U+2FF0 is missing from the johab face → dotted box + jumble).
+  return wrap or ""
 end
 
 local function is_spua_or_ids(text)
@@ -68,7 +71,7 @@ local function translate(input, seg, env)
     return
   end
 
-  local stem, has_x, n_v = enc.split_suffix(input)
+  local stem, n_x, n_v = enc.split_suffix(input)
   if stem == "" then
     return
   end
@@ -92,7 +95,8 @@ local function translate(input, seg, env)
   end
 
   -- Tier 1: composed (toneless, or tones N–8). Dual parses stay in this tier.
-  local composed_bases = {} -- zwj or ids cores for wrapping (toneless or per-tone)
+  -- Commit a seat when one exists; letters+ZWJ otherwise (open clusters).
+  local composed_bases = {} -- seat/zwj/ids cores for wrapping (toneless or per-tone)
   local function emit_composed(parse, comment)
     local text
     local wrap_base
@@ -100,9 +104,7 @@ local function translate(input, seg, env)
       text = enc.to_ids(parse)
       wrap_base = text
     else
-      -- Letters+ZWJ, not the algebraic seat. The seat is an empty placeholder;
-      -- CoreText does not ligate the ccmp expansion, so the letters sit apart.
-      text = enc.to_johab_zwj(parse)
+      text = enc.to_johab_commit(parse)
       wrap_base = text
     end
     if not seen[text] then
@@ -128,24 +130,25 @@ local function translate(input, seg, env)
     end
   end
 
-  -- Tier 2: semanophore wraps (only when x), on each composed base.
-  if has_x then
-    local wraps = D.wraps or {}
+  -- Tier 2: semanophore wraps. n_x picks wrap_families[n_x] (1 = first family).
+  local families = D.wrap_families or {}
+  local family = (n_x >= 1 and n_x <= #families) and families[n_x] or nil
+  if family then
+    local wraps = family.items or {}
+    local wrap_name = family.wrap or ""
+    local wrap_idc = family.idc or "⿰"
     for _, item in ipairs(composed_bases) do
       local base = item.base
       for _, w in ipairs(wraps) do
         local text
         if ids_mode then
-          text = enc.wrap_ids(base, w.char, w.wrap, w.idc)
+          text = enc.wrap_ids(base, w.char, wrap_name, wrap_idc)
         else
           text = enc.wrap_johab(base, w.char, w.vs)
         end
         if not seen[text] then
           seen[text] = true
-          local cmt = comment_wrap(w.wrap, w.char, w.idc)
-          if item.tone and item.tone ~= "" and tone_lo then
-            -- tone already in base; comment stays wrap id
-          end
+          local cmt = comment_wrap(wrap_name, w.char, wrap_idc)
           yield(Candidate("jcz_wrap", start_pos, end_pos, text, cmt))
         end
       end

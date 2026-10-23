@@ -843,11 +843,6 @@ def resolve_outline(
     return (None, None, None, None, None)
 
 
-def _is_source_han(family: str, letter_source: Path) -> bool:
-    blob = f"{family} {letter_source}".lower()
-    return "sourcehan" in blob.replace("-", "").replace("_", "") or "source han" in blob
-
-
 def compile_real(
     sl: dict,
     letter_source: Path,
@@ -863,7 +858,6 @@ def compile_real(
     src_gs = src.getGlyphSet()
     src_cmap = src.getBestCmap() or {}
     src_upm = int(src["head"].unitsPerEm)
-    source_han = _is_source_han(family, letter_source)
 
     fb_cmap = fb_gs = None
     fb_upm = src_upm
@@ -930,7 +924,24 @@ def compile_real(
         cell_mode, ideo, typo_asc=typo_asc, typo_desc=typo_desc
     )
 
-    meta = variants_for_inventory(sl, base=base_id)
+    def _atom_has_outline(atom: str) -> bool:
+        how, *_rest = resolve_outline(
+            atom, src_cmap, src_gs, chars_dir, special_dir, fb_cmap, fb_gs
+        )
+        return how is not None
+
+    meta = variants_for_inventory(sl, base=base_id, atom_ok=_atom_has_outline)
+    dropped_th = []
+    for row in meta:
+        if row.get("kind") == "meta":
+            dropped_th = list(row.get("dropped_thickness") or [])
+            break
+    if dropped_th:
+        shown = ", ".join(
+            f"{d['wrap']}/{d['thickness']}:{d['radical']}" for d in dropped_th[:12]
+        )
+        extra = f" (+{len(dropped_th) - 12})" if len(dropped_th) > 12 else ""
+        print(f"dropped thickness families (no outline): {shown}{extra}")
     glyphs, adv, order = {}, {}, [".notdef"]
     cmap: dict[int, str] = {}
     uvs_entries: list[tuple[int, int, str]] = []  # (base_cp, vs_cp, glyph_name)
@@ -994,22 +1005,14 @@ def compile_real(
                     cmap[ord(atom)] = name
             continue
 
-        # Unary mark: Source Han scales dots toward the letter (old add_three_dots).
+        # Unary mark/letter boxes come from designed.json (templates.U); do not
+        # replace them here. Mark prefers the three-dots SVG; both skip tuck.
         tuck = True
         prefer_mark_svg = False
         if kind == "variant" and g.get("template") == "U" and g.get("slot") == "mk":
             prefer_mark_svg = True
-            # Mirror old add_three_dots: mark stays high; letter starts ~0.3 with overlap.
-            if source_han:
-                box = [0.0, 0.0, 1.0, 0.22]
-            else:
-                box = [0.0, 0.0, 1.0, 0.28]
             tuck = False
         elif kind == "variant" and g.get("template") == "U" and g.get("slot") == "lt":
-            if source_han:
-                box = [0.0, 0.20, 1.0, 0.80]
-            else:
-                box = [0.0, 0.28, 1.0, 0.72]
             tuck = False
 
         how, ref, upm_o, tag, svg_ink = resolve_outline(
@@ -1140,6 +1143,7 @@ def compile_real(
         sl.get("unary_mark"),
         tones,
         skip_seats=skip_seats,
+        atom_ok=_atom_has_outline,
     )
     fbld = FontBuilder(UPM, isTTF=True)
     fbld.setupGlyphOrder(order)

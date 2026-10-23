@@ -498,25 +498,27 @@ function M.encode_forms(parse, ids_mode)
   return M.to_johab_commit(parse), M.to_johab_zwj(parse), M.to_johab_linear(parse)
 end
 
---- Split typed keys into phonetic stem + optional x + N trailing v's.
+--- Split typed keys into phonetic stem + N trailing x's + N trailing v's.
+--- x and v may sit in either order at the end (sdwxxv, sdwvxx, sdwxvx).
+--- Returns stem, n_x, n_v. n_x picks wrap_families[n_x] (1 = s-left, …).
 function M.split_suffix(input)
   local s = input or ""
   local i = #s
   local n_v = 0
-  local has_x = false
+  local n_x = 0
   while i >= 1 do
     local c = s:sub(i, i)
     if c == "v" then
       n_v = n_v + 1
       i = i - 1
-    elseif c == "x" and not has_x then
-      has_x = true
+    elseif c == "x" then
+      n_x = n_x + 1
       i = i - 1
     else
       break
     end
   end
-  return s:sub(1, i), has_x, n_v
+  return s:sub(1, i), n_x, n_v
 end
 
 M.data = D

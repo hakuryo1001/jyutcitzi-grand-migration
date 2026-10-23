@@ -22,12 +22,29 @@ class BoxRegistry:
             self._boxes.append(key)
         return self._ids[key]
 
-    def physical_name(self, atom: str, box: tuple[float, ...] | list[float], *, tf: bool = False) -> str:
+    def physical_name(
+        self,
+        atom: str,
+        box: tuple[float, ...] | list[float],
+        *,
+        tf: bool = False,
+        carrier: bool = False,
+    ) -> str:
+        """Physical glyph name for (atom, box).
+
+        ``carrier=True`` (advance 1000) must not share a glyph with a wrapped
+        (advance 0) use of the same box — otherwise ``max(advance)`` steals
+        the em and wrapped clusters draw at width 2000.
+        """
         from build.gen_variants import atom_tag
 
         bid = self.get_id(box)
         base = f"jcz.v.{atom_tag(atom)}.b{bid:04d}"
-        return f"{base}.tf" if tf else base
+        if tf:
+            return f"{base}.tf"
+        if carrier:
+            return f"{base}.car"
+        return base
 
     def dump(self) -> list[dict]:
         return [{"id": i, "box": list(b)} for i, b in enumerate(self._boxes)]

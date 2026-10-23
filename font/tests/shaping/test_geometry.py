@@ -382,6 +382,46 @@ def build_corpus() -> list[dict]:
             "parity": False,
         }
     )
+
+    # Wrap sweep: one radical per family×thickness on representative shapes.
+    # Toneless classical dual (baa) is the regression that the FEA order fix covers.
+    from jczspec.semanophores import load_classified_inventory
+    from jczspec.wrap_encode import encode_semanophore
+
+    inv = load_classified_inventory()
+    wrap_samples: list[tuple[str, str]] = []
+    for slot_info in inv["slots"]:
+        wrap = slot_info["slot"]
+        by_class = slot_info.get("by_class")
+        if by_class:
+            for th, chars in by_class.items():
+                # 𰃦 (s-cap medium) has no outline; that thickness is not emitted.
+                present = [c for c in chars if c != "𰃦"]
+                if present:
+                    wrap_samples.append(
+                        (f"{wrap}/{th}", encode_semanophore(present[0], wrap))
+                    )
+        elif slot_info.get("radicals"):
+            wrap_samples.append(
+                (wrap, encode_semanophore(slot_info["radicals"][0], wrap))
+            )
+
+    for syl in ("baa", "baa2", "sdw", "kis", "aa"):
+        p = parse_syllable(syl, dual=True)[0]
+        for form_name, base in (
+            ("zwj", to_johab(p)),
+            ("seat", to_johab_commit(p)),
+        ):
+            for tag, encoded in wrap_samples:
+                cases.append(
+                    {
+                        "label": f"{syl}/{form_name}/{tag}",
+                        "text": base + "\u200d" + encoded,
+                        "tone": p.tone or None,
+                        "kind": "wrap",
+                        "parity": False,
+                    }
+                )
     return cases
 
 

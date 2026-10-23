@@ -35,22 +35,22 @@ from jczspec.rime_encode import (  # noqa: E402
 CASES = ["sdw", "maa", "kis", "paas", "gw", "ng", "sdwenfs"]
 
 
-def split_suffix(input_s: str) -> tuple[str, bool, int]:
-    """Mirror of jcz_encode.split_suffix."""
+def split_suffix(input_s: str) -> tuple[str, int, int]:
+    """Mirror of jcz_encode.split_suffix — stem, n_x, n_v."""
     i = len(input_s)
     n_v = 0
-    has_x = False
+    n_x = 0
     while i >= 1:
         c = input_s[i - 1]
         if c == "v":
             n_v += 1
             i -= 1
-        elif c == "x" and not has_x:
-            has_x = True
+        elif c == "x":
+            n_x += 1
             i -= 1
         else:
             break
-    return input_s[:i], has_x, n_v
+    return input_s[:i], n_x, n_v
 
 
 class SpellEncodeFixturesTest(unittest.TestCase):
@@ -94,20 +94,48 @@ class SpellEncodeFixturesTest(unittest.TestCase):
         self.assertIn("M.finals", text)
         self.assertIn("M.tones", text)
         self.assertIn("M.wraps", text)
+        self.assertIn("M.wrap_families", text)
         self.assertIn("M.SEAT_BASE", text)
         self.assertIn("M.ZWJ", text)
         self.assertIn('\\u{0315}', text)  # tone 1
         self.assertIn('\\u{2E8D}', text)  # unary ⺍
+        # Family ladder: first family is s-left (one x).
+        self.assertRegex(text, r'M\.wrap_families = \{\s*\{wrap="s-left"')
 
     def test_split_suffix(self) -> None:
-        self.assertEqual(split_suffix("sdw"), ("sdw", False, 0))
-        self.assertEqual(split_suffix("sdwv"), ("sdw", False, 1))
-        self.assertEqual(split_suffix("sdwvv"), ("sdw", False, 2))
-        self.assertEqual(split_suffix("sdwx"), ("sdw", True, 0))
-        self.assertEqual(split_suffix("sdwxv"), ("sdw", True, 1))
-        self.assertEqual(split_suffix("sdwvx"), ("sdw", True, 1))
-        self.assertEqual(split_suffix("sdwxvv"), ("sdw", True, 2))
-        self.assertEqual(split_suffix("maavvvvvvvv"), ("maa", False, 8))
+        self.assertEqual(split_suffix("sdw"), ("sdw", 0, 0))
+        self.assertEqual(split_suffix("sdwv"), ("sdw", 0, 1))
+        self.assertEqual(split_suffix("sdwvv"), ("sdw", 0, 2))
+        self.assertEqual(split_suffix("sdwx"), ("sdw", 1, 0))
+        self.assertEqual(split_suffix("sdwxx"), ("sdw", 2, 0))
+        self.assertEqual(split_suffix("sdwxxxx"), ("sdw", 4, 0))
+        self.assertEqual(split_suffix("sdwxv"), ("sdw", 1, 1))
+        self.assertEqual(split_suffix("sdwvx"), ("sdw", 1, 1))
+        self.assertEqual(split_suffix("sdwxxv"), ("sdw", 2, 1))
+        self.assertEqual(split_suffix("sdwvxx"), ("sdw", 2, 1))
+        self.assertEqual(split_suffix("sdwxvv"), ("sdw", 1, 2))
+        self.assertEqual(split_suffix("maavvvvvvvv"), ("maa", 0, 8))
+
+    def test_wrap_family_ladder_order(self) -> None:
+        from jczspec.semanophores import load_classified_inventory
+
+        inv = load_classified_inventory()
+        expect = [s["slot"] for s in inv["slots"]]
+        # Mirror of what write_spell_data_lua emits.
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "build_dicts", RIME / "tools" / "build_dicts.py"
+        )
+        assert spec and spec.loader
+        bd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bd)
+        families, _flat = bd._wrap_family_payload()
+        self.assertEqual([f["wrap"] for f in families], expect)
+        self.assertEqual(expect[0], "s-left")
+        self.assertEqual(expect[1], "s-right")
+        # One x → family 1; four x → s-bottom when that is 4th.
+        self.assertEqual(expect[3], "s-bottom")
 
     def test_tone_window(self) -> None:
         # N v's → tones N..8
