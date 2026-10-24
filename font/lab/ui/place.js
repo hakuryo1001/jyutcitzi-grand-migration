@@ -186,15 +186,11 @@
   function localToCell(local, opts) {
     opts = opts || {};
     const kind = opts.kind || "slot";
-    // tone/fit stay cell-level (outermost); toned sem nests into FIT.
+    // tone/fit stay cell-level; the square is not nested into FIT.
     if (kind === "tone" || kind === "fit") return local.slice();
-    if (kind === "sem" || kind === "inner") {
-      if (opts.toned && opts.fit) return nest(opts.fit, local);
-      return local.slice();
-    }
+    if (kind === "sem" || kind === "inner") return local.slice();
     let placed = local.slice();
     if (opts.wrapInner) placed = wrapBox(placed, opts.wrapInner);
-    if (opts.toned && opts.fit) placed = nest(opts.fit, placed);
     return placed;
   }
 
@@ -202,12 +198,8 @@
     opts = opts || {};
     const kind = opts.kind || "slot";
     if (kind === "tone" || kind === "fit") return cell.slice();
-    if (kind === "sem" || kind === "inner") {
-      if (opts.toned && opts.fit) return unnest(opts.fit, cell);
-      return cell.slice();
-    }
+    if (kind === "sem" || kind === "inner") return cell.slice();
     let cur = cell.slice();
-    if (opts.toned && opts.fit) cur = unnest(opts.fit, cur);
     if (opts.wrapInner) cur = unnest(opts.wrapInner, cur);
     return cur;
   }

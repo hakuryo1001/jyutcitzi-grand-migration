@@ -22,7 +22,7 @@ REPO = PKG.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(PKG))
 
-from build.tone_fit import load_tone_config, nest  # noqa: E402
+from build.tone_fit import load_tone_config  # noqa: E402
 from jczspec import parse_syllable, to_johab  # noqa: E402
 from jczspec.inventory import LEGACY_TONE_ATOMS, TONE_ATOMS, TONE_DRAW_ATOM  # noqa: E402
 from jczspec.johab import letter_char  # noqa: E402
@@ -49,6 +49,9 @@ TONE_ASC_MARGIN = 8.0
 TOL = 40.0
 # Full-cell johab ink must sit within this of host Honzi vertical band.
 HOST_Y_TOL = 80.0
+UPM = 1000.0
+# Report-only: tone-bbox to nearest square-bbox, in em. Written before the census.
+MIN_TONE_GAP = 0.03
 
 # Representative romanizations covering the 35-shape families.
 SHAPE_ROMANS = [
@@ -220,12 +223,24 @@ def check_carrier_last(glyphs: list[ShapedGlyph]) -> list[str]:
     return fails
 
 
+def is_tone_name(name: str) -> bool:
+    if ".T.mk." in name:
+        return True
+    tags = {f"u{ord(a):04X}" for a in TONE_ATOMS}
+    for tag in tags:
+        if name == f"jcz.L.{tag}" or name.endswith(f".{tag}"):
+            return True
+    return False
+
+
 def check_ink_in_cell(
     glyphs: list[ShapedGlyph],
     frame: tuple[float, float, float, float],
 ) -> list[str]:
     fails: list[str] = []
     for g in glyphs:
+        if is_tone_name(g.name):
+            continue
         ink = absolute_ink(g)
         if ink is None:
             continue
@@ -238,6 +253,8 @@ def check_ascender(glyphs: list[ShapedGlyph], typo_asc: float) -> list[str]:
     fails: list[str] = []
     limit = typo_asc - TONE_ASC_MARGIN + TOL
     for g in glyphs:
+        if is_tone_name(g.name):
+            continue
         ink = absolute_ink(g)
         if ink is None:
             continue
@@ -245,6 +262,131 @@ def check_ascender(glyphs: list[ShapedGlyph], typo_asc: float) -> list[str]:
             fails.append(
                 f"{g.name} ink top {ink[3]:.1f} above typo ascender "
                 f"{typo_asc}−{TONE_ASC_MARGIN} (limit {limit:.1f})"
+            )
+    return fails
+
+
+def _rect_area(b: tuple[float, float, float, float]) -> float:
+    return max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+
+
+def _intersect(
+    a: tuple[float, float, float, float],
+    b: tuple[float, float, float, float],
+) -> tuple[float, float, float, float] | None:
+    x0, y0 = max(a[0], b[0]), max(a[1], b[1])
+    x1, y1 = min(a[2], b[2]), min(a[3], b[3])
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return (x0, y0, x1, y1)
+
+
+def _bbox_gap(
+    a: tuple[float, float, float, float],
+    b: tuple[float, float, float, float],
+) -> float:
+    """Min gap between two (x0,y0,x1,y1) boxes; 0 if they touch or overlap."""
+    ax0, ay0, ax1, ay1 = a
+    bx0, by0, bx1, by1 = b
+    if ax1 <= bx0:
+        gap_x = bx0 - ax1
+    elif bx1 <= ax0:
+        gap_x = ax0 - bx1
+    else:
+        gap_x = 0.0
+    if ay1 <= by0:
+        gap_y = by0 - ay1
+    elif by1 <= ay0:
+        gap_y = ay0 - by1
+    else:
+        gap_y = 0.0
+    if gap_x == 0.0 and gap_y == 0.0:
+        return 0.0
+    if gap_x > 0 and gap_y > 0:
+        return (gap_x**2 + gap_y**2) ** 0.5
+    return max(gap_x, gap_y)
+
+
+def tone_square_min_gap_em(glyphs: list[ShapedGlyph]) -> float | None:
+    """Smallest bbox gap from any tone ink to nearest square ink, in em."""
+    tones = [g for g in glyphs if is_tone_name(g.name)]
+    others = [
+        g for g in glyphs if not is_tone_name(g.name) and not g.name.startswith("jcz.J")
+    ]
+    best: float | None = None
+    for tg in tones:
+        t_ink = absolute_ink(tg)
+        if t_ink is None:
+            continue
+        for og in others:
+            o_ink = absolute_ink(og)
+            if o_ink is None:
+                continue
+            gap = _bbox_gap(t_ink, o_ink) / UPM
+            best = gap if best is None else min(best, gap)
+    return best
+
+
+def _percentile(sorted_vals: list[float], p: float) -> float:
+    if not sorted_vals:
+        raise ValueError("empty")
+    if len(sorted_vals) == 1:
+        return sorted_vals[0]
+    i = (len(sorted_vals) - 1) * p
+    lo = int(i)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    frac = i - lo
+    return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
+
+
+def check_tone_overlap(
+    glyphs: list[ShapedGlyph],
+    *,
+    hard_zero: bool,
+) -> list[str]:
+    """Tone ink vs phonetic/radical ink. Thresholds written before the spike."""
+    tones = [g for g in glyphs if is_tone_name(g.name)]
+    others = [g for g in glyphs if not is_tone_name(g.name) and not g.name.startswith("jcz.J")]
+    fails: list[str] = []
+    for tg in tones:
+        t_ink = absolute_ink(tg)
+        if t_ink is None:
+            continue
+        t_area = _rect_area(t_ink)
+        if t_area <= 0:
+            continue
+        hit = 0.0
+        for og in others:
+            o_ink = absolute_ink(og)
+            if o_ink is None:
+                continue
+            inter = _intersect(t_ink, o_ink)
+            if inter is not None:
+                hit += _rect_area(inter)
+        frac = hit / t_area
+        if hard_zero and hit > 0:
+            fails.append(f"{tg.name} overlaps square ink ({frac:.3f} of mark bbox)")
+        elif frac > 0.30:
+            fails.append(f"{tg.name} overlap {frac:.3f} exceeds 30% of mark bbox")
+        elif frac > 0.05:
+            fails.append(f"{tg.name} overlap {frac:.3f} exceeds 5% of mark bbox")
+    return fails
+
+
+def check_tone_in_line(
+    glyphs: list[ShapedGlyph],
+    line_top: float,
+) -> list[str]:
+    fails: list[str] = []
+    for g in glyphs:
+        if not is_tone_name(g.name):
+            continue
+        ink = absolute_ink(g)
+        if ink is None:
+            continue
+        if ink[3] > line_top + TOL:
+            fails.append(
+                f"{g.name} ink top {ink[3]:.1f} above line box {line_top:.1f}"
             )
     return fails
 
@@ -436,6 +578,14 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
     frame = cell_frame_from_report(report)
     metrics = report.get("metrics") or {}
     typo_asc = float(metrics.get("ascent") or 880)
+    tt_metrics = TTFont(str(font_path))
+    line_top = float(
+        max(
+            tt_metrics["hhea"].ascent + tt_metrics["hhea"].lineGap,
+            tt_metrics["OS/2"].usWinAscent,
+            typo_asc,
+        )
+    )
     src = letter_source_for_base(base)
     host_ink = host_ref_ink(src) if src else None
 
@@ -453,16 +603,23 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
     fails = 0
     scripts_seen: set[str] = set()
     red_examples: list[str] = []
+    gap_rows: list[tuple[str, str, float]] = []
 
     for case in cases:
         glyphs, script = shape_run(font_path, case["text"])
         if script:
             scripts_seen.add(str(script))
         meta = tone_meta(case.get("tone"))
+        tone_above = float(cfg["box"][1]) < -1e-9
+        gap_em = tone_square_min_gap_em(glyphs)
+        if gap_em is not None:
+            gap_rows.append((case["label"], str(case.get("kind") or ""), gap_em))
         errs = (
             check_carrier_last(glyphs)
             + check_ink_in_cell(glyphs, frame)
             + check_ascender(glyphs, typo_asc)
+            + check_tone_overlap(glyphs, hard_zero=tone_above)
+            + check_tone_in_line(glyphs, line_top)
         )
         if case.get("parity"):
             errs += check_host_parity(glyphs, host_ink)
@@ -482,8 +639,8 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
                     if n.startswith("jcz.v.") or n.startswith("jcz.pre.") or ".T.mk." in n
                 ]
                 if a_vars != b_vars and case.get("tone"):
-                    a_ok = any(".tf" in n for n in names_a) and any(".T.mk." in n for n in names_a)
-                    b_ok = any(".tf" in n for n in names_b) and any(".T.mk." in n for n in names_b)
+                    a_ok = any(".T.mk." in n for n in names_a)
+                    b_ok = any(".T.mk." in n for n in names_b)
                     if not (a_ok and b_ok):
                         errs.append(f"seat/spell toneful mismatch a={names_a[:6]} b={names_b[:6]}")
 
@@ -506,6 +663,34 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
 
     print(f"scripts_seen={sorted(scripts_seen)}")
     print(f"cases={len(cases)} failures={fails}")
+    gap_report: dict = {"threshold_em": MIN_TONE_GAP, "n": 0}
+    if gap_rows:
+        vals = sorted(g for _, _, g in gap_rows)
+        under = [(lab, kind, g) for lab, kind, g in gap_rows if g + 1e-12 < MIN_TONE_GAP]
+        wraps = [(lab, kind, g) for lab, kind, g in gap_rows if kind == "wrap"]
+        wrap_worst = sorted(wraps, key=lambda r: r[2])[:8]
+        gap_report = {
+            "threshold_em": MIN_TONE_GAP,
+            "n": len(vals),
+            "min": vals[0],
+            "p50": _percentile(vals, 0.50),
+            "p95": _percentile(vals, 0.95),
+            "n_under": len(under),
+            "frac_under": len(under) / len(vals),
+            "wrap_n": len(wraps),
+            "wrap_worst": [
+                {"label": lab, "kind": kind, "gap_em": g} for lab, kind, g in wrap_worst
+            ],
+        }
+        print(
+            f"gap census MIN_TONE_GAP={MIN_TONE_GAP} n={len(vals)} "
+            f"min={vals[0]:.4f} p50={gap_report['p50']:.4f} p95={gap_report['p95']:.4f} "
+            f"under={len(under)} ({100.0 * gap_report['frac_under']:.1f}%) report-only"
+        )
+        if wrap_worst:
+            print("wrap worst:")
+            for lab, kind, g in wrap_worst:
+                print(f"   {lab} gap={g:.4f}em")
     if red_examples:
         print("--- failing samples ---")
         for line in red_examples:
@@ -524,6 +709,7 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
                 "host_ink": list(host_ink) if host_ink else None,
                 "uharfbuzz": getattr(hb, "__version__", "unknown"),
                 "red_samples": red_examples,
+                "gap_census": gap_report,
             },
             indent=2,
         )

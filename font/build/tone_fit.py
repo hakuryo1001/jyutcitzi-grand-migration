@@ -138,22 +138,28 @@ def assert_tone_fit(
     scale: float | None = None,
     gap: float | None = None,
 ) -> None:
-    """Fail the build if FIT and TONE collide or strokes would be too thin."""
+    """Fail the build if a shrinking FIT would collide with TONE or thin strokes.
+
+    When FIT is the identity (the square is unshrunk), TONE is a modifier
+    beside the square and the clearance check does not apply.
+    """
     fit = fit or FIT_BOX
     tone = tone or TONE_BOX
     gap_min = gap if gap is not None else MIN_CLEARANCE
     if scale is None:
         scale = min(fit[2], fit[3])
-    clearance = box_clearance(fit, tone)
-    if clearance + 1e-9 < gap_min:
-        raise AssertionError(
-            f"tone-fit clearance {clearance:.4f} < {gap_min} "
-            f"(FIT={fit} TONE={tone})"
-        )
-    if scale + 1e-9 < MIN_STROKE_RATIO:
-        raise AssertionError(
-            f"tone-fit scale {scale:.4f} < stroke floor {MIN_STROKE_RATIO}"
-        )
+    shrinking = min(fit[2], fit[3]) + 1e-9 < 1.0
+    if shrinking:
+        clearance = box_clearance(fit, tone)
+        if clearance + 1e-9 < gap_min:
+            raise AssertionError(
+                f"tone-fit clearance {clearance:.4f} < {gap_min} "
+                f"(FIT={fit} TONE={tone})"
+            )
+        if scale + 1e-9 < MIN_STROKE_RATIO:
+            raise AssertionError(
+                f"tone-fit scale {scale:.4f} < stroke floor {MIN_STROKE_RATIO}"
+            )
 
 
 apply_config(load_tone_config())

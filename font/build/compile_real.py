@@ -28,8 +28,8 @@ from build.gen_variants import variants_for_inventory
 from build.design_box import resolve_design_box, stale_design_boxes
 from build.geometry_docs import cell_tuck_for, design_grid_for, load_designed_doc
 from build.ot_tables import install_gdef_gpos
+from build import tone_fit as tone_fit_mod
 from build.tone_fit import (
-    TONE_BOX,
     apply_config,
     assert_tone_fit,
     load_tone_config,
@@ -982,9 +982,27 @@ def compile_real(
 
     host_hhea = src["hhea"]
     host_os2 = src["OS/2"]
-    typo_asc = int(getattr(host_os2, "sTypoAscender", None) or host_hhea.ascent or ASC)
-    typo_desc = int(getattr(host_os2, "sTypoDescender", None) or host_hhea.descent or DESC)
-    tone_clamp = float(typo_asc - TONE_ASC_MARGIN)
+    metric_scale = float(UPM) / float(src_upm)
+    def _host_metric(value: float | None, fallback: float) -> int:
+        raw = fallback if value is None else float(value)
+        return int(round(raw * metric_scale))
+
+    # Line box follows host hhea (Sans/Serif already have headroom above the
+    # square). Typo follows, because USE_TYPO_METRICS is on.
+    typo_asc = _host_metric(getattr(host_hhea, "ascent", None), ASC)
+    typo_desc = _host_metric(getattr(host_hhea, "descent", None), DESC)
+    host_line_gap = _host_metric(
+        getattr(host_hhea, "lineGap", None),
+        float(getattr(host_os2, "sTypoLineGap", 0) or 0),
+    )
+    host_win_asc = _host_metric(
+        getattr(host_os2, "usWinAscent", None), float(typo_asc)
+    )
+    host_win_desc = _host_metric(
+        getattr(host_os2, "usWinDescent", None), float(abs(typo_desc))
+    )
+    # Tone ink may sit above the square; do not clamp to the old typo 880.
+    tone_clamp = None
     cell_mode = tone_cfg.get("cell_frame") or "ideo"
     cell_frame = resolve_cell_frame(
         cell_mode, ideo, typo_asc=typo_asc, typo_desc=typo_desc
@@ -1059,7 +1077,7 @@ def compile_real(
             )
             if tone_tag != "geom":
                 fallbacks.append(f"{draw_atom}:{tone_tag}")
-            unit = list(TONE_BOX) if kind == "linear" else box
+            unit = list(tone_fit_mod.TONE_BOX) if kind == "linear" else box
             target = cell_box_to_font(
                 unit, cell_frame, tuck=False, clamp_ymax=tone_clamp
             )
@@ -1224,12 +1242,34 @@ def compile_real(
         _install_cmap14(fbld.font, uvs_entries)
     gt = fbld.font["glyf"]
 
-    # Match letter-host vertical metrics so mixed Honzi fallback shares one line box.
+    # Host hhea / usWin, then raise if a tone mark still overflows.
     asc = typo_asc
     desc = typo_desc
-    line_gap = int(getattr(host_os2, "sTypoLineGap", None) or host_hhea.lineGap or 0)
-    win_asc = int(getattr(host_os2, "usWinAscent", None) or max(asc, ASC))
-    win_desc = int(getattr(host_os2, "usWinDescent", None) or max(abs(desc), 120))
+    line_gap = host_line_gap
+    win_asc = max(host_win_asc, asc)
+    win_desc = max(host_win_desc, abs(desc))
+    for name in order:
+        is_tone = ".T.mk." in name or (
+            name.startswith("jcz.L.")
+            and any(name == f"jcz.L.u{ord(a):04X}" for a in TONE_ATOMS)
+        )
+        if not is_tone:
+            continue
+        g = gt[name]
+        ymax = getattr(g, "yMax", None)
+        ymin = getattr(g, "yMin", None)
+        if ymax is not None:
+            need = int(ymax) + TONE_ASC_MARGIN
+            if need > asc:
+                asc = need
+            if need > win_asc:
+                win_asc = need
+        if ymin is not None and int(ymin) < 0:
+            need_d = abs(int(ymin)) + TONE_ASC_MARGIN
+            if int(ymin) < desc:
+                desc = int(ymin)
+            if need_d > win_desc:
+                win_desc = need_d
 
     fbld.setupHorizontalMetrics({n: (adv[n], getattr(gt[n], "xMin", 0) or 0) for n in order})
     fbld.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=line_gap)
@@ -1245,7 +1285,7 @@ def compile_real(
         "designer": "Jyutcitzi johab pipeline",
         "description": (
             "Stand-alone Jyutcitzi johab. Algebraic closed-set seats; ZWJ letter "
-            "overlay; Mn tones in a FIT/TONE layout. Sample: coe4 sdwak1."
+            "overlay; Mn tones as modifier marks. Sample: coe4 sdwak1."
         ),
         "vendorURL": "https://github.com/",
         "typographicFamily": family,

@@ -23,20 +23,20 @@ then regenerate. Every number below is annotated with its source.
 
 ### pmingliu
 
-- FIT `[0.0, 0.0, 0.8, 1.0]` — source `font/rules/pmingliu/designed.json#tone`
-- TONE `[0.84, 0.0, 0.16, 0.3]` — same
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/pmingliu/designed.json#tone`
+- TONE `[0.76, -0.13, 0.16, 0.12]` — same
 - gap `0.04`
 
 ### source-han-sans-regular
 
-- FIT `[0.0, 0.0, 0.8, 1.0]` — source `font/rules/source-han-sans-regular/designed.json#tone`
-- TONE `[0.84, 0.0, 0.16, 0.3]` — same
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/source-han-sans-regular/designed.json#tone`
+- TONE `[0.76, -0.13, 0.16, 0.12]` — same
 - gap `0.04`
 
 ### source-han-serif-regular
 
-- FIT `[0.0, 0.0, 0.8, 1.0]` — source `font/rules/source-han-serif-regular/designed.json#tone`
-- TONE `[0.84, 0.0, 0.16, 0.3]` — same
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/source-han-serif-regular/designed.json#tone`
+- TONE `[0.76, -0.13, 0.16, 0.12]` — same
 - gap `0.04`
 
 ## Phonetic templates (35 shapes)

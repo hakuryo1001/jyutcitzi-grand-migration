@@ -104,14 +104,14 @@ def test_nest_roundtrip() -> None:
 
 
 def test_toned_s_bottom_radical_and_tone() -> None:
-    """Wrap square first, then FIT; tone stays at cell TONE."""
+    """Radical stays in its sem box; tone stays at cell TONE."""
     fit = (0.0, 0.0, 0.80, 1.0)
     wrap = (0.0, 0.0, 1.0, 0.65)
     sem = (0.0, 0.67, 1.0, 0.33)
     tone = (0.84, 0.0, 0.16, 0.30)
 
     sem_cell = local_to_cell(sem, wrap_inner=None, fit=fit, toned=True, kind="sem")
-    assert _approx(sem_cell, (0.0, 0.67, 0.80, 0.33), 1e-5)
+    assert _approx(sem_cell, sem, 1e-5)
     back_sem = cell_to_local(sem_cell, wrap_inner=None, fit=fit, toned=True, kind="sem")
     assert _approx(back_sem, sem, 1e-5)
 

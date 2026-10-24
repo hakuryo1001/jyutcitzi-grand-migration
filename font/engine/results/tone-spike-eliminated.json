@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-24",
+  "baseline_numGlyphs": 48109,
+  "final_numGlyphs": 29812,
+  "eliminated": 18297,
+  "faces": [
+    "source-han-sans-regular",
+    "source-han-serif-regular",
+    "pmingliu"
+  ],
+  "kinds_before": {
+    "variants": 36416,
+    "semanophores": 1284,
+    "seats": 9102,
+    "dual_cache": 1140
+  },
+  "kinds_after": {
+    "variants": 18547,
+    "semanophores": 856,
+    "seats": 9102,
+    "dual_cache": 1140
+  },
+  "delta": {
+    "jcz.v_tf": -18180,
+    "jcz.s_tf": -428,
+    "carrier_zero_twins": 311,
+    "net": -18297
+  }
+}
