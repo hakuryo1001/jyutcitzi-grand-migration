@@ -28,6 +28,7 @@ from build.gen_variants import variants_for_inventory
 from build.design_box import resolve_design_box, stale_design_boxes
 from build.geometry_docs import cell_tuck_for, design_grid_for, load_designed_doc
 from build.ot_tables import install_gdef_gpos
+from build.wrap_mirror import mirror_cp
 from build import tone_fit as tone_fit_mod
 from build.tone_fit import (
     apply_config,
@@ -88,6 +89,46 @@ TONE6_GRAVE: tuple[tuple[str, float, float], ...] = (
     ("PMingLiU", 0.8, 0.11),
 )
 _TONE6_CACHE: dict[tuple, tuple] = {}
+
+
+def _assert_cmap12_has(font: TTFont, cps: list[int]) -> None:
+    """Fail if platform 3 / encoding 10 format 12 is missing any of ``cps``."""
+    sub = None
+    for t in font["cmap"].tables:
+        if t.platformID == 3 and t.platEncID == 10 and t.format == 12:
+            sub = t
+            break
+    if sub is None:
+        raise RuntimeError("cmap missing format-12 subtable (platform 3, encoding 10)")
+    missing = [cp for cp in cps if cp not in (sub.cmap or {})]
+    if missing:
+        shown = ", ".join(f"U+{c:04X}" for c in missing[:8])
+        raise RuntimeError(f"format-12 cmap missing {len(missing)} mirror(s): {shown}")
+
+
+def _map_semanophore(
+    cmap: dict[int, str],
+    uvs_entries: list[tuple[int, int, str]],
+    *,
+    seat_cp: int | None,
+    vs_cp: int | None,
+    is_default: bool,
+    glyph: str,
+) -> None:
+    """CJK radical + derived mirror onto the same sem glyph. UVS on both bases."""
+    if seat_cp is None:
+        return
+    m = mirror_cp(int(seat_cp))
+    if vs_cp is not None:
+        uvs_entries.append((int(seat_cp), int(vs_cp), glyph))
+        if m is not None:
+            uvs_entries.append((int(m), int(vs_cp), glyph))
+        return
+    if is_default:
+        if seat_cp not in cmap:
+            cmap[int(seat_cp)] = glyph
+        if m is not None:
+            cmap[int(m)] = glyph
 
 
 def _install_cmap14(font: TTFont, entries: list[tuple[int, int, str]]) -> None:
@@ -1062,8 +1103,14 @@ def compile_real(
             alias = g["alias_of"]
             glyphs[name] = glyphs.get(alias) or empty_glyph()
             adv[name] = 1000
-            if g.get("is_default", True) and seat_cp is not None and seat_cp not in cmap:
-                cmap[seat_cp] = alias if alias in glyphs else name
+            _map_semanophore(
+                cmap,
+                uvs_entries,
+                seat_cp=seat_cp,
+                vs_cp=g.get("vs_cp"),
+                is_default=bool(g.get("is_default", True)),
+                glyph=alias if alias in glyphs else name,
+            )
             continue
         is_tone = atom in TONE_ATOM_SET or g.get("draw_atom") in TONE_ATOM_SET
         if kind == "linear" and not is_tone:
@@ -1171,13 +1218,17 @@ def compile_real(
             cmap[seat_cp] = name
         if kind == "linear" and atom:
             cmap[ord(atom)] = name
-        # Semanophore bases: default wrap → cmap[cp]; alternate wraps → UVS (cmap14).
+        # Semanophore bases: default wrap → cmap[cp] + mirror; alternate → UVS
+        # on both the CJK radical and the mirror.
         if kind == "sem_base":
-            vs_cp = g.get("vs_cp")
-            if vs_cp is not None and seat_cp is not None:
-                uvs_entries.append((int(seat_cp), int(vs_cp), name))
-            elif g.get("is_default", True) and seat_cp is not None:
-                cmap[seat_cp] = name
+            _map_semanophore(
+                cmap,
+                uvs_entries,
+                seat_cp=seat_cp,
+                vs_cp=g.get("vs_cp"),
+                is_default=bool(g.get("is_default", True)),
+                glyph=name,
+            )
 
     # Classical dual single-glyph caches (Hangul Syllables analogue) — full wrap only.
     consonants = list(sl["consonants"])
@@ -1213,6 +1264,14 @@ def compile_real(
         elif leg_cp in cmap and mn_cp not in cmap:
             cmap[mn_cp] = cmap[leg_cp]
 
+    # Every CJK radical already in the cmap gets its display mirror. Covers
+    # rows that only went through the UVS branch and radicals whose default
+    # sem_base was an alias.
+    for cp, gname in list(cmap.items()):
+        m = mirror_cp(int(cp))
+        if m is not None and m not in cmap:
+            cmap[int(m)] = gname
+
     skip_seats = bool(sl.get("skip_seats") or sl.get("lab_slice"))
     seat_n = 0
     if not skip_seats:
@@ -1237,6 +1296,9 @@ def compile_real(
     fbld = FontBuilder(UPM, isTTF=True)
     fbld.setupGlyphOrder(order)
     fbld.setupCharacterMap(cmap)
+    probe_mirrors = [c for c in cmap if c >= 0xF732B]
+    if probe_mirrors:
+        _assert_cmap12_has(fbld.font, [0xF73E6, *probe_mirrors[:3]])
     fbld.setupGlyf(glyphs)
     if uvs_entries:
         _install_cmap14(fbld.font, uvs_entries)

@@ -4,7 +4,7 @@
 Asserts:
   * init does not require Memory (Squirrel / librime 1.7.3)
   * every classical-parse syllable has the classical seat first (or its wrap)
-  * x keys: candidate 1 is classical seat + ZWJ + first radical of that family
+  * x keys: candidate 1 is classical seat + live joiner + first radical of that family
   * bare classical seat still appears before linear
 """
 
@@ -24,11 +24,11 @@ sys.path.insert(0, str(REPO))
 
 from jczspec.families import classify_family  # noqa: E402
 from jczspec.inventory import FINALS, ONSETS  # noqa: E402
-from jczspec.johab import JCZ_JOINER_ZWJ  # noqa: E402
+from jczspec.johab import dedicated_joiner_cp  # noqa: E402
 from jczspec.parse import parse_syllable  # noqa: E402
 from jczspec.semanophores import load_classified_inventory  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
-from jczspec.wrap_encode import vs_for_wrap  # noqa: E402
+from jczspec.wrap_encode import mirror_cp, vs_for_wrap  # noqa: E402
 
 RUNNER = r"""
 package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
@@ -148,7 +148,9 @@ def _first_wrap_payload(family_index: int) -> tuple[str, str, str]:
     wrap = slot["slot"]
     char = rec["char"]
     vs = vs_for_wrap(char, wrap) or ""
-    return wrap, char, vs
+    m = mirror_cp(ord(char)) if len(char) == 1 else None
+    display = chr(m) if m is not None else char
+    return wrap, display, vs
 
 
 def _classical_stems() -> list[str]:
@@ -236,6 +238,7 @@ class JczMenuTest(unittest.TestCase):
         wrap2_name, wrap2_char, wrap2_vs = _first_wrap_payload(2)
         self.assertEqual(wrap1_name, "s-left")
         self.assertEqual(wrap2_name, "s-right")
+        self.assertEqual(ord(wrap1_char), 0xF73E6)
 
         for stem in self.stems:
             seat = _classical_seat(stem)
@@ -261,7 +264,7 @@ class JczMenuTest(unittest.TestCase):
                 else:
                     base = seat_t1 if n_v else seat
                     char, vs = (wrap1_char, wrap1_vs) if n_x == 1 else (wrap2_char, wrap2_vs)
-                    expect = _hexes(base + JCZ_JOINER_ZWJ + char + vs)
+                    expect = _hexes(base + chr(dedicated_joiner_cp()) + char + vs)
                     self.assertEqual(first["type"], "jcz_wrap", msg=key)
                     self.assertEqual(first["hexes"], expect, msg=key)
                     # Bare classical seat still before linear.
@@ -272,6 +275,34 @@ class JczMenuTest(unittest.TestCase):
                     bare = next(r for r in rows if r["type"] == "jcz_spell")
                     bare_hex = _hexes(seat_t1 if n_v else seat)
                     self.assertEqual(bare["hexes"], bare_hex, msg=key)
+
+    def test_sdwx_commits_display_mirror(self) -> None:
+        """sdwx candidate 1 is the open cluster + ZWJ + U+F73E6 (not 亻)."""
+        runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="sdwx\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            menus = _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+        rows = menus.get("sdwx")
+        self.assertTrue(rows, msg="no menu for sdwx")
+        first = rows[0]
+        self.assertEqual(first["type"], "jcz_wrap")
+        cps = first["hexes"].split()
+        self.assertIn("F73E6", cps)
+        self.assertNotIn("4EBB", cps)
+        self.assertEqual(cps[-1], "F73E6")
+        self.assertEqual(cps[-2], f"{dedicated_joiner_cp():X}")
 
     def test_zik_plain_order(self) -> None:
         rows = self.menus["zik"]

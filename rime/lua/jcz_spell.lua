@@ -16,7 +16,7 @@ local function is_spua_or_ids(text)
   if not text or #text == 0 then
     return false
   end
-  if text:find(D.ZWJ, 1, true) then
+  if text:find(D.ZWJ, 1, true) or text:find("\u{200D}", 1, true) then
     return true
   end
   local b1, b2, b3 = text:byte(1, 3)
@@ -174,7 +174,7 @@ local function translate(input, seg, env)
         if ids_mode then
           text = enc.wrap_ids(base, w.char, wrap_name, wrap_idc)
         else
-          text = enc.wrap_johab(base, w.char, w.vs)
+          text = enc.wrap_johab(base, w.display or w.char, w.vs)
         end
         if not seen[text] then
           seen[text] = true

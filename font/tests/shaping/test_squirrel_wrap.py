@@ -201,8 +201,7 @@ def main() -> int:
         )
         fails += not ok
 
-    # Menu contract: live wrap joiner stays U+200D; dedicated alias must also
-    # compose (cmap → jcz.J) so a future TextKit-only ZWJ split has a fallback.
+    # Live IME joiner is the dedicated SPUA seat; U+200D remains a cmap alias.
     if fails:
         print(f"FAIL {fails} check(s)")
         return 1

@@ -6,9 +6,13 @@
 -- Wired as: lua_filter@jcz_wrap_filter in jcz_johab / jcz_johab_ids schemas.
 
 local ZWJ = "\u{200d}"
+local DED_J = "\u{10F056}"
 
 local function is_johab_zwj(text)
-  return text and text:find(ZWJ, 1, true) ~= nil
+  if not text then
+    return false
+  end
+  return text:find(ZWJ, 1, true) ~= nil or text:find(DED_J, 1, true) ~= nil
 end
 
 local function has_cjk_ids(text)

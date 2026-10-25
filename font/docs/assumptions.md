@@ -6,7 +6,7 @@ Record every assumption made while building. Disagreements between the fresh enc
 
 - Letter block starts at `U+10F000`. Consonants C, finals F, unary mark ⺍, legacy tone seats (aliases), then a reserved dedicated-joiner seat.
 - Closed-set syllable seats start at `U+109000` (see `spec/seat_indexes.json`).
-- Live joiner is ZWJ (`JCZ_JOINER` / `U+200D`). The reserved dedicated SPUA-B seat remains a cmap alias only.
+- Live IME / `to_johab` joiner is the dedicated SPUA-B seat (`dedicated_joiner_cp`). `U+200D` remains a cmap alias onto `jcz.J` (old text; johab-primary tests).
 
 ## Orthography defaults (section 10 of the architecture memo)
 
