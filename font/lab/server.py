@@ -350,7 +350,14 @@ def encode_samples(samples: list[str]) -> list[dict]:
     return rows
 
 
-def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dict:
+def build_slice(
+    base: str,
+    samples: list[str],
+    rules: dict,
+    layout: dict,
+    *,
+    include_experimental: bool = False,
+) -> dict:
     """Write scratch designed.json + glyphs.json, compile a slice TTF."""
     global _BUILDING
     t0 = time.perf_counter()
@@ -377,7 +384,9 @@ def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dic
     report: dict = {}
     try:
         _BUILDING = True
-        man = build_slice_manifest(samples, base=base)
+        man = build_slice_manifest(
+            samples, base=base, include_experimental=include_experimental
+        )
         man_path = d / "manifest.json"
         man_path.write_text(
             json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -886,6 +895,11 @@ class Handler(BaseHTTPRequestHandler):
             nucleus = qs.get("nucleus", [None])[0]
             tone = qs.get("tone", [None])[0]
             siblings = int(qs.get("siblings", ["0"])[0] or 0)
+            include_exp = (qs.get("include_experimental", ["0"])[0] or "").lower() in (
+                "1",
+                "true",
+                "yes",
+            )
             ensure_scratch(base)
             rules, layout = load_scratch_rules_layout(base)
             glyphs_doc = load_scratch_glyphs(base)
@@ -903,6 +917,7 @@ class Handler(BaseHTTPRequestHandler):
                     coda=coda or None,
                     tone=tone,
                     glyphs=glyphs_doc,
+                    include_experimental=include_exp,
                 )
             except Exception as e:
                 return self._json(500, {"ok": False, "error": str(e)})
@@ -924,10 +939,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200 if result.get("ok") else 400, result)
 
         if u.path == "/api/semanophore-compose":
+            include_exp = bool(data.get("include_experimental"))
             if "tokens" in data:
-                result = compose_semanophore_tokens(data.get("tokens"))
+                result = compose_semanophore_tokens(
+                    data.get("tokens"), include_experimental=include_exp
+                )
             else:
-                result = compose_semanophore(data.get("tree"))
+                result = compose_semanophore(
+                    data.get("tree"), include_experimental=include_exp
+                )
             result["seq"] = data.get("seq")
             return self._json(200 if result.get("ok") else 400, result)
 
@@ -1180,13 +1200,20 @@ class Handler(BaseHTTPRequestHandler):
             samples = data.get("samples") or DEFAULT_SAMPLES
             if isinstance(samples, str):
                 samples = [ln for ln in samples.splitlines() if ln.strip()]
+            include_exp = bool(data.get("include_experimental"))
             ensure_scratch(base)
             scratch_r, scratch_l = load_scratch_rules_layout(base)
             rules = data.get("rules") or scratch_r
             layout = data.get("layout") or scratch_l
             with _LOCK:
                 try:
-                    result = build_slice(base, samples, rules, layout)
+                    result = build_slice(
+                        base,
+                        samples,
+                        rules,
+                        layout,
+                        include_experimental=include_exp,
+                    )
                 except Exception as e:
                     return self._json(500, {"ok": False, "error": str(e)})
             return self._json(200, result)

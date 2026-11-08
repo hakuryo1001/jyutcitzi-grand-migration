@@ -627,16 +627,7 @@
         "tone_mode": "nest",
         "radicals": {},
         "subclasses": [],
-        "inners": {
-          "thin": {
-            "U": [
-              0.25,
-              0.0,
-              0.75,
-              1.0
-            ]
-          }
-        },
+        "inners": {},
         "classes": {
           "thin": [
             0.0,

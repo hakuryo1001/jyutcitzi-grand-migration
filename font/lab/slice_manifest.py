@@ -13,7 +13,8 @@ from jczspec import parse_syllable  # noqa: E402
 from jczspec.families import template_for, classify_family  # noqa: E402
 from jczspec.inventory import INITIAL_MODE, UNARY_MARK  # noqa: E402
 from jczspec.johab import _phonetic_atoms  # noqa: E402
-from jczspec.semanophores import default_slot_for, pair_allowed  # noqa: E402
+from jczspec.semanophores import default_slot_for  # noqa: E402
+from lab.semanophore_compose import pair_allowed_lab  # noqa: E402
 
 FULL = PKG / "engine" / "full.json"
 DEFAULT_SAMPLES = [
@@ -34,7 +35,7 @@ def parse_sample_token(tok: str) -> tuple[str | None, str | None, str | None]:
 
     Bare ``+radical`` resolves wrap from all.json classified (never invents s-left).
     Explicit wrap:radical that is not a classified pair returns wrap/sem as given;
-    callers must check ``pair_allowed`` before compiling.
+    callers must check ``pair_allowed_lab`` before compiling.
     """
     tok = tok.strip()
     if not tok or tok in ("漢", "字", "漢字"):
@@ -59,6 +60,7 @@ def build_slice_manifest(
     *,
     base: str = "source-han-sans-regular",
     wrap_classes: list[str] | None = None,
+    include_experimental: bool = False,
 ) -> dict:
     full = json.loads(FULL.read_text(encoding="utf-8"))
     bases = full.get("bases") or {}
@@ -116,7 +118,9 @@ def build_slice_manifest(
             if sem and not wrap:
                 wrap = default_slot_for(sem)
             if wrap and sem:
-                if not pair_allowed(sem, wrap):
+                if not pair_allowed_lab(
+                    sem, wrap, include_experimental=include_experimental
+                ):
                     continue
                 wraps.add(wrap)
                 key = (sem, wrap)

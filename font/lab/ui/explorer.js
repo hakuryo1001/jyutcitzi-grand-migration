@@ -30,8 +30,10 @@
     this.wrap = "full";
     /** @type {Set<string>} selected radicals for the active wrap (multi). */
     this.selectedSems = new Set();
-    /** Thickness filter: "all" | "thin" | "medium" | "thick". */
+    /** Thickness filter: "all" | "thin" | "medium" | "thick" | …. */
     this.thicknessFilter = "all";
+    /** When true, radical chips are only experimental.json for the active wrap. */
+    this.experimental = false;
     this.page = 0;
     this.product = [];
     this.shape = { ok: false, label: "—" };
@@ -53,12 +55,43 @@
     this.wrap = "full";
     this.selectedSems = new Set();
     this.thicknessFilter = "all";
+    this.experimental = false;
     this.page = 0;
   };
 
   LabExplorer.prototype.wrapSemSig = function () {
     const sems = [...this.selectedSems].sort().join("");
-    return (this.wrap || "full") + "|" + sems + "|" + (this.thicknessFilter || "all");
+    return (
+      (this.wrap || "full") +
+      "|" +
+      sems +
+      "|" +
+      (this.thicknessFilter || "all") +
+      "|" +
+      (this.experimental ? "exp" : "ship")
+    );
+  };
+
+  LabExplorer.prototype.setExperimental = function (on) {
+    this.experimental = !!on;
+    const allowed = new Set(this.allSemsForWrap().map((s) => s.char));
+    for (const ch of [...this.selectedSems]) {
+      if (!allowed.has(ch)) this.selectedSems.delete(ch);
+    }
+    if (this.wrap !== "full" && this.selectedSems.size === 0) {
+      const first = this.allSemsForWrap()[0];
+      if (first) this.selectedSems.add(first.char);
+    }
+    const occupied = this.occupiedThicknesses();
+    if (
+      this.thicknessFilter !== "all" &&
+      occupied.indexOf(this.thicknessFilter) < 0
+    ) {
+      this.thicknessFilter = "all";
+    }
+    this.page = 0;
+    if (this._renderSems) this._renderSems();
+    if (this.opts.onChange) this.opts.onChange(this);
   };
 
   LabExplorer.prototype.onsetCount = function () {
@@ -297,8 +330,10 @@
 
   LabExplorer.prototype.allSemsForWrap = function () {
     if (this.wrap === "full") return [];
-    const by = this.inv.semanophores_by_wrap || {};
-    return by[this.wrap] || [];
+    const source = this.experimental
+      ? this.inv.experimental_by_wrap
+      : this.inv.semanophores_by_wrap;
+    return ((source || {})[this.wrap] || []).slice();
   };
 
   LabExplorer.prototype.semsForWrap = function () {
@@ -314,17 +349,23 @@
   /** Thicknesses that actually list radicals, in thin / medium / thick order. */
   LabExplorer.prototype.occupiedThicknesses = function () {
     const order = ["thin", "medium", "thick"];
+    const seen = [];
+    const add = (k) => {
+      if (k && seen.indexOf(k) < 0) seen.push(k);
+    };
     const wrapMeta = (this.inv.wraps || []).find((w) => w.id === this.wrap);
     const by = wrapMeta && wrapMeta.by_class;
     if (by) {
       const extra = Object.keys(by).filter((k) => order.indexOf(k) < 0);
-      return order.concat(extra).filter((k) => (by[k] || []).length);
+      for (const k of order.concat(extra)) {
+        if ((by[k] || []).length) add(k);
+      }
     }
-    const seen = [];
     for (const s of this.allSemsForWrap()) {
-      if (s.thickness && seen.indexOf(s.thickness) < 0) seen.push(s.thickness);
+      if (s.thickness) add(s.thickness);
     }
-    return order.filter((k) => seen.indexOf(k) >= 0);
+    const extras = seen.filter((k) => order.indexOf(k) < 0);
+    return order.filter((k) => seen.indexOf(k) >= 0).concat(extras);
   };
 
   /** Mount pickers into DOM hosts. opts: {onChange} */

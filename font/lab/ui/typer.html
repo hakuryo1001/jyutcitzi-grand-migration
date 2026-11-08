@@ -356,6 +356,7 @@
   .chip.on { border-color: var(--accent); background: #2a2618; color: var(--accent); }
   .chip.sem { font-size: 1.1rem; min-width: 2rem; }
   /* Weight filter sits above the chip box. */
+  #source-row { margin: 0.35rem 0; }
   #sem-weight {
     margin: 0.35rem 0 0;
   }
@@ -677,6 +678,10 @@
   <div class="panel">
     <h2>Semanophore (radical)</h2>
     <p class="help">Pick one radical for the selected typer cell.</p>
+    <div class="btn-row" id="source-row" role="group" aria-label="Radical source">
+      <button type="button" class="chip on" id="source-classified" aria-pressed="true">Classified</button>
+      <button type="button" class="chip" id="include-experimental" aria-pressed="false">Experimental</button>
+    </div>
     <div id="sem-weight"></div>
     <div id="sem-actions" hidden>
       <div class="btn-row">
@@ -824,7 +829,7 @@
     if (row.nucleus) q.set("nucleus", row.nucleus);
     if (row.coda && row.coda.length) q.set("coda", row.coda.join(","));
     if (row.tone) q.set("tone", row.tone);
-    // Prefer roman when it looks like explorer roman (ascii) — still send atoms as source of truth
+    if (state.explorer && state.explorer.experimental) q.set("include_experimental", "1");
     return q;
   }
 
@@ -980,6 +985,7 @@
     if (parse.nucleus) q.set("nucleus", parse.nucleus);
     if (parse.coda && parse.coda.length) q.set("coda", parse.coda.join(","));
     if (parse.tone) q.set("tone", parse.tone);
+    if (state.explorer && state.explorer.experimental) q.set("include_experimental", "1");
     return q;
   }
 
@@ -1890,6 +1896,7 @@
           samples: [token, "baa", "baa1", "漢"].filter(Boolean),
           rules: state.rules,
           layout: state.layout,
+          include_experimental: !!(state.explorer && state.explorer.experimental),
         }),
       });
       if (!r.ok) throw new Error(r.error || "build failed");
@@ -1942,6 +1949,8 @@
         const m = c.key.match(/\.classes\.(.+)$/);
         if (m && s.classes && s.classes[m[1]]) return s.classes[m[1]].slice();
       }
+      // No stored class: keep the scene preset (1:3 / 1:2 / 1:1), not the shared slot sem.
+      if (thickness) return c.local.slice();
       return (s && s.sem) || c.local;
     }
     if (c.kind === "inner") {
@@ -1962,6 +1971,8 @@
           if (Array.isArray(entry["*"])) return entry["*"].slice();
         }
       }
+      // No stored structure inner: keep the scene preset, not the shared slot inner.
+      if (th) return c.local.slice();
       if (s && s.inner) return s.inner.slice();
       if (sc.wrap_inner) return sc.wrap_inner.slice();
       return c.local.slice();
@@ -3024,6 +3035,16 @@
         nextPage: $("nextPage"),
       };
       state.explorer.mount(explorerHosts);
+      const setSource = (experimental) => {
+        if (state.explorer.experimental === experimental) return;
+        $("source-classified").classList.toggle("on", !experimental);
+        $("source-classified").setAttribute("aria-pressed", experimental ? "false" : "true");
+        $("include-experimental").classList.toggle("on", experimental);
+        $("include-experimental").setAttribute("aria-pressed", experimental ? "true" : "false");
+        state.explorer.setExperimental(experimental);
+      };
+      $("source-classified").onclick = () => setSource(false);
+      $("include-experimental").onclick = () => setSource(true);
 
       if (saved && Array.isArray(saved.cells)) {
         for (let i = 0; i < MAX_LINE; i++) {

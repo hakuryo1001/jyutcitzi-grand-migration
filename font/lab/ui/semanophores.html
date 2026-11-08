@@ -75,6 +75,7 @@
   button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   .chip-row, .btn-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #source-row { margin-top: 0.45rem; }
   .chip {
     appearance: none; border: 1px solid var(--line); background: var(--bg);
     color: var(--ink); border-radius: 4px; padding: 0.18rem 0.45rem;
@@ -215,6 +216,10 @@
 <aside class="pick">
   <h2>Filter</h2>
   <input type="search" id="search" placeholder="Search radical" autocomplete="off"/>
+  <div class="chip-row" id="source-row" role="group" aria-label="Radical source">
+    <button type="button" class="chip on" id="source-classified" aria-pressed="true">Classified</button>
+    <button type="button" class="chip" id="include-experimental" aria-pressed="false">Experimental</button>
+  </div>
   <h2>Wrap family</h2>
   <div class="chip-row" id="wraps"></div>
   <h2>Radicals</h2>
