@@ -16,6 +16,21 @@ Duplicates across different categories are never ever to be eliminated.
 
 5. In terms of design philosophy, the semanophore-ful jyutcitzi should not be thought as a backwards compatible extension of the Chinese character, but an idealized, refined, intelligently designed writing system inspired by Chinese characters. It is a Sinoglyphic wirting system that would have evolved into being if the Chinese characters were forced to evolve and purge itself of its exceptions, simplify and elegantize its internal logic.
 
+Compound semanophores
+
+To fully realise the potential of jyutcitzi not just as phonetic script but a complete two-dimensional phonosemantic script, where there phonetics is one dimension and semantics the other dimension, I have come to realise that the following should guide us. 
+
+1. we should aim to build a fully combinatorial semanophore system - a compound ideograph system. 
+2. we should give names to the semantic letters like "nang" or "nang-jau" for"䏍". 
+3. the compound semanophore system should have an ultimate limit of 4 (myabe up to 6) semanophores. 
+4. Semanophoric jyutcitzi glyphs could only have 1 accompanying semanophore per letter. Beyond that, the semanophores dissolve into their own glyph - a cpound ideograph.
+5. It should be possible that in the future, when have spaces, we no longer adhere to a Chinese-character-centric aesthetic logic where semanophores attach by syllable and not word (which is what the Assyrians and Egyptians did). Consider the word "party" 并乍天子, which is written as 亻并乍亻天子 in a syllable-centric asethetic. we should technologically enable the possibility of writing this word as 亻并乍天子, where the 亻is attached to 并乍天子 as a whole word. The phonetic letters might be organized into syllables, no problem. But the semanophore should be able to detatch. In the ultimate, the top and left semanophores are to be grouped and placed on the left, and the bottom and right semanophores are to be grouped and placed ont he right - like two pieces of bread sandwiching the spelled out word in the middle. For example "artificial intellgience": 亻乍天子夫必厶亾冇量 黹䏍千天旡力子止云厶. 
+
+Another method for these compoud semanophores is to incorporate them in the fashion of okurigana, where they replace the first letter, so for example, "party" 并乍天子 could be spelled [tb(lr(女乐), 灬)]天子.
+
+
+Indeed, in the long run, i think it might be worthwhile to conceptualise this writing system as a fully evolved and systematised sinoglyph system that renders Chinese characters irrelevant and maybe even intellectually unsuitable. 
+
 ## Basic classification taxonomy
 
 ```json
