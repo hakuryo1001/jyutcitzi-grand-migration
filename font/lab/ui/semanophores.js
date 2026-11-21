@@ -3,7 +3,7 @@
   const STAGE = 360;
   const MAX_ASPECT = 4;
   const CJK =
-    '"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Songti SC","LabRare",sans-serif';
+    '"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Songti SC","BabelStone Han",sans-serif';
   const PROBE = "\uE000";
   const IDC_CODES = new Set(["LR", "LL", "UD", "UU", "OC", "OD", "OL", "OR", "LD"]);
   const IDCS = [
@@ -464,7 +464,7 @@
     bind();
     const rareReady =
       document.fonts && document.fonts.load
-        ? document.fonts.load('48px "LabRare"').catch(() => {})
+        ? document.fonts.load('48px "BabelStone Han"').catch(() => {})
         : Promise.resolve();
     try {
       const res = await fetch("/api/inventory");

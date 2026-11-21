@@ -19,7 +19,6 @@ from build.geometry_docs import design_grid_for
 from jczspec.inventory import LEGACY_TONE_ATOMS, TONE_ATOMS, TONE_MN_FROM_LEGACY, UNARY_MARK
 
 REPO = Path(__file__).resolve().parents[2]
-RARE_FONT = REPO / "font" / "fonts" / "fallback" / "rare-cjk.ttf"
 
 
 class _PathOnlyPen:
@@ -86,12 +85,29 @@ def _glyph_to_svg_d(
     return pen.getCommands(), bp.bounds
 
 
+def _babelstone_path() -> Path | None:
+    """Installed BabelStone Han. Not a repo subset."""
+    names = ("BabelStoneHan.ttf", "BabelStone Han.ttf")
+    roots = (
+        Path.home() / "Library" / "Fonts",
+        Path("/Library/Fonts"),
+        Path("/System/Library/Fonts"),
+        Path("/System/Library/Fonts/Supplemental"),
+    )
+    for root in roots:
+        for name in names:
+            path = root / name
+            if path.is_file():
+                return path
+    return None
+
+
 @lru_cache(maxsize=1)
-def _open_rare() -> dict | None:
-    """Lab-only Arphic subset for semanophores missing from every host face."""
-    if not RARE_FONT.exists():
+def _open_babelstone() -> dict | None:
+    path = _babelstone_path()
+    if path is None:
         return None
-    font, gs, cmap, upm = _open_host(str(RARE_FONT))
+    font, gs, cmap, upm = _open_host(str(path))
     return {"font": font, "gs": gs, "cmap": cmap, "upm": upm}
 
 
@@ -106,15 +122,14 @@ def _single_cp(atom: str) -> int | None:
     return cp
 
 
-def _rare_outline(host: dict, atom: str) -> dict | None:
-    """Scale a rare-cjk glyph into the face em. None when this atom is not covered."""
+def _babelstone_outline(host: dict, atom: str) -> dict | None:
+    """Scale a BabelStone Han glyph into the face em when the host has no outline."""
     cp = _single_cp(atom)
-    rare = _open_rare()
-    if cp is None or rare is None or cp not in rare["cmap"]:
+    src = _open_babelstone()
+    if cp is None or src is None or cp not in src["cmap"]:
         return None
-    rare_upm = float(rare["upm"] or 1024)
-    scale = float(host.get("upm") or 1000) / rare_upm
-    d, bounds = _glyph_to_svg_d(rare["gs"], rare["cmap"][cp], scale=scale)
+    scale = float(host.get("upm") or 1000) / float(src["upm"] or 1024)
+    d, bounds = _glyph_to_svg_d(src["gs"], src["cmap"][cp], scale=scale)
     if not d or bounds is None:
         return None
     return {
@@ -122,11 +137,11 @@ def _rare_outline(host: dict, atom: str) -> dict | None:
         "ink": list(bounds),
         "src_box": None,
         "mode": "stretch",
-        "tag": "rare_fallback",
+        "tag": "babelstone",
     }
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def _open_host(letter_source: str) -> tuple[object, object, dict, int]:
     src = TTFont(letter_source)
     gs = src.getGlyphSet()
@@ -231,9 +246,9 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
             "mode": "stretch",
             "tag": tag,
         }
-    rare = _rare_outline(host, atom)
-    if rare is not None:
-        return rare
+    borrowed = _babelstone_outline(host, atom)
+    if borrowed is not None:
+        return borrowed
     return {
         "d": "",
         "ink": [0, 0, 1000, 1000],
