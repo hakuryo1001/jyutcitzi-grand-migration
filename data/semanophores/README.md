@@ -2,6 +2,14 @@
 
 The glyphs chosen here are not the "philosophical" ideals, but the visual glyphs chosen. Therefore, for s-left ⿰ glyphs, it's "亻" not 人. We are picking out the ones that get combined. Not their values.
 
+| File | Role |
+| --- | --- |
+| `all.json` | Shipping inventory (font, IME, lab default) |
+| `analytics.json` | Generated inventory report (counts, stroke averages by class/wrap, font glyph counts). Regenerate: `python -m jczspec.cli analytics-semanophores` |
+| `unihan_strokes.json` | Cached Unihan `kTotalStrokes` for chars in `all.json` (stroke averages) |
+| `experimental.json` | Lab-optional queue; not shipped (currently empty after fold into `all.json`) |
+| `rejected.json` | Culled from recent git history; not consumed. `from_experimental` is the experimental/unclassified queue drops; the rest are other inventory culls (e.g. one-placement). |
+
 Duplicates across different categories are never ever to be eliminated.
 
 ## Some thoughts and decisions

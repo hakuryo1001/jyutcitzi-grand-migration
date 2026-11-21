@@ -19,9 +19,10 @@ Prefer Python 3.12 if 3.14 wheels misbehave.
 python -m jczspec.cli write-letters
 python -m jczspec.cli enumerate-slots
 python -m jczspec.cli enumerate-wraps
+python -m jczspec.cli analytics-semanophores
 ```
 
-Writes [`spec/letters.json`](../spec/letters.json), [`spec/slots.json`](../spec/slots.json), [`spec/wrapslots.json`](../spec/wrapslots.json).
+Writes [`spec/letters.json`](../spec/letters.json), [`spec/slots.json`](../spec/slots.json), [`spec/wrapslots.json`](../spec/wrapslots.json), and refreshes [`data/semanophores/analytics.json`](../data/semanophores/analytics.json) from `all.json` (stroke averages need `data/semanophores/unihan_strokes.json`).
 
 ## Fonts
 

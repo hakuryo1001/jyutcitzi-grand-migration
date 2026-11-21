@@ -539,8 +539,8 @@ def build_corpus() -> list[dict]:
         by_class = slot_info.get("by_class")
         if by_class:
             for th, chars in by_class.items():
-                # 𰃦 (s-cap medium) has no outline; that thickness is not emitted.
-                present = [c for c in chars if c != "𰃦"]
+                # s-cap medium Ext forms: no outline on PMingLiU (family not emitted).
+                present = [c for c in chars if c not in {"𰃦", "𦉪"}]
                 if present:
                     wrap_samples.append(
                         (f"{wrap}/{th}", encode_semanophore(present[0], wrap))
