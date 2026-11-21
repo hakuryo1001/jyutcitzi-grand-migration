@@ -5,8 +5,10 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from fontTools.misc.transform import Transform
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from build.compile_real import (
@@ -17,6 +19,7 @@ from build.geometry_docs import design_grid_for
 from jczspec.inventory import LEGACY_TONE_ATOMS, TONE_ATOMS, TONE_MN_FROM_LEGACY, UNARY_MARK
 
 REPO = Path(__file__).resolve().parents[2]
+RARE_FONT = REPO / "font" / "fonts" / "fallback" / "rare-cjk.ttf"
 
 
 class _PathOnlyPen:
@@ -64,15 +67,63 @@ class _PathOnlyPen:
         return " ".join(self.parts)
 
 
-def _glyph_to_svg_d(src_gs, name: str) -> tuple[str, tuple[float, float, float, float] | None]:
+def _glyph_to_svg_d(
+    src_gs, name: str, *, scale: float = 1.0
+) -> tuple[str, tuple[float, float, float, float] | None]:
     pen = SVGPathPen(src_gs)
     bp = BoundsPen(src_gs)
+    draw_pen: object = pen
+    draw_bp: object = bp
+    if scale != 1.0:
+        t = Transform(scale, 0, 0, scale, 0, 0)
+        draw_pen = TransformPen(pen, t)
+        draw_bp = TransformPen(bp, t)
     try:
-        src_gs[name].draw(bp)
-        src_gs[name].draw(pen)
+        src_gs[name].draw(draw_bp)
+        src_gs[name].draw(draw_pen)
     except Exception:
         return "", None
     return pen.getCommands(), bp.bounds
+
+
+@lru_cache(maxsize=1)
+def _open_rare() -> dict | None:
+    """Lab-only Arphic subset for semanophores missing from every host face."""
+    if not RARE_FONT.exists():
+        return None
+    font, gs, cmap, upm = _open_host(str(RARE_FONT))
+    return {"font": font, "gs": gs, "cmap": cmap, "upm": upm}
+
+
+def _single_cp(atom: str) -> int | None:
+    cp = None
+    n = 0
+    for ch in atom or "":
+        n += 1
+        if n > 1:
+            return None
+        cp = ord(ch)
+    return cp
+
+
+def _rare_outline(host: dict, atom: str) -> dict | None:
+    """Scale a rare-cjk glyph into the face em. None when this atom is not covered."""
+    cp = _single_cp(atom)
+    rare = _open_rare()
+    if cp is None or rare is None or cp not in rare["cmap"]:
+        return None
+    rare_upm = float(rare["upm"] or 1024)
+    scale = float(host.get("upm") or 1000) / rare_upm
+    d, bounds = _glyph_to_svg_d(rare["gs"], rare["cmap"][cp], scale=scale)
+    if not d or bounds is None:
+        return None
+    return {
+        "d": d,
+        "ink": list(bounds),
+        "src_box": None,
+        "mode": "stretch",
+        "tag": "rare_fallback",
+    }
 
 
 @lru_cache(maxsize=4)
@@ -180,6 +231,9 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
             "mode": "stretch",
             "tag": tag,
         }
+    rare = _rare_outline(host, atom)
+    if rare is not None:
+        return rare
     return {
         "d": "",
         "ink": [0, 0, 1000, 1000],

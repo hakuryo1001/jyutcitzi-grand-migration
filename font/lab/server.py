@@ -56,6 +56,7 @@ from lab.slice_manifest import DEFAULT_SAMPLES, build_slice_manifest  # noqa: E4
 UI = PKG / "lab" / "ui"
 SCRATCH = PKG / "lab" / "scratch"
 FULL = PKG / "engine" / "full.json"
+RARE_FONT = REPO / "font" / "fonts" / "fallback" / "rare-cjk.ttf"
 
 BASES = [
     "source-han-sans-regular",
@@ -720,6 +721,11 @@ class Handler(BaseHTTPRequestHandler):
                 ".mjs": "application/javascript; charset=utf-8",
             }.get(fp.suffix, "application/octet-stream")
             return self._send(200, fp.read_bytes(), ctype)
+
+        if u.path == "/lab/fonts/rare-cjk.ttf":
+            if RARE_FONT.is_file():
+                return self._send(200, RARE_FONT.read_bytes(), "font/ttf")
+            return self._send(404, b"missing font", "text/plain")
 
         if u.path.startswith("/lab/scratch/") and u.path.endswith(".ttf"):
             rel = u.path[len("/lab/") :]
