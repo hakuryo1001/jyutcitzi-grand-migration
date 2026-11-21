@@ -2,54 +2,63 @@
   "source": "data/semanophores/all.json",
   "strokes_source": "data/semanophores/unihan_strokes.json",
   "totals": {
-    "unique_semanophores": 570,
-    "slot_placements": 570,
+    "unique_semanophores": 574,
+    "slot_placements": 574,
     "wrap_families": 9,
     "unclassified": 0,
     "multi_slot_chars": 0,
-    "avg_strokes": 6.608,
-    "median_strokes": 6,
+    "avg_strokes": 6.623,
+    "median_strokes": 6.0,
     "min_strokes": 1,
     "max_strokes": 18,
     "strokes_coverage": {
-      "with": 567,
-      "missing": 3,
+      "with": 562,
+      "missing": 12,
       "missing_chars": [
         "⺈",
         "⺼",
-        "〇"
+        "〇",
+        "产",
+        "厃",
+        "尸",
+        "屵",
+        "戶",
+        "牜",
+        "耂",
+        "𠃜",
+        "𦚏"
       ]
     }
   },
   "by_thickness": {
     "thin": {
       "semanophores": 44,
-      "count_with_strokes": 44,
-      "count_missing_strokes": 0,
-      "avg_strokes": 3.477,
-      "median_strokes": 3.0,
+      "count_with_strokes": 43,
+      "count_missing_strokes": 1,
+      "avg_strokes": 3.488,
+      "median_strokes": 3,
       "min_strokes": 1,
       "max_strokes": 9,
       "font_glyphs_sum": 7304,
       "font_radical_outlines_sum": 44
     },
     "medium": {
-      "semanophores": 135,
-      "count_with_strokes": 132,
+      "semanophores": 134,
+      "count_with_strokes": 131,
       "count_missing_strokes": 3,
-      "avg_strokes": 4.894,
-      "median_strokes": 5.0,
+      "avg_strokes": 4.847,
+      "median_strokes": 5,
       "min_strokes": 1,
       "max_strokes": 11,
       "font_glyphs_sum": 4665,
       "font_radical_outlines_sum": 136
     },
     "thick": {
-      "semanophores": 390,
-      "count_with_strokes": 390,
-      "count_missing_strokes": 0,
-      "avg_strokes": 7.551,
-      "median_strokes": 7.0,
+      "semanophores": 395,
+      "count_with_strokes": 387,
+      "count_missing_strokes": 8,
+      "avg_strokes": 7.581,
+      "median_strokes": 7,
       "min_strokes": 2,
       "max_strokes": 18,
       "font_glyphs_sum": 5518,
@@ -70,12 +79,12 @@
   "by_wrap": {
     "s-left": {
       "idc": "⿰",
-      "semanophores": 193,
+      "semanophores": 202,
       "by_thickness": {
         "thin": {
-          "semanophores": 12,
+          "semanophores": 13,
           "count_with_strokes": 12,
-          "count_missing_strokes": 0,
+          "count_missing_strokes": 1,
           "avg_strokes": 4.417,
           "median_strokes": 3.0,
           "min_strokes": 2,
@@ -84,22 +93,22 @@
           "font_radical_outlines": 12
         },
         "medium": {
-          "semanophores": 91,
-          "count_with_strokes": 90,
+          "semanophores": 90,
+          "count_with_strokes": 89,
           "count_missing_strokes": 1,
-          "avg_strokes": 5.244,
-          "median_strokes": 5.0,
+          "avg_strokes": 5.18,
+          "median_strokes": 5,
           "min_strokes": 1,
           "max_strokes": 11,
           "font_glyphs": 933,
           "font_radical_outlines": 91
         },
         "thick": {
-          "semanophores": 90,
-          "count_with_strokes": 90,
-          "count_missing_strokes": 0,
-          "avg_strokes": 8.889,
-          "median_strokes": 9.0,
+          "semanophores": 99,
+          "count_with_strokes": 91,
+          "count_missing_strokes": 8,
+          "avg_strokes": 8.912,
+          "median_strokes": 9,
           "min_strokes": 2,
           "max_strokes": 18,
           "font_glyphs": 933,
@@ -107,7 +116,7 @@
         }
       },
       "count_with_strokes": 192,
-      "count_missing_strokes": 1,
+      "count_missing_strokes": 10,
       "avg_strokes": 6.901,
       "median_strokes": 7.0,
       "min_strokes": 1,
@@ -133,7 +142,7 @@
     },
     "s-right": {
       "idc": "⿰",
-      "semanophores": 179,
+      "semanophores": 178,
       "by_thickness": {
         "thin": {
           "semanophores": 3,
@@ -158,21 +167,21 @@
           "font_radical_outlines": 28
         },
         "thick": {
-          "semanophores": 148,
-          "count_with_strokes": 148,
+          "semanophores": 147,
+          "count_with_strokes": 147,
           "count_missing_strokes": 0,
-          "avg_strokes": 8.73,
-          "median_strokes": 9.0,
+          "avg_strokes": 8.735,
+          "median_strokes": 9,
           "min_strokes": 2,
           "max_strokes": 18,
           "font_glyphs": 933,
           "font_radical_outlines": 148
         }
       },
-      "count_with_strokes": 179,
+      "count_with_strokes": 178,
       "count_missing_strokes": 0,
       "avg_strokes": 7.899,
-      "median_strokes": 8,
+      "median_strokes": 8.0,
       "min_strokes": 1,
       "max_strokes": 18,
       "font_by_thickness": {
@@ -253,7 +262,7 @@
     },
     "s-bottom": {
       "idc": "⿱",
-      "semanophores": 137,
+      "semanophores": 134,
       "by_thickness": {
         "thin": {
           "semanophores": 11,
@@ -276,21 +285,21 @@
           "max_strokes": null
         },
         "thick": {
-          "semanophores": 125,
-          "count_with_strokes": 125,
+          "semanophores": 122,
+          "count_with_strokes": 122,
           "count_missing_strokes": 0,
-          "avg_strokes": 5.408,
-          "median_strokes": 5,
+          "avg_strokes": 5.426,
+          "median_strokes": 5.0,
           "min_strokes": 2,
           "max_strokes": 15,
           "font_glyphs": 853,
           "font_radical_outlines": 125
         }
       },
-      "count_with_strokes": 136,
+      "count_with_strokes": 133,
       "count_missing_strokes": 1,
-      "avg_strokes": 5.199,
-      "median_strokes": 5.0,
+      "avg_strokes": 5.211,
+      "median_strokes": 5,
       "min_strokes": 1,
       "max_strokes": 15,
       "font_by_thickness": {
@@ -439,19 +448,8 @@
     },
     "s-top-right-cover": {
       "idc": "⿹",
-      "semanophores": 2,
+      "semanophores": 1,
       "by_thickness": {
-        "thin": {
-          "semanophores": 1,
-          "count_with_strokes": 1,
-          "count_missing_strokes": 0,
-          "avg_strokes": 3.0,
-          "median_strokes": 3,
-          "min_strokes": 3,
-          "max_strokes": 3,
-          "font_glyphs": 933,
-          "font_radical_outlines": 1
-        },
         "thick": {
           "semanophores": 1,
           "count_with_strokes": 1,
@@ -464,11 +462,11 @@
           "font_radical_outlines": 1
         }
       },
-      "count_with_strokes": 2,
+      "count_with_strokes": 1,
       "count_missing_strokes": 0,
-      "avg_strokes": 3.5,
-      "median_strokes": 3.5,
-      "min_strokes": 3,
+      "avg_strokes": 4.0,
+      "median_strokes": 4,
+      "min_strokes": 4,
       "max_strokes": 4,
       "font_by_thickness": {
         "unclassified": {
@@ -536,28 +534,28 @@
   },
   "by_idc": {
     "⿰": {
-      "semanophores": 372,
+      "semanophores": 380,
       "wraps": [
         "s-left",
         "s-right"
       ],
-      "count_with_strokes": 371,
-      "count_missing_strokes": 1,
-      "avg_strokes": 7.383,
-      "median_strokes": 7,
+      "count_with_strokes": 370,
+      "count_missing_strokes": 10,
+      "avg_strokes": 7.381,
+      "median_strokes": 7.0,
       "min_strokes": 1,
       "max_strokes": 18
     },
     "⿱": {
-      "semanophores": 186,
+      "semanophores": 183,
       "wraps": [
         "s-bottom",
         "s-top"
       ],
-      "count_with_strokes": 184,
+      "count_with_strokes": 181,
       "count_missing_strokes": 2,
-      "avg_strokes": 5.212,
-      "median_strokes": 5.0,
+      "avg_strokes": 5.221,
+      "median_strokes": 5,
       "min_strokes": 1,
       "max_strokes": 15
     },
@@ -598,15 +596,15 @@
       "max_strokes": 5
     },
     "⿹": {
-      "semanophores": 2,
+      "semanophores": 1,
       "wraps": [
         "s-top-right-cover"
       ],
-      "count_with_strokes": 2,
+      "count_with_strokes": 1,
       "count_missing_strokes": 0,
-      "avg_strokes": 3.5,
-      "median_strokes": 3.5,
-      "min_strokes": 3,
+      "avg_strokes": 4.0,
+      "median_strokes": 4,
+      "min_strokes": 4,
       "max_strokes": 4
     },
     "⿺": {
@@ -624,14 +622,14 @@
   },
   "unicode": {
     "planes": {
-      "BMP": 524,
+      "BMP": 528,
       "TIP": 44,
       "plane-3": 2
     },
     "blocks": {
-      "CJK-URO": 488,
+      "CJK-URO": 493,
       "Ext-B": 40,
-      "Ext-A": 33,
+      "Ext-A": 32,
       "CJK-Radicals-Supplement": 2,
       "Ext-E": 2,
       "Ext-F": 2,

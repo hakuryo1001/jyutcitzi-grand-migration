@@ -1,5 +1,5 @@
 {
-  "note": "Radicals culled from the semanophore inventories and not present in the current all.json or experimental.json. from_experimental holds queue drops (including the old unclassified.json rename). classified / flat hold other culls (e.g. one-placement removals from all.json). Not consumed by enumerate-wraps, the font, or the IME.",
+  "note": "Radicals culled from the semanophore inventories and not present in the current all.json or experimental.json. from_experimental holds queue drops (including the old unclassified.json rename). classified / flat hold other culls (e.g. one-placement removals from all.json), including glyphs old.json listed that all.json does not admit. Not consumed by enumerate-wraps, the font, or the IME.",
   "from_experimental": {
     "classified": {
       "⿰": {
@@ -168,6 +168,9 @@
   "classified": {
     "⿰": {
       "s-left": {
+        "medium": [
+          "⾘"
+        ],
         "unspecified": [
           "大",
           "子",
@@ -197,9 +200,19 @@
         ]
       },
       "s-bottom": {
+        "thick": [
+          "行"
+        ],
         "unspecified": [
           "井",
           "龜"
+        ]
+      }
+    },
+    "⿵": {
+      "s-cap": {
+        "medium": [
+          "𰃦"
         ]
       }
     },
@@ -237,6 +250,7 @@
     "⺝",
     "㐫",
     "㓞",
+    "㕣",
     "㞋",
     "㠯",
     "㪅",
@@ -266,6 +280,7 @@
     "巩",
     "干",
     "弁",
+    "悤",
     "攸",
     "朩",
     "止",
@@ -278,6 +293,7 @@
     "老",
     "耎",
     "耴",
+    "芻",
     "襾",
     "赤",
     "辰",
@@ -292,12 +308,14 @@
     "𠃓",
     "𠕁",
     "𠕋",
+    "𠚤",
     "𠬞",
     "𠬤",
     "𠮛",
     "𡈼",
     "𡉵",
     "𡭕",
+    "𡿺",
     "𢀖",
     "𢀳",
     "𢆉",
@@ -310,11 +328,13 @@
     "𣏟",
     "𤰔",
     "𤴓",
+    "𦉪",
     "𦔮",
     "𦚏",
     "𦣻",
     "𦥑",
     "𦭝",
+    "𧰨",
     "𪠲",
     "𪧷",
     "𪩲",
