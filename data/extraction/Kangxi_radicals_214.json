@@ -1,0 +1,1507 @@
+{
+  "source": "Kangxi_radicals_214",
+  "description": "Unicode Kangxi Radicals code points and NFKC equivalents",
+  "source_url": "https://www.unicode.org/charts/PDF/U2F00.pdf",
+  "record_count": 214,
+  "records": [
+    {
+      "number": 1,
+      "radical_symbol": "⼀",
+      "standard_character_NFKC": "一",
+      "codepoint": "U+2F00",
+      "unicode_name": "KANGXI RADICAL ONE"
+    },
+    {
+      "number": 2,
+      "radical_symbol": "⼁",
+      "standard_character_NFKC": "丨",
+      "codepoint": "U+2F01",
+      "unicode_name": "KANGXI RADICAL LINE"
+    },
+    {
+      "number": 3,
+      "radical_symbol": "⼂",
+      "standard_character_NFKC": "丶",
+      "codepoint": "U+2F02",
+      "unicode_name": "KANGXI RADICAL DOT"
+    },
+    {
+      "number": 4,
+      "radical_symbol": "⼃",
+      "standard_character_NFKC": "丿",
+      "codepoint": "U+2F03",
+      "unicode_name": "KANGXI RADICAL SLASH"
+    },
+    {
+      "number": 5,
+      "radical_symbol": "⼄",
+      "standard_character_NFKC": "乙",
+      "codepoint": "U+2F04",
+      "unicode_name": "KANGXI RADICAL SECOND"
+    },
+    {
+      "number": 6,
+      "radical_symbol": "⼅",
+      "standard_character_NFKC": "亅",
+      "codepoint": "U+2F05",
+      "unicode_name": "KANGXI RADICAL HOOK"
+    },
+    {
+      "number": 7,
+      "radical_symbol": "⼆",
+      "standard_character_NFKC": "二",
+      "codepoint": "U+2F06",
+      "unicode_name": "KANGXI RADICAL TWO"
+    },
+    {
+      "number": 8,
+      "radical_symbol": "⼇",
+      "standard_character_NFKC": "亠",
+      "codepoint": "U+2F07",
+      "unicode_name": "KANGXI RADICAL LID"
+    },
+    {
+      "number": 9,
+      "radical_symbol": "⼈",
+      "standard_character_NFKC": "人",
+      "codepoint": "U+2F08",
+      "unicode_name": "KANGXI RADICAL MAN"
+    },
+    {
+      "number": 10,
+      "radical_symbol": "⼉",
+      "standard_character_NFKC": "儿",
+      "codepoint": "U+2F09",
+      "unicode_name": "KANGXI RADICAL LEGS"
+    },
+    {
+      "number": 11,
+      "radical_symbol": "⼊",
+      "standard_character_NFKC": "入",
+      "codepoint": "U+2F0A",
+      "unicode_name": "KANGXI RADICAL ENTER"
+    },
+    {
+      "number": 12,
+      "radical_symbol": "⼋",
+      "standard_character_NFKC": "八",
+      "codepoint": "U+2F0B",
+      "unicode_name": "KANGXI RADICAL EIGHT"
+    },
+    {
+      "number": 13,
+      "radical_symbol": "⼌",
+      "standard_character_NFKC": "冂",
+      "codepoint": "U+2F0C",
+      "unicode_name": "KANGXI RADICAL DOWN BOX"
+    },
+    {
+      "number": 14,
+      "radical_symbol": "⼍",
+      "standard_character_NFKC": "冖",
+      "codepoint": "U+2F0D",
+      "unicode_name": "KANGXI RADICAL COVER"
+    },
+    {
+      "number": 15,
+      "radical_symbol": "⼎",
+      "standard_character_NFKC": "冫",
+      "codepoint": "U+2F0E",
+      "unicode_name": "KANGXI RADICAL ICE"
+    },
+    {
+      "number": 16,
+      "radical_symbol": "⼏",
+      "standard_character_NFKC": "几",
+      "codepoint": "U+2F0F",
+      "unicode_name": "KANGXI RADICAL TABLE"
+    },
+    {
+      "number": 17,
+      "radical_symbol": "⼐",
+      "standard_character_NFKC": "凵",
+      "codepoint": "U+2F10",
+      "unicode_name": "KANGXI RADICAL OPEN BOX"
+    },
+    {
+      "number": 18,
+      "radical_symbol": "⼑",
+      "standard_character_NFKC": "刀",
+      "codepoint": "U+2F11",
+      "unicode_name": "KANGXI RADICAL KNIFE"
+    },
+    {
+      "number": 19,
+      "radical_symbol": "⼒",
+      "standard_character_NFKC": "力",
+      "codepoint": "U+2F12",
+      "unicode_name": "KANGXI RADICAL POWER"
+    },
+    {
+      "number": 20,
+      "radical_symbol": "⼓",
+      "standard_character_NFKC": "勹",
+      "codepoint": "U+2F13",
+      "unicode_name": "KANGXI RADICAL WRAP"
+    },
+    {
+      "number": 21,
+      "radical_symbol": "⼔",
+      "standard_character_NFKC": "匕",
+      "codepoint": "U+2F14",
+      "unicode_name": "KANGXI RADICAL SPOON"
+    },
+    {
+      "number": 22,
+      "radical_symbol": "⼕",
+      "standard_character_NFKC": "匚",
+      "codepoint": "U+2F15",
+      "unicode_name": "KANGXI RADICAL RIGHT OPEN BOX"
+    },
+    {
+      "number": 23,
+      "radical_symbol": "⼖",
+      "standard_character_NFKC": "匸",
+      "codepoint": "U+2F16",
+      "unicode_name": "KANGXI RADICAL HIDING ENCLOSURE"
+    },
+    {
+      "number": 24,
+      "radical_symbol": "⼗",
+      "standard_character_NFKC": "十",
+      "codepoint": "U+2F17",
+      "unicode_name": "KANGXI RADICAL TEN"
+    },
+    {
+      "number": 25,
+      "radical_symbol": "⼘",
+      "standard_character_NFKC": "卜",
+      "codepoint": "U+2F18",
+      "unicode_name": "KANGXI RADICAL DIVINATION"
+    },
+    {
+      "number": 26,
+      "radical_symbol": "⼙",
+      "standard_character_NFKC": "卩",
+      "codepoint": "U+2F19",
+      "unicode_name": "KANGXI RADICAL SEAL"
+    },
+    {
+      "number": 27,
+      "radical_symbol": "⼚",
+      "standard_character_NFKC": "厂",
+      "codepoint": "U+2F1A",
+      "unicode_name": "KANGXI RADICAL CLIFF"
+    },
+    {
+      "number": 28,
+      "radical_symbol": "⼛",
+      "standard_character_NFKC": "厶",
+      "codepoint": "U+2F1B",
+      "unicode_name": "KANGXI RADICAL PRIVATE"
+    },
+    {
+      "number": 29,
+      "radical_symbol": "⼜",
+      "standard_character_NFKC": "又",
+      "codepoint": "U+2F1C",
+      "unicode_name": "KANGXI RADICAL AGAIN"
+    },
+    {
+      "number": 30,
+      "radical_symbol": "⼝",
+      "standard_character_NFKC": "口",
+      "codepoint": "U+2F1D",
+      "unicode_name": "KANGXI RADICAL MOUTH"
+    },
+    {
+      "number": 31,
+      "radical_symbol": "⼞",
+      "standard_character_NFKC": "囗",
+      "codepoint": "U+2F1E",
+      "unicode_name": "KANGXI RADICAL ENCLOSURE"
+    },
+    {
+      "number": 32,
+      "radical_symbol": "⼟",
+      "standard_character_NFKC": "土",
+      "codepoint": "U+2F1F",
+      "unicode_name": "KANGXI RADICAL EARTH"
+    },
+    {
+      "number": 33,
+      "radical_symbol": "⼠",
+      "standard_character_NFKC": "士",
+      "codepoint": "U+2F20",
+      "unicode_name": "KANGXI RADICAL SCHOLAR"
+    },
+    {
+      "number": 34,
+      "radical_symbol": "⼡",
+      "standard_character_NFKC": "夂",
+      "codepoint": "U+2F21",
+      "unicode_name": "KANGXI RADICAL GO"
+    },
+    {
+      "number": 35,
+      "radical_symbol": "⼢",
+      "standard_character_NFKC": "夊",
+      "codepoint": "U+2F22",
+      "unicode_name": "KANGXI RADICAL GO SLOWLY"
+    },
+    {
+      "number": 36,
+      "radical_symbol": "⼣",
+      "standard_character_NFKC": "夕",
+      "codepoint": "U+2F23",
+      "unicode_name": "KANGXI RADICAL EVENING"
+    },
+    {
+      "number": 37,
+      "radical_symbol": "⼤",
+      "standard_character_NFKC": "大",
+      "codepoint": "U+2F24",
+      "unicode_name": "KANGXI RADICAL BIG"
+    },
+    {
+      "number": 38,
+      "radical_symbol": "⼥",
+      "standard_character_NFKC": "女",
+      "codepoint": "U+2F25",
+      "unicode_name": "KANGXI RADICAL WOMAN"
+    },
+    {
+      "number": 39,
+      "radical_symbol": "⼦",
+      "standard_character_NFKC": "子",
+      "codepoint": "U+2F26",
+      "unicode_name": "KANGXI RADICAL CHILD"
+    },
+    {
+      "number": 40,
+      "radical_symbol": "⼧",
+      "standard_character_NFKC": "宀",
+      "codepoint": "U+2F27",
+      "unicode_name": "KANGXI RADICAL ROOF"
+    },
+    {
+      "number": 41,
+      "radical_symbol": "⼨",
+      "standard_character_NFKC": "寸",
+      "codepoint": "U+2F28",
+      "unicode_name": "KANGXI RADICAL INCH"
+    },
+    {
+      "number": 42,
+      "radical_symbol": "⼩",
+      "standard_character_NFKC": "小",
+      "codepoint": "U+2F29",
+      "unicode_name": "KANGXI RADICAL SMALL"
+    },
+    {
+      "number": 43,
+      "radical_symbol": "⼪",
+      "standard_character_NFKC": "尢",
+      "codepoint": "U+2F2A",
+      "unicode_name": "KANGXI RADICAL LAME"
+    },
+    {
+      "number": 44,
+      "radical_symbol": "⼫",
+      "standard_character_NFKC": "尸",
+      "codepoint": "U+2F2B",
+      "unicode_name": "KANGXI RADICAL CORPSE"
+    },
+    {
+      "number": 45,
+      "radical_symbol": "⼬",
+      "standard_character_NFKC": "屮",
+      "codepoint": "U+2F2C",
+      "unicode_name": "KANGXI RADICAL SPROUT"
+    },
+    {
+      "number": 46,
+      "radical_symbol": "⼭",
+      "standard_character_NFKC": "山",
+      "codepoint": "U+2F2D",
+      "unicode_name": "KANGXI RADICAL MOUNTAIN"
+    },
+    {
+      "number": 47,
+      "radical_symbol": "⼮",
+      "standard_character_NFKC": "巛",
+      "codepoint": "U+2F2E",
+      "unicode_name": "KANGXI RADICAL RIVER"
+    },
+    {
+      "number": 48,
+      "radical_symbol": "⼯",
+      "standard_character_NFKC": "工",
+      "codepoint": "U+2F2F",
+      "unicode_name": "KANGXI RADICAL WORK"
+    },
+    {
+      "number": 49,
+      "radical_symbol": "⼰",
+      "standard_character_NFKC": "己",
+      "codepoint": "U+2F30",
+      "unicode_name": "KANGXI RADICAL ONESELF"
+    },
+    {
+      "number": 50,
+      "radical_symbol": "⼱",
+      "standard_character_NFKC": "巾",
+      "codepoint": "U+2F31",
+      "unicode_name": "KANGXI RADICAL TURBAN"
+    },
+    {
+      "number": 51,
+      "radical_symbol": "⼲",
+      "standard_character_NFKC": "干",
+      "codepoint": "U+2F32",
+      "unicode_name": "KANGXI RADICAL DRY"
+    },
+    {
+      "number": 52,
+      "radical_symbol": "⼳",
+      "standard_character_NFKC": "幺",
+      "codepoint": "U+2F33",
+      "unicode_name": "KANGXI RADICAL SHORT THREAD"
+    },
+    {
+      "number": 53,
+      "radical_symbol": "⼴",
+      "standard_character_NFKC": "广",
+      "codepoint": "U+2F34",
+      "unicode_name": "KANGXI RADICAL DOTTED CLIFF"
+    },
+    {
+      "number": 54,
+      "radical_symbol": "⼵",
+      "standard_character_NFKC": "廴",
+      "codepoint": "U+2F35",
+      "unicode_name": "KANGXI RADICAL LONG STRIDE"
+    },
+    {
+      "number": 55,
+      "radical_symbol": "⼶",
+      "standard_character_NFKC": "廾",
+      "codepoint": "U+2F36",
+      "unicode_name": "KANGXI RADICAL TWO HANDS"
+    },
+    {
+      "number": 56,
+      "radical_symbol": "⼷",
+      "standard_character_NFKC": "弋",
+      "codepoint": "U+2F37",
+      "unicode_name": "KANGXI RADICAL SHOOT"
+    },
+    {
+      "number": 57,
+      "radical_symbol": "⼸",
+      "standard_character_NFKC": "弓",
+      "codepoint": "U+2F38",
+      "unicode_name": "KANGXI RADICAL BOW"
+    },
+    {
+      "number": 58,
+      "radical_symbol": "⼹",
+      "standard_character_NFKC": "彐",
+      "codepoint": "U+2F39",
+      "unicode_name": "KANGXI RADICAL SNOUT"
+    },
+    {
+      "number": 59,
+      "radical_symbol": "⼺",
+      "standard_character_NFKC": "彡",
+      "codepoint": "U+2F3A",
+      "unicode_name": "KANGXI RADICAL BRISTLE"
+    },
+    {
+      "number": 60,
+      "radical_symbol": "⼻",
+      "standard_character_NFKC": "彳",
+      "codepoint": "U+2F3B",
+      "unicode_name": "KANGXI RADICAL STEP"
+    },
+    {
+      "number": 61,
+      "radical_symbol": "⼼",
+      "standard_character_NFKC": "心",
+      "codepoint": "U+2F3C",
+      "unicode_name": "KANGXI RADICAL HEART"
+    },
+    {
+      "number": 62,
+      "radical_symbol": "⼽",
+      "standard_character_NFKC": "戈",
+      "codepoint": "U+2F3D",
+      "unicode_name": "KANGXI RADICAL HALBERD"
+    },
+    {
+      "number": 63,
+      "radical_symbol": "⼾",
+      "standard_character_NFKC": "戶",
+      "codepoint": "U+2F3E",
+      "unicode_name": "KANGXI RADICAL DOOR"
+    },
+    {
+      "number": 64,
+      "radical_symbol": "⼿",
+      "standard_character_NFKC": "手",
+      "codepoint": "U+2F3F",
+      "unicode_name": "KANGXI RADICAL HAND"
+    },
+    {
+      "number": 65,
+      "radical_symbol": "⽀",
+      "standard_character_NFKC": "支",
+      "codepoint": "U+2F40",
+      "unicode_name": "KANGXI RADICAL BRANCH"
+    },
+    {
+      "number": 66,
+      "radical_symbol": "⽁",
+      "standard_character_NFKC": "攴",
+      "codepoint": "U+2F41",
+      "unicode_name": "KANGXI RADICAL RAP"
+    },
+    {
+      "number": 67,
+      "radical_symbol": "⽂",
+      "standard_character_NFKC": "文",
+      "codepoint": "U+2F42",
+      "unicode_name": "KANGXI RADICAL SCRIPT"
+    },
+    {
+      "number": 68,
+      "radical_symbol": "⽃",
+      "standard_character_NFKC": "斗",
+      "codepoint": "U+2F43",
+      "unicode_name": "KANGXI RADICAL DIPPER"
+    },
+    {
+      "number": 69,
+      "radical_symbol": "⽄",
+      "standard_character_NFKC": "斤",
+      "codepoint": "U+2F44",
+      "unicode_name": "KANGXI RADICAL AXE"
+    },
+    {
+      "number": 70,
+      "radical_symbol": "⽅",
+      "standard_character_NFKC": "方",
+      "codepoint": "U+2F45",
+      "unicode_name": "KANGXI RADICAL SQUARE"
+    },
+    {
+      "number": 71,
+      "radical_symbol": "⽆",
+      "standard_character_NFKC": "无",
+      "codepoint": "U+2F46",
+      "unicode_name": "KANGXI RADICAL NOT"
+    },
+    {
+      "number": 72,
+      "radical_symbol": "⽇",
+      "standard_character_NFKC": "日",
+      "codepoint": "U+2F47",
+      "unicode_name": "KANGXI RADICAL SUN"
+    },
+    {
+      "number": 73,
+      "radical_symbol": "⽈",
+      "standard_character_NFKC": "曰",
+      "codepoint": "U+2F48",
+      "unicode_name": "KANGXI RADICAL SAY"
+    },
+    {
+      "number": 74,
+      "radical_symbol": "⽉",
+      "standard_character_NFKC": "月",
+      "codepoint": "U+2F49",
+      "unicode_name": "KANGXI RADICAL MOON"
+    },
+    {
+      "number": 75,
+      "radical_symbol": "⽊",
+      "standard_character_NFKC": "木",
+      "codepoint": "U+2F4A",
+      "unicode_name": "KANGXI RADICAL TREE"
+    },
+    {
+      "number": 76,
+      "radical_symbol": "⽋",
+      "standard_character_NFKC": "欠",
+      "codepoint": "U+2F4B",
+      "unicode_name": "KANGXI RADICAL LACK"
+    },
+    {
+      "number": 77,
+      "radical_symbol": "⽌",
+      "standard_character_NFKC": "止",
+      "codepoint": "U+2F4C",
+      "unicode_name": "KANGXI RADICAL STOP"
+    },
+    {
+      "number": 78,
+      "radical_symbol": "⽍",
+      "standard_character_NFKC": "歹",
+      "codepoint": "U+2F4D",
+      "unicode_name": "KANGXI RADICAL DEATH"
+    },
+    {
+      "number": 79,
+      "radical_symbol": "⽎",
+      "standard_character_NFKC": "殳",
+      "codepoint": "U+2F4E",
+      "unicode_name": "KANGXI RADICAL WEAPON"
+    },
+    {
+      "number": 80,
+      "radical_symbol": "⽏",
+      "standard_character_NFKC": "毋",
+      "codepoint": "U+2F4F",
+      "unicode_name": "KANGXI RADICAL DO NOT"
+    },
+    {
+      "number": 81,
+      "radical_symbol": "⽐",
+      "standard_character_NFKC": "比",
+      "codepoint": "U+2F50",
+      "unicode_name": "KANGXI RADICAL COMPARE"
+    },
+    {
+      "number": 82,
+      "radical_symbol": "⽑",
+      "standard_character_NFKC": "毛",
+      "codepoint": "U+2F51",
+      "unicode_name": "KANGXI RADICAL FUR"
+    },
+    {
+      "number": 83,
+      "radical_symbol": "⽒",
+      "standard_character_NFKC": "氏",
+      "codepoint": "U+2F52",
+      "unicode_name": "KANGXI RADICAL CLAN"
+    },
+    {
+      "number": 84,
+      "radical_symbol": "⽓",
+      "standard_character_NFKC": "气",
+      "codepoint": "U+2F53",
+      "unicode_name": "KANGXI RADICAL STEAM"
+    },
+    {
+      "number": 85,
+      "radical_symbol": "⽔",
+      "standard_character_NFKC": "水",
+      "codepoint": "U+2F54",
+      "unicode_name": "KANGXI RADICAL WATER"
+    },
+    {
+      "number": 86,
+      "radical_symbol": "⽕",
+      "standard_character_NFKC": "火",
+      "codepoint": "U+2F55",
+      "unicode_name": "KANGXI RADICAL FIRE"
+    },
+    {
+      "number": 87,
+      "radical_symbol": "⽖",
+      "standard_character_NFKC": "爪",
+      "codepoint": "U+2F56",
+      "unicode_name": "KANGXI RADICAL CLAW"
+    },
+    {
+      "number": 88,
+      "radical_symbol": "⽗",
+      "standard_character_NFKC": "父",
+      "codepoint": "U+2F57",
+      "unicode_name": "KANGXI RADICAL FATHER"
+    },
+    {
+      "number": 89,
+      "radical_symbol": "⽘",
+      "standard_character_NFKC": "爻",
+      "codepoint": "U+2F58",
+      "unicode_name": "KANGXI RADICAL DOUBLE X"
+    },
+    {
+      "number": 90,
+      "radical_symbol": "⽙",
+      "standard_character_NFKC": "爿",
+      "codepoint": "U+2F59",
+      "unicode_name": "KANGXI RADICAL HALF TREE TRUNK"
+    },
+    {
+      "number": 91,
+      "radical_symbol": "⽚",
+      "standard_character_NFKC": "片",
+      "codepoint": "U+2F5A",
+      "unicode_name": "KANGXI RADICAL SLICE"
+    },
+    {
+      "number": 92,
+      "radical_symbol": "⽛",
+      "standard_character_NFKC": "牙",
+      "codepoint": "U+2F5B",
+      "unicode_name": "KANGXI RADICAL FANG"
+    },
+    {
+      "number": 93,
+      "radical_symbol": "⽜",
+      "standard_character_NFKC": "牛",
+      "codepoint": "U+2F5C",
+      "unicode_name": "KANGXI RADICAL COW"
+    },
+    {
+      "number": 94,
+      "radical_symbol": "⽝",
+      "standard_character_NFKC": "犬",
+      "codepoint": "U+2F5D",
+      "unicode_name": "KANGXI RADICAL DOG"
+    },
+    {
+      "number": 95,
+      "radical_symbol": "⽞",
+      "standard_character_NFKC": "玄",
+      "codepoint": "U+2F5E",
+      "unicode_name": "KANGXI RADICAL PROFOUND"
+    },
+    {
+      "number": 96,
+      "radical_symbol": "⽟",
+      "standard_character_NFKC": "玉",
+      "codepoint": "U+2F5F",
+      "unicode_name": "KANGXI RADICAL JADE"
+    },
+    {
+      "number": 97,
+      "radical_symbol": "⽠",
+      "standard_character_NFKC": "瓜",
+      "codepoint": "U+2F60",
+      "unicode_name": "KANGXI RADICAL MELON"
+    },
+    {
+      "number": 98,
+      "radical_symbol": "⽡",
+      "standard_character_NFKC": "瓦",
+      "codepoint": "U+2F61",
+      "unicode_name": "KANGXI RADICAL TILE"
+    },
+    {
+      "number": 99,
+      "radical_symbol": "⽢",
+      "standard_character_NFKC": "甘",
+      "codepoint": "U+2F62",
+      "unicode_name": "KANGXI RADICAL SWEET"
+    },
+    {
+      "number": 100,
+      "radical_symbol": "⽣",
+      "standard_character_NFKC": "生",
+      "codepoint": "U+2F63",
+      "unicode_name": "KANGXI RADICAL LIFE"
+    },
+    {
+      "number": 101,
+      "radical_symbol": "⽤",
+      "standard_character_NFKC": "用",
+      "codepoint": "U+2F64",
+      "unicode_name": "KANGXI RADICAL USE"
+    },
+    {
+      "number": 102,
+      "radical_symbol": "⽥",
+      "standard_character_NFKC": "田",
+      "codepoint": "U+2F65",
+      "unicode_name": "KANGXI RADICAL FIELD"
+    },
+    {
+      "number": 103,
+      "radical_symbol": "⽦",
+      "standard_character_NFKC": "疋",
+      "codepoint": "U+2F66",
+      "unicode_name": "KANGXI RADICAL BOLT OF CLOTH"
+    },
+    {
+      "number": 104,
+      "radical_symbol": "⽧",
+      "standard_character_NFKC": "疒",
+      "codepoint": "U+2F67",
+      "unicode_name": "KANGXI RADICAL SICKNESS"
+    },
+    {
+      "number": 105,
+      "radical_symbol": "⽨",
+      "standard_character_NFKC": "癶",
+      "codepoint": "U+2F68",
+      "unicode_name": "KANGXI RADICAL DOTTED TENT"
+    },
+    {
+      "number": 106,
+      "radical_symbol": "⽩",
+      "standard_character_NFKC": "白",
+      "codepoint": "U+2F69",
+      "unicode_name": "KANGXI RADICAL WHITE"
+    },
+    {
+      "number": 107,
+      "radical_symbol": "⽪",
+      "standard_character_NFKC": "皮",
+      "codepoint": "U+2F6A",
+      "unicode_name": "KANGXI RADICAL SKIN"
+    },
+    {
+      "number": 108,
+      "radical_symbol": "⽫",
+      "standard_character_NFKC": "皿",
+      "codepoint": "U+2F6B",
+      "unicode_name": "KANGXI RADICAL DISH"
+    },
+    {
+      "number": 109,
+      "radical_symbol": "⽬",
+      "standard_character_NFKC": "目",
+      "codepoint": "U+2F6C",
+      "unicode_name": "KANGXI RADICAL EYE"
+    },
+    {
+      "number": 110,
+      "radical_symbol": "⽭",
+      "standard_character_NFKC": "矛",
+      "codepoint": "U+2F6D",
+      "unicode_name": "KANGXI RADICAL SPEAR"
+    },
+    {
+      "number": 111,
+      "radical_symbol": "⽮",
+      "standard_character_NFKC": "矢",
+      "codepoint": "U+2F6E",
+      "unicode_name": "KANGXI RADICAL ARROW"
+    },
+    {
+      "number": 112,
+      "radical_symbol": "⽯",
+      "standard_character_NFKC": "石",
+      "codepoint": "U+2F6F",
+      "unicode_name": "KANGXI RADICAL STONE"
+    },
+    {
+      "number": 113,
+      "radical_symbol": "⽰",
+      "standard_character_NFKC": "示",
+      "codepoint": "U+2F70",
+      "unicode_name": "KANGXI RADICAL SPIRIT"
+    },
+    {
+      "number": 114,
+      "radical_symbol": "⽱",
+      "standard_character_NFKC": "禸",
+      "codepoint": "U+2F71",
+      "unicode_name": "KANGXI RADICAL TRACK"
+    },
+    {
+      "number": 115,
+      "radical_symbol": "⽲",
+      "standard_character_NFKC": "禾",
+      "codepoint": "U+2F72",
+      "unicode_name": "KANGXI RADICAL GRAIN"
+    },
+    {
+      "number": 116,
+      "radical_symbol": "⽳",
+      "standard_character_NFKC": "穴",
+      "codepoint": "U+2F73",
+      "unicode_name": "KANGXI RADICAL CAVE"
+    },
+    {
+      "number": 117,
+      "radical_symbol": "⽴",
+      "standard_character_NFKC": "立",
+      "codepoint": "U+2F74",
+      "unicode_name": "KANGXI RADICAL STAND"
+    },
+    {
+      "number": 118,
+      "radical_symbol": "⽵",
+      "standard_character_NFKC": "竹",
+      "codepoint": "U+2F75",
+      "unicode_name": "KANGXI RADICAL BAMBOO"
+    },
+    {
+      "number": 119,
+      "radical_symbol": "⽶",
+      "standard_character_NFKC": "米",
+      "codepoint": "U+2F76",
+      "unicode_name": "KANGXI RADICAL RICE"
+    },
+    {
+      "number": 120,
+      "radical_symbol": "⽷",
+      "standard_character_NFKC": "糸",
+      "codepoint": "U+2F77",
+      "unicode_name": "KANGXI RADICAL SILK"
+    },
+    {
+      "number": 121,
+      "radical_symbol": "⽸",
+      "standard_character_NFKC": "缶",
+      "codepoint": "U+2F78",
+      "unicode_name": "KANGXI RADICAL JAR"
+    },
+    {
+      "number": 122,
+      "radical_symbol": "⽹",
+      "standard_character_NFKC": "网",
+      "codepoint": "U+2F79",
+      "unicode_name": "KANGXI RADICAL NET"
+    },
+    {
+      "number": 123,
+      "radical_symbol": "⽺",
+      "standard_character_NFKC": "羊",
+      "codepoint": "U+2F7A",
+      "unicode_name": "KANGXI RADICAL SHEEP"
+    },
+    {
+      "number": 124,
+      "radical_symbol": "⽻",
+      "standard_character_NFKC": "羽",
+      "codepoint": "U+2F7B",
+      "unicode_name": "KANGXI RADICAL FEATHER"
+    },
+    {
+      "number": 125,
+      "radical_symbol": "⽼",
+      "standard_character_NFKC": "老",
+      "codepoint": "U+2F7C",
+      "unicode_name": "KANGXI RADICAL OLD"
+    },
+    {
+      "number": 126,
+      "radical_symbol": "⽽",
+      "standard_character_NFKC": "而",
+      "codepoint": "U+2F7D",
+      "unicode_name": "KANGXI RADICAL AND"
+    },
+    {
+      "number": 127,
+      "radical_symbol": "⽾",
+      "standard_character_NFKC": "耒",
+      "codepoint": "U+2F7E",
+      "unicode_name": "KANGXI RADICAL PLOW"
+    },
+    {
+      "number": 128,
+      "radical_symbol": "⽿",
+      "standard_character_NFKC": "耳",
+      "codepoint": "U+2F7F",
+      "unicode_name": "KANGXI RADICAL EAR"
+    },
+    {
+      "number": 129,
+      "radical_symbol": "⾀",
+      "standard_character_NFKC": "聿",
+      "codepoint": "U+2F80",
+      "unicode_name": "KANGXI RADICAL BRUSH"
+    },
+    {
+      "number": 130,
+      "radical_symbol": "⾁",
+      "standard_character_NFKC": "肉",
+      "codepoint": "U+2F81",
+      "unicode_name": "KANGXI RADICAL MEAT"
+    },
+    {
+      "number": 131,
+      "radical_symbol": "⾂",
+      "standard_character_NFKC": "臣",
+      "codepoint": "U+2F82",
+      "unicode_name": "KANGXI RADICAL MINISTER"
+    },
+    {
+      "number": 132,
+      "radical_symbol": "⾃",
+      "standard_character_NFKC": "自",
+      "codepoint": "U+2F83",
+      "unicode_name": "KANGXI RADICAL SELF"
+    },
+    {
+      "number": 133,
+      "radical_symbol": "⾄",
+      "standard_character_NFKC": "至",
+      "codepoint": "U+2F84",
+      "unicode_name": "KANGXI RADICAL ARRIVE"
+    },
+    {
+      "number": 134,
+      "radical_symbol": "⾅",
+      "standard_character_NFKC": "臼",
+      "codepoint": "U+2F85",
+      "unicode_name": "KANGXI RADICAL MORTAR"
+    },
+    {
+      "number": 135,
+      "radical_symbol": "⾆",
+      "standard_character_NFKC": "舌",
+      "codepoint": "U+2F86",
+      "unicode_name": "KANGXI RADICAL TONGUE"
+    },
+    {
+      "number": 136,
+      "radical_symbol": "⾇",
+      "standard_character_NFKC": "舛",
+      "codepoint": "U+2F87",
+      "unicode_name": "KANGXI RADICAL OPPOSE"
+    },
+    {
+      "number": 137,
+      "radical_symbol": "⾈",
+      "standard_character_NFKC": "舟",
+      "codepoint": "U+2F88",
+      "unicode_name": "KANGXI RADICAL BOAT"
+    },
+    {
+      "number": 138,
+      "radical_symbol": "⾉",
+      "standard_character_NFKC": "艮",
+      "codepoint": "U+2F89",
+      "unicode_name": "KANGXI RADICAL STOPPING"
+    },
+    {
+      "number": 139,
+      "radical_symbol": "⾊",
+      "standard_character_NFKC": "色",
+      "codepoint": "U+2F8A",
+      "unicode_name": "KANGXI RADICAL COLOR"
+    },
+    {
+      "number": 140,
+      "radical_symbol": "⾋",
+      "standard_character_NFKC": "艸",
+      "codepoint": "U+2F8B",
+      "unicode_name": "KANGXI RADICAL GRASS"
+    },
+    {
+      "number": 141,
+      "radical_symbol": "⾌",
+      "standard_character_NFKC": "虍",
+      "codepoint": "U+2F8C",
+      "unicode_name": "KANGXI RADICAL TIGER"
+    },
+    {
+      "number": 142,
+      "radical_symbol": "⾍",
+      "standard_character_NFKC": "虫",
+      "codepoint": "U+2F8D",
+      "unicode_name": "KANGXI RADICAL INSECT"
+    },
+    {
+      "number": 143,
+      "radical_symbol": "⾎",
+      "standard_character_NFKC": "血",
+      "codepoint": "U+2F8E",
+      "unicode_name": "KANGXI RADICAL BLOOD"
+    },
+    {
+      "number": 144,
+      "radical_symbol": "⾏",
+      "standard_character_NFKC": "行",
+      "codepoint": "U+2F8F",
+      "unicode_name": "KANGXI RADICAL WALK ENCLOSURE"
+    },
+    {
+      "number": 145,
+      "radical_symbol": "⾐",
+      "standard_character_NFKC": "衣",
+      "codepoint": "U+2F90",
+      "unicode_name": "KANGXI RADICAL CLOTHES"
+    },
+    {
+      "number": 146,
+      "radical_symbol": "⾑",
+      "standard_character_NFKC": "襾",
+      "codepoint": "U+2F91",
+      "unicode_name": "KANGXI RADICAL WEST"
+    },
+    {
+      "number": 147,
+      "radical_symbol": "⾒",
+      "standard_character_NFKC": "見",
+      "codepoint": "U+2F92",
+      "unicode_name": "KANGXI RADICAL SEE"
+    },
+    {
+      "number": 148,
+      "radical_symbol": "⾓",
+      "standard_character_NFKC": "角",
+      "codepoint": "U+2F93",
+      "unicode_name": "KANGXI RADICAL HORN"
+    },
+    {
+      "number": 149,
+      "radical_symbol": "⾔",
+      "standard_character_NFKC": "言",
+      "codepoint": "U+2F94",
+      "unicode_name": "KANGXI RADICAL SPEECH"
+    },
+    {
+      "number": 150,
+      "radical_symbol": "⾕",
+      "standard_character_NFKC": "谷",
+      "codepoint": "U+2F95",
+      "unicode_name": "KANGXI RADICAL VALLEY"
+    },
+    {
+      "number": 151,
+      "radical_symbol": "⾖",
+      "standard_character_NFKC": "豆",
+      "codepoint": "U+2F96",
+      "unicode_name": "KANGXI RADICAL BEAN"
+    },
+    {
+      "number": 152,
+      "radical_symbol": "⾗",
+      "standard_character_NFKC": "豕",
+      "codepoint": "U+2F97",
+      "unicode_name": "KANGXI RADICAL PIG"
+    },
+    {
+      "number": 153,
+      "radical_symbol": "⾘",
+      "standard_character_NFKC": "豸",
+      "codepoint": "U+2F98",
+      "unicode_name": "KANGXI RADICAL BADGER"
+    },
+    {
+      "number": 154,
+      "radical_symbol": "⾙",
+      "standard_character_NFKC": "貝",
+      "codepoint": "U+2F99",
+      "unicode_name": "KANGXI RADICAL SHELL"
+    },
+    {
+      "number": 155,
+      "radical_symbol": "⾚",
+      "standard_character_NFKC": "赤",
+      "codepoint": "U+2F9A",
+      "unicode_name": "KANGXI RADICAL RED"
+    },
+    {
+      "number": 156,
+      "radical_symbol": "⾛",
+      "standard_character_NFKC": "走",
+      "codepoint": "U+2F9B",
+      "unicode_name": "KANGXI RADICAL RUN"
+    },
+    {
+      "number": 157,
+      "radical_symbol": "⾜",
+      "standard_character_NFKC": "足",
+      "codepoint": "U+2F9C",
+      "unicode_name": "KANGXI RADICAL FOOT"
+    },
+    {
+      "number": 158,
+      "radical_symbol": "⾝",
+      "standard_character_NFKC": "身",
+      "codepoint": "U+2F9D",
+      "unicode_name": "KANGXI RADICAL BODY"
+    },
+    {
+      "number": 159,
+      "radical_symbol": "⾞",
+      "standard_character_NFKC": "車",
+      "codepoint": "U+2F9E",
+      "unicode_name": "KANGXI RADICAL CART"
+    },
+    {
+      "number": 160,
+      "radical_symbol": "⾟",
+      "standard_character_NFKC": "辛",
+      "codepoint": "U+2F9F",
+      "unicode_name": "KANGXI RADICAL BITTER"
+    },
+    {
+      "number": 161,
+      "radical_symbol": "⾠",
+      "standard_character_NFKC": "辰",
+      "codepoint": "U+2FA0",
+      "unicode_name": "KANGXI RADICAL MORNING"
+    },
+    {
+      "number": 162,
+      "radical_symbol": "⾡",
+      "standard_character_NFKC": "辵",
+      "codepoint": "U+2FA1",
+      "unicode_name": "KANGXI RADICAL WALK"
+    },
+    {
+      "number": 163,
+      "radical_symbol": "⾢",
+      "standard_character_NFKC": "邑",
+      "codepoint": "U+2FA2",
+      "unicode_name": "KANGXI RADICAL CITY"
+    },
+    {
+      "number": 164,
+      "radical_symbol": "⾣",
+      "standard_character_NFKC": "酉",
+      "codepoint": "U+2FA3",
+      "unicode_name": "KANGXI RADICAL WINE"
+    },
+    {
+      "number": 165,
+      "radical_symbol": "⾤",
+      "standard_character_NFKC": "釆",
+      "codepoint": "U+2FA4",
+      "unicode_name": "KANGXI RADICAL DISTINGUISH"
+    },
+    {
+      "number": 166,
+      "radical_symbol": "⾥",
+      "standard_character_NFKC": "里",
+      "codepoint": "U+2FA5",
+      "unicode_name": "KANGXI RADICAL VILLAGE"
+    },
+    {
+      "number": 167,
+      "radical_symbol": "⾦",
+      "standard_character_NFKC": "金",
+      "codepoint": "U+2FA6",
+      "unicode_name": "KANGXI RADICAL GOLD"
+    },
+    {
+      "number": 168,
+      "radical_symbol": "⾧",
+      "standard_character_NFKC": "長",
+      "codepoint": "U+2FA7",
+      "unicode_name": "KANGXI RADICAL LONG"
+    },
+    {
+      "number": 169,
+      "radical_symbol": "⾨",
+      "standard_character_NFKC": "門",
+      "codepoint": "U+2FA8",
+      "unicode_name": "KANGXI RADICAL GATE"
+    },
+    {
+      "number": 170,
+      "radical_symbol": "⾩",
+      "standard_character_NFKC": "阜",
+      "codepoint": "U+2FA9",
+      "unicode_name": "KANGXI RADICAL MOUND"
+    },
+    {
+      "number": 171,
+      "radical_symbol": "⾪",
+      "standard_character_NFKC": "隶",
+      "codepoint": "U+2FAA",
+      "unicode_name": "KANGXI RADICAL SLAVE"
+    },
+    {
+      "number": 172,
+      "radical_symbol": "⾫",
+      "standard_character_NFKC": "隹",
+      "codepoint": "U+2FAB",
+      "unicode_name": "KANGXI RADICAL SHORT TAILED BIRD"
+    },
+    {
+      "number": 173,
+      "radical_symbol": "⾬",
+      "standard_character_NFKC": "雨",
+      "codepoint": "U+2FAC",
+      "unicode_name": "KANGXI RADICAL RAIN"
+    },
+    {
+      "number": 174,
+      "radical_symbol": "⾭",
+      "standard_character_NFKC": "靑",
+      "codepoint": "U+2FAD",
+      "unicode_name": "KANGXI RADICAL BLUE"
+    },
+    {
+      "number": 175,
+      "radical_symbol": "⾮",
+      "standard_character_NFKC": "非",
+      "codepoint": "U+2FAE",
+      "unicode_name": "KANGXI RADICAL WRONG"
+    },
+    {
+      "number": 176,
+      "radical_symbol": "⾯",
+      "standard_character_NFKC": "面",
+      "codepoint": "U+2FAF",
+      "unicode_name": "KANGXI RADICAL FACE"
+    },
+    {
+      "number": 177,
+      "radical_symbol": "⾰",
+      "standard_character_NFKC": "革",
+      "codepoint": "U+2FB0",
+      "unicode_name": "KANGXI RADICAL LEATHER"
+    },
+    {
+      "number": 178,
+      "radical_symbol": "⾱",
+      "standard_character_NFKC": "韋",
+      "codepoint": "U+2FB1",
+      "unicode_name": "KANGXI RADICAL TANNED LEATHER"
+    },
+    {
+      "number": 179,
+      "radical_symbol": "⾲",
+      "standard_character_NFKC": "韭",
+      "codepoint": "U+2FB2",
+      "unicode_name": "KANGXI RADICAL LEEK"
+    },
+    {
+      "number": 180,
+      "radical_symbol": "⾳",
+      "standard_character_NFKC": "音",
+      "codepoint": "U+2FB3",
+      "unicode_name": "KANGXI RADICAL SOUND"
+    },
+    {
+      "number": 181,
+      "radical_symbol": "⾴",
+      "standard_character_NFKC": "頁",
+      "codepoint": "U+2FB4",
+      "unicode_name": "KANGXI RADICAL LEAF"
+    },
+    {
+      "number": 182,
+      "radical_symbol": "⾵",
+      "standard_character_NFKC": "風",
+      "codepoint": "U+2FB5",
+      "unicode_name": "KANGXI RADICAL WIND"
+    },
+    {
+      "number": 183,
+      "radical_symbol": "⾶",
+      "standard_character_NFKC": "飛",
+      "codepoint": "U+2FB6",
+      "unicode_name": "KANGXI RADICAL FLY"
+    },
+    {
+      "number": 184,
+      "radical_symbol": "⾷",
+      "standard_character_NFKC": "食",
+      "codepoint": "U+2FB7",
+      "unicode_name": "KANGXI RADICAL EAT"
+    },
+    {
+      "number": 185,
+      "radical_symbol": "⾸",
+      "standard_character_NFKC": "首",
+      "codepoint": "U+2FB8",
+      "unicode_name": "KANGXI RADICAL HEAD"
+    },
+    {
+      "number": 186,
+      "radical_symbol": "⾹",
+      "standard_character_NFKC": "香",
+      "codepoint": "U+2FB9",
+      "unicode_name": "KANGXI RADICAL FRAGRANT"
+    },
+    {
+      "number": 187,
+      "radical_symbol": "⾺",
+      "standard_character_NFKC": "馬",
+      "codepoint": "U+2FBA",
+      "unicode_name": "KANGXI RADICAL HORSE"
+    },
+    {
+      "number": 188,
+      "radical_symbol": "⾻",
+      "standard_character_NFKC": "骨",
+      "codepoint": "U+2FBB",
+      "unicode_name": "KANGXI RADICAL BONE"
+    },
+    {
+      "number": 189,
+      "radical_symbol": "⾼",
+      "standard_character_NFKC": "高",
+      "codepoint": "U+2FBC",
+      "unicode_name": "KANGXI RADICAL TALL"
+    },
+    {
+      "number": 190,
+      "radical_symbol": "⾽",
+      "standard_character_NFKC": "髟",
+      "codepoint": "U+2FBD",
+      "unicode_name": "KANGXI RADICAL HAIR"
+    },
+    {
+      "number": 191,
+      "radical_symbol": "⾾",
+      "standard_character_NFKC": "鬥",
+      "codepoint": "U+2FBE",
+      "unicode_name": "KANGXI RADICAL FIGHT"
+    },
+    {
+      "number": 192,
+      "radical_symbol": "⾿",
+      "standard_character_NFKC": "鬯",
+      "codepoint": "U+2FBF",
+      "unicode_name": "KANGXI RADICAL SACRIFICIAL WINE"
+    },
+    {
+      "number": 193,
+      "radical_symbol": "⿀",
+      "standard_character_NFKC": "鬲",
+      "codepoint": "U+2FC0",
+      "unicode_name": "KANGXI RADICAL CAULDRON"
+    },
+    {
+      "number": 194,
+      "radical_symbol": "⿁",
+      "standard_character_NFKC": "鬼",
+      "codepoint": "U+2FC1",
+      "unicode_name": "KANGXI RADICAL GHOST"
+    },
+    {
+      "number": 195,
+      "radical_symbol": "⿂",
+      "standard_character_NFKC": "魚",
+      "codepoint": "U+2FC2",
+      "unicode_name": "KANGXI RADICAL FISH"
+    },
+    {
+      "number": 196,
+      "radical_symbol": "⿃",
+      "standard_character_NFKC": "鳥",
+      "codepoint": "U+2FC3",
+      "unicode_name": "KANGXI RADICAL BIRD"
+    },
+    {
+      "number": 197,
+      "radical_symbol": "⿄",
+      "standard_character_NFKC": "鹵",
+      "codepoint": "U+2FC4",
+      "unicode_name": "KANGXI RADICAL SALT"
+    },
+    {
+      "number": 198,
+      "radical_symbol": "⿅",
+      "standard_character_NFKC": "鹿",
+      "codepoint": "U+2FC5",
+      "unicode_name": "KANGXI RADICAL DEER"
+    },
+    {
+      "number": 199,
+      "radical_symbol": "⿆",
+      "standard_character_NFKC": "麥",
+      "codepoint": "U+2FC6",
+      "unicode_name": "KANGXI RADICAL WHEAT"
+    },
+    {
+      "number": 200,
+      "radical_symbol": "⿇",
+      "standard_character_NFKC": "麻",
+      "codepoint": "U+2FC7",
+      "unicode_name": "KANGXI RADICAL HEMP"
+    },
+    {
+      "number": 201,
+      "radical_symbol": "⿈",
+      "standard_character_NFKC": "黃",
+      "codepoint": "U+2FC8",
+      "unicode_name": "KANGXI RADICAL YELLOW"
+    },
+    {
+      "number": 202,
+      "radical_symbol": "⿉",
+      "standard_character_NFKC": "黍",
+      "codepoint": "U+2FC9",
+      "unicode_name": "KANGXI RADICAL MILLET"
+    },
+    {
+      "number": 203,
+      "radical_symbol": "⿊",
+      "standard_character_NFKC": "黑",
+      "codepoint": "U+2FCA",
+      "unicode_name": "KANGXI RADICAL BLACK"
+    },
+    {
+      "number": 204,
+      "radical_symbol": "⿋",
+      "standard_character_NFKC": "黹",
+      "codepoint": "U+2FCB",
+      "unicode_name": "KANGXI RADICAL EMBROIDERY"
+    },
+    {
+      "number": 205,
+      "radical_symbol": "⿌",
+      "standard_character_NFKC": "黽",
+      "codepoint": "U+2FCC",
+      "unicode_name": "KANGXI RADICAL FROG"
+    },
+    {
+      "number": 206,
+      "radical_symbol": "⿍",
+      "standard_character_NFKC": "鼎",
+      "codepoint": "U+2FCD",
+      "unicode_name": "KANGXI RADICAL TRIPOD"
+    },
+    {
+      "number": 207,
+      "radical_symbol": "⿎",
+      "standard_character_NFKC": "鼓",
+      "codepoint": "U+2FCE",
+      "unicode_name": "KANGXI RADICAL DRUM"
+    },
+    {
+      "number": 208,
+      "radical_symbol": "⿏",
+      "standard_character_NFKC": "鼠",
+      "codepoint": "U+2FCF",
+      "unicode_name": "KANGXI RADICAL RAT"
+    },
+    {
+      "number": 209,
+      "radical_symbol": "⿐",
+      "standard_character_NFKC": "鼻",
+      "codepoint": "U+2FD0",
+      "unicode_name": "KANGXI RADICAL NOSE"
+    },
+    {
+      "number": 210,
+      "radical_symbol": "⿑",
+      "standard_character_NFKC": "齊",
+      "codepoint": "U+2FD1",
+      "unicode_name": "KANGXI RADICAL EVEN"
+    },
+    {
+      "number": 211,
+      "radical_symbol": "⿒",
+      "standard_character_NFKC": "齒",
+      "codepoint": "U+2FD2",
+      "unicode_name": "KANGXI RADICAL TOOTH"
+    },
+    {
+      "number": 212,
+      "radical_symbol": "⿓",
+      "standard_character_NFKC": "龍",
+      "codepoint": "U+2FD3",
+      "unicode_name": "KANGXI RADICAL DRAGON"
+    },
+    {
+      "number": 213,
+      "radical_symbol": "⿔",
+      "standard_character_NFKC": "龜",
+      "codepoint": "U+2FD4",
+      "unicode_name": "KANGXI RADICAL TURTLE"
+    },
+    {
+      "number": 214,
+      "radical_symbol": "⿕",
+      "standard_character_NFKC": "龠",
+      "codepoint": "U+2FD5",
+      "unicode_name": "KANGXI RADICAL FLUTE"
+    }
+  ],
+  "completeness": "complete 214"
+}

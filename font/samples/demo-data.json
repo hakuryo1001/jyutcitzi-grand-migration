@@ -896,8 +896,8 @@
       "template": "U",
       "ids": "⿱⺍乍",
       "letters": "乍",
-      "johab": "􏁍‍􏀔",
-      "codepoints": "U+10F04D U+200D U+10F014",
+      "johab": "􏁍􏁖􏀔",
+      "codepoints": "U+10F04D U+10F056 U+10F014",
       "wrap": null
     },
     {
@@ -907,8 +907,8 @@
       "template": "U",
       "ids": "⿱⺍彡",
       "letters": "彡",
-      "johab": "􏁍‍􏀗",
-      "codepoints": "U+10F04D U+200D U+10F017",
+      "johab": "􏁍􏁖􏀗",
+      "codepoints": "U+10F04D U+10F056 U+10F017",
       "wrap": null
     },
     {
@@ -918,8 +918,8 @@
       "template": "NC",
       "ids": "⿰乍文",
       "letters": "乍文",
-      "johab": "􏀔‍􏀂",
-      "codepoints": "U+10F014 U+200D U+10F002",
+      "johab": "􏀔􏁖􏀂",
+      "codepoints": "U+10F014 U+10F056 U+10F002",
       "wrap": null
     },
     {
@@ -929,8 +929,8 @@
       "template": "U",
       "ids": "⿱⺍介",
       "letters": "介",
-      "johab": "􏁍‍􏀕",
-      "codepoints": "U+10F04D U+200D U+10F015",
+      "johab": "􏁍􏁖􏀕",
+      "codepoints": "U+10F04D U+10F056 U+10F015",
       "wrap": null
     },
     {
@@ -940,8 +940,8 @@
       "template": "NC",
       "ids": "⿰今厶",
       "letters": "今厶",
-      "johab": "􏀠‍􏀊",
-      "codepoints": "U+10F020 U+200D U+10F00A",
+      "johab": "􏀠􏁖􏀊",
+      "codepoints": "U+10F020 U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -951,8 +951,8 @@
       "template": "NC",
       "ids": "⿰下⿱五厶",
       "letters": "下五厶",
-      "johab": "􏀝‍􏀓‍􏀊",
-      "codepoints": "U+10F01D U+200D U+10F013 U+200D U+10F00A",
+      "johab": "􏀝􏁖􏀓􏁖􏀊",
+      "codepoints": "U+10F01D U+10F056 U+10F013 U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -962,8 +962,8 @@
       "template": "NC",
       "ids": "⿰下厶",
       "letters": "下厶",
-      "johab": "􏀝‍􏀊",
-      "codepoints": "U+10F01D U+200D U+10F00A",
+      "johab": "􏀝􏁖􏀊",
+      "codepoints": "U+10F01D U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -973,8 +973,8 @@
       "template": "D-TB",
       "ids": "⿱比乍",
       "letters": "比乍",
-      "johab": "􏀀‍􏀔",
-      "codepoints": "U+10F000 U+200D U+10F014",
+      "johab": "􏀀􏁖􏀔",
+      "codepoints": "U+10F000 U+10F056 U+10F014",
       "wrap": null
     },
     {
@@ -984,8 +984,8 @@
       "template": "D-TB",
       "ids": "⿱比介",
       "letters": "比介",
-      "johab": "􏀀‍􏀕",
-      "codepoints": "U+10F000 U+200D U+10F015",
+      "johab": "􏀀􏁖􏀕",
+      "codepoints": "U+10F000 U+10F056 U+10F015",
       "wrap": null
     },
     {
@@ -995,8 +995,8 @@
       "template": "D-TB",
       "ids": "⿱比彡",
       "letters": "比彡",
-      "johab": "􏀀‍􏀗",
-      "codepoints": "U+10F000 U+200D U+10F017",
+      "johab": "􏀀􏁖􏀗",
+      "codepoints": "U+10F000 U+10F056 U+10F017",
       "wrap": null
     },
     {
@@ -1006,8 +1006,8 @@
       "template": "RA",
       "ids": "⿰⿱比乍文",
       "letters": "比乍文",
-      "johab": "􏀀‍􏀔‍􏀂",
-      "codepoints": "U+10F000 U+200D U+10F014 U+200D U+10F002",
+      "johab": "􏀀􏁖􏀔􏁖􏀂",
+      "codepoints": "U+10F000 U+10F056 U+10F014 U+10F056 U+10F002",
       "wrap": null
     },
     {
@@ -1017,8 +1017,8 @@
       "template": "D-LR",
       "ids": "⿰并乍",
       "letters": "并乍",
-      "johab": "􏀁‍􏀔",
-      "codepoints": "U+10F001 U+200D U+10F014",
+      "johab": "􏀁􏁖􏀔",
+      "codepoints": "U+10F001 U+10F056 U+10F014",
       "wrap": null
     },
     {
@@ -1028,8 +1028,8 @@
       "template": "D-LR",
       "ids": "⿰并介",
       "letters": "并介",
-      "johab": "􏀁‍􏀕",
-      "codepoints": "U+10F001 U+200D U+10F015",
+      "johab": "􏀁􏁖􏀕",
+      "codepoints": "U+10F001 U+10F056 U+10F015",
       "wrap": null
     },
     {
@@ -1039,8 +1039,8 @@
       "template": "RA",
       "ids": "⿲并乍厶",
       "letters": "并乍厶",
-      "johab": "􏀁‍􏀔‍􏀊",
-      "codepoints": "U+10F001 U+200D U+10F014 U+200D U+10F00A",
+      "johab": "􏀁􏁖􏀔􏁖􏀊",
+      "codepoints": "U+10F001 U+10F056 U+10F014 U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -1050,8 +1050,8 @@
       "template": "U",
       "ids": "⿱⺍丌",
       "letters": "丌",
-      "johab": "􏁍‍􏀧",
-      "codepoints": "U+10F04D U+200D U+10F027",
+      "johab": "􏁍􏁖􏀧",
+      "codepoints": "U+10F04D U+10F056 U+10F027",
       "wrap": null
     },
     {
@@ -1061,8 +1061,8 @@
       "template": "RA",
       "ids": "⿰⿱臼子厶",
       "letters": "臼子厶",
-      "johab": "􏀍‍􏀯‍􏀊",
-      "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A",
+      "johab": "􏀍􏁖􏀯􏁖􏀊",
+      "codepoints": "U+10F00D U+10F056 U+10F02F U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -1072,8 +1072,8 @@
       "template": "U",
       "ids": "⿱⺍五",
       "letters": "五",
-      "johab": "􏁍‍􏀓",
-      "codepoints": "U+10F04D U+200D U+10F013",
+      "johab": "􏁍􏁖􏀓",
+      "codepoints": "U+10F04D U+10F056 U+10F013",
       "wrap": null
     },
     {
@@ -1083,8 +1083,8 @@
       "template": "D-TB",
       "ids": "⿱文乍",
       "letters": "文乍",
-      "johab": "􏀂‍􏀔",
-      "codepoints": "U+10F002 U+200D U+10F014",
+      "johab": "􏀂􏁖􏀔",
+      "codepoints": "U+10F002 U+10F056 U+10F014",
       "wrap": null
     },
     {
@@ -1094,8 +1094,8 @@
       "template": "CC",
       "ids": "⿰⿱五禾会",
       "letters": "五禾会",
-      "johab": "􏀓‍􏀒‍􏀿",
-      "codepoints": "U+10F013 U+200D U+10F012 U+200D U+10F03F",
+      "johab": "􏀓􏁖􏀒􏁖􏀿",
+      "codepoints": "U+10F013 U+10F056 U+10F012 U+10F056 U+10F03F",
       "wrap": null
     },
     {
@@ -1105,8 +1105,8 @@
       "template": "D-LR",
       "ids": "⿰乃丌",
       "letters": "乃丌",
-      "johab": "􏀆‍􏀧",
-      "codepoints": "U+10F006 U+200D U+10F027",
+      "johab": "􏀆􏁖􏀧",
+      "codepoints": "U+10F006 U+10F056 U+10F027",
       "wrap": null
     },
     {
@@ -1116,8 +1116,8 @@
       "template": "U",
       "ids": "⿱⺍乂",
       "letters": "乂",
-      "johab": "􏁍‍􏀏",
-      "codepoints": "U+10F04D U+200D U+10F00F",
+      "johab": "􏁍􏁖􏀏",
+      "codepoints": "U+10F04D U+10F056 U+10F00F",
       "wrap": null
     },
     {
@@ -1127,8 +1127,8 @@
       "template": "U",
       "ids": "⿱⺍厶",
       "letters": "厶",
-      "johab": "􏁍‍􏀊",
-      "codepoints": "U+10F04D U+200D U+10F00A",
+      "johab": "􏁍􏁖􏀊",
+      "codepoints": "U+10F04D U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -1138,8 +1138,8 @@
       "template": "D-TB",
       "ids": "⿱厶今",
       "letters": "厶今",
-      "johab": "􏀊‍􏀠",
-      "codepoints": "U+10F00A U+200D U+10F020",
+      "johab": "􏀊􏁖􏀠",
+      "codepoints": "U+10F00A U+10F056 U+10F020",
       "wrap": null
     },
     {
@@ -1149,8 +1149,8 @@
       "template": "RA",
       "ids": "⿰⿱厶下文",
       "letters": "厶下文",
-      "johab": "􏀊‍􏀝‍􏀂",
-      "codepoints": "U+10F00A U+200D U+10F01D U+200D U+10F002",
+      "johab": "􏀊􏁖􏀝􏁖􏀂",
+      "codepoints": "U+10F00A U+10F056 U+10F01D U+10F056 U+10F002",
       "wrap": null
     },
     {
@@ -1160,8 +1160,8 @@
       "template": "CC",
       "ids": "⿰⿱厶大乍",
       "letters": "厶大乍",
-      "johab": "􏀊‍􏀄‍􏀔",
-      "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F014",
+      "johab": "􏀊􏁖􏀄􏁖􏀔",
+      "codepoints": "U+10F00A U+10F056 U+10F004 U+10F056 U+10F014",
       "wrap": null
     },
     {
@@ -1171,8 +1171,8 @@
       "template": "CC",
       "ids": "⿲⿳厶大禾円⿱夫厶",
       "letters": "厶大禾円夫厶",
-      "johab": "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊",
-      "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F02A U+200D U+10F003 U+200D U+10F00A",
+      "johab": "􏀊􏁖􏀄􏁖􏀒􏁖􏀪􏁖􏀃􏁖􏀊",
+      "codepoints": "U+10F00A U+10F056 U+10F004 U+10F056 U+10F012 U+10F056 U+10F02A U+10F056 U+10F003 U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -1182,8 +1182,8 @@
       "template": "CC",
       "ids": "⿲⿳厶大禾旡⿳乃夫厶",
       "letters": "厶大禾旡乃夫厶",
-      "johab": "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊",
-      "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F026 U+200D U+10F006 U+200D U+10F003 U+200D U+10F00A",
+      "johab": "􏀊􏁖􏀄􏁖􏀒􏁖􏀦􏁖􏀆􏁖􏀃􏁖􏀊",
+      "codepoints": "U+10F00A U+10F056 U+10F004 U+10F056 U+10F012 U+10F056 U+10F026 U+10F056 U+10F006 U+10F056 U+10F003 U+10F056 U+10F00A",
       "wrap": null
     },
     {
@@ -1193,8 +1193,8 @@
       "template": "CO",
       "ids": "⿱厶五",
       "letters": "厶五",
-      "johab": "􏀊‍􏀓",
-      "codepoints": "U+10F00A U+200D U+10F013",
+      "johab": "􏀊􏁖􏀓",
+      "codepoints": "U+10F00A U+10F056 U+10F013",
       "wrap": null
     },
     {
@@ -1204,8 +1204,8 @@
       "template": "CO",
       "ids": "⿳止止止",
       "letters": "止止止",
-      "johab": "􏀈‍􏀈‍􏀈",
-      "codepoints": "U+10F008 U+200D U+10F008 U+200D U+10F008",
+      "johab": "􏀈􏁖􏀈􏁖􏀈",
+      "codepoints": "U+10F008 U+10F056 U+10F008 U+10F056 U+10F008",
       "wrap": null
     },
     {
@@ -1215,8 +1215,8 @@
       "template": "D-TB",
       "ids": "⿱比乍",
       "letters": "比乍",
-      "johab": "􏀀‍􏀔‍亻",
-      "codepoints": "U+10F000 U+200D U+10F014 U+200D U+4EBB",
+      "johab": "􏀀􏁖􏀔􏁖󷏦",
+      "codepoints": "U+10F000 U+10F056 U+10F014 U+10F056 U+F73E6",
       "wrap": "亻"
     },
     {
@@ -1226,8 +1226,8 @@
       "template": "RA",
       "ids": "⿰⿱臼子厶",
       "letters": "臼子厶",
-      "johab": "􏀍‍􏀯‍􏀊‍艹",
-      "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A U+200D U+8279",
+      "johab": "􏀍􏁖􏀯􏁖􏀊􏁖󺞤",
+      "codepoints": "U+10F00D U+10F056 U+10F02F U+10F056 U+10F00A U+10F056 U+FA7A4",
       "wrap": "艹"
     },
     {
@@ -1237,8 +1237,8 @@
       "template": "D-LR",
       "ids": "⿰并乍",
       "letters": "并乍",
-      "johab": "􏀁‍􏀔‍亻",
-      "codepoints": "U+10F001 U+200D U+10F014 U+200D U+4EBB",
+      "johab": "􏀁􏁖􏀔􏁖󷏦",
+      "codepoints": "U+10F001 U+10F056 U+10F014 U+10F056 U+F73E6",
       "wrap": "亻"
     }
   ],
@@ -1251,8 +1251,8 @@
         "template": "U",
         "ids": "⿱⺍乍",
         "letters": "乍",
-        "johab": "􏁍‍􏀔",
-        "codepoints": "U+10F04D U+200D U+10F014",
+        "johab": "􏁍􏁖􏀔",
+        "codepoints": "U+10F04D U+10F056 U+10F014",
         "wrap": null
       },
       {
@@ -1262,8 +1262,8 @@
         "template": "U",
         "ids": "⿱⺍彡",
         "letters": "彡",
-        "johab": "􏁍‍􏀗",
-        "codepoints": "U+10F04D U+200D U+10F017",
+        "johab": "􏁍􏁖􏀗",
+        "codepoints": "U+10F04D U+10F056 U+10F017",
         "wrap": null
       },
       {
@@ -1273,8 +1273,8 @@
         "template": "U",
         "ids": "⿱⺍介",
         "letters": "介",
-        "johab": "􏁍‍􏀕",
-        "codepoints": "U+10F04D U+200D U+10F015",
+        "johab": "􏁍􏁖􏀕",
+        "codepoints": "U+10F04D U+10F056 U+10F015",
         "wrap": null
       },
       {
@@ -1284,8 +1284,8 @@
         "template": "U",
         "ids": "⿱⺍丌",
         "letters": "丌",
-        "johab": "􏁍‍􏀧",
-        "codepoints": "U+10F04D U+200D U+10F027",
+        "johab": "􏁍􏁖􏀧",
+        "codepoints": "U+10F04D U+10F056 U+10F027",
         "wrap": null
       },
       {
@@ -1295,8 +1295,8 @@
         "template": "U",
         "ids": "⿱⺍五",
         "letters": "五",
-        "johab": "􏁍‍􏀓",
-        "codepoints": "U+10F04D U+200D U+10F013",
+        "johab": "􏁍􏁖􏀓",
+        "codepoints": "U+10F04D U+10F056 U+10F013",
         "wrap": null
       },
       {
@@ -1306,8 +1306,8 @@
         "template": "U",
         "ids": "⿱⺍乂",
         "letters": "乂",
-        "johab": "􏁍‍􏀏",
-        "codepoints": "U+10F04D U+200D U+10F00F",
+        "johab": "􏁍􏁖􏀏",
+        "codepoints": "U+10F04D U+10F056 U+10F00F",
         "wrap": null
       },
       {
@@ -1317,8 +1317,8 @@
         "template": "U",
         "ids": "⿱⺍厶",
         "letters": "厶",
-        "johab": "􏁍‍􏀊",
-        "codepoints": "U+10F04D U+200D U+10F00A",
+        "johab": "􏁍􏁖􏀊",
+        "codepoints": "U+10F04D U+10F056 U+10F00A",
         "wrap": null
       }
     ],
@@ -1330,8 +1330,8 @@
         "template": "NC",
         "ids": "⿰乍文",
         "letters": "乍文",
-        "johab": "􏀔‍􏀂",
-        "codepoints": "U+10F014 U+200D U+10F002",
+        "johab": "􏀔􏁖􏀂",
+        "codepoints": "U+10F014 U+10F056 U+10F002",
         "wrap": null
       },
       {
@@ -1341,8 +1341,8 @@
         "template": "NC",
         "ids": "⿰今厶",
         "letters": "今厶",
-        "johab": "􏀠‍􏀊",
-        "codepoints": "U+10F020 U+200D U+10F00A",
+        "johab": "􏀠􏁖􏀊",
+        "codepoints": "U+10F020 U+10F056 U+10F00A",
         "wrap": null
       },
       {
@@ -1352,8 +1352,8 @@
         "template": "NC",
         "ids": "⿰下⿱五厶",
         "letters": "下五厶",
-        "johab": "􏀝‍􏀓‍􏀊",
-        "codepoints": "U+10F01D U+200D U+10F013 U+200D U+10F00A",
+        "johab": "􏀝􏁖􏀓􏁖􏀊",
+        "codepoints": "U+10F01D U+10F056 U+10F013 U+10F056 U+10F00A",
         "wrap": null
       },
       {
@@ -1363,8 +1363,8 @@
         "template": "NC",
         "ids": "⿰下厶",
         "letters": "下厶",
-        "johab": "􏀝‍􏀊",
-        "codepoints": "U+10F01D U+200D U+10F00A",
+        "johab": "􏀝􏁖􏀊",
+        "codepoints": "U+10F01D U+10F056 U+10F00A",
         "wrap": null
       }
     ],
@@ -1376,8 +1376,8 @@
         "template": "D-TB",
         "ids": "⿱比乍",
         "letters": "比乍",
-        "johab": "􏀀‍􏀔",
-        "codepoints": "U+10F000 U+200D U+10F014",
+        "johab": "􏀀􏁖􏀔",
+        "codepoints": "U+10F000 U+10F056 U+10F014",
         "wrap": null
       },
       {
@@ -1387,8 +1387,8 @@
         "template": "D-TB",
         "ids": "⿱比介",
         "letters": "比介",
-        "johab": "􏀀‍􏀕",
-        "codepoints": "U+10F000 U+200D U+10F015",
+        "johab": "􏀀􏁖􏀕",
+        "codepoints": "U+10F000 U+10F056 U+10F015",
         "wrap": null
       },
       {
@@ -1398,8 +1398,8 @@
         "template": "D-TB",
         "ids": "⿱比彡",
         "letters": "比彡",
-        "johab": "􏀀‍􏀗",
-        "codepoints": "U+10F000 U+200D U+10F017",
+        "johab": "􏀀􏁖􏀗",
+        "codepoints": "U+10F000 U+10F056 U+10F017",
         "wrap": null
       },
       {
@@ -1409,8 +1409,8 @@
         "template": "D-LR",
         "ids": "⿰并乍",
         "letters": "并乍",
-        "johab": "􏀁‍􏀔",
-        "codepoints": "U+10F001 U+200D U+10F014",
+        "johab": "􏀁􏁖􏀔",
+        "codepoints": "U+10F001 U+10F056 U+10F014",
         "wrap": null
       },
       {
@@ -1420,8 +1420,8 @@
         "template": "D-LR",
         "ids": "⿰并介",
         "letters": "并介",
-        "johab": "􏀁‍􏀕",
-        "codepoints": "U+10F001 U+200D U+10F015",
+        "johab": "􏀁􏁖􏀕",
+        "codepoints": "U+10F001 U+10F056 U+10F015",
         "wrap": null
       },
       {
@@ -1431,8 +1431,8 @@
         "template": "D-TB",
         "ids": "⿱文乍",
         "letters": "文乍",
-        "johab": "􏀂‍􏀔",
-        "codepoints": "U+10F002 U+200D U+10F014",
+        "johab": "􏀂􏁖􏀔",
+        "codepoints": "U+10F002 U+10F056 U+10F014",
         "wrap": null
       },
       {
@@ -1442,8 +1442,8 @@
         "template": "D-LR",
         "ids": "⿰乃丌",
         "letters": "乃丌",
-        "johab": "􏀆‍􏀧",
-        "codepoints": "U+10F006 U+200D U+10F027",
+        "johab": "􏀆􏁖􏀧",
+        "codepoints": "U+10F006 U+10F056 U+10F027",
         "wrap": null
       },
       {
@@ -1453,8 +1453,8 @@
         "template": "D-TB",
         "ids": "⿱厶今",
         "letters": "厶今",
-        "johab": "􏀊‍􏀠",
-        "codepoints": "U+10F00A U+200D U+10F020",
+        "johab": "􏀊􏁖􏀠",
+        "codepoints": "U+10F00A U+10F056 U+10F020",
         "wrap": null
       }
     ],
@@ -1466,8 +1466,8 @@
         "template": "RA",
         "ids": "⿰⿱比乍文",
         "letters": "比乍文",
-        "johab": "􏀀‍􏀔‍􏀂",
-        "codepoints": "U+10F000 U+200D U+10F014 U+200D U+10F002",
+        "johab": "􏀀􏁖􏀔􏁖􏀂",
+        "codepoints": "U+10F000 U+10F056 U+10F014 U+10F056 U+10F002",
         "wrap": null
       },
       {
@@ -1477,8 +1477,8 @@
         "template": "RA",
         "ids": "⿲并乍厶",
         "letters": "并乍厶",
-        "johab": "􏀁‍􏀔‍􏀊",
-        "codepoints": "U+10F001 U+200D U+10F014 U+200D U+10F00A",
+        "johab": "􏀁􏁖􏀔􏁖􏀊",
+        "codepoints": "U+10F001 U+10F056 U+10F014 U+10F056 U+10F00A",
         "wrap": null
       },
       {
@@ -1488,8 +1488,8 @@
         "template": "RA",
         "ids": "⿰⿱臼子厶",
         "letters": "臼子厶",
-        "johab": "􏀍‍􏀯‍􏀊",
-        "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A",
+        "johab": "􏀍􏁖􏀯􏁖􏀊",
+        "codepoints": "U+10F00D U+10F056 U+10F02F U+10F056 U+10F00A",
         "wrap": null
       },
       {
@@ -1499,8 +1499,8 @@
         "template": "RA",
         "ids": "⿰⿱厶下文",
         "letters": "厶下文",
-        "johab": "􏀊‍􏀝‍􏀂",
-        "codepoints": "U+10F00A U+200D U+10F01D U+200D U+10F002",
+        "johab": "􏀊􏁖􏀝􏁖􏀂",
+        "codepoints": "U+10F00A U+10F056 U+10F01D U+10F056 U+10F002",
         "wrap": null
       }
     ],
@@ -1512,8 +1512,8 @@
         "template": "CC",
         "ids": "⿰⿱五禾会",
         "letters": "五禾会",
-        "johab": "􏀓‍􏀒‍􏀿",
-        "codepoints": "U+10F013 U+200D U+10F012 U+200D U+10F03F",
+        "johab": "􏀓􏁖􏀒􏁖􏀿",
+        "codepoints": "U+10F013 U+10F056 U+10F012 U+10F056 U+10F03F",
         "wrap": null
       },
       {
@@ -1523,8 +1523,8 @@
         "template": "CC",
         "ids": "⿰⿱厶大乍",
         "letters": "厶大乍",
-        "johab": "􏀊‍􏀄‍􏀔",
-        "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F014",
+        "johab": "􏀊􏁖􏀄􏁖􏀔",
+        "codepoints": "U+10F00A U+10F056 U+10F004 U+10F056 U+10F014",
         "wrap": null
       },
       {
@@ -1534,8 +1534,8 @@
         "template": "CC",
         "ids": "⿲⿳厶大禾円⿱夫厶",
         "letters": "厶大禾円夫厶",
-        "johab": "􏀊‍􏀄‍􏀒‍􏀪‍􏀃‍􏀊",
-        "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F02A U+200D U+10F003 U+200D U+10F00A",
+        "johab": "􏀊􏁖􏀄􏁖􏀒􏁖􏀪􏁖􏀃􏁖􏀊",
+        "codepoints": "U+10F00A U+10F056 U+10F004 U+10F056 U+10F012 U+10F056 U+10F02A U+10F056 U+10F003 U+10F056 U+10F00A",
         "wrap": null
       },
       {
@@ -1545,8 +1545,8 @@
         "template": "CC",
         "ids": "⿲⿳厶大禾旡⿳乃夫厶",
         "letters": "厶大禾旡乃夫厶",
-        "johab": "􏀊‍􏀄‍􏀒‍􏀦‍􏀆‍􏀃‍􏀊",
-        "codepoints": "U+10F00A U+200D U+10F004 U+200D U+10F012 U+200D U+10F026 U+200D U+10F006 U+200D U+10F003 U+200D U+10F00A",
+        "johab": "􏀊􏁖􏀄􏁖􏀒􏁖􏀦􏁖􏀆􏁖􏀃􏁖􏀊",
+        "codepoints": "U+10F00A U+10F056 U+10F004 U+10F056 U+10F012 U+10F056 U+10F026 U+10F056 U+10F006 U+10F056 U+10F003 U+10F056 U+10F00A",
         "wrap": null
       }
     ],
@@ -1558,8 +1558,8 @@
         "template": "CO",
         "ids": "⿱厶五",
         "letters": "厶五",
-        "johab": "􏀊‍􏀓",
-        "codepoints": "U+10F00A U+200D U+10F013",
+        "johab": "􏀊􏁖􏀓",
+        "codepoints": "U+10F00A U+10F056 U+10F013",
         "wrap": null
       },
       {
@@ -1569,8 +1569,8 @@
         "template": "CO",
         "ids": "⿳止止止",
         "letters": "止止止",
-        "johab": "􏀈‍􏀈‍􏀈",
-        "codepoints": "U+10F008 U+200D U+10F008 U+200D U+10F008",
+        "johab": "􏀈􏁖􏀈􏁖􏀈",
+        "codepoints": "U+10F008 U+10F056 U+10F008 U+10F056 U+10F008",
         "wrap": null
       }
     ],
@@ -1582,8 +1582,8 @@
         "template": "D-TB",
         "ids": "⿱比乍",
         "letters": "比乍",
-        "johab": "􏀀‍􏀔‍亻",
-        "codepoints": "U+10F000 U+200D U+10F014 U+200D U+4EBB",
+        "johab": "􏀀􏁖􏀔􏁖󷏦",
+        "codepoints": "U+10F000 U+10F056 U+10F014 U+10F056 U+F73E6",
         "wrap": "亻"
       },
       {
@@ -1593,8 +1593,8 @@
         "template": "RA",
         "ids": "⿰⿱臼子厶",
         "letters": "臼子厶",
-        "johab": "􏀍‍􏀯‍􏀊‍艹",
-        "codepoints": "U+10F00D U+200D U+10F02F U+200D U+10F00A U+200D U+8279",
+        "johab": "􏀍􏁖􏀯􏁖􏀊􏁖󺞤",
+        "codepoints": "U+10F00D U+10F056 U+10F02F U+10F056 U+10F00A U+10F056 U+FA7A4",
         "wrap": "艹"
       },
       {
@@ -1604,8 +1604,8 @@
         "template": "D-LR",
         "ids": "⿰并乍",
         "letters": "并乍",
-        "johab": "􏀁‍􏀔‍亻",
-        "codepoints": "U+10F001 U+200D U+10F014 U+200D U+4EBB",
+        "johab": "􏀁􏁖􏀔􏁖󷏦",
+        "codepoints": "U+10F001 U+10F056 U+10F014 U+10F056 U+F73E6",
         "wrap": "亻"
       }
     ]

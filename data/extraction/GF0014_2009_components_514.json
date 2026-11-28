@@ -1,0 +1,2579 @@
+{
+  "source": "GF0014_2009_components_514",
+  "description": "GF 0014-2009 514 modern common component glyphs, 441 groups. Some unencoded glyphs represented with an IDS expression in braces; transcribed from zispace source (its example column flagged as OCR-derived).",
+  "source_url": "https://github.com/zispace/hanzi-chars-ext/blob/main/%E6%B1%89%E5%AD%97%E9%83%A8%E4%BB%B6/GF%200014-2009%E3%80%8A%E7%8E%B0%E4%BB%A3%E5%B8%B8%E7%94%A8%E5%AD%97%E9%83%A8%E4%BB%B6%E5%8F%8A%E9%83%A8%E4%BB%B6%E5%90%8D%E7%A7%B0%E8%A7%84%E8%8C%83%E3%80%8B-%E7%8E%B0%E4%BB%A3%E5%B8%B8%E7%94%A8%E5%AD%97%E9%83%A8%E4%BB%B6%E8%A1%A8.txt",
+  "record_count": 514,
+  "records": [
+    {
+      "index": 1,
+      "glyph": "卬",
+      "is_ids_expression": false
+    },
+    {
+      "index": 2,
+      "glyph": "凹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 3,
+      "glyph": "𫠤",
+      "is_ids_expression": false
+    },
+    {
+      "index": 4,
+      "glyph": "{⿱丿𭁨}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 5,
+      "glyph": "八",
+      "is_ids_expression": false
+    },
+    {
+      "index": 6,
+      "glyph": "丷",
+      "is_ids_expression": false
+    },
+    {
+      "index": 7,
+      "glyph": "巴",
+      "is_ids_expression": false
+    },
+    {
+      "index": 8,
+      "glyph": "白",
+      "is_ids_expression": false
+    },
+    {
+      "index": 9,
+      "glyph": "百",
+      "is_ids_expression": false
+    },
+    {
+      "index": 10,
+      "glyph": "{⿱一丰}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 11,
+      "glyph": "办",
+      "is_ids_expression": false
+    },
+    {
+      "index": 12,
+      "glyph": "半",
+      "is_ids_expression": false
+    },
+    {
+      "index": 13,
+      "glyph": "宀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 14,
+      "glyph": "卑",
+      "is_ids_expression": false
+    },
+    {
+      "index": 15,
+      "glyph": "贝",
+      "is_ids_expression": false
+    },
+    {
+      "index": 16,
+      "glyph": "卄",
+      "is_ids_expression": false
+    },
+    {
+      "index": 17,
+      "glyph": "本",
+      "is_ids_expression": false
+    },
+    {
+      "index": 18,
+      "glyph": "丌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 19,
+      "glyph": "匕",
+      "is_ids_expression": false
+    },
+    {
+      "index": 20,
+      "glyph": "{⿰二丨}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 21,
+      "glyph": "必",
+      "is_ids_expression": false
+    },
+    {
+      "index": 22,
+      "glyph": "㡀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 23,
+      "glyph": "釆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 24,
+      "glyph": "丙",
+      "is_ids_expression": false
+    },
+    {
+      "index": 25,
+      "glyph": "秉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 26,
+      "glyph": "疒",
+      "is_ids_expression": false
+    },
+    {
+      "index": 27,
+      "glyph": "卜",
+      "is_ids_expression": false
+    },
+    {
+      "index": 28,
+      "glyph": "⺊",
+      "is_ids_expression": false
+    },
+    {
+      "index": 29,
+      "glyph": "不",
+      "is_ids_expression": false
+    },
+    {
+      "index": 30,
+      "glyph": "才",
+      "is_ids_expression": false
+    },
+    {
+      "index": 31,
+      "glyph": "{⿻[:-1]艹日}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 32,
+      "glyph": "艹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 33,
+      "glyph": "册",
+      "is_ids_expression": false
+    },
+    {
+      "index": 34,
+      "glyph": "𠕁",
+      "is_ids_expression": false
+    },
+    {
+      "index": 35,
+      "glyph": "{⿻〢𠔼}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 36,
+      "glyph": "{⿱丷⿴囗⺌}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 37,
+      "glyph": "叉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 38,
+      "glyph": "产",
+      "is_ids_expression": false
+    },
+    {
+      "index": 39,
+      "glyph": "长",
+      "is_ids_expression": false
+    },
+    {
+      "index": 40,
+      "glyph": "厂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 41,
+      "glyph": "车",
+      "is_ids_expression": false
+    },
+    {
+      "index": 42,
+      "glyph": "臣",
+      "is_ids_expression": false
+    },
+    {
+      "index": 43,
+      "glyph": "〢",
+      "is_ids_expression": false
+    },
+    {
+      "index": 44,
+      "glyph": "辰",
+      "is_ids_expression": false
+    },
+    {
+      "index": 45,
+      "glyph": "丞",
+      "is_ids_expression": false
+    },
+    {
+      "index": 46,
+      "glyph": "承",
+      "is_ids_expression": false
+    },
+    {
+      "index": 47,
+      "glyph": "尺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 48,
+      "glyph": "斥",
+      "is_ids_expression": false
+    },
+    {
+      "index": 49,
+      "glyph": "赤",
+      "is_ids_expression": false
+    },
+    {
+      "index": 50,
+      "glyph": "虫",
+      "is_ids_expression": false
+    },
+    {
+      "index": 51,
+      "glyph": "丑",
+      "is_ids_expression": false
+    },
+    {
+      "index": 52,
+      "glyph": "出",
+      "is_ids_expression": false
+    },
+    {
+      "index": 53,
+      "glyph": "川",
+      "is_ids_expression": false
+    },
+    {
+      "index": 54,
+      "glyph": "𫶧",
+      "is_ids_expression": false
+    },
+    {
+      "index": 55,
+      "glyph": "巛",
+      "is_ids_expression": false
+    },
+    {
+      "index": 56,
+      "glyph": "串",
+      "is_ids_expression": false
+    },
+    {
+      "index": 57,
+      "glyph": "垂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 58,
+      "glyph": "𡗗",
+      "is_ids_expression": false
+    },
+    {
+      "index": 59,
+      "glyph": "朿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 60,
+      "glyph": "匆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 61,
+      "glyph": "囱",
+      "is_ids_expression": false
+    },
+    {
+      "index": 62,
+      "glyph": "寸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 63,
+      "glyph": "大",
+      "is_ids_expression": false
+    },
+    {
+      "index": 64,
+      "glyph": "歹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 65,
+      "glyph": "歺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 66,
+      "glyph": "卅",
+      "is_ids_expression": false
+    },
+    {
+      "index": 67,
+      "glyph": "丹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 68,
+      "glyph": "单",
+      "is_ids_expression": false
+    },
+    {
+      "index": 69,
+      "glyph": "刀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 70,
+      "glyph": "丷",
+      "is_ids_expression": false
+    },
+    {
+      "index": 71,
+      "glyph": "{⿹勹丿}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 72,
+      "glyph": "刂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 73,
+      "glyph": "癶",
+      "is_ids_expression": false
+    },
+    {
+      "index": 74,
+      "glyph": "{⿳亠丷冖}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 75,
+      "glyph": "弟",
+      "is_ids_expression": false
+    },
+    {
+      "index": 76,
+      "glyph": "𢎨",
+      "is_ids_expression": false
+    },
+    {
+      "index": 77,
+      "glyph": "丶",
+      "is_ids_expression": false
+    },
+    {
+      "index": 78,
+      "glyph": "电",
+      "is_ids_expression": false
+    },
+    {
+      "index": 79,
+      "glyph": "刁",
+      "is_ids_expression": false
+    },
+    {
+      "index": 80,
+      "glyph": "丁",
+      "is_ids_expression": false
+    },
+    {
+      "index": 81,
+      "glyph": "鼎",
+      "is_ids_expression": false
+    },
+    {
+      "index": 82,
+      "glyph": "夂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 83,
+      "glyph": "东",
+      "is_ids_expression": false
+    },
+    {
+      "index": 84,
+      "glyph": "兜",
+      "is_ids_expression": false
+    },
+    {
+      "index": 85,
+      "glyph": "斗",
+      "is_ids_expression": false
+    },
+    {
+      "index": 86,
+      "glyph": "豆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 87,
+      "glyph": "{⿷⿻𠂆一二}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 88,
+      "glyph": "而",
+      "is_ids_expression": false
+    },
+    {
+      "index": 89,
+      "glyph": "⺈",
+      "is_ids_expression": false
+    },
+    {
+      "index": 90,
+      "glyph": "耳",
+      "is_ids_expression": false
+    },
+    {
+      "index": 91,
+      "glyph": "二",
+      "is_ids_expression": false
+    },
+    {
+      "index": 92,
+      "glyph": "发",
+      "is_ids_expression": false
+    },
+    {
+      "index": 93,
+      "glyph": "凡",
+      "is_ids_expression": false
+    },
+    {
+      "index": 94,
+      "glyph": "𠂆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 95,
+      "glyph": "攵",
+      "is_ids_expression": false
+    },
+    {
+      "index": 96,
+      "glyph": "攴",
+      "is_ids_expression": false
+    },
+    {
+      "index": 97,
+      "glyph": "方",
+      "is_ids_expression": false
+    },
+    {
+      "index": 98,
+      "glyph": "飞",
+      "is_ids_expression": false
+    },
+    {
+      "index": 99,
+      "glyph": "非",
+      "is_ids_expression": false
+    },
+    {
+      "index": 100,
+      "glyph": "丰",
+      "is_ids_expression": false
+    },
+    {
+      "index": 101,
+      "glyph": "{⿻三丿}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 102,
+      "glyph": "风",
+      "is_ids_expression": false
+    },
+    {
+      "index": 103,
+      "glyph": "𠘨",
+      "is_ids_expression": false
+    },
+    {
+      "index": 104,
+      "glyph": "缶",
+      "is_ids_expression": false
+    },
+    {
+      "index": 105,
+      "glyph": "夫",
+      "is_ids_expression": false
+    },
+    {
+      "index": 106,
+      "glyph": "巿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 107,
+      "glyph": "弗",
+      "is_ids_expression": false
+    },
+    {
+      "index": 108,
+      "glyph": "甫",
+      "is_ids_expression": false
+    },
+    {
+      "index": 109,
+      "glyph": "父",
+      "is_ids_expression": false
+    },
+    {
+      "index": 110,
+      "glyph": "丐",
+      "is_ids_expression": false
+    },
+    {
+      "index": 111,
+      "glyph": "干",
+      "is_ids_expression": false
+    },
+    {
+      "index": 112,
+      "glyph": "尢",
+      "is_ids_expression": false
+    },
+    {
+      "index": 113,
+      "glyph": "甘",
+      "is_ids_expression": false
+    },
+    {
+      "index": 114,
+      "glyph": "高",
+      "is_ids_expression": false
+    },
+    {
+      "index": 115,
+      "glyph": "戈",
+      "is_ids_expression": false
+    },
+    {
+      "index": 116,
+      "glyph": "革",
+      "is_ids_expression": false
+    },
+    {
+      "index": 117,
+      "glyph": "个",
+      "is_ids_expression": false
+    },
+    {
+      "index": 118,
+      "glyph": "艮",
+      "is_ids_expression": false
+    },
+    {
+      "index": 119,
+      "glyph": "{⿻人⺕}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 120,
+      "glyph": "更",
+      "is_ids_expression": false
+    },
+    {
+      "index": 121,
+      "glyph": "工",
+      "is_ids_expression": false
+    },
+    {
+      "index": 122,
+      "glyph": "弓",
+      "is_ids_expression": false
+    },
+    {
+      "index": 123,
+      "glyph": "冎",
+      "is_ids_expression": false
+    },
+    {
+      "index": 124,
+      "glyph": "谷",
+      "is_ids_expression": false
+    },
+    {
+      "index": 125,
+      "glyph": "瓜",
+      "is_ids_expression": false
+    },
+    {
+      "index": 126,
+      "glyph": "夬",
+      "is_ids_expression": false
+    },
+    {
+      "index": 127,
+      "glyph": "毌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 128,
+      "glyph": "广",
+      "is_ids_expression": false
+    },
+    {
+      "index": 129,
+      "glyph": "龟",
+      "is_ids_expression": false
+    },
+    {
+      "index": 130,
+      "glyph": "鬼",
+      "is_ids_expression": false
+    },
+    {
+      "index": 131,
+      "glyph": "果",
+      "is_ids_expression": false
+    },
+    {
+      "index": 132,
+      "glyph": "亥",
+      "is_ids_expression": false
+    },
+    {
+      "index": 133,
+      "glyph": "𠀎",
+      "is_ids_expression": false
+    },
+    {
+      "index": 134,
+      "glyph": "丂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 135,
+      "glyph": "禾",
+      "is_ids_expression": false
+    },
+    {
+      "index": 136,
+      "glyph": "隺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 137,
+      "glyph": "黑",
+      "is_ids_expression": false
+    },
+    {
+      "index": 138,
+      "glyph": "一",
+      "is_ids_expression": false
+    },
+    {
+      "index": 139,
+      "glyph": "乙",
+      "is_ids_expression": false
+    },
+    {
+      "index": 140,
+      "glyph": "乛",
+      "is_ids_expression": false
+    },
+    {
+      "index": 141,
+      "glyph": "𠃍",
+      "is_ids_expression": false
+    },
+    {
+      "index": 142,
+      "glyph": "𠃌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 143,
+      "glyph": "后",
+      "is_ids_expression": false
+    },
+    {
+      "index": 144,
+      "glyph": "乎",
+      "is_ids_expression": false
+    },
+    {
+      "index": 145,
+      "glyph": "虍",
+      "is_ids_expression": false
+    },
+    {
+      "index": 146,
+      "glyph": "互",
+      "is_ids_expression": false
+    },
+    {
+      "index": 147,
+      "glyph": "户",
+      "is_ids_expression": false
+    },
+    {
+      "index": 148,
+      "glyph": "凵",
+      "is_ids_expression": false
+    },
+    {
+      "index": 149,
+      "glyph": "奂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 150,
+      "glyph": "黄",
+      "is_ids_expression": false
+    },
+    {
+      "index": 151,
+      "glyph": "{⿱⿻十日⿰一丶}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 152,
+      "glyph": "火",
+      "is_ids_expression": false
+    },
+    {
+      "index": 153,
+      "glyph": "灬",
+      "is_ids_expression": false
+    },
+    {
+      "index": 154,
+      "glyph": "击",
+      "is_ids_expression": false
+    },
+    {
+      "index": 155,
+      "glyph": "及",
+      "is_ids_expression": false
+    },
+    {
+      "index": 156,
+      "glyph": "{⿸𢀳丶}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 157,
+      "glyph": "几",
+      "is_ids_expression": false
+    },
+    {
+      "index": 158,
+      "glyph": "己",
+      "is_ids_expression": false
+    },
+    {
+      "index": 159,
+      "glyph": "已",
+      "is_ids_expression": false
+    },
+    {
+      "index": 160,
+      "glyph": "{⿰𠄌丶}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 161,
+      "glyph": "巳",
+      "is_ids_expression": false
+    },
+    {
+      "index": 162,
+      "glyph": "旡",
+      "is_ids_expression": false
+    },
+    {
+      "index": 163,
+      "glyph": "夹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 164,
+      "glyph": "甲",
+      "is_ids_expression": false
+    },
+    {
+      "index": 165,
+      "glyph": "叚",
+      "is_ids_expression": false
+    },
+    {
+      "index": 166,
+      "glyph": "兼",
+      "is_ids_expression": false
+    },
+    {
+      "index": 167,
+      "glyph": "柬",
+      "is_ids_expression": false
+    },
+    {
+      "index": 168,
+      "glyph": "𫠣",
+      "is_ids_expression": false
+    },
+    {
+      "index": 169,
+      "glyph": "廴",
+      "is_ids_expression": false
+    },
+    {
+      "index": 170,
+      "glyph": "见",
+      "is_ids_expression": false
+    },
+    {
+      "index": 171,
+      "glyph": "纟",
+      "is_ids_expression": false
+    },
+    {
+      "index": 172,
+      "glyph": "糸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 173,
+      "glyph": "角",
+      "is_ids_expression": false
+    },
+    {
+      "index": 174,
+      "glyph": "卩",
+      "is_ids_expression": false
+    },
+    {
+      "index": 175,
+      "glyph": "𰆊",
+      "is_ids_expression": false
+    },
+    {
+      "index": 176,
+      "glyph": "㔾",
+      "is_ids_expression": false
+    },
+    {
+      "index": 177,
+      "glyph": "疌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 178,
+      "glyph": "巾",
+      "is_ids_expression": false
+    },
+    {
+      "index": 179,
+      "glyph": "斤",
+      "is_ids_expression": false
+    },
+    {
+      "index": 180,
+      "glyph": "今",
+      "is_ids_expression": false
+    },
+    {
+      "index": 181,
+      "glyph": "金",
+      "is_ids_expression": false
+    },
+    {
+      "index": 182,
+      "glyph": "钅",
+      "is_ids_expression": false
+    },
+    {
+      "index": 183,
+      "glyph": "堇",
+      "is_ids_expression": false
+    },
+    {
+      "index": 184,
+      "glyph": "京",
+      "is_ids_expression": false
+    },
+    {
+      "index": 185,
+      "glyph": "井",
+      "is_ids_expression": false
+    },
+    {
+      "index": 186,
+      "glyph": "丩",
+      "is_ids_expression": false
+    },
+    {
+      "index": 187,
+      "glyph": "九",
+      "is_ids_expression": false
+    },
+    {
+      "index": 188,
+      "glyph": "久",
+      "is_ids_expression": false
+    },
+    {
+      "index": 189,
+      "glyph": "韭",
+      "is_ids_expression": false
+    },
+    {
+      "index": 190,
+      "glyph": "臼",
+      "is_ids_expression": false
+    },
+    {
+      "index": 191,
+      "glyph": "𰀁",
+      "is_ids_expression": false
+    },
+    {
+      "index": 192,
+      "glyph": "勹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 193,
+      "glyph": "巨",
+      "is_ids_expression": false
+    },
+    {
+      "index": 194,
+      "glyph": "乑",
+      "is_ids_expression": false
+    },
+    {
+      "index": 195,
+      "glyph": "具",
+      "is_ids_expression": false
+    },
+    {
+      "index": 196,
+      "glyph": "龹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 197,
+      "glyph": "卡",
+      "is_ids_expression": false
+    },
+    {
+      "index": 198,
+      "glyph": "开",
+      "is_ids_expression": false
+    },
+    {
+      "index": 199,
+      "glyph": "丁",
+      "is_ids_expression": false
+    },
+    {
+      "index": 200,
+      "glyph": "口",
+      "is_ids_expression": false
+    },
+    {
+      "index": 201,
+      "glyph": "来",
+      "is_ids_expression": false
+    },
+    {
+      "index": 202,
+      "glyph": "老",
+      "is_ids_expression": false
+    },
+    {
+      "index": 203,
+      "glyph": "耂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 204,
+      "glyph": "乐",
+      "is_ids_expression": false
+    },
+    {
+      "index": 205,
+      "glyph": "耒",
+      "is_ids_expression": false
+    },
+    {
+      "index": 206,
+      "glyph": "禸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 207,
+      "glyph": "里",
+      "is_ids_expression": false
+    },
+    {
+      "index": 208,
+      "glyph": "力",
+      "is_ids_expression": false
+    },
+    {
+      "index": 209,
+      "glyph": "立",
+      "is_ids_expression": false
+    },
+    {
+      "index": 210,
+      "glyph": "吏",
+      "is_ids_expression": false
+    },
+    {
+      "index": 211,
+      "glyph": "丽",
+      "is_ids_expression": false
+    },
+    {
+      "index": 212,
+      "glyph": "隶",
+      "is_ids_expression": false
+    },
+    {
+      "index": 213,
+      "glyph": "鬲",
+      "is_ids_expression": false
+    },
+    {
+      "index": 214,
+      "glyph": "冫",
+      "is_ids_expression": false
+    },
+    {
+      "index": 215,
+      "glyph": "⺀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 216,
+      "glyph": "两",
+      "is_ids_expression": false
+    },
+    {
+      "index": 217,
+      "glyph": "𡗜",
+      "is_ids_expression": false
+    },
+    {
+      "index": 218,
+      "glyph": "了",
+      "is_ids_expression": false
+    },
+    {
+      "index": 219,
+      "glyph": "{⿱𠂉丶}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 220,
+      "glyph": "𫩏",
+      "is_ids_expression": false
+    },
+    {
+      "index": 221,
+      "glyph": "六",
+      "is_ids_expression": false
+    },
+    {
+      "index": 222,
+      "glyph": "龙",
+      "is_ids_expression": false
+    },
+    {
+      "index": 223,
+      "glyph": "卤",
+      "is_ids_expression": false
+    },
+    {
+      "index": 224,
+      "glyph": "彐",
+      "is_ids_expression": false
+    },
+    {
+      "index": 225,
+      "glyph": "鹿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 226,
+      "glyph": "𧘇",
+      "is_ids_expression": false
+    },
+    {
+      "index": 227,
+      "glyph": "卵",
+      "is_ids_expression": false
+    },
+    {
+      "index": 228,
+      "glyph": "仑",
+      "is_ids_expression": false
+    },
+    {
+      "index": 229,
+      "glyph": "罒",
+      "is_ids_expression": false
+    },
+    {
+      "index": 230,
+      "glyph": "马",
+      "is_ids_expression": false
+    },
+    {
+      "index": 231,
+      "glyph": "毛",
+      "is_ids_expression": false
+    },
+    {
+      "index": 232,
+      "glyph": "矛",
+      "is_ids_expression": false
+    },
+    {
+      "index": 233,
+      "glyph": "卯",
+      "is_ids_expression": false
+    },
+    {
+      "index": 234,
+      "glyph": "{⿰𱍸刀}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 235,
+      "glyph": "冃",
+      "is_ids_expression": false
+    },
+    {
+      "index": 236,
+      "glyph": "么",
+      "is_ids_expression": false
+    },
+    {
+      "index": 237,
+      "glyph": "𠃜",
+      "is_ids_expression": false
+    },
+    {
+      "index": 238,
+      "glyph": "门",
+      "is_ids_expression": false
+    },
+    {
+      "index": 239,
+      "glyph": "米",
+      "is_ids_expression": false
+    },
+    {
+      "index": 240,
+      "glyph": "免",
+      "is_ids_expression": false
+    },
+    {
+      "index": 241,
+      "glyph": "面",
+      "is_ids_expression": false
+    },
+    {
+      "index": 242,
+      "glyph": "民",
+      "is_ids_expression": false
+    },
+    {
+      "index": 243,
+      "glyph": "皿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 244,
+      "glyph": "末",
+      "is_ids_expression": false
+    },
+    {
+      "index": 245,
+      "glyph": "母",
+      "is_ids_expression": false
+    },
+    {
+      "index": 246,
+      "glyph": "木",
+      "is_ids_expression": false
+    },
+    {
+      "index": 247,
+      "glyph": "目",
+      "is_ids_expression": false
+    },
+    {
+      "index": 248,
+      "glyph": "𭃂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 249,
+      "glyph": "乃",
+      "is_ids_expression": false
+    },
+    {
+      "index": 250,
+      "glyph": "南",
+      "is_ids_expression": false
+    },
+    {
+      "index": 251,
+      "glyph": "{⿱𰀉冖}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 252,
+      "glyph": "内",
+      "is_ids_expression": false
+    },
+    {
+      "index": 253,
+      "glyph": "屰",
+      "is_ids_expression": false
+    },
+    {
+      "index": 254,
+      "glyph": "年",
+      "is_ids_expression": false
+    },
+    {
+      "index": 255,
+      "glyph": "廿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 256,
+      "glyph": "鸟",
+      "is_ids_expression": false
+    },
+    {
+      "index": 257,
+      "glyph": "{⿱丿⿴#(-𠃌㇉)丶}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 258,
+      "glyph": "牛",
+      "is_ids_expression": false
+    },
+    {
+      "index": 259,
+      "glyph": "𠂒",
+      "is_ids_expression": false
+    },
+    {
+      "index": 260,
+      "glyph": "农",
+      "is_ids_expression": false
+    },
+    {
+      "index": 261,
+      "glyph": "廾",
+      "is_ids_expression": false
+    },
+    {
+      "index": 262,
+      "glyph": "{⿱一八}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 263,
+      "glyph": "女",
+      "is_ids_expression": false
+    },
+    {
+      "index": 264,
+      "glyph": "爿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 265,
+      "glyph": "丬",
+      "is_ids_expression": false
+    },
+    {
+      "index": 266,
+      "glyph": "皮",
+      "is_ids_expression": false
+    },
+    {
+      "index": 267,
+      "glyph": "片",
+      "is_ids_expression": false
+    },
+    {
+      "index": 268,
+      "glyph": "丿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 269,
+      "glyph": "乒",
+      "is_ids_expression": false
+    },
+    {
+      "index": 270,
+      "glyph": "乓",
+      "is_ids_expression": false
+    },
+    {
+      "index": 271,
+      "glyph": "平",
+      "is_ids_expression": false
+    },
+    {
+      "index": 272,
+      "glyph": "七",
+      "is_ids_expression": false
+    },
+    {
+      "index": 273,
+      "glyph": "妻",
+      "is_ids_expression": false
+    },
+    {
+      "index": 274,
+      "glyph": "其",
+      "is_ids_expression": false
+    },
+    {
+      "index": 275,
+      "glyph": "气",
+      "is_ids_expression": false
+    },
+    {
+      "index": 276,
+      "glyph": "千",
+      "is_ids_expression": false
+    },
+    {
+      "index": 277,
+      "glyph": "䒑",
+      "is_ids_expression": false
+    },
+    {
+      "index": 278,
+      "glyph": "戋",
+      "is_ids_expression": false
+    },
+    {
+      "index": 279,
+      "glyph": "欠",
+      "is_ids_expression": false
+    },
+    {
+      "index": 280,
+      "glyph": "{⿰丿丨}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 281,
+      "glyph": "且",
+      "is_ids_expression": false
+    },
+    {
+      "index": 282,
+      "glyph": "龶",
+      "is_ids_expression": false
+    },
+    {
+      "index": 283,
+      "glyph": "𢀖",
+      "is_ids_expression": false
+    },
+    {
+      "index": 284,
+      "glyph": "丘",
+      "is_ids_expression": false
+    },
+    {
+      "index": 285,
+      "glyph": "求",
+      "is_ids_expression": false
+    },
+    {
+      "index": 286,
+      "glyph": "匚",
+      "is_ids_expression": false
+    },
+    {
+      "index": 287,
+      "glyph": "曲",
+      "is_ids_expression": false
+    },
+    {
+      "index": 288,
+      "glyph": "去",
+      "is_ids_expression": false
+    },
+    {
+      "index": 289,
+      "glyph": "犬",
+      "is_ids_expression": false
+    },
+    {
+      "index": 290,
+      "glyph": "犭",
+      "is_ids_expression": false
+    },
+    {
+      "index": 291,
+      "glyph": "冉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 292,
+      "glyph": "人",
+      "is_ids_expression": false
+    },
+    {
+      "index": 293,
+      "glyph": "亻",
+      "is_ids_expression": false
+    },
+    {
+      "index": 294,
+      "glyph": "儿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 295,
+      "glyph": "⺈",
+      "is_ids_expression": false
+    },
+    {
+      "index": 296,
+      "glyph": "𠂉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 297,
+      "glyph": "壬",
+      "is_ids_expression": false
+    },
+    {
+      "index": 298,
+      "glyph": "刃",
+      "is_ids_expression": false
+    },
+    {
+      "index": 299,
+      "glyph": "日",
+      "is_ids_expression": false
+    },
+    {
+      "index": 300,
+      "glyph": "曰",
+      "is_ids_expression": false
+    },
+    {
+      "index": 301,
+      "glyph": "入",
+      "is_ids_expression": false
+    },
+    {
+      "index": 302,
+      "glyph": "三",
+      "is_ids_expression": false
+    },
+    {
+      "index": 303,
+      "glyph": "伞",
+      "is_ids_expression": false
+    },
+    {
+      "index": 304,
+      "glyph": "{⿻土丷}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 305,
+      "glyph": "色",
+      "is_ids_expression": false
+    },
+    {
+      "index": 306,
+      "glyph": "山",
+      "is_ids_expression": false
+    },
+    {
+      "index": 307,
+      "glyph": "彡",
+      "is_ids_expression": false
+    },
+    {
+      "index": 308,
+      "glyph": "{⿳亠丷冂}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 309,
+      "glyph": "上",
+      "is_ids_expression": false
+    },
+    {
+      "index": 310,
+      "glyph": "勺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 311,
+      "glyph": "少",
+      "is_ids_expression": false
+    },
+    {
+      "index": 312,
+      "glyph": "舌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 313,
+      "glyph": "申",
+      "is_ids_expression": false
+    },
+    {
+      "index": 314,
+      "glyph": "身",
+      "is_ids_expression": false
+    },
+    {
+      "index": 315,
+      "glyph": "升",
+      "is_ids_expression": false
+    },
+    {
+      "index": 316,
+      "glyph": "生",
+      "is_ids_expression": false
+    },
+    {
+      "index": 317,
+      "glyph": "尸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 318,
+      "glyph": "失",
+      "is_ids_expression": false
+    },
+    {
+      "index": 319,
+      "glyph": "十",
+      "is_ids_expression": false
+    },
+    {
+      "index": 320,
+      "glyph": "石",
+      "is_ids_expression": false
+    },
+    {
+      "index": 321,
+      "glyph": "食",
+      "is_ids_expression": false
+    },
+    {
+      "index": 322,
+      "glyph": "饣",
+      "is_ids_expression": false
+    },
+    {
+      "index": 323,
+      "glyph": "史",
+      "is_ids_expression": false
+    },
+    {
+      "index": 324,
+      "glyph": "矢",
+      "is_ids_expression": false
+    },
+    {
+      "index": 325,
+      "glyph": "豕",
+      "is_ids_expression": false
+    },
+    {
+      "index": 326,
+      "glyph": "𧰨",
+      "is_ids_expression": false
+    },
+    {
+      "index": 327,
+      "glyph": "士",
+      "is_ids_expression": false
+    },
+    {
+      "index": 328,
+      "glyph": "氏",
+      "is_ids_expression": false
+    },
+    {
+      "index": 329,
+      "glyph": "示",
+      "is_ids_expression": false
+    },
+    {
+      "index": 330,
+      "glyph": "礻",
+      "is_ids_expression": false
+    },
+    {
+      "index": 331,
+      "glyph": "世",
+      "is_ids_expression": false
+    },
+    {
+      "index": 332,
+      "glyph": "事",
+      "is_ids_expression": false
+    },
+    {
+      "index": 333,
+      "glyph": "手",
+      "is_ids_expression": false
+    },
+    {
+      "index": 334,
+      "glyph": "扌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 335,
+      "glyph": "首",
+      "is_ids_expression": false
+    },
+    {
+      "index": 336,
+      "glyph": "殳",
+      "is_ids_expression": false
+    },
+    {
+      "index": 337,
+      "glyph": "书",
+      "is_ids_expression": false
+    },
+    {
+      "index": 338,
+      "glyph": "鼠",
+      "is_ids_expression": false
+    },
+    {
+      "index": 339,
+      "glyph": "丨",
+      "is_ids_expression": false
+    },
+    {
+      "index": 340,
+      "glyph": "𠃊",
+      "is_ids_expression": false
+    },
+    {
+      "index": 341,
+      "glyph": "乚",
+      "is_ids_expression": false
+    },
+    {
+      "index": 342,
+      "glyph": "术",
+      "is_ids_expression": false
+    },
+    {
+      "index": 343,
+      "glyph": "束",
+      "is_ids_expression": false
+    },
+    {
+      "index": 344,
+      "glyph": "{⿻口一}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 345,
+      "glyph": "甩",
+      "is_ids_expression": false
+    },
+    {
+      "index": 346,
+      "glyph": "{⿰冫⿱丿丶}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 347,
+      "glyph": "阝",
+      "is_ids_expression": false
+    },
+    {
+      "index": 348,
+      "glyph": "彳",
+      "is_ids_expression": false
+    },
+    {
+      "index": 349,
+      "glyph": "水",
+      "is_ids_expression": false
+    },
+    {
+      "index": 350,
+      "glyph": "氵",
+      "is_ids_expression": false
+    },
+    {
+      "index": 351,
+      "glyph": "氺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 352,
+      "glyph": "{⿱䒑八}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 353,
+      "glyph": "厶",
+      "is_ids_expression": false
+    },
+    {
+      "index": 354,
+      "glyph": "司",
+      "is_ids_expression": false
+    },
+    {
+      "index": 355,
+      "glyph": "丝",
+      "is_ids_expression": false
+    },
+    {
+      "index": 356,
+      "glyph": "四",
+      "is_ids_expression": false
+    },
+    {
+      "index": 357,
+      "glyph": "镸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 358,
+      "glyph": "𦥔",
+      "is_ids_expression": false
+    },
+    {
+      "index": 359,
+      "glyph": "肃",
+      "is_ids_expression": false
+    },
+    {
+      "index": 360,
+      "glyph": "太",
+      "is_ids_expression": false
+    },
+    {
+      "index": 361,
+      "glyph": "肀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 362,
+      "glyph": "天",
+      "is_ids_expression": false
+    },
+    {
+      "index": 363,
+      "glyph": "田",
+      "is_ids_expression": false
+    },
+    {
+      "index": 364,
+      "glyph": "冂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 365,
+      "glyph": "头",
+      "is_ids_expression": false
+    },
+    {
+      "index": 366,
+      "glyph": "冖",
+      "is_ids_expression": false
+    },
+    {
+      "index": 367,
+      "glyph": "凸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 368,
+      "glyph": "土",
+      "is_ids_expression": false
+    },
+    {
+      "index": 369,
+      "glyph": "屯",
+      "is_ids_expression": false
+    },
+    {
+      "index": 370,
+      "glyph": "乇",
+      "is_ids_expression": false
+    },
+    {
+      "index": 371,
+      "glyph": "瓦",
+      "is_ids_expression": false
+    },
+    {
+      "index": 372,
+      "glyph": "丸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 373,
+      "glyph": "万",
+      "is_ids_expression": false
+    },
+    {
+      "index": 374,
+      "glyph": "亡",
+      "is_ids_expression": false
+    },
+    {
+      "index": 375,
+      "glyph": "王",
+      "is_ids_expression": false
+    },
+    {
+      "index": 376,
+      "glyph": "囗",
+      "is_ids_expression": false
+    },
+    {
+      "index": 377,
+      "glyph": "韦",
+      "is_ids_expression": false
+    },
+    {
+      "index": 378,
+      "glyph": "卫",
+      "is_ids_expression": false
+    },
+    {
+      "index": 379,
+      "glyph": "𰀠",
+      "is_ids_expression": false
+    },
+    {
+      "index": 380,
+      "glyph": "为",
+      "is_ids_expression": false
+    },
+    {
+      "index": 381,
+      "glyph": "未",
+      "is_ids_expression": false
+    },
+    {
+      "index": 382,
+      "glyph": "文",
+      "is_ids_expression": false
+    },
+    {
+      "index": 383,
+      "glyph": "我",
+      "is_ids_expression": false
+    },
+    {
+      "index": 384,
+      "glyph": "乌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 385,
+      "glyph": "无",
+      "is_ids_expression": false
+    },
+    {
+      "index": 386,
+      "glyph": "五",
+      "is_ids_expression": false
+    },
+    {
+      "index": 387,
+      "glyph": "午",
+      "is_ids_expression": false
+    },
+    {
+      "index": 388,
+      "glyph": "{⿳𠂉卌一}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 389,
+      "glyph": "兀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 390,
+      "glyph": "勿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 391,
+      "glyph": "戊",
+      "is_ids_expression": false
+    },
+    {
+      "index": 392,
+      "glyph": "夕",
+      "is_ids_expression": false
+    },
+    {
+      "index": 393,
+      "glyph": "{⿴夂丶}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 394,
+      "glyph": "龷",
+      "is_ids_expression": false
+    },
+    {
+      "index": 395,
+      "glyph": "西",
+      "is_ids_expression": false
+    },
+    {
+      "index": 396,
+      "glyph": "覀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 397,
+      "glyph": "习",
+      "is_ids_expression": false
+    },
+    {
+      "index": 398,
+      "glyph": "丆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 399,
+      "glyph": "下",
+      "is_ids_expression": false
+    },
+    {
+      "index": 400,
+      "glyph": "乡",
+      "is_ids_expression": false
+    },
+    {
+      "index": 401,
+      "glyph": "向",
+      "is_ids_expression": false
+    },
+    {
+      "index": 402,
+      "glyph": "象",
+      "is_ids_expression": false
+    },
+    {
+      "index": 403,
+      "glyph": "小",
+      "is_ids_expression": false
+    },
+    {
+      "index": 404,
+      "glyph": "⺌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 405,
+      "glyph": "𦈢",
+      "is_ids_expression": false
+    },
+    {
+      "index": 406,
+      "glyph": "心",
+      "is_ids_expression": false
+    },
+    {
+      "index": 407,
+      "glyph": "㣺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 408,
+      "glyph": "忄",
+      "is_ids_expression": false
+    },
+    {
+      "index": 409,
+      "glyph": "辛",
+      "is_ids_expression": false
+    },
+    {
+      "index": 410,
+      "glyph": "囟",
+      "is_ids_expression": false
+    },
+    {
+      "index": 411,
+      "glyph": "戌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 412,
+      "glyph": "亠",
+      "is_ids_expression": false
+    },
+    {
+      "index": 413,
+      "glyph": "𭕄",
+      "is_ids_expression": false
+    },
+    {
+      "index": 414,
+      "glyph": "穴",
+      "is_ids_expression": false
+    },
+    {
+      "index": 415,
+      "glyph": "𫜹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 416,
+      "glyph": "𰀂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 417,
+      "glyph": "血",
+      "is_ids_expression": false
+    },
+    {
+      "index": 418,
+      "glyph": "熏",
+      "is_ids_expression": false
+    },
+    {
+      "index": 419,
+      "glyph": "卂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 420,
+      "glyph": "丫",
+      "is_ids_expression": false
+    },
+    {
+      "index": 421,
+      "glyph": "牙",
+      "is_ids_expression": false
+    },
+    {
+      "index": 422,
+      "glyph": "亚",
+      "is_ids_expression": false
+    },
+    {
+      "index": 423,
+      "glyph": "{⿹⿺㇉一灬}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 424,
+      "glyph": "𠂛",
+      "is_ids_expression": false
+    },
+    {
+      "index": 425,
+      "glyph": "严",
+      "is_ids_expression": false
+    },
+    {
+      "index": 426,
+      "glyph": "言",
+      "is_ids_expression": false
+    },
+    {
+      "index": 427,
+      "glyph": "讠",
+      "is_ids_expression": false
+    },
+    {
+      "index": 428,
+      "glyph": "央",
+      "is_ids_expression": false
+    },
+    {
+      "index": 429,
+      "glyph": "𠃓",
+      "is_ids_expression": false
+    },
+    {
+      "index": 430,
+      "glyph": "羊",
+      "is_ids_expression": false
+    },
+    {
+      "index": 431,
+      "glyph": "𦍌",
+      "is_ids_expression": false
+    },
+    {
+      "index": 432,
+      "glyph": "{⿱䒑夫}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 433,
+      "glyph": "幺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 434,
+      "glyph": "夭",
+      "is_ids_expression": false
+    },
+    {
+      "index": 435,
+      "glyph": "𭠍",
+      "is_ids_expression": false
+    },
+    {
+      "index": 436,
+      "glyph": "也",
+      "is_ids_expression": false
+    },
+    {
+      "index": 437,
+      "glyph": "业",
+      "is_ids_expression": false
+    },
+    {
+      "index": 438,
+      "glyph": "页",
+      "is_ids_expression": false
+    },
+    {
+      "index": 439,
+      "glyph": "曳",
+      "is_ids_expression": false
+    },
+    {
+      "index": 440,
+      "glyph": "衣",
+      "is_ids_expression": false
+    },
+    {
+      "index": 441,
+      "glyph": "𧘇",
+      "is_ids_expression": false
+    },
+    {
+      "index": 442,
+      "glyph": "衤",
+      "is_ids_expression": false
+    },
+    {
+      "index": 443,
+      "glyph": "彑",
+      "is_ids_expression": false
+    },
+    {
+      "index": 444,
+      "glyph": "夷",
+      "is_ids_expression": false
+    },
+    {
+      "index": 445,
+      "glyph": "𦣞",
+      "is_ids_expression": false
+    },
+    {
+      "index": 446,
+      "glyph": "乂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 447,
+      "glyph": "弋",
+      "is_ids_expression": false
+    },
+    {
+      "index": 448,
+      "glyph": "义",
+      "is_ids_expression": false
+    },
+    {
+      "index": 449,
+      "glyph": "亦",
+      "is_ids_expression": false
+    },
+    {
+      "index": 450,
+      "glyph": "㐆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 451,
+      "glyph": "冘",
+      "is_ids_expression": false
+    },
+    {
+      "index": 452,
+      "glyph": "尹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 453,
+      "glyph": "庸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 454,
+      "glyph": "龴",
+      "is_ids_expression": false
+    },
+    {
+      "index": 455,
+      "glyph": "永",
+      "is_ids_expression": false
+    },
+    {
+      "index": 456,
+      "glyph": "用",
+      "is_ids_expression": false
+    },
+    {
+      "index": 457,
+      "glyph": "尤",
+      "is_ids_expression": false
+    },
+    {
+      "index": 458,
+      "glyph": "由",
+      "is_ids_expression": false
+    },
+    {
+      "index": 459,
+      "glyph": "酉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 460,
+      "glyph": "又",
+      "is_ids_expression": false
+    },
+    {
+      "index": 461,
+      "glyph": "于",
+      "is_ids_expression": false
+    },
+    {
+      "index": 462,
+      "glyph": "鱼",
+      "is_ids_expression": false
+    },
+    {
+      "index": 463,
+      "glyph": "禺",
+      "is_ids_expression": false
+    },
+    {
+      "index": 464,
+      "glyph": "与",
+      "is_ids_expression": false
+    },
+    {
+      "index": 465,
+      "glyph": "予",
+      "is_ids_expression": false
+    },
+    {
+      "index": 466,
+      "glyph": "雨",
+      "is_ids_expression": false
+    },
+    {
+      "index": 467,
+      "glyph": "禹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 468,
+      "glyph": "玉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 469,
+      "glyph": "𤣩",
+      "is_ids_expression": false
+    },
+    {
+      "index": 470,
+      "glyph": "聿",
+      "is_ids_expression": false
+    },
+    {
+      "index": 471,
+      "glyph": "月",
+      "is_ids_expression": false
+    },
+    {
+      "index": 472,
+      "glyph": "肉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 473,
+      "glyph": "⺝",
+      "is_ids_expression": false
+    },
+    {
+      "index": 474,
+      "glyph": "𱼀",
+      "is_ids_expression": false
+    },
+    {
+      "index": 475,
+      "glyph": "戉",
+      "is_ids_expression": false
+    },
+    {
+      "index": 476,
+      "glyph": "云",
+      "is_ids_expression": false
+    },
+    {
+      "index": 477,
+      "glyph": "再",
+      "is_ids_expression": false
+    },
+    {
+      "index": 478,
+      "glyph": "乍",
+      "is_ids_expression": false
+    },
+    {
+      "index": 479,
+      "glyph": "丈",
+      "is_ids_expression": false
+    },
+    {
+      "index": 480,
+      "glyph": "爪",
+      "is_ids_expression": false
+    },
+    {
+      "index": 481,
+      "glyph": "𰀄",
+      "is_ids_expression": false
+    },
+    {
+      "index": 482,
+      "glyph": "爫",
+      "is_ids_expression": false
+    },
+    {
+      "index": 483,
+      "glyph": "兆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 484,
+      "glyph": "争",
+      "is_ids_expression": false
+    },
+    {
+      "index": 485,
+      "glyph": "正",
+      "is_ids_expression": false
+    },
+    {
+      "index": 486,
+      "glyph": "之",
+      "is_ids_expression": false
+    },
+    {
+      "index": 487,
+      "glyph": "直",
+      "is_ids_expression": false
+    },
+    {
+      "index": 488,
+      "glyph": "止",
+      "is_ids_expression": false
+    },
+    {
+      "index": 489,
+      "glyph": "㐄",
+      "is_ids_expression": false
+    },
+    {
+      "index": 490,
+      "glyph": "龰",
+      "is_ids_expression": false
+    },
+    {
+      "index": 491,
+      "glyph": "𣥂",
+      "is_ids_expression": false
+    },
+    {
+      "index": 492,
+      "glyph": "至",
+      "is_ids_expression": false
+    },
+    {
+      "index": 493,
+      "glyph": "{⿻牛冂}",
+      "is_ids_expression": true
+    },
+    {
+      "index": 494,
+      "glyph": "豸",
+      "is_ids_expression": false
+    },
+    {
+      "index": 495,
+      "glyph": "中",
+      "is_ids_expression": false
+    },
+    {
+      "index": 496,
+      "glyph": "重",
+      "is_ids_expression": false
+    },
+    {
+      "index": 497,
+      "glyph": "⺆",
+      "is_ids_expression": false
+    },
+    {
+      "index": 498,
+      "glyph": "舟",
+      "is_ids_expression": false
+    },
+    {
+      "index": 499,
+      "glyph": "州",
+      "is_ids_expression": false
+    },
+    {
+      "index": 500,
+      "glyph": "朱",
+      "is_ids_expression": false
+    },
+    {
+      "index": 501,
+      "glyph": "竹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 502,
+      "glyph": "𥫗",
+      "is_ids_expression": false
+    },
+    {
+      "index": 503,
+      "glyph": "主",
+      "is_ids_expression": false
+    },
+    {
+      "index": 504,
+      "glyph": "专",
+      "is_ids_expression": false
+    },
+    {
+      "index": 505,
+      "glyph": "𠂤",
+      "is_ids_expression": false
+    },
+    {
+      "index": 506,
+      "glyph": "㠯",
+      "is_ids_expression": false
+    },
+    {
+      "index": 507,
+      "glyph": "リ",
+      "is_ids_expression": false
+    },
+    {
+      "index": 508,
+      "glyph": "隹",
+      "is_ids_expression": false
+    },
+    {
+      "index": 509,
+      "glyph": "豖",
+      "is_ids_expression": false
+    },
+    {
+      "index": 510,
+      "glyph": "子",
+      "is_ids_expression": false
+    },
+    {
+      "index": 511,
+      "glyph": "𠂔",
+      "is_ids_expression": false
+    },
+    {
+      "index": 512,
+      "glyph": "自",
+      "is_ids_expression": false
+    },
+    {
+      "index": 513,
+      "glyph": "辶",
+      "is_ids_expression": false
+    },
+    {
+      "index": 514,
+      "glyph": "𠂇",
+      "is_ids_expression": false
+    }
+  ],
+  "completeness": "complete 514 indexed glyph rows, source may contain transcription errors"
+}

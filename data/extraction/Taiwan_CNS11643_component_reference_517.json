@@ -1,0 +1,3113 @@
+{
+  "source": "Taiwan_CNS11643_component_reference_517",
+  "description": "Taiwan CNS11643 component identifiers and reconstructed Private Use Area mapping, not the full decomposition table. 517 standard reference records; glyphs mostly font-dependent PUA. The non-PUA exceptions were verified against the source.",
+  "source_url": "https://github.com/yintzuyuan/CNS11643-OpenData/blob/main/Tables/Properties/CNS_component_ref.txt",
+  "record_count": 517,
+  "records": [
+    {
+      "component_id": 1,
+      "glyph": "㇐",
+      "unicode_codepoint": "U+31D0",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 2,
+      "glyph": "󶀁",
+      "unicode_codepoint": "U+F6001",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 3,
+      "glyph": "㇑",
+      "unicode_codepoint": "U+31D1",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 4,
+      "glyph": "㇓",
+      "unicode_codepoint": "U+31D3",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 5,
+      "glyph": "㇒",
+      "unicode_codepoint": "U+31D2",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 6,
+      "glyph": "㇔",
+      "unicode_codepoint": "U+31D4",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 7,
+      "glyph": "㇏",
+      "unicode_codepoint": "U+31CF",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 8,
+      "glyph": "㇠",
+      "unicode_codepoint": "U+31E0",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 9,
+      "glyph": "㇟",
+      "unicode_codepoint": "U+31DF",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 10,
+      "glyph": "㇚",
+      "unicode_codepoint": "U+31DA",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 11,
+      "glyph": "㇆",
+      "unicode_codepoint": "U+31C6",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 12,
+      "glyph": "󶀋",
+      "unicode_codepoint": "U+F600B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 13,
+      "glyph": "㇈",
+      "unicode_codepoint": "U+31C8",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 14,
+      "glyph": "㇗",
+      "unicode_codepoint": "U+31D7",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 15,
+      "glyph": "㇄",
+      "unicode_codepoint": "U+31C4",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 16,
+      "glyph": "㇖",
+      "unicode_codepoint": "U+31D6",
+      "codepoint_derivation": "explicitly verified"
+    },
+    {
+      "component_id": 17,
+      "glyph": "󶀐",
+      "unicode_codepoint": "U+F6010",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 18,
+      "glyph": "󶀑",
+      "unicode_codepoint": "U+31DD",
+      "codepoint_derivation": "explicitly verified",
+      "glyph_codepoint": "U+F6011",
+      "annotation": "Source reference lists U+31DD in its mapping field while displaying U+F6011 PUA glyph; do not treat them as identical."
+    },
+    {
+      "component_id": 19,
+      "glyph": "󶀒",
+      "unicode_codepoint": "U+F6012",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 20,
+      "glyph": "󶀓",
+      "unicode_codepoint": "U+F6013",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 21,
+      "glyph": "󶀔",
+      "unicode_codepoint": "U+F6014",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 22,
+      "glyph": "󶀕",
+      "unicode_codepoint": "U+F6015",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 23,
+      "glyph": "󶀖",
+      "unicode_codepoint": "U+F6016",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 24,
+      "glyph": "󶀗",
+      "unicode_codepoint": "U+F6017",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 25,
+      "glyph": "󶀘",
+      "unicode_codepoint": "U+F6018",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 26,
+      "glyph": "󶀙",
+      "unicode_codepoint": "U+F6019",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 27,
+      "glyph": "󶀚",
+      "unicode_codepoint": "U+F601A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 28,
+      "glyph": "󶀛",
+      "unicode_codepoint": "U+F601B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 29,
+      "glyph": "󶀜",
+      "unicode_codepoint": "U+F601C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 30,
+      "glyph": "󶀝",
+      "unicode_codepoint": "U+F601D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 31,
+      "glyph": "󶀞",
+      "unicode_codepoint": "U+F601E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 32,
+      "glyph": "󶀟",
+      "unicode_codepoint": "U+F601F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 33,
+      "glyph": "󶀠",
+      "unicode_codepoint": "U+F6020",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 34,
+      "glyph": "󶀡",
+      "unicode_codepoint": "U+F6021",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 35,
+      "glyph": "󶀢",
+      "unicode_codepoint": "U+F6022",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 36,
+      "glyph": "󶀣",
+      "unicode_codepoint": "U+F6023",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 37,
+      "glyph": "󶀤",
+      "unicode_codepoint": "U+F6024",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 38,
+      "glyph": "󶀥",
+      "unicode_codepoint": "U+F6025",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 39,
+      "glyph": "󶀦",
+      "unicode_codepoint": "U+F6026",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 40,
+      "glyph": "󶀧",
+      "unicode_codepoint": "U+F6027",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 41,
+      "glyph": "󶀨",
+      "unicode_codepoint": "U+F6028",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 42,
+      "glyph": "󶀩",
+      "unicode_codepoint": "U+F6029",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 43,
+      "glyph": "󶀪",
+      "unicode_codepoint": "U+F602A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 44,
+      "glyph": "󶀫",
+      "unicode_codepoint": "U+F602B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 45,
+      "glyph": "󶀬",
+      "unicode_codepoint": "U+F602C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 46,
+      "glyph": "󶀭",
+      "unicode_codepoint": "U+F602D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 47,
+      "glyph": "󶀮",
+      "unicode_codepoint": "U+F602E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 48,
+      "glyph": "󶀯",
+      "unicode_codepoint": "U+F602F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 49,
+      "glyph": "󶀰",
+      "unicode_codepoint": "U+F6030",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 50,
+      "glyph": "󶀱",
+      "unicode_codepoint": "U+F6031",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 51,
+      "glyph": "󶀲",
+      "unicode_codepoint": "U+F6032",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 52,
+      "glyph": "󶀳",
+      "unicode_codepoint": "U+F6033",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 53,
+      "glyph": "󶀴",
+      "unicode_codepoint": "U+F6034",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 54,
+      "glyph": "󶀵",
+      "unicode_codepoint": "U+F6035",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 55,
+      "glyph": "󶀶",
+      "unicode_codepoint": "U+F6036",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 56,
+      "glyph": "󶀷",
+      "unicode_codepoint": "U+F6037",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 57,
+      "glyph": "󶀸",
+      "unicode_codepoint": "U+F6038",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 58,
+      "glyph": "󶀹",
+      "unicode_codepoint": "U+F6039",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 59,
+      "glyph": "󶀺",
+      "unicode_codepoint": "U+F603A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 60,
+      "glyph": "󶀻",
+      "unicode_codepoint": "U+F603B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 61,
+      "glyph": "󶀼",
+      "unicode_codepoint": "U+F603C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 62,
+      "glyph": "󶀽",
+      "unicode_codepoint": "U+F603D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 63,
+      "glyph": "󶀾",
+      "unicode_codepoint": "U+F603E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 64,
+      "glyph": "󶀿",
+      "unicode_codepoint": "U+F603F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 65,
+      "glyph": "󶁀",
+      "unicode_codepoint": "U+F6040",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 66,
+      "glyph": "󶁁",
+      "unicode_codepoint": "U+F6041",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 67,
+      "glyph": "󶁂",
+      "unicode_codepoint": "U+F6042",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 68,
+      "glyph": "󶁃",
+      "unicode_codepoint": "U+F6043",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 69,
+      "glyph": "󶁄",
+      "unicode_codepoint": "U+F6044",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 70,
+      "glyph": "󶁅",
+      "unicode_codepoint": "U+F6045",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 71,
+      "glyph": "󶁆",
+      "unicode_codepoint": "U+F6046",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 72,
+      "glyph": "󶁇",
+      "unicode_codepoint": "U+F6047",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 73,
+      "glyph": "󶁈",
+      "unicode_codepoint": "U+F6048",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 74,
+      "glyph": "󶁉",
+      "unicode_codepoint": "U+F6049",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 75,
+      "glyph": "󶁊",
+      "unicode_codepoint": "U+F604A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 76,
+      "glyph": "󶁋",
+      "unicode_codepoint": "U+F604B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 77,
+      "glyph": "󶁌",
+      "unicode_codepoint": "U+F604C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 78,
+      "glyph": "󶁍",
+      "unicode_codepoint": "U+F604D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 79,
+      "glyph": "󶁎",
+      "unicode_codepoint": "U+F604E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 80,
+      "glyph": "󶁏",
+      "unicode_codepoint": "U+F604F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 81,
+      "glyph": "󶁐",
+      "unicode_codepoint": "U+F6050",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 82,
+      "glyph": "󶁑",
+      "unicode_codepoint": "U+F6051",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 83,
+      "glyph": "󶁒",
+      "unicode_codepoint": "U+F6052",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 84,
+      "glyph": "󶁓",
+      "unicode_codepoint": "U+F6053",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 85,
+      "glyph": "󶁔",
+      "unicode_codepoint": "U+F6054",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 86,
+      "glyph": "󶁕",
+      "unicode_codepoint": "U+F6055",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 87,
+      "glyph": "󶁖",
+      "unicode_codepoint": "U+F6056",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 88,
+      "glyph": "󶁗",
+      "unicode_codepoint": "U+F6057",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 89,
+      "glyph": "󶁘",
+      "unicode_codepoint": "U+F6058",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 90,
+      "glyph": "󶁙",
+      "unicode_codepoint": "U+F6059",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 91,
+      "glyph": "󶁚",
+      "unicode_codepoint": "U+F605A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 92,
+      "glyph": "󶁛",
+      "unicode_codepoint": "U+F605B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 93,
+      "glyph": "󶁜",
+      "unicode_codepoint": "U+F605C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 94,
+      "glyph": "󶁝",
+      "unicode_codepoint": "U+F605D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 95,
+      "glyph": "󶁞",
+      "unicode_codepoint": "U+F605E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 96,
+      "glyph": "󶁟",
+      "unicode_codepoint": "U+F605F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 97,
+      "glyph": "󶁠",
+      "unicode_codepoint": "U+F6060",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 98,
+      "glyph": "󶁡",
+      "unicode_codepoint": "U+F6061",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 99,
+      "glyph": "󶁢",
+      "unicode_codepoint": "U+F6062",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 100,
+      "glyph": "󶁣",
+      "unicode_codepoint": "U+F6063",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 101,
+      "glyph": "󶁤",
+      "unicode_codepoint": "U+F6064",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 102,
+      "glyph": "󶁥",
+      "unicode_codepoint": "U+F6065",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 103,
+      "glyph": "󶁦",
+      "unicode_codepoint": "U+F6066",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 104,
+      "glyph": "󶁧",
+      "unicode_codepoint": "U+F6067",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 105,
+      "glyph": "󶁨",
+      "unicode_codepoint": "U+F6068",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 106,
+      "glyph": "󶁩",
+      "unicode_codepoint": "U+F6069",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 107,
+      "glyph": "󶁪",
+      "unicode_codepoint": "U+F606A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 108,
+      "glyph": "󶁫",
+      "unicode_codepoint": "U+F606B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 109,
+      "glyph": "󶁬",
+      "unicode_codepoint": "U+F606C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 110,
+      "glyph": "󶁭",
+      "unicode_codepoint": "U+F606D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 111,
+      "glyph": "󶁮",
+      "unicode_codepoint": "U+F606E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 112,
+      "glyph": "󶁯",
+      "unicode_codepoint": "U+F606F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 113,
+      "glyph": "󶁰",
+      "unicode_codepoint": "U+F6070",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 114,
+      "glyph": "󶁱",
+      "unicode_codepoint": "U+F6071",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 115,
+      "glyph": "󶁲",
+      "unicode_codepoint": "U+F6072",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 116,
+      "glyph": "󶁳",
+      "unicode_codepoint": "U+F6073",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 117,
+      "glyph": "󶁴",
+      "unicode_codepoint": "U+F6074",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 118,
+      "glyph": "󶁵",
+      "unicode_codepoint": "U+F6075",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 119,
+      "glyph": "󶁶",
+      "unicode_codepoint": "U+F6076",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 120,
+      "glyph": "󶁷",
+      "unicode_codepoint": "U+F6077",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 121,
+      "glyph": "󶁸",
+      "unicode_codepoint": "U+F6078",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 122,
+      "glyph": "󶁹",
+      "unicode_codepoint": "U+F6079",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 123,
+      "glyph": "󶁺",
+      "unicode_codepoint": "U+F607A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 124,
+      "glyph": "󶁻",
+      "unicode_codepoint": "U+F607B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 125,
+      "glyph": "󶁼",
+      "unicode_codepoint": "U+F607C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 126,
+      "glyph": "󶁽",
+      "unicode_codepoint": "U+F607D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 127,
+      "glyph": "󶁾",
+      "unicode_codepoint": "U+F607E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 128,
+      "glyph": "󶁿",
+      "unicode_codepoint": "U+F607F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 129,
+      "glyph": "󶂀",
+      "unicode_codepoint": "U+F6080",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 130,
+      "glyph": "󶂁",
+      "unicode_codepoint": "U+F6081",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 131,
+      "glyph": "󶂂",
+      "unicode_codepoint": "U+F6082",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 132,
+      "glyph": "󶂃",
+      "unicode_codepoint": "U+F6083",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 133,
+      "glyph": "󶂄",
+      "unicode_codepoint": "U+F6084",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 134,
+      "glyph": "󶂅",
+      "unicode_codepoint": "U+F6085",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 135,
+      "glyph": "󶂆",
+      "unicode_codepoint": "U+F6086",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 136,
+      "glyph": "󶂇",
+      "unicode_codepoint": "U+F6087",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 137,
+      "glyph": "󶂈",
+      "unicode_codepoint": "U+F6088",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 138,
+      "glyph": "󶂉",
+      "unicode_codepoint": "U+F6089",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 139,
+      "glyph": "󶂊",
+      "unicode_codepoint": "U+F608A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 140,
+      "glyph": "󶂋",
+      "unicode_codepoint": "U+F608B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 141,
+      "glyph": "󶂌",
+      "unicode_codepoint": "U+F608C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 142,
+      "glyph": "󶂍",
+      "unicode_codepoint": "U+F608D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 143,
+      "glyph": "󶂎",
+      "unicode_codepoint": "U+F608E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 144,
+      "glyph": "󶂏",
+      "unicode_codepoint": "U+F608F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 145,
+      "glyph": "󶂐",
+      "unicode_codepoint": "U+F6090",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 146,
+      "glyph": "󶂑",
+      "unicode_codepoint": "U+F6091",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 147,
+      "glyph": "󶂒",
+      "unicode_codepoint": "U+F6092",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 148,
+      "glyph": "󶂓",
+      "unicode_codepoint": "U+F6093",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 149,
+      "glyph": "󶂔",
+      "unicode_codepoint": "U+F6094",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 150,
+      "glyph": "󶂕",
+      "unicode_codepoint": "U+F6095",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 151,
+      "glyph": "󶂖",
+      "unicode_codepoint": "U+F6096",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 152,
+      "glyph": "󶂗",
+      "unicode_codepoint": "U+F6097",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 153,
+      "glyph": "󶂘",
+      "unicode_codepoint": "U+F6098",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 154,
+      "glyph": "󶂙",
+      "unicode_codepoint": "U+F6099",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 155,
+      "glyph": "󶂚",
+      "unicode_codepoint": "U+F609A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 156,
+      "glyph": "󶂛",
+      "unicode_codepoint": "U+F609B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 157,
+      "glyph": "󶂜",
+      "unicode_codepoint": "U+F609C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 158,
+      "glyph": "󶂝",
+      "unicode_codepoint": "U+F609D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 159,
+      "glyph": "󶂞",
+      "unicode_codepoint": "U+F609E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 160,
+      "glyph": "󶂟",
+      "unicode_codepoint": "U+F609F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 161,
+      "glyph": "󶂠",
+      "unicode_codepoint": "U+F60A0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 162,
+      "glyph": "󶂡",
+      "unicode_codepoint": "U+F60A1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 163,
+      "glyph": "󶂢",
+      "unicode_codepoint": "U+F60A2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 164,
+      "glyph": "󶂣",
+      "unicode_codepoint": "U+F60A3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 165,
+      "glyph": "󶂤",
+      "unicode_codepoint": "U+F60A4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 166,
+      "glyph": "󶂥",
+      "unicode_codepoint": "U+F60A5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 167,
+      "glyph": "󶂦",
+      "unicode_codepoint": "U+F60A6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 168,
+      "glyph": "󶂧",
+      "unicode_codepoint": "U+F60A7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 169,
+      "glyph": "󶂨",
+      "unicode_codepoint": "U+F60A8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 170,
+      "glyph": "󶂩",
+      "unicode_codepoint": "U+F60A9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 171,
+      "glyph": "󶂪",
+      "unicode_codepoint": "U+F60AA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 172,
+      "glyph": "󶂫",
+      "unicode_codepoint": "U+F60AB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 173,
+      "glyph": "󶂬",
+      "unicode_codepoint": "U+F60AC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 174,
+      "glyph": "󶂭",
+      "unicode_codepoint": "U+F60AD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 175,
+      "glyph": "󶂮",
+      "unicode_codepoint": "U+F60AE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 176,
+      "glyph": "󶂯",
+      "unicode_codepoint": "U+F60AF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 177,
+      "glyph": "󶂰",
+      "unicode_codepoint": "U+F60B0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 178,
+      "glyph": "󶂱",
+      "unicode_codepoint": "U+F60B1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 179,
+      "glyph": "󶂲",
+      "unicode_codepoint": "U+F60B2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 180,
+      "glyph": "󶂳",
+      "unicode_codepoint": "U+F60B3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 181,
+      "glyph": "󶂴",
+      "unicode_codepoint": "U+F60B4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 182,
+      "glyph": "󶂵",
+      "unicode_codepoint": "U+F60B5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 183,
+      "glyph": "󶂶",
+      "unicode_codepoint": "U+F60B6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 184,
+      "glyph": "󶂷",
+      "unicode_codepoint": "U+F60B7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 185,
+      "glyph": "󶂸",
+      "unicode_codepoint": "U+F60B8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 186,
+      "glyph": "󶂹",
+      "unicode_codepoint": "U+F60B9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 187,
+      "glyph": "󶂺",
+      "unicode_codepoint": "U+F60BA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 188,
+      "glyph": "󶂻",
+      "unicode_codepoint": "U+F60BB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 189,
+      "glyph": "󶂼",
+      "unicode_codepoint": "U+F60BC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 190,
+      "glyph": "󶂽",
+      "unicode_codepoint": "U+F60BD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 191,
+      "glyph": "󶂾",
+      "unicode_codepoint": "U+F60BE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 192,
+      "glyph": "󶂿",
+      "unicode_codepoint": "U+F60BF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 193,
+      "glyph": "󶃀",
+      "unicode_codepoint": "U+F60C0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 194,
+      "glyph": "󶃁",
+      "unicode_codepoint": "U+F60C1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 195,
+      "glyph": "󶃂",
+      "unicode_codepoint": "U+F60C2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 196,
+      "glyph": "󶃃",
+      "unicode_codepoint": "U+F60C3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 197,
+      "glyph": "󶃄",
+      "unicode_codepoint": "U+F60C4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 198,
+      "glyph": "󶃅",
+      "unicode_codepoint": "U+F60C5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 199,
+      "glyph": "󶃆",
+      "unicode_codepoint": "U+F60C6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 200,
+      "glyph": "󶃇",
+      "unicode_codepoint": "U+F60C7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 201,
+      "glyph": "󶃈",
+      "unicode_codepoint": "U+F60C8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 202,
+      "glyph": "󶃉",
+      "unicode_codepoint": "U+F60C9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 203,
+      "glyph": "󶃊",
+      "unicode_codepoint": "U+F60CA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 204,
+      "glyph": "󶃋",
+      "unicode_codepoint": "U+F60CB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 205,
+      "glyph": "󶃌",
+      "unicode_codepoint": "U+F60CC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 206,
+      "glyph": "󶃍",
+      "unicode_codepoint": "U+F60CD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 207,
+      "glyph": "󶃎",
+      "unicode_codepoint": "U+F60CE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 208,
+      "glyph": "󶃏",
+      "unicode_codepoint": "U+F60CF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 209,
+      "glyph": "󶃐",
+      "unicode_codepoint": "U+F60D0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 210,
+      "glyph": "󶃑",
+      "unicode_codepoint": "U+F60D1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 211,
+      "glyph": "󶃒",
+      "unicode_codepoint": "U+F60D2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 212,
+      "glyph": "󶃓",
+      "unicode_codepoint": "U+F60D3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 213,
+      "glyph": "󶃔",
+      "unicode_codepoint": "U+F60D4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 214,
+      "glyph": "󶃕",
+      "unicode_codepoint": "U+F60D5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 215,
+      "glyph": "󶃖",
+      "unicode_codepoint": "U+F60D6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 216,
+      "glyph": "󶃗",
+      "unicode_codepoint": "U+F60D7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 217,
+      "glyph": "󶃘",
+      "unicode_codepoint": "U+F60D8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 218,
+      "glyph": "󶃙",
+      "unicode_codepoint": "U+F60D9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 219,
+      "glyph": "󶃚",
+      "unicode_codepoint": "U+F60DA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 220,
+      "glyph": "󶃛",
+      "unicode_codepoint": "U+F60DB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 221,
+      "glyph": "󶃜",
+      "unicode_codepoint": "U+F60DC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 222,
+      "glyph": "󶃝",
+      "unicode_codepoint": "U+F60DD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 223,
+      "glyph": "󶃞",
+      "unicode_codepoint": "U+F60DE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 224,
+      "glyph": "󶃟",
+      "unicode_codepoint": "U+F60DF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 225,
+      "glyph": "󶃠",
+      "unicode_codepoint": "U+F60E0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 226,
+      "glyph": "󶃡",
+      "unicode_codepoint": "U+F60E1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 227,
+      "glyph": "󶃢",
+      "unicode_codepoint": "U+F60E2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 228,
+      "glyph": "󶃣",
+      "unicode_codepoint": "U+F60E3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 229,
+      "glyph": "󶃤",
+      "unicode_codepoint": "U+F60E4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 230,
+      "glyph": "󶃥",
+      "unicode_codepoint": "U+F60E5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 231,
+      "glyph": "󶃦",
+      "unicode_codepoint": "U+F60E6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 232,
+      "glyph": "󶃧",
+      "unicode_codepoint": "U+F60E7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 233,
+      "glyph": "󶃨",
+      "unicode_codepoint": "U+F60E8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 234,
+      "glyph": "󶃩",
+      "unicode_codepoint": "U+F60E9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 235,
+      "glyph": "󶃪",
+      "unicode_codepoint": "U+F60EA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 236,
+      "glyph": "󶃫",
+      "unicode_codepoint": "U+F60EB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 237,
+      "glyph": "󶃬",
+      "unicode_codepoint": "U+F60EC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 238,
+      "glyph": "󶃭",
+      "unicode_codepoint": "U+F60ED",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 239,
+      "glyph": "󶃮",
+      "unicode_codepoint": "U+F60EE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 240,
+      "glyph": "󶃯",
+      "unicode_codepoint": "U+F60EF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 241,
+      "glyph": "󶃰",
+      "unicode_codepoint": "U+F60F0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 242,
+      "glyph": "󶃱",
+      "unicode_codepoint": "U+F60F1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 243,
+      "glyph": "󶃲",
+      "unicode_codepoint": "U+F60F2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 244,
+      "glyph": "󶃳",
+      "unicode_codepoint": "U+F60F3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 245,
+      "glyph": "󶃴",
+      "unicode_codepoint": "U+F60F4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 246,
+      "glyph": "󶃵",
+      "unicode_codepoint": "U+F60F5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 247,
+      "glyph": "󶃶",
+      "unicode_codepoint": "U+F60F6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 248,
+      "glyph": "󶃷",
+      "unicode_codepoint": "U+F60F7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 249,
+      "glyph": "󶃸",
+      "unicode_codepoint": "U+F60F8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 250,
+      "glyph": "󶃹",
+      "unicode_codepoint": "U+F60F9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 251,
+      "glyph": "󶃺",
+      "unicode_codepoint": "U+F60FA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 252,
+      "glyph": "󶃻",
+      "unicode_codepoint": "U+F60FB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 253,
+      "glyph": "󶃼",
+      "unicode_codepoint": "U+F60FC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 254,
+      "glyph": "󶃽",
+      "unicode_codepoint": "U+F60FD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 255,
+      "glyph": "󶃾",
+      "unicode_codepoint": "U+F60FE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 256,
+      "glyph": "󶃿",
+      "unicode_codepoint": "U+F60FF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 257,
+      "glyph": "󶄀",
+      "unicode_codepoint": "U+F6100",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 258,
+      "glyph": "󶄁",
+      "unicode_codepoint": "U+F6101",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 259,
+      "glyph": "󶄂",
+      "unicode_codepoint": "U+F6102",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 260,
+      "glyph": "󶄃",
+      "unicode_codepoint": "U+F6103",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 261,
+      "glyph": "󶄄",
+      "unicode_codepoint": "U+F6104",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 262,
+      "glyph": "󶄅",
+      "unicode_codepoint": "U+F6105",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 263,
+      "glyph": "󶄆",
+      "unicode_codepoint": "U+F6106",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 264,
+      "glyph": "󶄇",
+      "unicode_codepoint": "U+F6107",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 265,
+      "glyph": "󶄈",
+      "unicode_codepoint": "U+F6108",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 266,
+      "glyph": "󶄉",
+      "unicode_codepoint": "U+F6109",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 267,
+      "glyph": "󶄊",
+      "unicode_codepoint": "U+F610A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 268,
+      "glyph": "󶄋",
+      "unicode_codepoint": "U+F610B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 269,
+      "glyph": "󶄌",
+      "unicode_codepoint": "U+F610C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 270,
+      "glyph": "󶄍",
+      "unicode_codepoint": "U+F610D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 271,
+      "glyph": "󶄎",
+      "unicode_codepoint": "U+F610E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 272,
+      "glyph": "󶄏",
+      "unicode_codepoint": "U+F610F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 273,
+      "glyph": "󶄐",
+      "unicode_codepoint": "U+F6110",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 274,
+      "glyph": "󶄑",
+      "unicode_codepoint": "U+F6111",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 275,
+      "glyph": "󶄒",
+      "unicode_codepoint": "U+F6112",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 276,
+      "glyph": "󶄓",
+      "unicode_codepoint": "U+F6113",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 277,
+      "glyph": "󶄔",
+      "unicode_codepoint": "U+F6114",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 278,
+      "glyph": "󶄕",
+      "unicode_codepoint": "U+F6115",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 279,
+      "glyph": "󶄖",
+      "unicode_codepoint": "U+F6116",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 280,
+      "glyph": "󶄗",
+      "unicode_codepoint": "U+F6117",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 281,
+      "glyph": "󶄘",
+      "unicode_codepoint": "U+F6118",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 282,
+      "glyph": "󶄙",
+      "unicode_codepoint": "U+F6119",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 283,
+      "glyph": "󶄚",
+      "unicode_codepoint": "U+F611A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 284,
+      "glyph": "󶄛",
+      "unicode_codepoint": "U+F611B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 285,
+      "glyph": "󶄜",
+      "unicode_codepoint": "U+F611C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 286,
+      "glyph": "󶄝",
+      "unicode_codepoint": "U+F611D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 287,
+      "glyph": "󶄞",
+      "unicode_codepoint": "U+F611E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 288,
+      "glyph": "󶄟",
+      "unicode_codepoint": "U+F611F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 289,
+      "glyph": "󶄠",
+      "unicode_codepoint": "U+F6120",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 290,
+      "glyph": "󶄡",
+      "unicode_codepoint": "U+F6121",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 291,
+      "glyph": "󶄢",
+      "unicode_codepoint": "U+F6122",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 292,
+      "glyph": "󶄣",
+      "unicode_codepoint": "U+F6123",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 293,
+      "glyph": "󶄤",
+      "unicode_codepoint": "U+F6124",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 294,
+      "glyph": "󶄥",
+      "unicode_codepoint": "U+F6125",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 295,
+      "glyph": "󶄦",
+      "unicode_codepoint": "U+F6126",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 296,
+      "glyph": "󶄧",
+      "unicode_codepoint": "U+F6127",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 297,
+      "glyph": "󶄨",
+      "unicode_codepoint": "U+F6128",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 298,
+      "glyph": "󶄩",
+      "unicode_codepoint": "U+F6129",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 299,
+      "glyph": "󶄪",
+      "unicode_codepoint": "U+F612A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 300,
+      "glyph": "󶄫",
+      "unicode_codepoint": "U+F612B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 301,
+      "glyph": "󶄬",
+      "unicode_codepoint": "U+F612C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 302,
+      "glyph": "󶄭",
+      "unicode_codepoint": "U+F612D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 303,
+      "glyph": "󶄮",
+      "unicode_codepoint": "U+F612E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 304,
+      "glyph": "󶄯",
+      "unicode_codepoint": "U+F612F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 305,
+      "glyph": "󶄰",
+      "unicode_codepoint": "U+F6130",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 306,
+      "glyph": "󶄱",
+      "unicode_codepoint": "U+F6131",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 307,
+      "glyph": "󶄲",
+      "unicode_codepoint": "U+F6132",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 308,
+      "glyph": "󶄳",
+      "unicode_codepoint": "U+F6133",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 309,
+      "glyph": "󶄴",
+      "unicode_codepoint": "U+F6134",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 310,
+      "glyph": "󶄵",
+      "unicode_codepoint": "U+F6135",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 311,
+      "glyph": "󶄶",
+      "unicode_codepoint": "U+F6136",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 312,
+      "glyph": "󶄷",
+      "unicode_codepoint": "U+F6137",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 313,
+      "glyph": "󶄸",
+      "unicode_codepoint": "U+F6138",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 314,
+      "glyph": "󶄹",
+      "unicode_codepoint": "U+F6139",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 315,
+      "glyph": "󶄺",
+      "unicode_codepoint": "U+F613A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 316,
+      "glyph": "󶄻",
+      "unicode_codepoint": "U+F613B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 317,
+      "glyph": "󶄼",
+      "unicode_codepoint": "U+F613C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 318,
+      "glyph": "󶄽",
+      "unicode_codepoint": "U+F613D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 319,
+      "glyph": "󶄾",
+      "unicode_codepoint": "U+F613E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 320,
+      "glyph": "󶄿",
+      "unicode_codepoint": "U+F613F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 321,
+      "glyph": "󶅀",
+      "unicode_codepoint": "U+F6140",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 322,
+      "glyph": "󶅁",
+      "unicode_codepoint": "U+F6141",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 323,
+      "glyph": "󶅂",
+      "unicode_codepoint": "U+F6142",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 324,
+      "glyph": "󶅃",
+      "unicode_codepoint": "U+F6143",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 325,
+      "glyph": "󶅄",
+      "unicode_codepoint": "U+F6144",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 326,
+      "glyph": "󶅅",
+      "unicode_codepoint": "U+F6145",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 327,
+      "glyph": "󶅆",
+      "unicode_codepoint": "U+F6146",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 328,
+      "glyph": "󶅇",
+      "unicode_codepoint": "U+F6147",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 329,
+      "glyph": "󶅈",
+      "unicode_codepoint": "U+F6148",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 330,
+      "glyph": "󶅉",
+      "unicode_codepoint": "U+F6149",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 331,
+      "glyph": "󶅊",
+      "unicode_codepoint": "U+F614A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 332,
+      "glyph": "󶅋",
+      "unicode_codepoint": "U+F614B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 333,
+      "glyph": "󶅌",
+      "unicode_codepoint": "U+F614C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 334,
+      "glyph": "󶅍",
+      "unicode_codepoint": "U+F614D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 335,
+      "glyph": "󶅎",
+      "unicode_codepoint": "U+F614E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 336,
+      "glyph": "󶅏",
+      "unicode_codepoint": "U+F614F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 337,
+      "glyph": "󶅐",
+      "unicode_codepoint": "U+F6150",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 338,
+      "glyph": "󶅑",
+      "unicode_codepoint": "U+F6151",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 339,
+      "glyph": "󶅒",
+      "unicode_codepoint": "U+F6152",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 340,
+      "glyph": "󶅓",
+      "unicode_codepoint": "U+F6153",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 341,
+      "glyph": "󶅔",
+      "unicode_codepoint": "U+F6154",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 342,
+      "glyph": "󶅕",
+      "unicode_codepoint": "U+F6155",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 343,
+      "glyph": "󶅖",
+      "unicode_codepoint": "U+F6156",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 344,
+      "glyph": "󶅗",
+      "unicode_codepoint": "U+F6157",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 345,
+      "glyph": "󶅘",
+      "unicode_codepoint": "U+F6158",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 346,
+      "glyph": "󶅙",
+      "unicode_codepoint": "U+F6159",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 347,
+      "glyph": "󶅚",
+      "unicode_codepoint": "U+F615A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 348,
+      "glyph": "󶅛",
+      "unicode_codepoint": "U+F615B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 349,
+      "glyph": "󶅜",
+      "unicode_codepoint": "U+F615C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 350,
+      "glyph": "󶅝",
+      "unicode_codepoint": "U+F615D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 351,
+      "glyph": "󶅞",
+      "unicode_codepoint": "U+F615E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 352,
+      "glyph": "󶅟",
+      "unicode_codepoint": "U+F615F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 353,
+      "glyph": "󶅠",
+      "unicode_codepoint": "U+F6160",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 354,
+      "glyph": "󶅡",
+      "unicode_codepoint": "U+F6161",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 355,
+      "glyph": "󶅢",
+      "unicode_codepoint": "U+F6162",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 356,
+      "glyph": "󶅣",
+      "unicode_codepoint": "U+F6163",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 357,
+      "glyph": "󶅤",
+      "unicode_codepoint": "U+F6164",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 358,
+      "glyph": "󶅥",
+      "unicode_codepoint": "U+F6165",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 359,
+      "glyph": "󶅦",
+      "unicode_codepoint": "U+F6166",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 360,
+      "glyph": "󶅧",
+      "unicode_codepoint": "U+F6167",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 361,
+      "glyph": "󶅨",
+      "unicode_codepoint": "U+F6168",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 362,
+      "glyph": "󶅩",
+      "unicode_codepoint": "U+F6169",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 363,
+      "glyph": "󶅪",
+      "unicode_codepoint": "U+F616A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 364,
+      "glyph": "󶅫",
+      "unicode_codepoint": "U+F616B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 365,
+      "glyph": "󶅬",
+      "unicode_codepoint": "U+F616C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 366,
+      "glyph": "󶅭",
+      "unicode_codepoint": "U+F616D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 367,
+      "glyph": "󶅮",
+      "unicode_codepoint": "U+F616E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 368,
+      "glyph": "󶅯",
+      "unicode_codepoint": "U+F616F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 369,
+      "glyph": "󶅰",
+      "unicode_codepoint": "U+F6170",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 370,
+      "glyph": "󶅱",
+      "unicode_codepoint": "U+F6171",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 371,
+      "glyph": "󶅲",
+      "unicode_codepoint": "U+F6172",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 372,
+      "glyph": "󶅳",
+      "unicode_codepoint": "U+F6173",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 373,
+      "glyph": "󶅴",
+      "unicode_codepoint": "U+F6174",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 374,
+      "glyph": "󶅵",
+      "unicode_codepoint": "U+F6175",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 375,
+      "glyph": "󶅶",
+      "unicode_codepoint": "U+F6176",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 376,
+      "glyph": "󶅷",
+      "unicode_codepoint": "U+F6177",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 377,
+      "glyph": "󶅸",
+      "unicode_codepoint": "U+F6178",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 378,
+      "glyph": "󶅹",
+      "unicode_codepoint": "U+F6179",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 379,
+      "glyph": "󶅺",
+      "unicode_codepoint": "U+F617A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 380,
+      "glyph": "󶅻",
+      "unicode_codepoint": "U+F617B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 381,
+      "glyph": "󶅼",
+      "unicode_codepoint": "U+F617C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 382,
+      "glyph": "󶅽",
+      "unicode_codepoint": "U+F617D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 383,
+      "glyph": "󶅾",
+      "unicode_codepoint": "U+F617E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 384,
+      "glyph": "󶅿",
+      "unicode_codepoint": "U+F617F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 385,
+      "glyph": "󶆀",
+      "unicode_codepoint": "U+F6180",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 386,
+      "glyph": "󶆁",
+      "unicode_codepoint": "U+F6181",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 387,
+      "glyph": "󶆂",
+      "unicode_codepoint": "U+F6182",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 388,
+      "glyph": "󶆃",
+      "unicode_codepoint": "U+F6183",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 389,
+      "glyph": "󶆄",
+      "unicode_codepoint": "U+F6184",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 390,
+      "glyph": "󶆅",
+      "unicode_codepoint": "U+F6185",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 391,
+      "glyph": "󶆆",
+      "unicode_codepoint": "U+F6186",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 392,
+      "glyph": "󶆇",
+      "unicode_codepoint": "U+F6187",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 393,
+      "glyph": "󶆈",
+      "unicode_codepoint": "U+F6188",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 394,
+      "glyph": "󶆉",
+      "unicode_codepoint": "U+F6189",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 395,
+      "glyph": "󶆊",
+      "unicode_codepoint": "U+F618A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 396,
+      "glyph": "󶆋",
+      "unicode_codepoint": "U+F618B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 397,
+      "glyph": "󶆌",
+      "unicode_codepoint": "U+F618C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 398,
+      "glyph": "󶆍",
+      "unicode_codepoint": "U+F618D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 399,
+      "glyph": "󶆎",
+      "unicode_codepoint": "U+F618E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 400,
+      "glyph": "󶆏",
+      "unicode_codepoint": "U+F618F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 401,
+      "glyph": "󶆐",
+      "unicode_codepoint": "U+F6190",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 402,
+      "glyph": "󶆑",
+      "unicode_codepoint": "U+F6191",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 403,
+      "glyph": "󶆒",
+      "unicode_codepoint": "U+F6192",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 404,
+      "glyph": "󶆓",
+      "unicode_codepoint": "U+F6193",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 405,
+      "glyph": "󶆔",
+      "unicode_codepoint": "U+F6194",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 406,
+      "glyph": "󶆕",
+      "unicode_codepoint": "U+F6195",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 407,
+      "glyph": "󶆖",
+      "unicode_codepoint": "U+F6196",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 408,
+      "glyph": "󶆗",
+      "unicode_codepoint": "U+F6197",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 409,
+      "glyph": "󶆘",
+      "unicode_codepoint": "U+F6198",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 410,
+      "glyph": "󶆙",
+      "unicode_codepoint": "U+F6199",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 411,
+      "glyph": "󶆚",
+      "unicode_codepoint": "U+F619A",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 412,
+      "glyph": "󶆛",
+      "unicode_codepoint": "U+F619B",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 413,
+      "glyph": "󶆜",
+      "unicode_codepoint": "U+F619C",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 414,
+      "glyph": "󶆝",
+      "unicode_codepoint": "U+F619D",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 415,
+      "glyph": "󶆞",
+      "unicode_codepoint": "U+F619E",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 416,
+      "glyph": "󶆟",
+      "unicode_codepoint": "U+F619F",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 417,
+      "glyph": "󶆠",
+      "unicode_codepoint": "U+F61A0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 418,
+      "glyph": "󶆡",
+      "unicode_codepoint": "U+F61A1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 419,
+      "glyph": "󶆢",
+      "unicode_codepoint": "U+F61A2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 420,
+      "glyph": "󶆣",
+      "unicode_codepoint": "U+F61A3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 421,
+      "glyph": "󶆤",
+      "unicode_codepoint": "U+F61A4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 422,
+      "glyph": "󶆥",
+      "unicode_codepoint": "U+F61A5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 423,
+      "glyph": "󶆦",
+      "unicode_codepoint": "U+F61A6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 424,
+      "glyph": "󶆧",
+      "unicode_codepoint": "U+F61A7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 425,
+      "glyph": "󶆨",
+      "unicode_codepoint": "U+F61A8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 426,
+      "glyph": "󶆩",
+      "unicode_codepoint": "U+F61A9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 427,
+      "glyph": "󶆪",
+      "unicode_codepoint": "U+F61AA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 428,
+      "glyph": "󶆫",
+      "unicode_codepoint": "U+F61AB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 429,
+      "glyph": "󶆬",
+      "unicode_codepoint": "U+F61AC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 430,
+      "glyph": "󶆭",
+      "unicode_codepoint": "U+F61AD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 431,
+      "glyph": "󶆮",
+      "unicode_codepoint": "U+F61AE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 432,
+      "glyph": "󶆯",
+      "unicode_codepoint": "U+F61AF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 433,
+      "glyph": "󶆰",
+      "unicode_codepoint": "U+F61B0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 434,
+      "glyph": "󶆱",
+      "unicode_codepoint": "U+F61B1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 435,
+      "glyph": "󶆲",
+      "unicode_codepoint": "U+F61B2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 436,
+      "glyph": "󶆳",
+      "unicode_codepoint": "U+F61B3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 437,
+      "glyph": "󶆴",
+      "unicode_codepoint": "U+F61B4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 438,
+      "glyph": "󶆵",
+      "unicode_codepoint": "U+F61B5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 439,
+      "glyph": "󶆶",
+      "unicode_codepoint": "U+F61B6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 440,
+      "glyph": "󶆷",
+      "unicode_codepoint": "U+F61B7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 441,
+      "glyph": "󶆸",
+      "unicode_codepoint": "U+F61B8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 442,
+      "glyph": "󶆹",
+      "unicode_codepoint": "U+F61B9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 443,
+      "glyph": "󶆺",
+      "unicode_codepoint": "U+F61BA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 444,
+      "glyph": "󶆻",
+      "unicode_codepoint": "U+F61BB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 445,
+      "glyph": "󶆼",
+      "unicode_codepoint": "U+F61BC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 446,
+      "glyph": "󶆽",
+      "unicode_codepoint": "U+F61BD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 447,
+      "glyph": "󶆾",
+      "unicode_codepoint": "U+F61BE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 448,
+      "glyph": "󶆿",
+      "unicode_codepoint": "U+F61BF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 449,
+      "glyph": "󶇀",
+      "unicode_codepoint": "U+F61C0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 450,
+      "glyph": "󶇁",
+      "unicode_codepoint": "U+F61C1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 451,
+      "glyph": "󶇂",
+      "unicode_codepoint": "U+F61C2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 452,
+      "glyph": "󶇃",
+      "unicode_codepoint": "U+F61C3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 453,
+      "glyph": "󶇄",
+      "unicode_codepoint": "U+F61C4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 454,
+      "glyph": "󶇅",
+      "unicode_codepoint": "U+F61C5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 455,
+      "glyph": "󶇆",
+      "unicode_codepoint": "U+F61C6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 456,
+      "glyph": "󶇇",
+      "unicode_codepoint": "U+F61C7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 457,
+      "glyph": "󶇈",
+      "unicode_codepoint": "U+F61C8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 458,
+      "glyph": "󶇉",
+      "unicode_codepoint": "U+F61C9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 459,
+      "glyph": "󶇊",
+      "unicode_codepoint": "U+F61CA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 460,
+      "glyph": "󶇋",
+      "unicode_codepoint": "U+F61CB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 461,
+      "glyph": "󶇌",
+      "unicode_codepoint": "U+F61CC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 462,
+      "glyph": "󶇍",
+      "unicode_codepoint": "U+F61CD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 463,
+      "glyph": "󶇎",
+      "unicode_codepoint": "U+F61CE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 464,
+      "glyph": "󶇏",
+      "unicode_codepoint": "U+F61CF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 465,
+      "glyph": "󶇐",
+      "unicode_codepoint": "U+F61D0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 466,
+      "glyph": "󶇑",
+      "unicode_codepoint": "U+F61D1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 467,
+      "glyph": "󶇒",
+      "unicode_codepoint": "U+F61D2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 468,
+      "glyph": "󶇓",
+      "unicode_codepoint": "U+F61D3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 469,
+      "glyph": "󶇔",
+      "unicode_codepoint": "U+F61D4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 470,
+      "glyph": "󶇕",
+      "unicode_codepoint": "U+F61D5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 471,
+      "glyph": "󶇖",
+      "unicode_codepoint": "U+F61D6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 472,
+      "glyph": "󶇗",
+      "unicode_codepoint": "U+F61D7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 473,
+      "glyph": "󶇘",
+      "unicode_codepoint": "U+F61D8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 474,
+      "glyph": "󶇙",
+      "unicode_codepoint": "U+F61D9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 475,
+      "glyph": "󶇚",
+      "unicode_codepoint": "U+F61DA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 476,
+      "glyph": "󶇛",
+      "unicode_codepoint": "U+F61DB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 477,
+      "glyph": "󶇜",
+      "unicode_codepoint": "U+F61DC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 478,
+      "glyph": "󶇝",
+      "unicode_codepoint": "U+F61DD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 479,
+      "glyph": "󶇞",
+      "unicode_codepoint": "U+F61DE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 480,
+      "glyph": "󶇟",
+      "unicode_codepoint": "U+F61DF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 481,
+      "glyph": "󶇠",
+      "unicode_codepoint": "U+F61E0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 482,
+      "glyph": "󶇡",
+      "unicode_codepoint": "U+F61E1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 483,
+      "glyph": "󶇢",
+      "unicode_codepoint": "U+F61E2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 484,
+      "glyph": "󶇣",
+      "unicode_codepoint": "U+F61E3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 485,
+      "glyph": "󶇤",
+      "unicode_codepoint": "U+F61E4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 486,
+      "glyph": "󶇥",
+      "unicode_codepoint": "U+F61E5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 487,
+      "glyph": "󶇦",
+      "unicode_codepoint": "U+F61E6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 488,
+      "glyph": "󶇧",
+      "unicode_codepoint": "U+F61E7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 489,
+      "glyph": "󶇨",
+      "unicode_codepoint": "U+F61E8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 490,
+      "glyph": "󶇩",
+      "unicode_codepoint": "U+F61E9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 491,
+      "glyph": "󶇪",
+      "unicode_codepoint": "U+F61EA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 492,
+      "glyph": "󶇫",
+      "unicode_codepoint": "U+F61EB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 493,
+      "glyph": "󶇬",
+      "unicode_codepoint": "U+F61EC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 494,
+      "glyph": "󶇭",
+      "unicode_codepoint": "U+F61ED",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 495,
+      "glyph": "󶇮",
+      "unicode_codepoint": "U+F61EE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 496,
+      "glyph": "󶇯",
+      "unicode_codepoint": "U+F61EF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 497,
+      "glyph": "󶇰",
+      "unicode_codepoint": "U+F61F0",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 498,
+      "glyph": "󶇱",
+      "unicode_codepoint": "U+F61F1",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 499,
+      "glyph": "󶇲",
+      "unicode_codepoint": "U+F61F2",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 500,
+      "glyph": "󶇳",
+      "unicode_codepoint": "U+F61F3",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 501,
+      "glyph": "󶇴",
+      "unicode_codepoint": "U+F61F4",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 502,
+      "glyph": "󶇵",
+      "unicode_codepoint": "U+F61F5",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 503,
+      "glyph": "󶇶",
+      "unicode_codepoint": "U+F61F6",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 504,
+      "glyph": "󶇷",
+      "unicode_codepoint": "U+F61F7",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 505,
+      "glyph": "󶇸",
+      "unicode_codepoint": "U+F61F8",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 506,
+      "glyph": "󶇹",
+      "unicode_codepoint": "U+F61F9",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 507,
+      "glyph": "󶇺",
+      "unicode_codepoint": "U+F61FA",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 508,
+      "glyph": "󶇻",
+      "unicode_codepoint": "U+F61FB",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 509,
+      "glyph": "󶇼",
+      "unicode_codepoint": "U+F61FC",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 510,
+      "glyph": "󶇽",
+      "unicode_codepoint": "U+F61FD",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 511,
+      "glyph": "󶇾",
+      "unicode_codepoint": "U+F61FE",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 512,
+      "glyph": "󶇿",
+      "unicode_codepoint": "U+F61FF",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 513,
+      "glyph": "󶈀",
+      "unicode_codepoint": "U+F6200",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 514,
+      "glyph": "󶈁",
+      "unicode_codepoint": "U+F6201",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 515,
+      "glyph": "󶈂",
+      "unicode_codepoint": "U+F6202",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 516,
+      "glyph": "󶈃",
+      "unicode_codepoint": "U+F6203",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    },
+    {
+      "component_id": 517,
+      "glyph": "󶈄",
+      "unicode_codepoint": "U+F6204",
+      "codepoint_derivation": "reconstructed from sequential PUA mapping; may differ from source"
+    }
+  ],
+  "completeness": "partial reconstruction of 517 components: exact CNS code positions and complete raw decomposition mapping not transcribed; verify against source"
+}
