@@ -479,7 +479,7 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
     """
     from jczspec.ids import WRAP_IDC
     from jczspec.semanophores import load_classified_inventory
-    from jczspec.wrap_encode import mirror_cp, vs_for_wrap
+    from jczspec.wrap_encode import mirror_cp
 
     inv = load_classified_inventory()
     families: list[dict] = []
@@ -490,8 +490,14 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
         items: list[dict] = []
         for rec in slot_info.get("records") or []:
             char = rec["char"]
-            vs = vs_for_wrap(char, wrap) or ""
+            vs = ""
             m = mirror_cp(ord(char)) if len(char) == 1 else None
+            if m is None:
+                from jczspec.wrap_encode import MissingMirror
+
+                raise MissingMirror(
+                    f"no display mirror for {char!r} (U+{ord(char):04X})"
+                )
             display = chr(m) if m is not None else char
             item = {
                 "char": char,

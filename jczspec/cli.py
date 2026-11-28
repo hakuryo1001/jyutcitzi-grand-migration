@@ -152,7 +152,8 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
         "inner_classes": ["full"] + [s["slot"] for s in slots],
         "slots": slots,
     }
-    from .wrap_encode import wrapslots_with_vs, all_semanophore_rows
+    from .semanophore_ledger import load_ledger, sync_ledger, write_ledger
+    from .wrap_encode import all_semanophore_rows, wrapslots_with_vs
 
     out = wrapslots_with_vs(out)
     path = SPEC / "wrapslots.json"
@@ -160,11 +161,31 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrap_slots={len(slots)} unique_radicals={len(unique)} -> {path}")
 
-    # Sync font/engine/full.json semanophores from the classified inventory.
+    ledger = sync_ledger(load_ledger())
+    write_ledger(ledger)
+    print(f"ledger radicals={len(ledger['radicals'])} -> spec/semanophore_ledger.json")
+
+    # Sync font/engine/full.json semanophores from the classified inventory
+    # plus retired radicals the font must still draw.
     full_path = REPO / "font" / "engine" / "full.json"
     if full_path.exists():
         full = json.loads(full_path.read_text(encoding="utf-8"))
         rows = all_semanophore_rows(out)
+        seen = {r["char"] for r in rows}
+        for ch, rec in ledger["radicals"].items():
+            if ch in seen or len(ch) != 1:
+                continue
+            rows.append(
+                {
+                    "char": ch,
+                    "cp": ord(ch),
+                    "wrap": rec.get("slot") or "s-left",
+                    "mirror": None,
+                    "vs": None,
+                    "vs_cp": None,
+                    "is_default": True,
+                }
+            )
         full["semanophores"] = [
             {
                 "char": r["char"],
@@ -176,9 +197,8 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
             for r in rows
         ]
         full["description"] = (
-            f"Full phonetic johab inventory; {len(rows)} radical-slot semanophores "
-            f"({sum(1 for r in rows if r['is_default'])} defaults + "
-            f"{sum(1 for r in rows if not r['is_default'])} VS alternates)"
+            f"Full phonetic johab inventory; {len(rows)} semanophores "
+            f"(active plus retired). Placement is font data, not a variation selector."
         )
         # Match classified slots from all.json (keep "full" first).
         slot_ids = [s["slot"] for s in slots]
@@ -207,7 +227,11 @@ def cmd_check_semanophores(args: argparse.Namespace) -> int:
         print(f"wrote normalized copy -> {out_path}")
     if any("JSON parse error" in p for p in problems):
         return 1
-    # Non-parse issues are warnings for now (Kangxi, duplicates) unless --strict
+    # One placement per radical is an error. Other notes stay warnings
+    # unless --strict.
+    if any(p.startswith("cross-slot duplicate") for p in problems):
+        print(f"check-semanophores: {len(problems)} issue(s)")
+        return 1
     if args.strict and problems:
         return 1
     print(f"check-semanophores: {len(problems)} issue(s)")

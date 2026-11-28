@@ -157,7 +157,8 @@ def to_johab(
     ``U+200D`` still maps to the same glyph; it splits into multiple johab
     CTRuns under Playfair / PingFang default cascade. Tone is a combining
     mark appended with no joiner. ``wrapped_semanophore`` is a radical char,
-    or ``(char, wrap_slot)`` for a non-default slot (emits char + VS).
+    or ``(char, wrap_slot)``. The slot is ignored: committed text is the
+    frozen display mirror only.
     Pass use_dedicated_joiner=False to emit ZWJ (old documents / alias tests).
     """
     j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER_ZWJ
@@ -204,10 +205,8 @@ def to_johab_linear(
         else:
             chars.append(a)
     if ch:
-        from .wrap_encode import vs_for_wrap
-
-        selector = vs_for_wrap(ch, wrap) if wrap else None
-        chars.append(ch if selector is None else ch + selector)
+        # Linear copy-out is the real hanzi. Placement is not stored.
+        chars.append(ch)
     return "".join(chars)
 
 
@@ -236,7 +235,7 @@ def letters_json_payload() -> dict:
                     "cp": cp,
                     "cp_hex": hex(cp),
                     "name": "jcz.J.dedicated",
-                    "note": "reserved dedicated joiner seat; live text uses ZWJ",
+                    "note": "live dedicated joiner seat; U+200D remains a cmap alias",
                 }
             )
             continue

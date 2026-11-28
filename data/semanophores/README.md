@@ -4,13 +4,13 @@ The glyphs chosen here are not the "philosophical" ideals, but the visual glyphs
 
 | File | Role |
 | --- | --- |
-| `all.json` | Shipping inventory (font, IME, lab default) |
+| `all.json` | Shipping inventory (font, IME, lab default). Slot and thickness are font data. Committed text names the radical only. See [wiki/encoding.md](../../wiki/encoding.md) |
 | `analytics.json` | Generated inventory report (counts, stroke averages by class/wrap, font glyph counts). Regenerate: `python -m jczspec.cli analytics-semanophores` |
 | `unihan_strokes.json` | Cached Unihan `kTotalStrokes` for chars in `all.json` (stroke averages) |
-| `experimental.json` | Lab-optional queue; not shipped (currently empty after fold into `all.json`) |
+| `experimental.json` | Lab-optional queue; not shipped. Holds radicals no shipping face can draw yet |
 | `rejected.json` | Culled from recent git history; not consumed. `from_experimental` is the experimental/unclassified queue drops; the rest are other inventory culls (e.g. one-placement). |
 
-Duplicates across different categories are never ever to be eliminated.
+Duplicates across different categories are never ever to be eliminated. A radical has one slot. Adding appends to `all.json`. Deleting retires it in `spec/semanophore_ledger.json` (the font still draws it). Replacing sets `superseded_by`. Moving it, or changing thin/medium/thick, redraws old documents in the new place; the bytes do not change. Placement pins (VS1–VS9) are reserved and not emitted.
 
 ## Some thoughts and decisions
 

@@ -61,8 +61,21 @@ Encoder: [`jczspec`](../jczspec/) (`parse_syllable`, `to_ids`, `to_johab`).
 
 ## Semanophores
 
-A finished phonetic may take **one** wrap (IDC + radical). Radical lists live in [`data/semanophores/`](../data/semanophores/).
+A finished phonetic may take **one** radical. The committed text names that radical and nothing else. Which slot it sits in, and whether it is thin, medium, or thick, live in [`data/semanophores/all.json`](../data/semanophores/all.json) and are read when the font is built.
 
-**Display vs canonical.** The IME commits a display mirror so PingFang (and any other CJK face) cannot steal the radical and split the GSUB run. `mirror = base + (cp − block_start)` from the frozen rows in [`jczspec/wrap_encode.py`](../jczspec/wrap_encode.py). `亻` (`U+4EBB`) is `U+F73E6`. A non-default slot is that mirror plus the existing VS; the font’s cmap format 14 is keyed on the mirror. `to_canonical` / `decode_mirror` recover the kanji only when the codepoint is a known semanophore. Search in a generic app for `亻` will not find the mirror. Export, IDS, linear letters, and copy-out use the real kanji (`to_canonical`). Later Unicode blocks (Ext C onward) get a row when a radical needs one; the leftover holes will not hold every remaining extension.
+**Contract.**
 
-**Fallback face.** With Sans, Serif, and PMingLiU all installed, CoreText may pick more than one johab face for a line of mirrors (probe: 401 PMingLiU / 15 Sans). A document set in `Jyutcitzi Johab Sans` still shapes from that file. Twelve radicals have no outline and no mirror cmap (`𰃦` and some Ext B/E/G); those stay LastResort.
+- **Add.** Append the radical to `all.json`. It takes the next spill mirror only when its formula address is reserved or its Unicode block has no formula row.
+- **Delete.** Remove it from `all.json`. [`spec/semanophore_ledger.json`](../spec/semanophore_ledger.json) marks it `retired`. The input method stops offering it. Every face keeps drawing it. A retired radical with no recorded thickness joins a thickness that slot already draws. A slot the published ladder does not offer is drawn in the nearest published slot (`s-left-parentheses` as `s-left`, `s-cup` as `s-bottom`).
+- **Replace.** Set `superseded_by` on the ledger row. The old mirror draws the replacement's outline, and a migration tool may rewrite old text.
+- **Move or reclass.** Edit the slot or the thickness in `all.json`. Documents already written keep the same bytes and redraw in the new place under the new font.
+
+Two costs are accepted. An old document redraws with the current table; the old look is recoverable by rebuilding the font recorded in that build's `all.json` hash and git commit. Every face carries every retired radical forever.
+
+**Display vs canonical.** The IME commits a display mirror so PingFang (and any other CJK face) cannot steal the radical and split the GSUB run. `mirror = base + (cp − block_start)` from the frozen rows in [`jczspec/wrap_encode.py`](../jczspec/wrap_encode.py). `亻` (`U+4EBB`) is `U+F73E6`. A formula address that lands on a seat, a letter, or the legacy `U+F0000`–`U+F732A` band is not used. Those radicals, and radicals from a block with no formula row, take the next codepoint in the spill pool at `U+10F057` ([`spec/mirror_spill.json`](../spec/mirror_spill.json)). `𩠐` spills to `U+10F057` because `U+109810` is a closed-set seat. The pool is append-only. `encode_semanophore` refuses a radical with no mirror rather than committing the raw hanzi.
+
+**Pins.** VS1–VS9 (`U+FE00`–`U+FE08`) are reserved, one per published slot, in `x`-ladder order. Nothing emits them: not the IME, not `to_johab`, and not IDS import. The font maps a mirror plus any reserved pin to the bare radical, so a stray selector still draws one square. Later slot families take VS10–VS14 and then `U+E0100`. VS15 and VS16 (`U+FE0E` / `U+FE0F`) are text and emoji presentation selectors and are never pins. `to_canonical` strips pins. Honouring a pin, or baking one font's placements into pins, is a later font change. The font's version string records the `all.json` hash that would be baked.
+
+**IDS.** `to_ids` writes the structure character from the current table. That is a snapshot of placement, not the identity. `import_ids` always strips structure characters, so the same IDS string imports to the same text in every version.
+
+**Fallback face.** With Sans, Serif, and PMingLiU all installed, CoreText may pick more than one johab face for a line of mirrors. A document set in `Jyutcitzi Johab Sans` still shapes from that file. Serif and PMingLiU borrow Source Han Sans outlines for radicals their own hosts lack. A radical no shipping face can draw stays in [`data/semanophores/experimental.json`](../data/semanophores/experimental.json) and is not committed.

@@ -118,3 +118,12 @@ def to_ids(
     if wrap in ("s-right", "s-bottom", "s-cup"):
         return f"{idc}{core}{ch}"
     return f"{idc}{ch}{core}"
+
+
+def import_ids(text: str) -> str:
+    """Strip structure characters. Placement is not part of the identity.
+
+    The same IDS string imports to the same text in every font version.
+    A structure character is never turned into a placement pin.
+    """
+    return "".join(ch for ch in text if not ("\u2ff0" <= ch <= "\u2fff"))

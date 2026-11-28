@@ -28,7 +28,7 @@ from jczspec.johab import dedicated_joiner_cp  # noqa: E402
 from jczspec.parse import parse_syllable  # noqa: E402
 from jczspec.semanophores import load_classified_inventory  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
-from jczspec.wrap_encode import mirror_cp, vs_for_wrap  # noqa: E402
+from jczspec.wrap_encode import mirror_cp  # noqa: E402
 
 RUNNER = r"""
 package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
@@ -147,7 +147,7 @@ def _first_wrap_payload(family_index: int) -> tuple[str, str, str]:
     rec = slot["records"][0]
     wrap = slot["slot"]
     char = rec["char"]
-    vs = vs_for_wrap(char, wrap) or ""
+    vs = ""
     m = mirror_cp(ord(char)) if len(char) == 1 else None
     display = chr(m) if m is not None else char
     return wrap, display, vs

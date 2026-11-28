@@ -24,7 +24,7 @@ from build.wrap_mirror import used_mirrors  # noqa: E402
 from jczspec import parse_syllable  # noqa: E402
 from jczspec.johab import JCZ_JOINER_ZWJ  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
-from jczspec.wrap_encode import vs_for_wrap  # noqa: E402
+from jczspec.wrap_encode import pin_for_slot  # noqa: E402
 from tests.shaping.test_coretext import FONT, shape_coretext_detail  # noqa: E402
 from tests.shaping.test_squirrel_wrap import WIDTH_TOL, squirrel_widths  # noqa: E402
 
@@ -186,14 +186,8 @@ def main() -> int:
     p = parse_syllable("baa1", dual=True)[0]
     seat = to_johab_commit(p)
     rad = _mirror_of("亻")
-    vs = vs_for_wrap("女", "s-right") or vs_for_wrap("女", "s-top")
-    nv_wrap = None
-    from jczspec.wrap_encode import default_wrap, radical_slot_map
-
-    slots = radical_slot_map().get("女") or []
-    alt = next((w for w in slots if w != default_wrap("女")), None)
-    vs = vs_for_wrap("女", alt) if alt else None
-    nv = _mirror_of("女") + (vs or "")
+    # A reserved pin must not change the square. Nothing emits one.
+    nv = _mirror_of("女") + (pin_for_slot("s-left") or "")
     cases = [
         ("seat", seat),
         ("seat_tone", seat),  # seat already includes tone 1

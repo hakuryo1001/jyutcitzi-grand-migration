@@ -8,12 +8,12 @@
       816.48
     ],
     "font_fb": [
-      -13.48,
-      -191.48,
-      1036.48,
-      816.48
+      13.0,
+      -104.0,
+      993.0,
+      865.0
     ],
-    "reason": "frozen from union_ideo_box at e6017e3"
+    "reason": "font is the PMingLiU host grid. font_fb is the Source Han Sans design grid, because this face borrows Sans outlines for radicals the host lacks."
   },
   "atoms": {
     "⺍": {

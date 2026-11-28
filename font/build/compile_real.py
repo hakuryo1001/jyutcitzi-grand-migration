@@ -115,20 +115,25 @@ def _map_semanophore(
     is_default: bool,
     glyph: str,
 ) -> None:
-    """CJK radical + derived mirror onto the same sem glyph. UVS on both bases."""
+    """Map the radical and its frozen mirror to one glyph.
+
+    Every reserved placement pin selects that same glyph. Pins are not
+    emitted; this keeps a stray selector from breaking the square.
+    ``vs_cp`` and ``is_default`` are accepted so older manifests still load.
+    """
+    del vs_cp, is_default
     if seat_cp is None:
         return
+    from jczspec.wrap_encode import PIN_CODEPOINTS, MissingMirror
+
     m = mirror_cp(int(seat_cp))
-    if vs_cp is not None:
-        uvs_entries.append((int(seat_cp), int(vs_cp), glyph))
-        if m is not None:
-            uvs_entries.append((int(m), int(vs_cp), glyph))
-        return
-    if is_default:
-        if seat_cp not in cmap:
-            cmap[int(seat_cp)] = glyph
-        if m is not None:
-            cmap[int(m)] = glyph
+    if m is None:
+        raise MissingMirror(f"no display mirror for U+{int(seat_cp):04X}")
+    if seat_cp not in cmap:
+        cmap[int(seat_cp)] = glyph
+    cmap[int(m)] = glyph
+    for pin in PIN_CODEPOINTS:
+        uvs_entries.append((int(m), int(pin), glyph))
 
 
 def _install_cmap14(font: TTFont, entries: list[tuple[int, int, str]]) -> None:
@@ -1083,6 +1088,10 @@ def compile_real(
         if kind == "meta":
             continue
         atom = g.get("atom")
+        if atom:
+            from jczspec.semanophore_ledger import replacement_atom
+
+            atom = replacement_atom(atom) or atom
         if name not in order:
             order.append(name)
 
@@ -1337,12 +1346,24 @@ def compile_real(
     fbld.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=line_gap)
     ps = ps_name(family)
     sample = font_sample_text()
+    import hashlib
+    import subprocess
+
+    all_bytes = (REPO / "data" / "semanophores" / "all.json").read_bytes()
+    all_sha = hashlib.sha256(all_bytes).hexdigest()
+    try:
+        all_commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
+        ).strip()
+    except Exception:
+        all_commit = "unknown"
+    version = f"Version 0.3.0; all.json {all_sha[:12]}; {all_commit[:12]}"
     fbld.setupNameTable({
         "familyName": family,
         "styleName": "Regular",
         "fullName": f"{family} Regular",
         "psName": ps,
-        "version": "Version 0.3.0",
+        "version": version,
         "uniqueFontIdentifier": f"3.0;JCZ;{ps}",
         "designer": "Jyutcitzi johab pipeline",
         "description": (
@@ -1442,6 +1463,8 @@ def compile_real(
             "source": "host",
         },
         "out": str(out),
+        "all_json_sha256": all_sha,
+        "all_json_commit": all_commit,
     }
     out.with_suffix(".report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

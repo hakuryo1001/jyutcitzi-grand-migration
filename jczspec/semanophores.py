@@ -175,11 +175,27 @@ def load_classified_inventory(path: Path | None = None) -> dict[str, Any]:
 def thickness_for(
     char: str, wrap: str, path: Path | None = None
 ) -> str | None:
-    """Thickness class for (char, wrap), or None if plain-list / unknown."""
+    """Thickness class for (char, wrap), or None if plain-list / unknown.
+
+    A retired radical keeps the thickness recorded in the ledger.
+    """
     if not char or not wrap or wrap == "full":
         return None
     inv = load_classified_inventory(path)
-    return inv["thickness_of"].get((char, wrap))
+    hit = inv["thickness_of"].get((char, wrap))
+    if hit:
+        return hit
+    if path is not None:
+        return None
+    try:
+        from .semanophore_ledger import ledger_row
+    except Exception:
+        return None
+    row = ledger_row(char)
+    if row and row.get("slot") == wrap:
+        th = row.get("thickness")
+        return th if isinstance(th, str) else None
+    return None
 
 
 def pair_allowed(char: str, wrap: str, path: Path | None = None) -> bool:
