@@ -1,0 +1,179 @@
+{
+  "level": "L0",
+  "templates": {
+    "D-LR": {
+      "slots": {}
+    },
+    "D-TB": {
+      "slots": {}
+    },
+    "RA": {
+      "slots": {}
+    },
+    "CC": {
+      "slots": {}
+    },
+    "U": {
+      "mark": [
+        0,
+        0,
+        1,
+        0.3
+      ],
+      "letter": [
+        0,
+        0.3,
+        1,
+        0.7
+      ]
+    },
+    "NC": {
+      "slots": {}
+    },
+    "CO": {
+      "slots": {}
+    }
+  },
+  "weightComp": {
+    "model": "linear-in-scale",
+    "k": 0.0
+  },
+  "atomClassAdjust": {},
+  "layout": {
+    "note": "Per-slot sem box + gap; inner is derived. Free per-radical sem overrides under radicals{}; priced inner sub-classes under subclasses[]. New classes quantize to 0.05. tone_mode nest|corner decided from contact sheets.",
+    "slots": {
+      "s-left": {
+        "sem": [
+          0.0,
+          0.0,
+          0.33,
+          1.0
+        ],
+        "gap": 0.02,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-right": {
+        "sem": [
+          0.67,
+          0.0,
+          0.33,
+          1.0
+        ],
+        "gap": 0.02,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-top": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-bottom": {
+        "sem": [
+          0.0,
+          0.67,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-surrounding": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.08,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-cap": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-cup": {
+        "sem": [
+          0.0,
+          0.67,
+          1.0,
+          0.33
+        ],
+        "gap": 0.02,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-left-parentheses": {
+        "sem": [
+          0.0,
+          0.0,
+          0.28,
+          1.0
+        ],
+        "gap": 0.02,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-top-left-cover": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.06,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-top-right-cover": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.06,
+        "tone_mode": "nest",
+        "radicals": {},
+        "subclasses": []
+      },
+      "s-bottom-left-support": {
+        "sem": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "gap": 0.06,
+        "tone_mode": "corner",
+        "radicals": {},
+        "subclasses": []
+      }
+    }
+  }
+}

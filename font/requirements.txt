@@ -1,0 +1,1 @@
+# Font deps live at repo root: pip install -e ".[font]"

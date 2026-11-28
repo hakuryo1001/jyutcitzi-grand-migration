@@ -1,0 +1,17 @@
+{
+  "source-han-sans-regular": {
+    "distortion_count": 13205,
+    "exception_total": 0,
+    "distortion_k": 1.25
+  },
+  "source-han-serif-regular": {
+    "distortion_count": 13195,
+    "exception_total": 0,
+    "distortion_k": 1.25
+  },
+  "pmingliu": {
+    "distortion_count": 13204,
+    "exception_total": 0,
+    "distortion_k": 1.25
+  }
+}

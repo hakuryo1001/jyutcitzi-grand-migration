@@ -1,0 +1,6 @@
+patch:
+  "menu/page_size": 10
+  schema_list:
+    - schema: jcz_johab
+    - schema: jcz_johab_ids
+    - schema: jyut6ping3

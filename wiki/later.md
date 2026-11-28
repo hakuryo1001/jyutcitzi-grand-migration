@@ -1,27 +1,22 @@
 # Later work
 
-IME (IDS + SPUA-B) and the transliterate CLI are **implemented** under [`new-jyutcitzi-RIME/`](../new-jyutcitzi-RIME/) and [`new-jyutcitzi-transliterate/`](../new-jyutcitzi-transliterate/). Items below are still out of scope.
+RIME (johab + IDS) and the transliterate CLI are implemented under [`rime/`](../rime/) and [`transliterate/`](../transliterate/). Items below are still out of scope.
 
 ## Document migration
 
-- CLI `tools/migrate-jcz` that rewrites UTF-8 text via `maps/old-to-new.tsv`
+- CLI `tools/migrate-jcz` that rewrites UTF-8 text via [`data/legacy-pua/old-to-new.tsv`](../data/legacy-pua/old-to-new.tsv) (and/or glyph_id → johab/IDS)
 - Round-trip tests on external corpora
-- Handling of ambiguous old codepoints (`0xe015`, `0xf828` pile-ups) with heuristics or manual override lists
+- Handling of ambiguous old codepoints with heuristics or manual override lists
 
 ## Input method (phase 2)
 
 - Semanophore attach: one IDC + radical after a phonetic; reject sandwich / double wrap
 - Richer productive cluster coverage beyond the regenerated monosyllable / compound tables
 
-The old middle-dot (`·`) web encoding is **retired** — do not revive it.
+## Integrated fonts
 
-## Runtime rendering
+Stand-alone johab fonts are the product. Merging into a host CJK font (Japanese model) is parked in [`font/docs/later.md`](../font/docs/later.md) (P1b/G1b, P8/G8).
 
-- Browser / app path: parse IDS → call the same layout rules as `layout/` → SVG or canvas
-- Optional HarfBuzz/Graphite shaping for desktop without prebaking every cluster
+## Runtime IDS shaper
 
-## Font expansion
-
-- Additional Source Han weights (ExtraLight … Heavy)
-- Broader productive extended cluster set beyond the README examples
-- Incremental surround-type polish for `⿴`–`⿺` in the compositor library only
+A browser / app compositor that draws IDS without the johab font remains deferred. Interchange stays IDS; display today is the johab TTF.

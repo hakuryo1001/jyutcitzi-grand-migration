@@ -1,50 +1,60 @@
 # Jyutcitzi grand migration
 
-This wiki documents the new jyutcitzi standard and how this repository realises it.
+This wiki documents the jyutcitzi standard and how this repository realises it with the **johab** engine.
 
 ## Goals
 
-1. **Move seats.** Old jyutcitzi fonts packed precomposed syllables into the BMP PUA (`U+E000`) and Supplementary PUA-A (`U+F0000`). Those ranges clash with goetsu-siauzy. Jyutcitzi glyphs need a new private-use block and a reproducible old→new map.
-2. **Future-proof composition.** Free semanophore pairing cannot be done by minting one PUA codepoint per `(phonetic × radical × IDC)`. Interchange should be compositional; fonts should ship atoms plus a finite classical cache, not an unbounded cartesian product.
+1. **Compositional text.** Interchange is IDS (Ideographic Description Sequences). Display is either a johab font (SPUA-B letter atoms + ZWJ + OpenType `ccmp`) or an IDS renderer.
+2. **Finite glyph budget.** Free semanophore pairing cannot mint one PUA seat per `(phonetic × radical × IDC)`. Fonts ship letter atoms, slot variants, and a narrow wrap set — not an unbounded cartesian product.
+3. **Leave goetsu alone.** Old BMP/SPUA-A jyutcitzi seats clash with goetsu-siauzy. Legacy maps live under [`data/legacy-pua/`](../data/legacy-pua/); the live font uses letter seats at `U+10F000+`.
+
+## Three layers
+
+| Layer | What it is | What it is for |
+| --- | --- | --- |
+| **Recipe** | IDS (e.g. `⿲⿳厶大禾円⿱夫厶`, optional one wrap) | The real character. Survives without our font. |
+| **Johab text** | SPUA-B letters at `U+10F000+` joined by ZWJ (`U+200D`); optional linear form without joiner | What the IME commits and the font shapes. |
+| **Picture** | OpenType `ccmp` slot variants in [`font/dist/`](../font/dist/) | Makes the johab sequence look like one CJK square. |
+
+Do not promote a picture or a private seat into the recipe.
 
 ## What this repo builds now
 
 | Deliverable | Location |
 | --- | --- |
-| Encoding and layout docs | [wiki/](.) |
-| New pipeline (maps, layout, glyphs, font) | [`new-jyutcitzi-code/`](../new-jyutcitzi-code/) |
-| Shared syllable encoder (Jyutping → IDS / SPUA-B) | [`new-jyutcitzi-code/syllable/`](../new-jyutcitzi-code/syllable/) |
-| Old→new PUA map | [`new-jyutcitzi-code/maps/`](../new-jyutcitzi-code/maps/) |
-| Glyph compositor | [`new-jyutcitzi-code/layout/`](../new-jyutcitzi-code/layout/) |
-| Generated SVGs | [`new-jyutcitzi-code/glyphs/`](../new-jyutcitzi-code/glyphs/) |
-| New font (SPUA-B cmap) | [`new-jyutcitzi-code/fonts/`](../new-jyutcitzi-code/fonts/) |
-| RIME IME (IDS + SPUA-B schemas) | [`new-jyutcitzi-RIME/`](../new-jyutcitzi-RIME/) |
-| Transliterate CLI | [`new-jyutcitzi-transliterate/`](../new-jyutcitzi-transliterate/) |
-| Three-way Goetsu / old JCZ / new JCZ viewer | [`new-goetsu-siauzy-jyutcitzi-differentiator/`](../new-goetsu-siauzy-jyutcitzi-differentiator/) |
+| Encoding / architecture docs | [wiki/](.) |
+| Shared syllable encoder (Jyutping → IDS / johab) | [`jczspec/`](../jczspec/) |
+| Encoding contract (letters, slots, wrapslots) | [`spec/`](../spec/) |
+| Johab font builder (Sans / Serif / PMingLiU) | [`font/`](../font/) |
+| RIME IME (johab + IDS schemas) | [`rime/`](../rime/) |
+| Transliterate CLI | [`transliterate/`](../transliterate/) |
+| Example texts (johab / transliterate / shape matrix) | [`examples/`](../examples/) |
+| Semanophore radical lists | [`data/semanophores/`](../data/semanophores/) |
+| Legacy PUA maps + goetsu occupancy | [`data/legacy-pua/`](../data/legacy-pua/), [`data/goetsu/`](../data/goetsu/) |
 
-Interchange is **IDS**. Display cache is **SPUA-B**. The old middle-dot (`·`) “web” orthography is **not** used.
-
-## What is deferred
-
-Document rewriting (`migrate-jcz`), IME semanophore attach, and a browser IDS renderer remain in [later.md](later.md).
+Middle-dot (`·`) “web” orthography is **not** used. The retired precomposed-syllable RIME schema (seats at `U+100000+`) was deleted with the old SVG pipeline.
 
 ## Reading order
 
-1. [encoding.md](encoding.md) — classical duals, extended `ccc-[vc]-ccc`, IDS, one-semanophore rule  
-2. [inventory.md](inventory.md) — letter atoms and finals  
-3. [pua-migration.md](pua-migration.md) — old seats, new SPUA-B home, known map bugs  
-4. [glyph-layout.md](glyph-layout.md) — how stacks and columns become SVG  
-5. [build.md](build.md) — regenerate maps, glyphs, font, RIME dicts  
+1. [architecture.md](architecture.md) — packages, data flow, gates  
+2. [encoding.md](encoding.md) — classical duals, extended `ccc-[vc]-ccc`, IDS, johab text  
+3. [inventory.md](inventory.md) — letter atoms and finals  
+4. [glyph-layout.md](glyph-layout.md) — johab templates and slot variants  
+5. [pua-migration.md](pua-migration.md) — legacy maps only  
+6. [build.md](build.md) — venv, fonts, RIME, transliterate, tests  
+7. [rime.md](rime.md) / [transliterate.md](transliterate.md) — product surfaces  
+8. [later.md](later.md) — deferred work  
 
 ## Pipeline
 
 ```text
-wiki pages ──► layout rules
-atom SVGs  ──► layout engine ──► syllable SVGs ──► font (U+100000+)
-old mapping.txt ──► maps/old-to-new.tsv ──────────┘
-syllable/ ──► IDS + SPUA-B ──► RIME dicts + transliterate
+ruleset (README) ──► jczspec (parse / IDS / johab)
+data/semanophores ──► jczspec.cli enumerate-wraps ──► spec/
+spec/ + font/bases + font/rules ──► font/build ──► font/dist/*.ttf
+jczspec ──► rime/tools/build_dicts.py ──► johab + ids dicts
+jczspec ──► transliterate
 ```
 
-Legacy sources stay frozen under [`old-code/`](../old-code/). `jyutcitzi-code`, `jyutcitzi-RIME`, and `jyutcitzi-transliterate` are git submodules of the existing GitHub repos.
+Legacy sources stay frozen under [`old-code/`](../old-code/) (submodules vs vendored: [`old-code/README.md`](../old-code/README.md)). Clone with `--recurse-submodules`.
 
 Rebuild: see [build.md](build.md).

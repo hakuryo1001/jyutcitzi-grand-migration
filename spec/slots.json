@@ -1,0 +1,941 @@
+{
+  "shape_count": 35,
+  "shapes": [
+    {
+      "onset_n": 1,
+      "nucleus": "none",
+      "coda_n": 0,
+      "family": "unary",
+      "template": "U",
+      "label": "c"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "none",
+      "coda_n": 0,
+      "family": "co",
+      "template": "CO",
+      "label": "cc"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "none",
+      "coda_n": 0,
+      "family": "co",
+      "template": "CO",
+      "label": "ccc"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "V",
+      "coda_n": 0,
+      "family": "unary",
+      "template": "U",
+      "label": "[v]"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "V",
+      "coda_n": 1,
+      "family": "nucleus-coda",
+      "template": "NC",
+      "label": "[v]c"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "V",
+      "coda_n": 2,
+      "family": "nucleus-coda",
+      "template": "NC",
+      "label": "[v]cc"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "V",
+      "coda_n": 3,
+      "family": "nucleus-coda",
+      "template": "NC",
+      "label": "[v]ccc"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "V",
+      "coda_n": 0,
+      "family": "classical",
+      "template": "D-LR",
+      "label": "c[v]"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "V",
+      "coda_n": 1,
+      "family": "remaining-axis",
+      "template": "RA",
+      "label": "c[v]c"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "V",
+      "coda_n": 2,
+      "family": "cluster",
+      "template": "CC",
+      "label": "c[v]cc"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "V",
+      "coda_n": 3,
+      "family": "cluster",
+      "template": "CC",
+      "label": "c[v]ccc"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "V",
+      "coda_n": 0,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[v]"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "V",
+      "coda_n": 1,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[v]c"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "V",
+      "coda_n": 2,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[v]cc"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "V",
+      "coda_n": 3,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[v]ccc"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "V",
+      "coda_n": 0,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[v]"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "V",
+      "coda_n": 1,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[v]c"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "V",
+      "coda_n": 2,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[v]cc"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "V",
+      "coda_n": 3,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[v]ccc"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "VC",
+      "coda_n": 0,
+      "family": "unary",
+      "template": "U",
+      "label": "[vc]"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "VC",
+      "coda_n": 1,
+      "family": "nucleus-coda",
+      "template": "NC",
+      "label": "[vc]c"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "VC",
+      "coda_n": 2,
+      "family": "nucleus-coda",
+      "template": "NC",
+      "label": "[vc]cc"
+    },
+    {
+      "onset_n": 0,
+      "nucleus": "VC",
+      "coda_n": 3,
+      "family": "nucleus-coda",
+      "template": "NC",
+      "label": "[vc]ccc"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "VC",
+      "coda_n": 0,
+      "family": "classical",
+      "template": "D-LR",
+      "label": "c[vc]"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "VC",
+      "coda_n": 1,
+      "family": "cluster",
+      "template": "CC",
+      "label": "c[vc]c"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "VC",
+      "coda_n": 2,
+      "family": "cluster",
+      "template": "CC",
+      "label": "c[vc]cc"
+    },
+    {
+      "onset_n": 1,
+      "nucleus": "VC",
+      "coda_n": 3,
+      "family": "cluster",
+      "template": "CC",
+      "label": "c[vc]ccc"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "VC",
+      "coda_n": 0,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[vc]"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "VC",
+      "coda_n": 1,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[vc]c"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "VC",
+      "coda_n": 2,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[vc]cc"
+    },
+    {
+      "onset_n": 2,
+      "nucleus": "VC",
+      "coda_n": 3,
+      "family": "cluster",
+      "template": "CC",
+      "label": "cc[vc]ccc"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "VC",
+      "coda_n": 0,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[vc]"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "VC",
+      "coda_n": 1,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[vc]c"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "VC",
+      "coda_n": 2,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[vc]cc"
+    },
+    {
+      "onset_n": 3,
+      "nucleus": "VC",
+      "coda_n": 3,
+      "family": "cluster",
+      "template": "CC",
+      "label": "ccc[vc]ccc"
+    }
+  ],
+  "slots": [
+    {
+      "template": "U",
+      "role": "unary_mark",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        1.0,
+        0.3
+      ],
+      "shape": "[vc]"
+    },
+    {
+      "template": "U",
+      "role": "unary_letter",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.3,
+        1.0,
+        0.7
+      ],
+      "shape": "[vc]"
+    },
+    {
+      "template": "CO",
+      "role": "onset",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.0,
+        0.0,
+        1.0,
+        0.5
+      ],
+      "shape": "cc"
+    },
+    {
+      "template": "CO",
+      "role": "onset",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.0,
+        0.5,
+        1.0,
+        0.5
+      ],
+      "shape": "cc"
+    },
+    {
+      "template": "CO",
+      "role": "onset",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.0,
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "shape": "ccc"
+    },
+    {
+      "template": "CO",
+      "role": "onset",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.0,
+        0.3333333333333333,
+        1.0,
+        0.3333333333333333
+      ],
+      "shape": "ccc"
+    },
+    {
+      "template": "CO",
+      "role": "onset",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.0,
+        0.6666666666666666,
+        1.0,
+        0.3333333333333333
+      ],
+      "shape": "ccc"
+    },
+    {
+      "template": "NC",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "shape": "[vc]ccc"
+    },
+    {
+      "template": "NC",
+      "role": "coda",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "shape": "[vc]c"
+    },
+    {
+      "template": "NC",
+      "role": "coda",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.5,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "shape": "[vc]cc"
+    },
+    {
+      "template": "NC",
+      "role": "coda",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "shape": "[vc]cc"
+    },
+    {
+      "template": "NC",
+      "role": "coda",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.5,
+        0.0,
+        0.5,
+        0.3333333333333333
+      ],
+      "shape": "[vc]ccc"
+    },
+    {
+      "template": "NC",
+      "role": "coda",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.5,
+        0.3333333333333333,
+        0.5,
+        0.3333333333333333
+      ],
+      "shape": "[vc]ccc"
+    },
+    {
+      "template": "NC",
+      "role": "coda",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.5,
+        0.6666666666666666,
+        0.5,
+        0.3333333333333333
+      ],
+      "shape": "[vc]ccc"
+    },
+    {
+      "template": "D-LR",
+      "role": "onset",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "shape": "c[vc]"
+    },
+    {
+      "template": "D-LR",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "shape": "c[vc]"
+    },
+    {
+      "template": "D-TB",
+      "role": "onset",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        1.0,
+        0.5
+      ],
+      "shape": "c[vc]"
+    },
+    {
+      "template": "D-TB",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.5,
+        1.0,
+        0.5
+      ],
+      "shape": "c[vc]"
+    },
+    {
+      "template": "RA",
+      "role": "onset",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[v]c"
+    },
+    {
+      "template": "RA",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.3333333333333333,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[v]c"
+    },
+    {
+      "template": "RA",
+      "role": "coda",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[v]c"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.3333333333333333,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.5
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.0,
+        0.5,
+        0.6666666666666666,
+        0.5
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "c[vc]cc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "c[vc]ccc",
+      "onset_mode": "tb"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "cc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.0,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "cc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "nucleus",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.3333333333333333,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "ccc[vc]c"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "ccc[vc]cc"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 2,
+      "box": [
+        0.6666666666666666,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "shape": "ccc[vc]cc"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 0,
+      "height": 3,
+      "box": [
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 1,
+      "height": 3,
+      "box": [
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "onset",
+      "index": 2,
+      "height": 3,
+      "box": [
+        0.0,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "ccc[vc]ccc"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[vc]c",
+      "onset_mode": "lr"
+    },
+    {
+      "template": "CC",
+      "role": "coda",
+      "index": 0,
+      "height": 1,
+      "box": [
+        0.6666666666666666,
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "shape": "c[vc]c",
+      "onset_mode": "tb"
+    }
+  ],
+  "slot_count": 49
+}

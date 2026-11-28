@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>JCZ Lab · Semanophores</title>
+<script src="/ui/semanophores.js" defer></script>
+<style>
+  :root {
+    --bg: #12161c; --panel: #1b212b; --ink: #e8e6e3; --muted: #9a9690;
+    --accent: #c4a35a; --line: #3a3d44; --ok: #6bd49a; --warn: #e88;
+    --paper: #0e1218; --empty: #6a6e78;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+  }
+  .top {
+    grid-column: 1 / -1;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 0.55rem 1rem 0.65rem;
+  }
+  .top-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  }
+  .top h1 { font-size: 1rem; font-weight: 600; margin: 0; margin-right: 0.5rem; }
+  .page-tabs {
+    display: inline-flex; align-items: stretch;
+    border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+    background: var(--bg);
+  }
+  .page-tabs .page-tab {
+    appearance: none; border: none; background: transparent; color: var(--muted);
+    padding: 0.28rem 0.75rem; font: inherit; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; line-height: 1.2; text-decoration: none;
+  }
+  .page-tabs .page-tab + .page-tab { border-left: 1px solid var(--line); }
+  .page-tabs .page-tab[aria-current="page"] { background: var(--accent); color: #1a1b1e; }
+  .page-tabs .page-tab:hover:not([aria-current="page"]) {
+    color: var(--ink); background: #1e2430;
+  }
+  .lede {
+    margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.4;
+    max-width: 52rem;
+  }
+  #status { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
+  #status.err { color: var(--warn); }
+  #status.ok { color: var(--ok); }
+  .pick {
+    border-left: 1px solid var(--line);
+    background: var(--panel);
+    padding: 0.7rem 0.85rem 1rem;
+    overflow: auto;
+  }
+  .stage-col { padding: 0.85rem 1rem 1.2rem; overflow: auto; }
+  h2 {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin: 0.7rem 0 0.35rem; font-weight: 600;
+  }
+  h2:first-child { margin-top: 0; }
+  input[type="search"], select, button {
+    font: inherit; border-radius: 4px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); padding: 0.3rem 0.5rem;
+  }
+  input[type="search"] { width: 100%; }
+  button {
+    cursor: pointer; background: var(--accent); color: #1a1b1e; border: none; font-weight: 600;
+  }
+  button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .chip-row, .btn-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .chip {
+    appearance: none; border: 1px solid var(--line); background: var(--bg);
+    color: var(--ink); border-radius: 4px; padding: 0.18rem 0.45rem;
+    font-size: 0.75rem; font-weight: 500; cursor: pointer;
+  }
+  .chip.on { background: var(--accent); color: #1a1b1e; border-color: var(--accent); }
+  .rad-grid {
+    display: flex; flex-wrap: wrap; gap: 0.25rem;
+    max-height: calc(100vh - 16rem); overflow: auto;
+  }
+  .rad {
+    width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 3px; cursor: pointer; font-size: 1.15rem; line-height: 1;
+    font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC",
+      "Hiragino Sans GB", "Songti SC", sans-serif;
+  }
+  .rad:hover { border-color: var(--accent); }
+  .readout {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem 0.85rem;
+    margin-bottom: 0.7rem; font-size: 0.9rem;
+  }
+  .readout .ids { font-size: 1.15rem; letter-spacing: 0.02em; }
+  .badge {
+    font-size: 0.72rem; padding: 0.1rem 0.4rem; border-radius: 3px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .badge.partial { color: var(--warn); border-color: #6a3030; }
+  .badge.complete { color: var(--ok); border-color: #2a5a40; }
+  #error {
+    min-height: 1.2rem; font-size: 0.8rem; color: var(--warn); margin: 0 0 0.55rem;
+  }
+  #stage-wrap {
+    width: min(28rem, 100%);
+    aspect-ratio: 1;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  #stage { width: 100%; height: 100%; display: block; }
+  .cell { fill: none; stroke: #3a4a60; stroke-width: 1.2; }
+  .cell.empty { stroke: var(--empty); stroke-dasharray: 5 4; }
+  .group { fill: none; stroke: #2a384c; stroke-width: 1; }
+  .ink {
+    fill: var(--ink);
+    font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC",
+      "Hiragino Sans GB", "Songti SC", sans-serif;
+  }
+  .miss-badge {
+    fill: var(--warn); font-size: 11px; font-family: system-ui, sans-serif; font-weight: 600;
+  }
+  .type-row {
+    display: flex; align-items: stretch; gap: 0.4rem; margin-bottom: 0.45rem;
+  }
+  .type-bar {
+    flex: 1;
+    min-height: 2.4rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.28rem;
+    padding: 0.28rem 0.4rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .type-bar .ph { color: var(--muted); font-size: 0.82rem; }
+  .type-bar .caret {
+    width: 1.5px; height: 1.35rem; flex: 0 0 1.5px;
+    background: var(--accent); border-radius: 1px;
+    animation: caret-blink 1.05s step-end infinite;
+  }
+  @keyframes caret-blink { 50% { opacity: 0; } }
+  .tok {
+    display: inline-flex; align-items: center;
+    padding: 0.12rem 0.38rem; border-radius: 3px;
+    border: 1px solid var(--line); background: var(--bg);
+    font-size: 0.95rem; line-height: 1.2;
+  }
+  .tok.tok-idc { color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
+  .idc-grid {
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+    margin: 0.15rem 0 0.7rem;
+  }
+  .idc {
+    width: 3.15rem; padding: 0.22rem 0.15rem 0.18rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.12rem;
+    background: var(--bg); color: var(--ink);
+    border: 1px dashed var(--line); border-radius: 4px;
+    cursor: pointer; font-weight: 600;
+  }
+  .idc:hover { border-color: var(--accent); color: var(--accent); }
+  .idc svg { width: 1.7rem; height: 1.7rem; display: block; }
+  .idc .code { font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted); }
+  .idc:hover .code { color: var(--accent); }
+  #hint { font-size: 0.78rem; color: var(--muted); margin: 0 0 0.55rem; }
+  .help { font-size: 0.72rem; color: var(--muted); margin: 0.2rem 0 0; }
+  @media (max-width: 860px) {
+    body { grid-template-columns: 1fr; }
+    .pick { border-left: none; border-top: 1px solid var(--line); max-height: 40vh; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-bar">
+    <h1>Lab</h1>
+    <nav class="page-tabs" aria-label="Lab view">
+      <a class="page-tab" href="/" title="Browse families by ticking slots and letters">Explorer</a>
+      <a class="page-tab" href="/typer" title="Type jyutping and build a line of up to 14 characters">Typer</a>
+      <a class="page-tab" href="/semanophores" aria-current="page" title="Combine classified radicals into a phonetic-free compound">Semanophores</a>
+    </nav>
+    <span id="status">Ready.</span>
+  </div>
+  <p class="lede">
+    Phonetic-free compounds only. Up to 6 classified radicals; a same-axis run is at most 3
+    and is drawn as equal shares. <code>?</code> is a lab placeholder, not valid IDS.
+    This tab does not write scratch, <code>all.json</code>, or the font.
+  </p>
+</div>
+<main class="stage-col">
+  <h2>Type bar</h2>
+  <div class="type-row">
+    <div class="type-bar" id="type-bar" tabindex="0" role="textbox" aria-label="IDS token sequence"><span class="ph">e.g. LR日月</span></div>
+    <button type="button" class="secondary" id="btn-clear">Clear</button>
+  </div>
+  <p id="hint">IDC or letter</p>
+  <h2>IDC</h2>
+  <div class="idc-grid" id="idcs" role="group" aria-label="Ideographic description characters"></div>
+  <div class="readout">
+    <span class="ids" id="ids">?</span>
+    <span class="badge" id="count">0/6</span>
+    <span class="badge partial" id="complete">partial</span>
+  </div>
+  <p id="error"></p>
+  <div id="stage-wrap">
+    <svg id="stage" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <p class="help">Click a box diagram, then a letter from the table. Left and right move the caret; Backspace deletes the token before it. The square is a preview only.</p>
+</main>
+<aside class="pick">
+  <h2>Filter</h2>
+  <input type="search" id="search" placeholder="Search radical" autocomplete="off"/>
+  <h2>Wrap family</h2>
+  <div class="chip-row" id="wraps"></div>
+  <h2>Radicals</h2>
+  <p class="help" id="rad-count"></p>
+  <div class="rad-grid" id="rads"></div>
+</aside>
+</body>
+</html>

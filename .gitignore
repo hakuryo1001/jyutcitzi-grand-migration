@@ -6,7 +6,10 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 dist/
-build/
+/build/
+!font/build/
 *.pe
-new-jyutcitzi-code/fonts/_remapped_tmp.ttf
+*.ufo/
+font/lab/experiments/E1/results/*.svg
 old-code/jyutcitzi-transliterate.local-wip/
+font/lab/scratch/

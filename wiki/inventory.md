@@ -26,7 +26,7 @@
 | m (syllabic) | 五 | composable; unary `⿱⺍五` |
 | ng (syllabic) | 乂 | unary `⿱⺍乂` (no separate glyph) |
 
-Loan / extended clusters are **not** listed. Any onset or coda of up to **three** consonant atoms from the alphabet below is legal (including repeats such as `zzz`, `ccc`), via longest-match romanization (`ng`/`gw`/`kw` before single letters). Alias `wl` → 禾力 (English *r*). Bare Mandarin extras (ㄖ, 圭, 亇, ㄦ, 止 as *-i*) are **not** in the inventory.
+Loan / extended clusters are **not** listed. Any onset or coda of up to **three** consonant atoms from the stack alphabet is legal (including repeats such as `zzz`, `ccc`), via longest-match romanization (`ng` before `n`). **`gw` / `kw`** (古 / 夸) are whole-slot letters only: they may be the entire onset or the entire coda, never stack atoms beside other consonants (`sgw` → 厶丩禾, not 厶古). Alias `wl` → 禾力 (English *r*). Bare Mandarin extras (ㄖ, 圭, 亇, ㄦ, 止 as *-i*) are **not** in the inventory.
 
 | Context | Glyph for `m` |
 | --- | --- |
@@ -35,7 +35,7 @@ Loan / extended clusters are **not** listed. Any onset or coda of up to **three*
 | Syllabic body `m` | **五** |
 | Inside a multi-atom stack (`sm`, `mw`, `smw`, …) | **五** |
 
-Legacy **爻** / **𠄡** seats remain in maps as aliases for **乂** / **五**.
+Legacy **爻** / **𠄡** identities remain only in [`data/legacy-pua/`](../data/legacy-pua/) as historical aliases for **乂** / **五**.
 
 ## Finals
 
@@ -48,11 +48,11 @@ Legacy **爻** / **𠄡** seats remain in maps as aliases for **乂** / **五**.
 | /o/ | o个 | oi丐 | ou冇 | | on干 | ong王 | | ot匃 | ok乇 |
 | /u/ | u乎 | ui会 | | | un本 | ung工 | | ut末 | uk玉 |
 | /oe/ | oe\*居 | | | | | oeng丈 | | | oek勺 |
-| /eo/ | | eoi句 | | | eon卂 | | | oet𥘅 | |
+| /eo/ | | eoi句 | | | eon卂 | | | oet朮 | |
 | /yu/ | yu仒 | | | | yun元 | | | yut乙 | |
 
 - **V atoms**: 乍 下 介 丂 兮 久 旡 丌 了 子 么 个 丐 冇 乎 会 居 句 仒
-- **VC atoms**: 彡 万 生 甲 压 百 今 云 亙 十 乜 仄 壬 円 正 夾 叐 尺 欠 千 丁 頁 必 夕 干 王 匃 乇 本 工 末 玉 丈 勺 卂 𥘅 元 乙
+- **VC atoms**: 彡 万 生 甲 压 百 今 云 亙 十 乜 仄 壬 円 正 夾 叐 尺 欠 千 丁 頁 必 夕 干 王 匃 乇 本 工 末 玉 丈 勺 卂 朮 元 乙
 
 In extended blocks the nucleus is **exactly one** of these letters — never two finals mashed together.
 
