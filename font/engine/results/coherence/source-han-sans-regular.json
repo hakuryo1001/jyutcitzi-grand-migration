@@ -1,0 +1,1448 @@
+{
+  "base": "source-han-sans-regular",
+  "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
+  "stem": {
+    "median": 75.0,
+    "rows": [
+      {
+        "char": "川",
+        "stem": 75.0
+      }
+    ]
+  },
+  "han_lr": {
+    "n": 16,
+    "median_gutter": -45.5,
+    "median_share": 0.37470000000000003,
+    "rows": [
+      {
+        "gutter": -33.0,
+        "share": 0.4612,
+        "first": [
+          41.0,
+          -79.0,
+          463.0,
+          834.0
+        ],
+        "second": [
+          430.0,
+          -77.23,
+          956.0,
+          767.0
+        ],
+        "first_cross": [
+          -79.0,
+          834.0
+        ],
+        "second_cross": [
+          -77.23,
+          767.0
+        ],
+        "char": "好"
+      },
+      {
+        "gutter": -45.0,
+        "share": 0.3192,
+        "first": [
+          42.0,
+          -63.0,
+          329.0,
+          829.0
+        ],
+        "second": [
+          284.0,
+          -78.0,
+          941.0,
+          838.0
+        ],
+        "first_cross": [
+          -63.0,
+          829.0
+        ],
+        "second_cross": [
+          -78.0,
+          838.0
+        ],
+        "char": "汐"
+      },
+      {
+        "gutter": -29.0,
+        "share": 0.4178,
+        "first": [
+          34.0,
+          -76.0,
+          418.0,
+          833.0
+        ],
+        "second": [
+          389.0,
+          -45.0,
+          953.0,
+          780.0
+        ],
+        "first_cross": [
+          -76.0,
+          833.0
+        ],
+        "second_cross": [
+          -45.0,
+          780.0
+        ],
+        "char": "姐"
+      },
+      {
+        "gutter": 51.0,
+        "share": 0.3774,
+        "first": [
+          78.0,
+          17.0,
+          406.0,
+          834.0
+        ],
+        "second": [
+          457.0,
+          -73.0,
+          947.0,
+          836.0
+        ],
+        "first_cross": [
+          17.0,
+          834.0
+        ],
+        "second_cross": [
+          -73.0,
+          836.0
+        ],
+        "char": "峭"
+      },
+      {
+        "gutter": -79.0,
+        "share": 0.372,
+        "first": [
+          32.0,
+          -76.0,
+          378.0,
+          837.0
+        ],
+        "second": [
+          299.0,
+          -81.0,
+          962.0,
+          837.0
+        ],
+        "first_cross": [
+          -76.0,
+          837.0
+        ],
+        "second_cross": [
+          -81.0,
+          837.0
+        ],
+        "char": "快"
+      },
+      {
+        "gutter": 11.0,
+        "share": 0.3456,
+        "first": [
+          31.0,
+          -74.18,
+          351.0,
+          836.0
+        ],
+        "second": [
+          362.0,
+          -76.0,
+          957.0,
+          832.0
+        ],
+        "first_cross": [
+          -74.18,
+          836.0
+        ],
+        "second_cross": [
+          -76.0,
+          832.0
+        ],
+        "char": "持"
+      },
+      {
+        "gutter": 14.0,
+        "share": 0.3781,
+        "first": [
+          29.0,
+          -79.0,
+          378.0,
+          837.0
+        ],
+        "second": [
+          392.0,
+          -73.0,
+          952.0,
+          776.0
+        ],
+        "first_cross": [
+          -79.0,
+          837.0
+        ],
+        "second_cross": [
+          -73.0,
+          776.0
+        ],
+        "char": "行"
+      },
+      {
+        "gutter": -225.0,
+        "share": 0.2944,
+        "first": [
+          35.0,
+          -62.0,
+          307.0,
+          551.0
+        ],
+        "second": [
+          82.0,
+          -74.0,
+          959.0,
+          822.0
+        ],
+        "first_cross": [
+          -62.0,
+          551.0
+        ],
+        "second_cross": [
+          -74.0,
+          822.0
+        ],
+        "char": "河"
+      },
+      {
+        "gutter": -65.0,
+        "share": 0.3365,
+        "first": [
+          22.0,
+          -75.0,
+          338.0,
+          833.0
+        ],
+        "second": [
+          273.0,
+          -67.0,
+          961.0,
+          835.0
+        ],
+        "first_cross": [
+          -75.0,
+          833.0
+        ],
+        "second_cross": [
+          -67.0,
+          835.0
+        ],
+        "char": "他"
+      },
+      {
+        "gutter": -93.0,
+        "share": 0.3876,
+        "first": [
+          83.0,
+          91.0,
+          409.0,
+          775.0
+        ],
+        "second": [
+          316.0,
+          -83.0,
+          924.0,
+          794.0
+        ],
+        "first_cross": [
+          91.0,
+          775.0
+        ],
+        "second_cross": [
+          -83.0,
+          794.0
+        ],
+        "char": "明"
+      },
+      {
+        "gutter": -48.0,
+        "share": 0.47,
+        "first": [
+          33.0,
+          -75.0,
+          472.0,
+          837.0
+        ],
+        "second": [
+          424.0,
+          -75.0,
+          967.0,
+          837.0
+        ],
+        "first_cross": [
+          -75.0,
+          837.0
+        ],
+        "second_cross": [
+          -75.0,
+          837.0
+        ],
+        "char": "林"
+      },
+      {
+        "gutter": 24.0,
+        "share": 0.4586,
+        "first": [
+          33.0,
+          -75.0,
+          459.0,
+          837.0
+        ],
+        "second": [
+          483.0,
+          -76.0,
+          962.0,
+          836.0
+        ],
+        "first_cross": [
+          -75.0,
+          837.0
+        ],
+        "second_cross": [
+          -76.0,
+          836.0
+        ],
+        "char": "村"
+      },
+      {
+        "gutter": -30.0,
+        "share": 0.3286,
+        "first": [
+          32.0,
+          -76.0,
+          335.0,
+          837.0
+        ],
+        "second": [
+          305.0,
+          -76.0,
+          954.0,
+          837.0
+        ],
+        "first_cross": [
+          -76.0,
+          837.0
+        ],
+        "second_cross": [
+          -76.0,
+          837.0
+        ],
+        "char": "情"
+      },
+      {
+        "gutter": -46.0,
+        "share": 0.3829,
+        "first": [
+          31.0,
+          -76.0,
+          381.0,
+          837.0
+        ],
+        "second": [
+          335.0,
+          -42.0,
+          945.0,
+          833.0
+        ],
+        "first_cross": [
+          -76.0,
+          837.0
+        ],
+        "second_cross": [
+          -42.0,
+          833.0
+        ],
+        "char": "性"
+      },
+      {
+        "gutter": -97.0,
+        "share": 0.3624,
+        "first": [
+          24.0,
+          -75.0,
+          369.0,
+          830.0
+        ],
+        "second": [
+          272.0,
+          -77.0,
+          976.0,
+          823.0
+        ],
+        "first_cross": [
+          -75.0,
+          830.0
+        ],
+        "second_cross": [
+          -77.0,
+          823.0
+        ],
+        "char": "休"
+      },
+      {
+        "gutter": -49.0,
+        "share": 0.369,
+        "first": [
+          24.0,
+          -75.0,
+          369.0,
+          830.0
+        ],
+        "second": [
+          320.0,
+          -39.0,
+          959.0,
+          742.0
+        ],
+        "first_cross": [
+          -75.0,
+          830.0
+        ],
+        "second_cross": [
+          -39.0,
+          742.0
+        ],
+        "char": "任"
+      }
+    ]
+  },
+  "han_tb": {
+    "n": 10,
+    "median_gutter": 1.0,
+    "median_share": 0.383,
+    "rows": [
+      {
+        "gutter": -26.0,
+        "share": 0.3439,
+        "first": [
+          83.0,
+          528.0,
+          916.0,
+          844.0
+        ],
+        "second": [
+          71.0,
+          -75.0,
+          926.0,
+          554.0
+        ],
+        "first_cross": [
+          83.0,
+          916.0
+        ],
+        "second_cross": [
+          71.0,
+          926.0
+        ],
+        "char": "字"
+      },
+      {
+        "gutter": 11.0,
+        "share": 0.4446,
+        "first": [
+          44.0,
+          432.0,
+          943.0,
+          837.0
+        ],
+        "second": [
+          58.0,
+          -74.0,
+          943.0,
+          421.0
+        ],
+        "first_cross": [
+          44.0,
+          943.0
+        ],
+        "second_cross": [
+          58.0,
+          943.0
+        ],
+        "char": "李"
+      },
+      {
+        "gutter": 1.0,
+        "share": 0.2954,
+        "first": [
+          63.0,
+          567.0,
+          935.0,
+          837.0
+        ],
+        "second": [
+          35.0,
+          -77.0,
+          956.0,
+          566.0
+        ],
+        "first_cross": [
+          63.0,
+          935.0
+        ],
+        "second_cross": [
+          35.0,
+          956.0
+        ],
+        "char": "花"
+      },
+      {
+        "gutter": 19.0,
+        "share": 0.2383,
+        "first": [
+          63.0,
+          619.0,
+          938.0,
+          837.0
+        ],
+        "second": [
+          59.0,
+          -78.0,
+          943.0,
+          600.0
+        ],
+        "first_cross": [
+          63.0,
+          938.0
+        ],
+        "second_cross": [
+          59.0,
+          943.0
+        ],
+        "char": "草"
+      },
+      {
+        "gutter": 20.0,
+        "share": 0.5277,
+        "first": [
+          148.0,
+          345.0,
+          844.0,
+          793.0
+        ],
+        "second": [
+          52.0,
+          -56.0,
+          947.0,
+          325.0
+        ],
+        "first_cross": [
+          148.0,
+          844.0
+        ],
+        "second_cross": [
+          52.0,
+          947.0
+        ],
+        "char": "思"
+      },
+      {
+        "gutter": -18.0,
+        "share": 0.6513,
+        "first": [
+          36.0,
+          255.0,
+          900.0,
+          834.0
+        ],
+        "second": [
+          50.0,
+          -55.0,
+          949.0,
+          273.0
+        ],
+        "first_cross": [
+          36.0,
+          900.0
+        ],
+        "second_cross": [
+          50.0,
+          949.0
+        ],
+        "char": "想"
+      },
+      {
+        "gutter": 66.0,
+        "share": 0.4188,
+        "first": [
+          187.0,
+          432.0,
+          819.0,
+          798.0
+        ],
+        "second": [
+          120.0,
+          -76.0,
+          890.0,
+          366.0
+        ],
+        "first_cross": [
+          187.0,
+          819.0
+        ],
+        "second_cross": [
+          120.0,
+          890.0
+        ],
+        "char": "昌"
+      },
+      {
+        "gutter": 1.0,
+        "share": 0.4168,
+        "first": [
+          170.0,
+          443.0,
+          832.0,
+          796.0
+        ],
+        "second": [
+          52.0,
+          -51.0,
+          934.0,
+          442.0
+        ],
+        "first_cross": [
+          170.0,
+          832.0
+        ],
+        "second_cross": [
+          52.0,
+          934.0
+        ],
+        "char": "星"
+      },
+      {
+        "gutter": -170.0,
+        "share": 0.1231,
+        "first": [
+          229.0,
+          614.0,
+          769.0,
+          720.0
+        ],
+        "second": [
+          47.0,
+          -77.0,
+          878.0,
+          784.0
+        ],
+        "first_cross": [
+          229.0,
+          769.0
+        ],
+        "second_cross": [
+          47.0,
+          878.0
+        ],
+        "char": "男"
+      },
+      {
+        "gutter": -89.0,
+        "share": 0.3492,
+        "first": [
+          96.0,
+          521.0,
+          904.0,
+          843.0
+        ],
+        "second": [
+          71.0,
+          -79.0,
+          931.0,
+          610.0
+        ],
+        "first_cross": [
+          96.0,
+          904.0
+        ],
+        "second_cross": [
+          71.0,
+          931.0
+        ],
+        "char": "安"
+      }
+    ]
+  },
+  "johab": {
+    "n": 18,
+    "median_gutter": -24.0,
+    "median_share": 0.47865,
+    "rows": [
+      {
+        "gutter": -25.0,
+        "share": 0.475,
+        "first": [
+          42.0,
+          -23.0,
+          460.0,
+          828.0
+        ],
+        "second": [
+          435.0,
+          -73.0,
+          922.0,
+          832.0
+        ],
+        "first_cross": [
+          -23.0,
+          828.0
+        ],
+        "second_cross": [
+          -73.0,
+          832.0
+        ],
+        "syllable": "zik",
+        "template": "D-LR",
+        "family": "classical",
+        "expect": "D-LR"
+      },
+      {
+        "gutter": -46.0,
+        "share": 0.4587,
+        "first": [
+          44.0,
+          -79.0,
+          460.0,
+          834.0
+        ],
+        "second": [
+          414.0,
+          -72.0,
+          951.0,
+          834.0
+        ],
+        "first_cross": [
+          -79.0,
+          834.0
+        ],
+        "second_cross": [
+          -72.0,
+          834.0
+        ],
+        "syllable": "paa",
+        "template": "D-LR",
+        "family": "classical",
+        "expect": "D-LR"
+      },
+      {
+        "gutter": -28.0,
+        "share": 0.3819,
+        "first": [
+          138.0,
+          -71.0,
+          450.0,
+          830.0
+        ],
+        "second": [
+          422.0,
+          -75.0,
+          955.0,
+          761.0
+        ],
+        "first_cross": [
+          -71.0,
+          830.0
+        ],
+        "second_cross": [
+          -75.0,
+          761.0
+        ],
+        "syllable": "gaau",
+        "template": "D-LR",
+        "family": "classical",
+        "expect": "D-LR"
+      },
+      {
+        "gutter": -54.0,
+        "share": 0.471,
+        "first": [
+          38.0,
+          -73.0,
+          468.0,
+          832.0
+        ],
+        "second": [
+          414.0,
+          -72.0,
+          951.0,
+          834.0
+        ],
+        "first_cross": [
+          -73.0,
+          832.0
+        ],
+        "second_cross": [
+          -72.0,
+          834.0
+        ],
+        "syllable": "faa",
+        "template": "D-LR",
+        "family": "classical",
+        "expect": "D-LR"
+      },
+      {
+        "gutter": -22.0,
+        "share": 0.439,
+        "first": [
+          33.0,
+          -72.0,
+          436.0,
+          764.0
+        ],
+        "second": [
+          414.0,
+          -72.0,
+          951.0,
+          834.0
+        ],
+        "first_cross": [
+          -72.0,
+          764.0
+        ],
+        "second_cross": [
+          -72.0,
+          834.0
+        ],
+        "syllable": "naa",
+        "template": "D-LR",
+        "family": "classical",
+        "expect": "D-LR"
+      },
+      {
+        "gutter": -14.0,
+        "share": 0.4909,
+        "first": [
+          108.0,
+          389.0,
+          954.0,
+          848.0
+        ],
+        "second": [
+          49.0,
+          -87.0,
+          935.0,
+          403.0
+        ],
+        "first_cross": [
+          108.0,
+          954.0
+        ],
+        "second_cross": [
+          49.0,
+          935.0
+        ],
+        "syllable": "baa",
+        "template": "D-TB",
+        "family": "classical",
+        "expect": "D-TB"
+      },
+      {
+        "gutter": -24.0,
+        "share": 0.5032,
+        "first": [
+          45.0,
+          379.0,
+          958.0,
+          851.0
+        ],
+        "second": [
+          49.0,
+          -87.0,
+          935.0,
+          403.0
+        ],
+        "first_cross": [
+          45.0,
+          958.0
+        ],
+        "second_cross": [
+          49.0,
+          935.0
+        ],
+        "syllable": "maa",
+        "template": "D-TB",
+        "family": "classical",
+        "expect": "D-TB"
+      },
+      {
+        "gutter": -24.0,
+        "share": 0.5011,
+        "first": [
+          51.0,
+          379.0,
+          950.0,
+          847.0
+        ],
+        "second": [
+          49.0,
+          -87.0,
+          935.0,
+          403.0
+        ],
+        "first_cross": [
+          51.0,
+          950.0
+        ],
+        "second_cross": [
+          49.0,
+          935.0
+        ],
+        "syllable": "daa",
+        "template": "D-TB",
+        "family": "classical",
+        "expect": "D-TB"
+      },
+      {
+        "gutter": 0.0,
+        "share": 0.4639,
+        "first": [
+          92.0,
+          403.0,
+          913.0,
+          827.0
+        ],
+        "second": [
+          49.0,
+          -87.0,
+          935.0,
+          403.0
+        ],
+        "first_cross": [
+          92.0,
+          913.0
+        ],
+        "second_cross": [
+          49.0,
+          935.0
+        ],
+        "syllable": "saa",
+        "template": "D-TB",
+        "family": "classical",
+        "expect": "D-TB"
+      },
+      {
+        "gutter": -23.0,
+        "share": 0.5021,
+        "first": [
+          52.0,
+          378.0,
+          963.0,
+          848.0
+        ],
+        "second": [
+          43.0,
+          -88.0,
+          958.0,
+          401.0
+        ],
+        "first_cross": [
+          52.0,
+          963.0
+        ],
+        "second_cross": [
+          43.0,
+          958.0
+        ],
+        "syllable": "jau",
+        "template": "D-TB",
+        "family": "classical",
+        "expect": "D-TB"
+      },
+      {
+        "gutter": -8.0,
+        "share": 0.6824,
+        "first": [
+          45.0,
+          -87.0,
+          666.0,
+          847.0
+        ],
+        "second": [
+          658.0,
+          -24.0,
+          955.0,
+          793.0
+        ],
+        "first_cross": [
+          -87.0,
+          847.0
+        ],
+        "second_cross": [
+          -24.0,
+          793.0
+        ],
+        "syllable": "kis",
+        "template": "RA",
+        "family": "remaining-axis",
+        "expect": "RA"
+      },
+      {
+        "gutter": 7.0,
+        "share": 0.5011,
+        "first": [
+          108.0,
+          389.0,
+          954.0,
+          848.0
+        ],
+        "second": [
+          41.0,
+          -68.0,
+          930.0,
+          382.0
+        ],
+        "first_cross": [
+          108.0,
+          954.0
+        ],
+        "second_cross": [
+          41.0,
+          930.0
+        ],
+        "syllable": "bat",
+        "template": "D-TB",
+        "family": "classical",
+        "expect": "RA"
+      },
+      {
+        "gutter": -57.0,
+        "share": 0.4777,
+        "first": [
+          32.0,
+          -87.0,
+          471.0,
+          827.0
+        ],
+        "second": [
+          414.0,
+          -72.0,
+          951.0,
+          834.0
+        ],
+        "first_cross": [
+          -87.0,
+          827.0
+        ],
+        "second_cross": [
+          -72.0,
+          834.0
+        ],
+        "syllable": "sdaa",
+        "template": "CC",
+        "family": "cluster",
+        "expect": "CC"
+      },
+      {
+        "gutter": -60.0,
+        "share": 0.477,
+        "first": [
+          30.0,
+          -87.0,
+          475.0,
+          798.0
+        ],
+        "second": [
+          415.0,
+          -71.0,
+          963.0,
+          831.0
+        ],
+        "first_cross": [
+          -87.0,
+          798.0
+        ],
+        "second_cross": [
+          -71.0,
+          831.0
+        ],
+        "syllable": "mwui",
+        "template": "CC",
+        "family": "cluster",
+        "expect": "CC"
+      },
+      {
+        "gutter": -19.0,
+        "share": 0.4636,
+        "first": [
+          45.0,
+          -70.0,
+          459.0,
+          759.0
+        ],
+        "second": [
+          440.0,
+          -24.0,
+          938.0,
+          793.0
+        ],
+        "first_cross": [
+          -70.0,
+          759.0
+        ],
+        "second_cross": [
+          -24.0,
+          793.0
+        ],
+        "syllable": "as",
+        "template": "NC",
+        "family": "nucleus-coda",
+        "expect": "NC"
+      },
+      {
+        "gutter": -891.0,
+        "share": 0.9584,
+        "first": [
+          59.0,
+          575.0,
+          934.0,
+          811.0
+        ],
+        "second": [
+          43.0,
+          -83.0,
+          956.0,
+          556.0
+        ],
+        "first_cross": [
+          575.0,
+          811.0
+        ],
+        "second_cross": [
+          -83.0,
+          556.0
+        ],
+        "syllable": "am",
+        "template": "U",
+        "family": "unary",
+        "expect": "NC"
+      },
+      {
+        "gutter": 53.0,
+        "share": 0.4796,
+        "first": [
+          92.0,
+          403.0,
+          913.0,
+          827.0
+        ],
+        "second": [
+          64.0,
+          -57.0,
+          939.0,
+          350.0
+        ],
+        "first_cross": [
+          92.0,
+          913.0
+        ],
+        "second_cross": [
+          64.0,
+          939.0
+        ],
+        "syllable": "sm",
+        "template": "CO",
+        "family": "co",
+        "expect": "CO"
+      },
+      {
+        "gutter": -31.0,
+        "share": 0.684,
+        "first": [
+          58.0,
+          219.0,
+          941.0,
+          851.0
+        ],
+        "second": [
+          58.0,
+          -73.0,
+          941.0,
+          250.0
+        ],
+        "first_cross": [
+          58.0,
+          941.0
+        ],
+        "second_cross": [
+          58.0,
+          941.0
+        ],
+        "syllable": "zzz",
+        "template": "CO",
+        "family": "co",
+        "expect": "CO"
+      }
+    ]
+  },
+  "johab_by_template": {
+    "D-LR": {
+      "median_gutter": -28.0,
+      "median_share": 0.4587,
+      "n": 5
+    },
+    "D-TB": {
+      "median_gutter": -18.5,
+      "median_share": 0.5011,
+      "n": 6
+    },
+    "RA": {
+      "median_gutter": -8.0,
+      "median_share": 0.6824,
+      "n": 1
+    },
+    "CC": {
+      "median_gutter": -58.5,
+      "median_share": 0.47735,
+      "n": 2
+    },
+    "NC": {
+      "median_gutter": -19.0,
+      "median_share": 0.4636,
+      "n": 1
+    },
+    "U": {
+      "median_gutter": -891.0,
+      "median_share": 0.9584,
+      "n": 1
+    },
+    "CO": {
+      "median_gutter": 11.0,
+      "median_share": 0.5818000000000001,
+      "n": 2
+    }
+  },
+  "wraps": {
+    "n": 8,
+    "median_gutter": -18.5,
+    "median_share": 0.6145,
+    "rows": [
+      {
+        "gutter": -19.0,
+        "share": 0.6175,
+        "first": [
+          35.0,
+          -70.0,
+          592.0,
+          833.0
+        ],
+        "second": [
+          573.0,
+          -73.0,
+          937.0,
+          832.0
+        ],
+        "first_cross": [
+          -70.0,
+          833.0
+        ],
+        "second_cross": [
+          -73.0,
+          832.0
+        ],
+        "syllable": "zik",
+        "radical": "亻",
+        "wrap": "s-left"
+      },
+      {
+        "gutter": -19.0,
+        "share": 0.6158,
+        "first": [
+          39.0,
+          -78.0,
+          592.0,
+          828.0
+        ],
+        "second": [
+          573.0,
+          -73.0,
+          937.0,
+          832.0
+        ],
+        "first_cross": [
+          -78.0,
+          828.0
+        ],
+        "second_cross": [
+          -73.0,
+          832.0
+        ],
+        "syllable": "zik",
+        "radical": "氵",
+        "wrap": "s-left"
+      },
+      {
+        "gutter": -19.0,
+        "share": 0.6132,
+        "first": [
+          45.0,
+          -76.0,
+          592.0,
+          828.0
+        ],
+        "second": [
+          573.0,
+          -73.0,
+          937.0,
+          832.0
+        ],
+        "first_cross": [
+          -76.0,
+          828.0
+        ],
+        "second_cross": [
+          -73.0,
+          832.0
+        ],
+        "syllable": "zik",
+        "radical": "忄",
+        "wrap": "s-left"
+      },
+      {
+        "gutter": -19.0,
+        "share": 0.6093,
+        "first": [
+          54.0,
+          -62.0,
+          592.0,
+          837.0
+        ],
+        "second": [
+          573.0,
+          -73.0,
+          937.0,
+          832.0
+        ],
+        "first_cross": [
+          -62.0,
+          837.0
+        ],
+        "second_cross": [
+          -73.0,
+          832.0
+        ],
+        "syllable": "zik",
+        "radical": "扌",
+        "wrap": "s-left"
+      },
+      {
+        "gutter": 80.0,
+        "share": 0.2103,
+        "first": [
+          86.0,
+          -70.0,
+          266.0,
+          803.0
+        ],
+        "second": [
+          346.0,
+          -73.0,
+          942.0,
+          832.0
+        ],
+        "first_cross": [
+          -70.0,
+          803.0
+        ],
+        "second_cross": [
+          -73.0,
+          832.0
+        ],
+        "syllable": "zik",
+        "radical": "彳",
+        "wrap": "s-left"
+      },
+      {
+        "gutter": -17.0,
+        "share": 0.6593,
+        "first": [
+          40.0,
+          220.0,
+          925.0,
+          843.0
+        ],
+        "second": [
+          18.0,
+          -102.0,
+          988.0,
+          237.0
+        ],
+        "first_cross": [
+          40.0,
+          925.0
+        ],
+        "second_cross": [
+          18.0,
+          988.0
+        ],
+        "syllable": "zik",
+        "radical": "糸",
+        "wrap": "s-bottom"
+      },
+      {
+        "gutter": -18.0,
+        "share": 0.6222,
+        "first": [
+          72.0,
+          263.0,
+          954.0,
+          846.0
+        ],
+        "second": [
+          49.0,
+          -91.0,
+          935.0,
+          281.0
+        ],
+        "first_cross": [
+          72.0,
+          954.0
+        ],
+        "second_cross": [
+          49.0,
+          935.0
+        ],
+        "syllable": "baa",
+        "radical": "艹",
+        "wrap": "s-top"
+      },
+      {
+        "gutter": 17.0,
+        "share": 0.4928,
+        "first": [
+          42.0,
+          -72.0,
+          490.0,
+          781.0
+        ],
+        "second": [
+          507.0,
+          -73.0,
+          951.0,
+          832.0
+        ],
+        "first_cross": [
+          -72.0,
+          781.0
+        ],
+        "second_cross": [
+          -73.0,
+          832.0
+        ],
+        "syllable": "zik",
+        "radical": "頁",
+        "wrap": "s-right"
+      }
+    ]
+  }
+}

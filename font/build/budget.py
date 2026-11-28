@@ -23,6 +23,15 @@ SHIPPING = (
     "pmingliu",
 )
 
+# Enclosure wraps ship one inner box per thickness. A structure-keyed dict
+# (from a later lab Save) restores the glyph blow-up.
+COLLAPSED_INNER_WRAPS = (
+    "s-cap",
+    "s-top-left-cover",
+    "s-top-right-cover",
+    "s-bottom-left-support",
+)
+
 
 def _count_radicals(all_json: Path) -> dict:
     data = json.loads(all_json.read_text(encoding="utf-8"))
@@ -85,6 +94,28 @@ def _measure_face(path: Path) -> dict:
     }
 
 
+def _structure_keyed_inners(base: str) -> list[str]:
+    """Warn if a collapsed enclosure wrap regained per-structure inner boxes."""
+    from build.geometry_docs import load_designed_doc
+
+    hits: list[str] = []
+    try:
+        slots = (load_designed_doc(base).get("layout") or {}).get("slots") or {}
+    except Exception:
+        return hits
+    for wrap in COLLAPSED_INNER_WRAPS:
+        inners = (slots.get(wrap) or {}).get("inners") or {}
+        if not isinstance(inners, dict):
+            continue
+        for th, val in inners.items():
+            if isinstance(val, dict) and any(
+                k for k in val if k not in ("*",) and isinstance(val[k], (list, tuple))
+            ):
+                keys = sorted(k for k in val if k != "*")
+                hits.append(f"{wrap}/{th}: {', '.join(keys)}")
+    return hits
+
+
 def _variant_table(base: str) -> list[dict]:
     """Per wrap/thickness glyph counts from the current inventory (no TTF)."""
     from build.gen_variants import variants_for_inventory
@@ -142,6 +173,9 @@ def compute_budget() -> dict:
         m = _measure_face(ttf)
         m["base"] = base
         m["variant_table"] = _variant_table(base)
+        keyed = _structure_keyed_inners(base)
+        if keyed:
+            m["structure_keyed_inners"] = keyed
         faces.append(m)
         if not m["pass"]:
             all_pass = False
@@ -180,6 +214,8 @@ def main() -> int:
                 f"  {row['wrap']:28s} {th:7s} glyphs={row['glyphs']:<5} "
                 f"radicals={row['radicals']}"
             )
+        for keyed in face.get("structure_keyed_inners") or []:
+            print(f"  WARN structure-keyed inner (lab Save can restore glyph bloat): {keyed}")
     print(f"ceiling={CAP} reserve={RESERVE} {flag}")
     print("wrote", out)
     return 0 if b["pass"] else 1

@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1]
@@ -77,9 +78,35 @@ def collect_class_members(base: str) -> list[dict]:
                 "wrap": g.get("wrap"),
                 "box": list(box),
                 "name": g.get("name"),
+                "family": g.get("family"),
             }
         )
     return rows
+
+
+def family_overrides(base: str, doc: dict | None = None) -> list[dict]:
+    """Per-face list of ``atoms.<atom>.families.<family>.design_box``."""
+    data = doc if doc is not None else load_glyphs_doc(base)
+    out: list[dict] = []
+    for atom, entry in (data.get("atoms") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        fams = entry.get("families") or {}
+        if not isinstance(fams, dict):
+            continue
+        for fam, fe in fams.items():
+            if not isinstance(fe, dict):
+                continue
+            box = fe.get("design_box")
+            if isinstance(box, (list, tuple)) and len(box) == 4:
+                out.append(
+                    {
+                        "atom": atom,
+                        "family": fam,
+                        "design_box": [float(x) for x in box],
+                    }
+                )
+    return out
 
 
 def exception_counts(base: str) -> dict[str, int]:
@@ -94,6 +121,7 @@ def exception_counts(base: str) -> dict[str, int]:
     return out
 
 
+@lru_cache(maxsize=4)
 def report_for_base(base: str) -> dict:
     grid = design_grid_for(base)
     members = collect_class_members(base)
@@ -109,7 +137,9 @@ def report_for_base(base: str) -> dict:
     for m in members:
         atom = m["atom"]
         try:
-            dbox = resolve_design_box(base, atom, source="font")
+            dbox = resolve_design_box(
+                base, atom, source="font", family=m.get("family")
+            )
         except Exception:
             dbox = grid["font"]
         sx, sy = _sx_sy(dbox, tuple(m["box"]))
@@ -149,6 +179,7 @@ def report_for_base(base: str) -> dict:
                 )
 
     stale = stale_design_boxes(base, current_ink)
+    fam_over = family_overrides(base)
     return {
         "base": base,
         "design_grid_version": grid["version"],
@@ -158,6 +189,8 @@ def report_for_base(base: str) -> dict:
         "distortion_sample": distortion[:40],
         "exceptions": exception_counts(base),
         "exception_total": sum(exception_counts(base).values()),
+        "family_overrides": fam_over,
+        "family_override_count": len(fam_over),
         "stale_design_boxes": stale,
         "weight_outliers_advisory": weight_outliers[:40],
         "weight_note": "crude bbox proxy (2*area/perimeter)*scale; advisory only",
@@ -177,6 +210,12 @@ def lab_warnings_for_atom(base: str, atom: str, template: str, slot: str) -> dic
         "atom": atom,
         "distortion": dist[0] if dist else None,
         "exceptions_in_class": rep["exceptions"].get(class_key, 0),
+        "family_overrides": [
+            f for f in rep.get("family_overrides") or [] if f.get("atom") == atom
+        ],
+        "family_override_count": sum(
+            1 for f in (rep.get("family_overrides") or []) if f.get("atom") == atom
+        ),
         "stale": any(s["atom"] == atom for s in rep["stale_design_boxes"]),
         "weight_note": rep["weight_note"],
     }
@@ -218,6 +257,7 @@ def main() -> None:
             f"{r['base']}: members={r['member_count']} "
             f"distortion={r['distortion_count']} "
             f"exceptions={r['exception_total']} "
+            f"family_overrides={r.get('family_override_count', 0)} "
             f"stale={len(r['stale_design_boxes'])} "
             f"weight_outliers(advisory)={len(r['weight_outliers_advisory'])}"
         )

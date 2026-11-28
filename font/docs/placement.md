@@ -39,8 +39,9 @@ or redrawing one letter must never silently move another.
 2. Layout belongs to the johab class tables. Same class, same transform, applied
    identically to every member.
 3. Exceptions exist, but they are explicit, counted and reported.
-4. Glyph identity stays (atom, box). No hidden second scale parameter, so the
-   variant budget stays flat.
+4. Glyph identity is (atom, box, source frame). A family override that differs
+   from face-wide is a counted exception; it does not invent a second scale
+   parameter. With no overrides, names and count stay identical.
 5. A number the designer did not author comes from a declared constant, never from
    whatever else is in the inventory.
 6. One placement spec, with every implementation tested against it.
@@ -78,6 +79,26 @@ Verified before coding:
 
 The designer controls step 2 only. The typography team controls step 3 only.
 
+## Scope (design_box)
+
+Resolve a letter’s source frame, most specific first:
+
+1. `atoms.<atom>.families.<family>.design_box` — this structure family
+2. `atoms.<atom>.design_box` — face-wide
+3. the face’s design grid
+
+**Family id** (one per letter-shape family; D-LR and D-TB merge):
+
+- `classical` — D-LR, D-TB
+- `RA`, `U`
+- `NC.c{n}`, `CO.h{n}`, `CC.o{n}c{m}` — from `structure_id_for`
+
+Wraps, thicknesses, and tone-fit twins inherit their family’s box. LIN / sem /
+tone glyphs stay face-wide. `placement_report` lists family overrides per face.
+
+When a family frame differs from face-wide, glyph identity includes that source
+frame so two families can share a placed box without sharing the wrong outline.
+
 **Fit to ink** returns the atom's raw ink bounds with no added margin. Adding tuck
 or pad into `design_box` would double-inset (the same class of error as
 `old slot × letter_fracs`). After fit-to-ink, the gap between ink and region edge
@@ -88,7 +109,7 @@ equals exactly one tuck (on shared edges) plus pad.
 | Store | Holds | Written by | Location |
 | --- | --- | --- | --- |
 | Layout store | Class tables, tone and FIT frames, detach overrides | Layout mode | `designed.json` |
-| Glyph store | Per-atom `design_box`, declared `design_grid` | Glyph mode (grid is typography-only via `change_grid.py`) | `glyphs.json` |
+| Glyph store | Face-wide + per-family `design_box`, declared `design_grid` | Glyph mode (grid is typography-only via `change_grid.py`) | `glyphs.json` |
 
 ## Grid change procedure
 
@@ -109,16 +130,17 @@ target store from the endpoint and payload, then compares it with the claimed mo
 
 - **Layout mode:** edits class regions; ink bounds are a thin read-only guide;
   class contact sheet; detach + exception counts.
-- **Glyph mode:** edits `design_box` (scale handle, fit to ink, re-fit for stale
-  boxes); slot previews are dashed and read-only.
+- **Glyph mode:** edits `design_box` by dragging corners of the painted letter
+  (out enlarges, in shrinks; fit to ink; re-fit for stale boxes); slot previews
+  are dashed and read-only.
 
 ### How to edit at glyph level
 
-Glyph mode does **not** move layout slots. It edits one atom’s `design_box` in
-`glyphs.json` — how large that letter is treated as on the design grid — so the
-**same** class transform makes it look bigger/smaller in every combination that
-uses it. WRAP / slot checkboxes only pick which combination you are looking at;
-they do not write glyph data.
+Glyph mode does **not** move layout slots. It writes `design_box` for the
+**structure family you are viewing** (e.g. classical dual, including its wraps
+and toned twins). Other families keep the face-wide size. WRAP / slot
+checkboxes only pick which combination you are looking at; they do not write
+glyph data. **Use face-wide size** drops this family’s override.
 
 1. **Stay on Glyph** — Confirm the Glyph tab (status “Mode: glyph”). Layout
    writes the wrong store.
@@ -128,30 +150,33 @@ they do not write glyph data.
    selected component with an `atom`. Until then the UI says “Select a letter
    to edit its design_box.”
 4. **Read the two boxes**
-   - **Solid** outline + **corner squares**: editable `design_box` (what Glyph
-     mode writes).
+   - **Solid** outline + **corner handles** sit on the painted letter (what you
+     drag). Out enlarges the letter; in shrinks it.
    - **Dashed** rectangle: layout slot preview only — drag does nothing to it
      here.
 5. **Edit**
-   - Drag a **corner handle** to scale `design_box` (default Aspect lock on).
-     Uncheck Aspect lock only if you need non-uniform scale.
+   - Drag a **corner handle** on the letter (default Aspect lock on).
+     Drag an **edge** to scale only horizontally or only vertically
+     (Aspect lock does not apply to edges). Uncheck Aspect lock if a
+     corner should also scale non-uniformly. The saved `design_box` is
+     the source frame that produces that paint.
    - **Fit to ink**: set `design_box` to that letter’s raw ink (no tuck/pad;
-     margin stays in the layout pipeline).
+     margin stays in the layout pipeline). The letter fills the slot.
    - **Re-fit**: same refresh when the letter was redrawn and the box is
      flagged stale.
    - Body-drag does **not** move the letter in Glyph mode (selection only).
 6. **Persist** — Scratch updates as you edit. Use Review changes, then Save to
    repo to write `font/rules/<face>/glyphs.json`.
 
-Smaller `design_box` relative to the grid → letter fills the slot more (looks
-larger). Fit-to-ink is the usual first move for a sparse letter.
+Fit-to-ink is the usual first move for a sparse letter.
 
 Do not resize hoping to change WRAP / left-right regions (use Layout). Do not
 use detach / “Edit this letter only” in Glyph mode. Do not change the design
 grid in the lab — only `font/tools/change_grid.py`.
 
-After a glyph edit, flip a few family cells that reuse the same atom: all
-should show the new fill. Then Review → Save when the scratch diff looks right.
+After a glyph edit, flip a few family cells **in the same structure family**:
+those should show the new fill; RA / CC / other families should not. Then
+Review → Save when the scratch diff looks right.
 
 ## Phonetic region vs sem box
 
@@ -178,5 +203,6 @@ or thick, and not the shared face-wide template slots.
 
 A future designer works only in glyph mode and learns one rule: draw the letter at
 the size you intend, on the design grid, with the weight you intend. If it reads
-too small in its class, use "fit to ink" or scale it on the grid. Layout mode, and
+too small in its class, use "fit to ink" or drag a corner of the painted letter
+outward. Layout mode, and
 with it every slot, belongs to the typography team.

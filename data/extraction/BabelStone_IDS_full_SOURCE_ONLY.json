@@ -1,0 +1,9 @@
+{
+  "source": "BabelStone_IDS_full",
+  "description": "BabelStone IDS per-character decomposition database",
+  "source_url": "https://github.com/mandel59/babelstone-ids/blob/main/IDS.TXT",
+  "complete": false,
+  "records": [],
+  "record_count": 0,
+  "note": "Source located but the original complete dataset was not successfully imported into this environment; this file is a manifest ONLY, not extracted data. Use download-and-extract.py to produce full records."
+}

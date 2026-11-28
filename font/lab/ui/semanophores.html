@@ -75,6 +75,7 @@
   button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   .chip-row, .btn-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #source-row { margin-top: 0.45rem; }
   .chip {
     appearance: none; border: 1px solid var(--line); background: var(--bg);
     color: var(--ink); border-radius: 4px; padding: 0.18rem 0.45rem;
@@ -90,14 +91,18 @@
     border: 1px solid var(--line); background: var(--bg); color: var(--ink);
     border-radius: 3px; cursor: pointer; font-size: 1.15rem; line-height: 1;
     font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC",
-      "Hiragino Sans GB", "Songti SC", sans-serif;
+      "Hiragino Sans GB", "Songti SC", "BabelStone Han", sans-serif;
   }
   .rad:hover { border-color: var(--accent); }
   .readout {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem 0.85rem;
     margin-bottom: 0.7rem; font-size: 0.9rem;
   }
-  .readout .ids { font-size: 1.15rem; letter-spacing: 0.02em; }
+  .readout .ids {
+    font-size: 1.15rem; letter-spacing: 0.02em;
+    font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC",
+      "Hiragino Sans GB", "Songti SC", "BabelStone Han", sans-serif;
+  }
   .badge {
     font-size: 0.72rem; padding: 0.1rem 0.4rem; border-radius: 3px;
     border: 1px solid var(--line); color: var(--muted);
@@ -121,7 +126,7 @@
   .ink {
     fill: var(--ink);
     font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC",
-      "Hiragino Sans GB", "Songti SC", sans-serif;
+      "Hiragino Sans GB", "Songti SC", "BabelStone Han", sans-serif;
   }
   .miss-badge {
     fill: var(--warn); font-size: 11px; font-family: system-ui, sans-serif; font-weight: 600;
@@ -150,6 +155,8 @@
     padding: 0.12rem 0.38rem; border-radius: 3px;
     border: 1px solid var(--line); background: var(--bg);
     font-size: 0.95rem; line-height: 1.2;
+    font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC",
+      "Hiragino Sans GB", "Songti SC", "BabelStone Han", sans-serif;
   }
   .tok.tok-idc { color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
   .idc-grid {
@@ -215,6 +222,10 @@
 <aside class="pick">
   <h2>Filter</h2>
   <input type="search" id="search" placeholder="Search radical" autocomplete="off"/>
+  <div class="chip-row" id="source-row" role="group" aria-label="Radical source">
+    <button type="button" class="chip on" id="source-classified" aria-pressed="true">Classified</button>
+    <button type="button" class="chip" id="include-experimental" aria-pressed="false">Experimental</button>
+  </div>
   <h2>Wrap family</h2>
   <div class="chip-row" id="wraps"></div>
   <h2>Radicals</h2>

@@ -20,6 +20,7 @@ LEGACY_LAYOUT = REPO / "data" / "semanophores" / "layout.json"
 _DEFAULT_FIT = [0.0, 0.0, 0.80, 1.0]
 _DEFAULT_TONE = [0.84, 0.0, 0.16, 0.30]
 _DEFAULT_GAP = 0.04
+DEFAULT_TUCK = 0.015
 
 
 def face_dir(base: str) -> Path:
@@ -90,7 +91,8 @@ def make_l0_doc(layout_seed: dict | None = None) -> dict:
         "level": "L0",
         "cell": {
             "frame": "ideo",
-            "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em.",
+            "tuck": DEFAULT_TUCK,
+            "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
         },
         "templates": templates,
         "weightComp": {"model": "linear-in-scale", "k": 0.0},
@@ -104,6 +106,19 @@ def make_l0_doc(layout_seed: dict | None = None) -> dict:
         },
         "layout": layout if layout else {"slots": {}},
     }
+
+
+def cell_tuck_for(base: str | None = None) -> float:
+    """Shared-edge tuck from designed.json#cell.tuck; default +0.015."""
+    if not base:
+        return DEFAULT_TUCK
+    try:
+        cell = load_designed_doc(base).get("cell") or {}
+    except Exception:
+        return DEFAULT_TUCK
+    if isinstance(cell, dict) and "tuck" in cell:
+        return float(cell["tuck"])
+    return DEFAULT_TUCK
 
 
 def load_designed_doc(base: str) -> dict:
@@ -132,7 +147,7 @@ def write_glyphs_doc(base: str, doc: dict) -> Path:
 def design_grid_for(base: str) -> dict:
     """Return the declared design_grid header, or raise if missing/invalid.
 
-    Keys: version (int), font (x0,y0,x1,y1), font_fb (x0,y0,x1,y1), reason (str).
+    Keys: version (int), font, font_fb, optional svg (each x0,y0,x1,y1), reason.
     """
     doc = load_glyphs_doc(base)
     grid = doc.get("design_grid")
@@ -147,40 +162,96 @@ def design_grid_for(base: str) -> dict:
         raise ValueError(f"{base}: design_grid.font must be [x0,y0,x1,y1]")
     if not (isinstance(font_fb, (list, tuple)) and len(font_fb) == 4):
         font_fb = font
-    return {
+    out = {
         "version": int(grid.get("version") or 1),
         "font": tuple(float(x) for x in font),
         "font_fb": tuple(float(x) for x in font_fb),
         "reason": str(grid.get("reason") or ""),
     }
+    svg = grid.get("svg")
+    if isinstance(svg, (list, tuple)) and len(svg) == 4:
+        out["svg"] = tuple(float(x) for x in svg)
+    return out
 
 
-def atom_design_box(base: str, atom: str, *, source: str = "font") -> tuple[float, float, float, float] | None:
+def _as_box(val: Any) -> tuple[float, float, float, float] | None:
+    if isinstance(val, (list, tuple)) and len(val) == 4:
+        return tuple(float(x) for x in val)
+    return None
+
+
+def _atom_entry(base: str, atom: str, doc: dict | None = None) -> dict | None:
+    data = doc if doc is not None else load_glyphs_doc(base)
+    atoms = data.get("atoms") or {}
+    entry = atoms.get(atom) if isinstance(atoms, dict) else None
+    return entry if isinstance(entry, dict) else None
+
+
+def atom_design_box(
+    base: str,
+    atom: str,
+    *,
+    source: str = "font",
+    family: str | None = None,
+    doc: dict | None = None,
+) -> tuple[float, float, float, float] | None:
     """Explicit design_box for an atom, or None to mean 'use the design grid'.
 
-    ``source`` is ``font``, ``font_fb``, or ``svg`` (callers resolve the default).
+    Most specific first: ``atoms.<atom>.families.<family>.design_box``, then
+    ``atoms.<atom>.design_box``. ``source`` is ``font``, ``font_fb``, or ``svg``.
     """
-    doc = load_glyphs_doc(base)
-    atoms = doc.get("atoms") or {}
-    entry = atoms.get(atom) if isinstance(atoms, dict) else None
-    if not isinstance(entry, dict):
+    entry = _atom_entry(base, atom, doc)
+    if entry is None:
         return None
-    box = entry.get("design_box")
-    if isinstance(box, (list, tuple)) and len(box) == 4:
-        return tuple(float(x) for x in box)
-    return None
+    if family:
+        fams = entry.get("families") or {}
+        fam_entry = fams.get(family) if isinstance(fams, dict) else None
+        if isinstance(fam_entry, dict):
+            box = _as_box(fam_entry.get("design_box"))
+            if box is not None:
+                return box
+    return _as_box(entry.get("design_box"))
 
 
-def atom_ink_at_set(base: str, atom: str) -> tuple[float, float, float, float] | None:
-    doc = load_glyphs_doc(base)
-    atoms = doc.get("atoms") or {}
-    entry = atoms.get(atom) if isinstance(atoms, dict) else None
-    if not isinstance(entry, dict):
+def atom_ink_at_set(
+    base: str,
+    atom: str,
+    *,
+    family: str | None = None,
+    doc: dict | None = None,
+) -> tuple[float, float, float, float] | None:
+    entry = _atom_entry(base, atom, doc)
+    if entry is None:
         return None
-    ink = entry.get("ink_at_set")
-    if isinstance(ink, (list, tuple)) and len(ink) == 4:
-        return tuple(float(x) for x in ink)
-    return None
+    if family:
+        fams = entry.get("families") or {}
+        fam_entry = fams.get(family) if isinstance(fams, dict) else None
+        if isinstance(fam_entry, dict):
+            ink = _as_box(fam_entry.get("ink_at_set"))
+            if ink is not None:
+                return ink
+    return _as_box(entry.get("ink_at_set"))
+
+
+def design_box_scope(
+    base: str,
+    atom: str,
+    *,
+    family: str | None = None,
+    doc: dict | None = None,
+) -> str:
+    """Which layer won: ``family``, ``face``, or ``grid``."""
+    entry = _atom_entry(base, atom, doc)
+    if entry is None:
+        return "grid"
+    if family:
+        fams = entry.get("families") or {}
+        fam_entry = fams.get(family) if isinstance(fams, dict) else None
+        if isinstance(fam_entry, dict) and _as_box(fam_entry.get("design_box")) is not None:
+            return "family"
+    if _as_box(entry.get("design_box")) is not None:
+        return "face"
+    return "grid"
 
 
 def load_default_doc(base: str) -> dict:

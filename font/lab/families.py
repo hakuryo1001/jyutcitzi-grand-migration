@@ -504,23 +504,16 @@ def local_to_cell(
 ) -> tuple[float, float, float, float]:
     """Map phonetic-local (or tone/fit/sem) box to cell coordinates.
 
-    Matches compiler order: wrap square then nest(FIT, …) when toned;
-    tone/fit stay cell-level; toned sem/inner nests into FIT.
+    Matches compiler order: wrap square; tone stays in the TONE box.
+    The phonetic and radical are not nested into FIT.
     """
     if kind in ("tone", "fit"):
         return local
     if kind in ("sem", "inner"):
-        if toned:
-            fit = tone_cfg(rules)["fit"]
-            return nest_box(fit, local)  # type: ignore
         return local
-    # phonetic slot — same as gen_variants.add_var: wrap then optional nest(FIT, …)
     placed = local
     if wrap and wrap != "full":
         placed = wrap_box(placed, wrap_inner(layout, wrap))
-    if toned:
-        fit = tone_cfg(rules)["fit"]
-        placed = nest_box(fit, placed)  # type: ignore
     return placed
 
 

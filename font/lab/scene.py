@@ -10,9 +10,12 @@ from build.gen_variants import (
     TONE_MODE,
     WRAP,
     apply_layout_overlay,
+    family_id_for,
     reload_geometry,
     resolve_slot_box,
 )
+from build.compile_real import set_tuck
+from build.geometry_docs import cell_tuck_for
 from build.tone_fit import DEFAULT_FIT
 from jczspec import parse_syllable
 from jczspec.families import classify_family, template_for
@@ -31,8 +34,9 @@ from lab.families import (
     tone_cfg,
     wrap_inner as resolve_wrap_inner,
 )
-from jczspec.semanophores import pair_allowed, thickness_for
+from lab.semanophore_compose import pair_allowed_lab, thickness_for_lab
 from build.design_box import resolve_design_box
+from build.geometry_docs import design_box_scope
 from lab.outlines import atom_outline, ideo_for_atoms, load_host
 from lab.place import forward_ink, local_to_cell
 
@@ -141,6 +145,8 @@ def build_scene(
     nucleus: str | None = None,
     coda: list[str] | None = None,
     tone: str | None = None,
+    glyphs: dict | None = None,
+    include_experimental: bool = False,
 ) -> dict[str, Any]:
     """Return stage payload: components, ideo, outlines cache, siblings, meta.
 
@@ -148,6 +154,7 @@ def build_scene(
     """
     reload_geometry()
     apply_layout_overlay(layout)
+    set_tuck(cell_tuck_for(base))
 
     p: SyllableParse | None = None
     if roman:
@@ -173,10 +180,17 @@ def build_scene(
     toned = bool(p.tone)
     wrap_s = wrap or "full"
     has_sem = bool(sem) and wrap_s != "full"
-    if has_sem and not pair_allowed(sem, wrap_s):
+    if has_sem and not pair_allowed_lab(
+        sem, wrap_s, include_experimental=include_experimental
+    ):
+        where = (
+            "classified inventory"
+            if include_experimental
+            else "all.json classified"
+        )
         return {
             "ok": False,
-            "error": f"illegal semanophore pair wrap={wrap_s!r} radical={sem!r} (not in all.json classified)",
+            "error": f"illegal semanophore pair wrap={wrap_s!r} radical={sem!r} (not in {where})",
         }
     mode = "lr"
     if onset:
@@ -189,8 +203,12 @@ def build_scene(
     tc = tone_cfg(rules)
     fit_local = tc["fit"]
     tone_local = tc["box"]
-    # Thickness known once we have a sem; resolve wrap_inner after thickness_for.
-    thickness = thickness_for(sem, wrap_s) if has_sem and sem else None
+    # Thickness known once we have a sem; resolve wrap_inner after thickness_for_lab.
+    thickness = (
+        thickness_for_lab(sem, wrap_s, include_experimental=include_experimental)
+        if has_sem and sem
+        else None
+    )
     wrap_inner = None
     if wrap_s != "full" and wrap_s in WRAP:
         wrap_inner = resolve_wrap_inner(
@@ -248,15 +266,25 @@ def build_scene(
             ol = atom_outline(host, atom, is_tone=is_tone)
             outlines[atom] = ol
         mode_fit = "tone" if is_tone or ol.get("mode") == "tone" else "stretch"
-        # Per-atom design_box is the source frame; default equals the design grid.
+        fam_id = family_id_for(template, slot) if kind == "slot" else None
         try:
             dbox = (
-                resolve_design_box(base, atom, source="font")
+                resolve_design_box(
+                    base, atom, source="font", family=fam_id, doc=glyphs
+                )
                 if base and atom
                 else ideo
             )
         except Exception:
             dbox = ideo
+        try:
+            scope = (
+                design_box_scope(base, atom, family=fam_id, doc=glyphs)
+                if base and atom
+                else "grid"
+            )
+        except Exception:
+            scope = "grid"
         if mode_fit == "tone":
             ink = forward_ink(cell, src_box=tuple(ol["src_box"] or ol["ink"]), mode="tone")
             tuck = False
@@ -291,6 +319,8 @@ def build_scene(
                 "cell": list(cell),
                 "ink": list(ink),
                 "design_box": list(dbox),
+                "design_box_scope": scope,
+                "family": fam_id,
                 "equal_split": eq,
                 "mode": mode_fit,
                 "tuck": tuck,
@@ -512,6 +542,7 @@ def build_scene(
             wrap=wrap_s if has_sem else "full",
             sem=sem if has_sem else None,
             siblings=0,
+            glyphs=glyphs,
         )
         if not sub.get("ok"):
             continue

@@ -1,0 +1,9 @@
+{
+  "source": "Taiwan_CNS11643_full_decompositions",
+  "description": "CNS11643 codepoint-to-component associations",
+  "source_url": "https://github.com/yintzuyuan/CNS11643-OpenData/blob/main/Tables/Properties/CNS_component.txt",
+  "complete": false,
+  "records": [],
+  "record_count": 0,
+  "note": "Source located but the original complete dataset was not successfully imported into this environment; this file is a manifest ONLY, not extracted data. Use download-and-extract.py to produce full records."
+}

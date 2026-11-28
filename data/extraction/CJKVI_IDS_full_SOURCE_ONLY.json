@@ -1,0 +1,9 @@
+{
+  "source": "CJKVI_IDS_full",
+  "description": "CJKVI IDS per-character decomposition database",
+  "source_url": "https://github.com/cjkvi/cjkvi-ids/blob/master/ids.txt",
+  "complete": false,
+  "records": [],
+  "record_count": 0,
+  "note": "Source located but the original complete dataset was not successfully imported into this environment; this file is a manifest ONLY, not extracted data. Use download-and-extract.py to produce full records."
+}

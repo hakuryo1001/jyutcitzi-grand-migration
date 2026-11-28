@@ -149,14 +149,16 @@ def to_johab(
     parse: SyllableParse,
     *,
     wrapped_semanophore: str | tuple[str, str] | None = None,
-    use_dedicated_joiner: bool = False,
+    use_dedicated_joiner: bool = True,
 ) -> str:
     """Encode a block as SPUA-B letters joined by J, then optional Mn tone.
 
-    Live default joiner is ZWJ. Tone is a combining mark appended with no joiner.
-    ``wrapped_semanophore`` is a radical char, or ``(char, wrap_slot)`` for a
-    non-default slot (emits char + Variation Selector).
-    Pass use_dedicated_joiner=True for the reserved SPUA seat (font cmap alias).
+    Live default joiner is the dedicated SPUA seat (cmap alias of ``jcz.J``).
+    ``U+200D`` still maps to the same glyph; it splits into multiple johab
+    CTRuns under Playfair / PingFang default cascade. Tone is a combining
+    mark appended with no joiner. ``wrapped_semanophore`` is a radical char,
+    or ``(char, wrap_slot)`` for a non-default slot (emits char + VS).
+    Pass use_dedicated_joiner=False to emit ZWJ (old documents / alias tests).
     """
     j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER_ZWJ
     # Phonetics only (no wrap). FEA wrap rules expect:
@@ -183,16 +185,29 @@ def to_johab_linear(
     *,
     wrapped_semanophore: str | tuple[str, str] | None = None,
 ) -> str:
-    """SPUA-B letters (+ Mn tone) with no joiner — always-uncomposed commit form."""
-    # Linear: phonetics then tone then radical (no ZWJ). Keep encode_semanophore.
+    """Hanzi letters (+ Mn tone) with no joiner and no unary mark.
+
+    Linear orthography is the letters themselves (禾, 円, 乍, …), not SPUA
+    seats and not ⺍. Composed commits stay on to_johab / to_johab_commit.
+    """
     ch, wrap = _normalize_wrap_arg(wrapped_semanophore)
     chars: list[str] = []
     for a in _block_atoms(parse, wrapped_semanophore=None):
-        chars.append(_encode_atom(a, wrapped_semanophore=None))
+        if a == UNARY_MARK:
+            continue
+        if a in TONE_ATOMS:
+            chars.append(a)
+        elif a in TONE_MN_FROM_LEGACY:
+            chars.append(TONE_MN_FROM_LEGACY[a])
+        elif a in LEGACY_TONE_ATOMS:
+            chars.append(TONE_MN_FROM_LEGACY.get(a, a))
+        else:
+            chars.append(a)
     if ch:
-        from .wrap_encode import encode_semanophore
+        from .wrap_encode import vs_for_wrap
 
-        chars.append(encode_semanophore(ch, wrap))
+        selector = vs_for_wrap(ch, wrap) if wrap else None
+        chars.append(ch if selector is None else ch + selector)
     return "".join(chars)
 
 
@@ -200,7 +215,7 @@ def to_johab_spelling(
     parse: SyllableParse,
     *,
     wrapped_semanophore: str | tuple[str, str] | None = None,
-    use_dedicated_joiner: bool = False,
+    use_dedicated_joiner: bool = True,
 ) -> str:
     """Decomposed interchange form (alias of to_johab)."""
     return to_johab(
@@ -254,7 +269,7 @@ def letters_json_payload() -> dict:
     ]
     return {
         "letter_base": LETTER_BASE,
-        "joiner_live": hex(JCZ_JOINER_ZWJ_CP),
+        "joiner_live": hex(dedicated_joiner_cp()),
         "joiner_prototype": hex(JCZ_JOINER_ZWJ_CP),
         "joiner_dedicated": hex(dedicated_joiner_cp()),
         "tones_live": [hex(ord(m)) for m in TONE_ATOMS],

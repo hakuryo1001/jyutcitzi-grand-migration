@@ -42,6 +42,7 @@
     this.compiledOpacity = 0.35;
     this.showCompiled = false;
     this.snapEnabled = true;
+    this.fitById = {};
     this._drag = null;
     this._marquee = null;
     this._raf = 0;
@@ -51,6 +52,7 @@
       width: String(HERO_PX),
       height: String(HERO_PX),
       class: "stage-svg",
+      overflow: "visible",
     });
     this.layerInk = el("g", { class: "layer-ink" });
     this.layerSlots = el("g", { class: "layer-slots" });
@@ -82,6 +84,7 @@
     this.rules = rules;
     this.layout = layout;
     this.baseline = baseline;
+    this.fitById = {};
     this.selection.clear();
     // Recompute cells from locals so place.js is authoritative (wrap-then-FIT).
     for (const c of scene.components || []) {
@@ -131,8 +134,21 @@
       return;
     }
     if (!ol) return;
+    const preview = this.fitById && this.fitById[comp.id];
+    if (preview && preview.transform && preview.image && this.scene.ideo) {
+      comp.ink = P.fontRectToUnit(preview.image, this.scene.ideo);
+      return;
+    }
     const src = comp.design_box || this.scene.ideo;
     comp.ink = P.stretchInk(cell, src, ol.ink, comp.tuck !== false);
+  };
+
+  Stage.prototype.setFitOverlay = function (byId) {
+    this.fitById = byId || {};
+    if (this.scene && this.scene.components) {
+      for (const c of this.scene.components) this.recomputeInk(c);
+    }
+    this.render();
   };
 
   Stage.prototype.applyLocal = function (comp, local) {
@@ -220,8 +236,11 @@
       if (!ol || !ol.d) continue;
 
       let m;
+      const preview = this.fitById && this.fitById[c.id];
       if (c.mode === "tone") {
         m = P.svgTransformForTone(c.cell, ol.src_box || ol.ink, { stageSize: STAGE });
+      } else if (preview && preview.transform && this.scene.ideo) {
+        m = P.svgTransformFromFontAffine(preview.transform, this.scene.ideo, STAGE);
       } else {
         const src = c.design_box || this.scene.ideo;
         m = P.svgTransformForStretch(c.cell, src, {
@@ -276,33 +295,24 @@
         continue;
       }
       if (glyphMode) {
-        // Glyph mode: show the letter's design_box on the design grid (read
-        // layout slots as dashed previews). Scale handle is aspect-locked by default.
-        const dbox = c.design_box || this.scene.ideo;
-        const grid = this.scene.ideo;
-        const gw = Math.max(grid[2] - grid[0], 1e-9);
-        const gh = Math.max(grid[3] - grid[1], 1e-9);
-        // Map font y-up design_box into unit square for the stage.
-        const ux = (dbox[0] - grid[0]) / gw;
-        const uy = (grid[3] - dbox[3]) / gh;
-        const uw = (dbox[2] - dbox[0]) / gw;
-        const uh = (dbox[3] - dbox[1]) / gh;
-        const r = boxToRect([ux, uy, uw, uh]);
+        // Glyph mode: handles sit on the painted letter. Dragging a corner
+        // resizes that ink; the inverse writes design_box. Slot is dashed.
+        const r = boxToRect(c.ink || c.cell);
         this.layerHandles.appendChild(el("rect", {
           x: r.x, y: r.y, width: r.w, height: r.h,
           class: "region-bounds", fill: "none",
         }));
-        // Corner scale handles only (aspect-locked unless unlocked by host UI).
         for (const [name, x, y] of [
-          ["nw", r.x, r.y], ["ne", r.x + r.w, r.y],
-          ["sw", r.x, r.y + r.h], ["se", r.x + r.w, r.y + r.h],
+          ["nw", r.x, r.y], ["n", r.x + r.w / 2, r.y], ["ne", r.x + r.w, r.y],
+          ["w", r.x, r.y + r.h / 2], ["e", r.x + r.w, r.y + r.h / 2],
+          ["sw", r.x, r.y + r.h], ["s", r.x + r.w / 2, r.y + r.h],
+          ["se", r.x + r.w, r.y + r.h],
         ]) {
           this.layerHandles.appendChild(el("circle", {
             cx: x, cy: y, r: HANDLE_R,
             class: "handle", "data-handle": name, "data-id": id, "data-glyph": "1",
           }));
         }
-        // Dashed layout slot preview (read-only).
         const cellR = boxToRect(c.cell);
         this.layerGuides.appendChild(el("rect", {
           x: cellR.x, y: cellR.y, width: cellR.w, height: cellR.h,
@@ -544,18 +554,11 @@
   };
 
   Stage.prototype.scaleDesignBox = function (c, snap, handle, u, e) {
-    const grid = this.scene.ideo;
-    const gw = Math.max(grid[2] - grid[0], 1e-9);
-    const gh = Math.max(grid[3] - grid[1], 1e-9);
-    const d0 = snap.design_box || c.design_box || grid;
-    // design_box in unit square (y-down)
-    let ux = (d0[0] - grid[0]) / gw;
-    let uy = (grid[3] - d0[3]) / gh;
-    let uw = (d0[2] - d0[0]) / gw;
-    let uh = (d0[3] - d0[1]) / gh;
-    const x1 = ux + uw, y1 = uy + uh;
-    const cx = ux + uw / 2, cy = uy + uh / 2;
-    let nx = ux, ny = uy, nx1 = x1, ny1 = y1;
+    const base = (snap.ink || c.ink || c.cell).slice();
+    let [x, y, w, h] = base;
+    const x1 = x + w, y1 = y + h;
+    const cx = x + w / 2, cy = y + h / 2;
+    let nx = x, ny = y, nx1 = x1, ny1 = y1;
     if (handle.includes("w")) nx = u[0];
     if (handle.includes("e")) nx1 = u[0];
     if (handle.includes("n")) ny = u[1];
@@ -563,26 +566,37 @@
     let nw = nx1 - nx, nh = ny1 - ny;
     if (nw < 0) { nx += nw; nw = -nw; }
     if (nh < 0) { ny += nh; nh = -nh; }
-    // Aspect-locked by default; unlock via host checkbox (opts.aspectLocked).
     const lock = typeof this.opts.aspectLocked === "function"
       ? this.opts.aspectLocked()
       : this.opts.aspectLocked !== false;
-    if (lock && uw > 0 && uh > 0) {
-      const ar = uw / uh;
+    const edge = handle.length === 1;
+    const MIN = 0.02;
+    if (lock && !edge && w > 0 && h > 0) {
+      const ar = w / h;
       if (nw / nh > ar) nh = nw / ar;
       else nw = nh * ar;
+      if (nw < MIN) { nw = MIN; nh = MIN / ar; }
+      if (nh < MIN) { nh = MIN; nw = MIN * ar; }
       nx = cx - nw / 2;
       ny = cy - nh / 2;
+    } else {
+      nw = Math.max(nw, MIN);
+      nh = Math.max(nh, MIN);
     }
-    const unit = P.clampBox([nx, ny, nw, nh]);
-    // Back to font y-up
-    const fx0 = grid[0] + unit[0] * gw;
-    const fx1 = grid[0] + (unit[0] + unit[2]) * gw;
-    const fy1 = grid[3] - unit[1] * gh;
-    const fy0 = grid[3] - (unit[1] + unit[3]) * gh;
-    c.design_box = [fx0, fy0, fx1, fy1];
+    const visual = [nx, ny, nw, nh];
+    const ol = this.scene.outlines && this.scene.outlines[c.atom];
+    const raw = (ol && ol.ink) || c.design_box;
+    if (!raw) return;
+    c.design_box = P.designBoxForInk(visual, c.cell, raw, c.tuck !== false);
     c._designBoxDirty = true;
     this.recomputeInk(c);
+    for (const other of this.scene.components || []) {
+      if (other === c || other.atom !== c.atom) continue;
+      if ((other.family || null) !== (c.family || null)) continue;
+      other.design_box = c.design_box.slice();
+      other._designBoxDirty = true;
+      this.recomputeInk(other);
+    }
   };
 
   Stage.prototype.applyCell = function (c, cell) {

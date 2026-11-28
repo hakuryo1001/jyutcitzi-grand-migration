@@ -237,7 +237,7 @@ def to_johab_commit(
     *,
     wrapped_semanophore: str | None = None,
 ) -> str:
-    """IME commit form: seat(+Mn) for closed set; letters+ZWJ(+Mn) otherwise.
+    """IME commit form: seat(+Mn) for closed set; letters+live joiner(+Mn) otherwise.
 
     Wraps are never seated.
     """

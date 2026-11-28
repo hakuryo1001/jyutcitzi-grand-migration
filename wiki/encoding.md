@@ -34,9 +34,9 @@ Example — English *strengths* → `sdwenfs`:
 | Surface | Mode | Form for `baa1` |
 | --- | --- | --- |
 | IDS (interchange) | `ids` | IDC sequence for 比+乍, plus Unicode tone mark |
-| Johab decomposed | `johab` spelling | SPUA-B(比) + ZWJ + SPUA-B(乍) + Mn(tone 1) |
-| Johab IME commit | `johab` spelling | Closed-set: algebraic seat (`U+109000+`, `to_johab_commit`) + Mn(tone). Open clusters: SPUA-B letters + ZWJ + Mn. Seats expand under `ccmp`/`liga`/`rlig` then the same wrap chains — see [rime.md](rime.md) |
-| Linear letters | (bare) | SPUA letters + Mn tone (no joiner) |
+| Johab decomposed | `johab` spelling | SPUA-B(比) + dedicated joiner + SPUA-B(乍) + Mn(tone 1) |
+| Johab IME commit | `johab` spelling | Closed-set: algebraic seat (`U+109000+`, `to_johab_commit`) + Mn(tone). Open clusters: SPUA-B letters + dedicated SPUA joiner + Mn. A wrap appends that joiner and the **display** radical (block-offset mirror, `亻` → `U+F73E6`). `U+200D` remains a cmap alias. Seats expand under `ccmp`/`liga`/`rlig` then the same wrap chains — see [rime.md](rime.md) |
+| Linear letters | (bare) | Hanzi letters + Mn tone (no joiner, no `⺍`) |
 
 Decomposed johab is interchange (export, search, tokenizer input). Closed-set seats are a local alias under `compose` / `decompose` ([`spec/seat_indexes.json`](../spec/seat_indexes.json)); copy out of our web surface yields the decomposed form. Extended and wrapped squares are never seated.
 
@@ -61,4 +61,8 @@ Encoder: [`jczspec`](../jczspec/) (`parse_syllable`, `to_ids`, `to_johab`).
 
 ## Semanophores
 
-A finished phonetic may take **one** wrap (IDC + radical). Radical lists live in [`data/semanophores/`](../data/semanophores/). The full johab inventory currently ships narrow wraps 亻 / 艹 only. IME attach of arbitrary wraps remains deferred — see [later.md](later.md).
+A finished phonetic may take **one** wrap (IDC + radical). Radical lists live in [`data/semanophores/`](../data/semanophores/).
+
+**Display vs canonical.** The IME commits a display mirror so PingFang (and any other CJK face) cannot steal the radical and split the GSUB run. `mirror = base + (cp − block_start)` from the frozen rows in [`jczspec/wrap_encode.py`](../jczspec/wrap_encode.py). `亻` (`U+4EBB`) is `U+F73E6`. A non-default slot is that mirror plus the existing VS; the font’s cmap format 14 is keyed on the mirror. `to_canonical` / `decode_mirror` recover the kanji only when the codepoint is a known semanophore. Search in a generic app for `亻` will not find the mirror. Export, IDS, linear letters, and copy-out use the real kanji (`to_canonical`). Later Unicode blocks (Ext C onward) get a row when a radical needs one; the leftover holes will not hold every remaining extension.
+
+**Fallback face.** With Sans, Serif, and PMingLiU all installed, CoreText may pick more than one johab face for a line of mirrors (probe: 401 PMingLiU / 15 Sans). A document set in `Jyutcitzi Johab Sans` still shapes from that file. Twelve radicals have no outline and no mirror cmap (`𰃦` and some Ext B/E/G); those stay LastResort.

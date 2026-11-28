@@ -5,8 +5,11 @@ from __future__ import annotations
 from jczspec import parse_syllable, to_ids, to_johab
 from jczspec.wrap_encode import (
     all_semanophore_rows,
+    decode_mirror,
     default_wrap,
     encode_semanophore,
+    mirror_cp,
+    to_canonical,
     vs_for_wrap,
 )
 
@@ -14,7 +17,11 @@ from jczspec.wrap_encode import (
 def test_default_encode_bare():
     rows = [r for r in all_semanophore_rows() if r["char"] == "亻"]
     assert rows and rows[0]["is_default"]
-    assert encode_semanophore("亻", rows[0]["wrap"]) == "亻"
+    enc = encode_semanophore("亻", rows[0]["wrap"])
+    assert enc == "\U000F73E6"
+    assert decode_mirror(enc) == "亻"
+    assert to_canonical(enc) == "亻"
+    assert decode_mirror("\U000F0000") is None
 
 
 def test_multi_slot_vs():
@@ -28,17 +35,22 @@ def test_multi_slot_vs():
     alt = next(w for w in wraps if w != default)
     vs = vs_for_wrap("女", alt)
     assert vs is not None
-    assert encode_semanophore("女", alt) == "女" + vs
+    assert encode_semanophore("女", alt) == chr(mirror_cp(ord("女"))) + vs
 
 
 def test_johab_wrap_order():
     p = parse_syllable("baa1", dual=True)[0]
     text = to_johab(p, wrapped_semanophore="亻")
-    # tone before wrap joiner: … Mn ZWJ radical
-    assert "\u200d亻" in text or text.endswith("亻")
+    # tone before wrap joiner: … Mn + live joiner + radical
+    from jczspec.johab import dedicated_joiner_cp
+
+    live = chr(dedicated_joiner_cp())
+    assert live + "\U000F73E6" in text or "\u200d\U000F73E6" in text or text.endswith(
+        "\U000F73E6"
+    )
     # Mn (U+0315) should appear before the radical
     i_tone = text.find("\u0315")
-    i_rad = text.find("亻")
+    i_rad = text.find("\U000F73E6")
     assert i_tone != -1 and i_rad != -1 and i_tone < i_rad
 
 
