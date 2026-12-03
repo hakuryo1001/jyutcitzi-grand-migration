@@ -175,7 +175,7 @@ def generate_fea(
         lines.append(
             f"lookup {lookup} useExtension {{ sub {src_cls} by @{lookup}; }} {lookup};"
         )
-        # Toneful twins: wrap square then nest into FIT; tone sits at cell TONE.
+        # Toneful lookups reuse the unscaled outlines (NAME_MAP *.tf → same glyph).
         if with_tf:
             tf_names = [
                 var_name(a, template, slot, wrap, tf=True, thickness=thickness)
@@ -439,7 +439,7 @@ def generate_fea(
     for w, ns in by_wrap.items():
         wkey = w.replace("-", "_")
         # One sub per unique (name → variant); names already include wrap.
-        # Toneful twin shrinks the radical into FIT with the phonetic square.
+        # Toneful radical lookup uses the same unscaled sem glyph.
         seen_n: set[str] = set()
         parts: list[str] = []
         parts_tf: list[str] = []
@@ -448,7 +448,7 @@ def generate_fea(
                 continue
             seen_n.add(n)
             parts.append(f"sub {n} by {sem_var(cp, w)};")
-            parts_tf.append(f"sub {n} by {sem_var(cp, w, tf=True)};")
+            parts_tf.append(f"sub {n} by {sem_var(cp, w)};")
         body = " ".join(parts)
         body_tf = " ".join(parts_tf)
         lines.append(f"lookup SEMV_{wkey} useExtension {{ {body} }} SEMV_{wkey};")

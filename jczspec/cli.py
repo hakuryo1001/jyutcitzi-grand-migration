@@ -1,4 +1,4 @@
-"""CLI: write-letters | enumerate-slots | enumerate-wraps."""
+"""CLI: write-letters | enumerate-slots | enumerate-wraps | analytics-semanophores."""
 
 from __future__ import annotations
 
@@ -362,6 +362,20 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_analytics_semanophores(_: argparse.Namespace) -> int:
+    from .semanophore_analytics import write_analytics
+
+    path = write_analytics()
+    report = json.loads(path.read_text(encoding="utf-8"))
+    t = report["totals"]
+    print(
+        f"analytics-semanophores: unique={t['unique_semanophores']} "
+        f"placements={t['slot_placements']} wraps={t['wrap_families']} "
+        f"avg_strokes={t['avg_strokes']} -> {path}"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="jczspec")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -375,6 +389,9 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--strict", action="store_true")
     p_check.set_defaults(func=cmd_check_semanophores)
     sub.add_parser("write-geometry").set_defaults(func=cmd_write_geometry)
+    sub.add_parser("analytics-semanophores").set_defaults(
+        func=cmd_analytics_semanophores
+    )
     args = ap.parse_args(argv)
     return args.func(args)
 

@@ -11,6 +11,11 @@ from typing import Any
 
 from jczspec.semanophores import ALL_JSON, load_classified_inventory
 
+# Lab-only. Not in jczspec, so enumerate-wraps never picks it up.
+EXPERIMENTAL_JSON = (
+    Path(__file__).resolve().parents[2] / "data" / "semanophores" / "experimental.json"
+)
+
 MAX_LEAVES = 6
 MAX_RUN = 3
 MAX_DEPTH = 12
@@ -75,7 +80,7 @@ ENCLOSE_MEDIUM: dict[str, tuple[float, float, float, float]] = {
 MARGIN_FACTOR = {"thin": 2.0 / 3.0, "medium": 1.0, "thick": 1.5}
 MIN_INNER_SIDE = 0.25
 
-_INV_CACHE: dict[str, Any] = {"mtime": None, "path": None, "inv": None}
+_INV_CACHE: dict[str, Any] = {}
 
 
 class ComposeError(Exception):
@@ -84,20 +89,132 @@ class ComposeError(Exception):
 
 def classified_inventory(path: Path | None = None) -> dict[str, Any]:
     """``load_classified_inventory`` cached on ``all.json`` mtime. Read-only."""
+    return merged_inventory(False, path=path)
+
+
+def _merge_slot_row(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    """Union one slot row. Base (all.json) wins on in-slot char collision."""
+    seen = list(base.get("radicals") or [])
+    records = [dict(r) for r in (base.get("records") or [])]
+    by_class: dict[str, list[str]] | None = None
+    if base.get("by_class") is not None or extra.get("by_class") is not None:
+        by_class = {
+            k: list(v)
+            for k, v in (base.get("by_class") or {}).items()
+        }
+    for rec in extra.get("records") or []:
+        ch = rec.get("char")
+        if not ch or ch in seen:
+            continue
+        seen.append(ch)
+        records.append({"char": ch, "thickness": rec.get("thickness")})
+        if by_class is not None:
+            th = rec.get("thickness") or "medium"
+            by_class.setdefault(th, []).append(ch)
+    return {
+        "idc": base.get("idc") or extra.get("idc"),
+        "slot": base["slot"] if "slot" in base else extra["slot"],
+        "radicals": seen,
+        "records": records,
+        "by_class": by_class,
+    }
+
+
+def _inventory_from_slots(slots: list[dict[str, Any]], *, path: str) -> dict[str, Any]:
+    radicals_by_slot: dict[str, list[str]] = {}
+    pair_set: set[tuple[str, str]] = set()
+    char_to_slots: dict[str, list[str]] = {}
+    thickness_of: dict[tuple[str, str], str | None] = {}
+    for row in slots:
+        slot = row["slot"]
+        radicals_by_slot[slot] = list(row["radicals"])
+        for rec in row.get("records") or []:
+            ch = rec["char"]
+            pair_set.add((ch, slot))
+            thickness_of[(ch, slot)] = rec.get("thickness")
+            char_to_slots.setdefault(ch, [])
+            if slot not in char_to_slots[ch]:
+                char_to_slots[ch].append(slot)
+    return {
+        "slots": slots,
+        "radicals_by_slot": radicals_by_slot,
+        "unclassified": [],
+        "pair_set": pair_set,
+        "char_to_slots": char_to_slots,
+        "thickness_of": thickness_of,
+        "path": path,
+    }
+
+
+def merge_inventories(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    """Union classified slots. Within a slot, ``base`` wins on char collision."""
+    by_slot: dict[str, dict[str, Any]] = {
+        row["slot"]: dict(row) for row in (base.get("slots") or [])
+    }
+    order = [row["slot"] for row in (base.get("slots") or [])]
+    for row in extra.get("slots") or []:
+        slot = row["slot"]
+        if slot in by_slot:
+            by_slot[slot] = _merge_slot_row(by_slot[slot], row)
+        else:
+            by_slot[slot] = {
+                "idc": row.get("idc"),
+                "slot": slot,
+                "radicals": list(row.get("radicals") or []),
+                "records": [dict(r) for r in (row.get("records") or [])],
+                "by_class": (
+                    {k: list(v) for k, v in row["by_class"].items()}
+                    if row.get("by_class") is not None
+                    else None
+                ),
+            }
+            order.append(slot)
+    slots = [by_slot[s] for s in order]
+    path = f"{base.get('path')}+{extra.get('path')}"
+    out = _inventory_from_slots(slots, path=path)
+    # Keep shipping unclassified only; experimental unclassified stays empty.
+    out["unclassified"] = list(base.get("unclassified") or [])
+    return out
+
+
+def merged_inventory(
+    include_experimental: bool = False, *, path: Path | None = None
+) -> dict[str, Any]:
+    """Shipping inventory, optionally unioned with ``experimental.json``. Read-only."""
     src = path or ALL_JSON
     mtime = src.stat().st_mtime_ns
-    key = str(src)
-    if (
-        _INV_CACHE["inv"] is not None
-        and _INV_CACHE["mtime"] == mtime
-        and _INV_CACHE["path"] == key
-    ):
-        return _INV_CACHE["inv"]
+    exp_mtime = None
+    if include_experimental and EXPERIMENTAL_JSON.is_file():
+        exp_mtime = EXPERIMENTAL_JSON.stat().st_mtime_ns
+    key = (str(src), include_experimental, mtime, exp_mtime)
+    cached = _INV_CACHE.get(key)
+    if cached is not None:
+        return cached
     inv = load_classified_inventory(src)
-    _INV_CACHE["mtime"] = mtime
-    _INV_CACHE["path"] = key
-    _INV_CACHE["inv"] = inv
+    if include_experimental and EXPERIMENTAL_JSON.is_file():
+        inv = merge_inventories(inv, load_classified_inventory(EXPERIMENTAL_JSON))
+    _INV_CACHE[key] = inv
     return inv
+
+
+def pair_allowed_lab(
+    char: str, wrap: str, include_experimental: bool = False
+) -> bool:
+    """True when (char, wrap) is classified; optionally include experimental.json."""
+    if not char or not wrap or wrap == "full":
+        return False
+    inv = merged_inventory(include_experimental)
+    return (char, wrap) in inv["pair_set"]
+
+
+def thickness_for_lab(
+    char: str, wrap: str, include_experimental: bool = False
+) -> str | None:
+    """Thickness for (char, wrap) from the lab inventory (shipping ± experimental)."""
+    if not char or not wrap or wrap == "full":
+        return None
+    inv = merged_inventory(include_experimental)
+    return inv["thickness_of"].get((char, wrap))
 
 
 def inset_for(op: str, thickness: str | None) -> tuple[float, float, float, float]:
@@ -449,19 +566,31 @@ def next_needed(tokens: Any) -> str:
     return HINT_DONE
 
 
-def compose_tokens(tokens: Any, *, path: Path | None = None) -> dict[str, Any]:
+def compose_tokens(
+    tokens: Any,
+    *,
+    path: Path | None = None,
+    include_experimental: bool = False,
+) -> dict[str, Any]:
     """Parse a token stream, then ``compose``. Includes a ``hint`` field."""
     hint = next_needed(tokens)
     try:
         tree = parse_tokens(tokens)
     except ComposeError as e:
         return {"ok": False, "error": str(e), "hint": hint}
-    result = compose(tree, path=path)
+    result = compose(
+        tree, path=path, include_experimental=include_experimental
+    )
     result["hint"] = hint
     return result
 
 
-def compose(tree: Any, *, path: Path | None = None) -> dict[str, Any]:
+def compose(
+    tree: Any,
+    *,
+    path: Path | None = None,
+    include_experimental: bool = False,
+) -> dict[str, Any]:
     """Validate, canonicalize, and box a combinatorial semanophore tree.
 
     Returns ``{ok, ids, leaves, filled, complete, tree, nodes}`` or
@@ -469,7 +598,7 @@ def compose(tree: Any, *, path: Path | None = None) -> dict[str, Any]:
     """
     try:
         _walk_shape(tree)
-        inv = classified_inventory(path)
+        inv = merged_inventory(include_experimental, path=path)
         classified = _classified_chars(inv)
         canon = _canonicalize(tree)
         leaf_chars = _check_leaves(canon, inv, classified)

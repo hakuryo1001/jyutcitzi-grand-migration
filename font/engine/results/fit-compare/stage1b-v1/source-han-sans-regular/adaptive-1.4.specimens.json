@@ -1,0 +1,958 @@
+[
+  {
+    "id": "known_failure:faa:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "classical D-LR.on faa",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": "faa",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.5114641304347826,
+      0.0,
+      0.0,
+      0.7160497826086956,
+      -6.61645760869564,
+      108.75910750000003
+    ],
+    "sx": 0.5114641304347826,
+    "sy": 0.7160497826086956
+  },
+  {
+    "id": "known_failure:faat:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "classical D-LR.on faat",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": "faat",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.5114641304347826,
+      0.0,
+      0.0,
+      0.7160497826086956,
+      -6.61645760869564,
+      108.75910750000003
+    ],
+    "sx": 0.5114641304347826,
+    "sy": 0.7160497826086956
+  },
+  {
+    "id": "known_failure:ffaa:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "cluster CC.o2c0on0 ffaa",
+    "family": "CC.o2c0",
+    "template": "CC",
+    "slot": "o2c0on0",
+    "roman": "ffaa",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      15.3765,
+      397.38482500000003,
+      485.9235,
+      862.650175
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "CC.o2c0"
+    },
+    "note": "",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.5114641304347826,
+      0.0,
+      0.0,
+      0.5084867213114753,
+      -6.61645760869564,
+      437.0467892622952
+    ],
+    "sx": 0.5114641304347826,
+    "sy": 0.5084867213114753
+  },
+  {
+    "id": "known_failure:haa:亾",
+    "face": "source-han-sans-regular",
+    "atom": "亾",
+    "category": "known_failure",
+    "structural_context": "classical D-LR.on haa",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": "haa",
+    "source_ink": [
+      117.0,
+      -23.0,
+      943.0,
+      818.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.5696694915254237,
+      0.0,
+      0.0,
+      0.7975372881355931,
+      -51.27483050847454,
+      63.478927966101764
+    ],
+    "sx": 0.5696694915254237,
+    "sy": 0.7975372881355931
+  },
+  {
+    "id": "known_failure:faas:夫",
+    "face": "source-han-sans-regular",
+    "atom": "夫",
+    "category": "known_failure",
+    "structural_context": "remaining-axis RA.on faas",
+    "family": "RA",
+    "template": "RA",
+    "slot": "on",
+    "roman": "faas",
+    "source_ink": [
+      43.0,
+      -78.0,
+      963.0,
+      837.0
+    ],
+    "target": [
+      14.559833333333334,
+      -99.155,
+      323.4068333333333,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "RA"
+    },
+    "note": "",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.33570326086956515,
+      0.0,
+      0.0,
+      0.4699845652173912,
+      0.12459311594204792,
+      202.14085750000004
+    ],
+    "sx": 0.33570326086956515,
+    "sy": 0.4699845652173912
+  },
+  {
+    "id": "known_failure:sm:五",
+    "face": "source-han-sans-regular",
+    "atom": "五",
+    "category": "known_failure",
+    "structural_context": "co CO.h2on1 sm",
+    "family": "CO.h2",
+    "template": "CO",
+    "slot": "h2on1",
+    "roman": "sm",
+    "source_ink": [
+      60.0,
+      -21.0,
+      943.0,
+      740.0
+    ],
+    "target": [
+      17.9,
+      -101.650175,
+      988.1,
+      363.61517499999997
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "CO.h2"
+    },
+    "note": "",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.8559415111695137,
+      0.0,
+      0.0,
+      0.6113867936925098,
+      73.7453321484889,
+      -88.81105233245728
+    ],
+    "sx": 0.8559415111695137,
+    "sy": 0.6113867936925098
+  },
+  {
+    "id": "known_failure:ei:⺍",
+    "face": "source-han-sans-regular",
+    "atom": "⺍",
+    "category": "known_failure",
+    "structural_context": "unary U.mk ei",
+    "family": "U",
+    "template": "U",
+    "slot": "mk",
+    "roman": "ei",
+    "source_ink": [
+      79.0,
+      561.0,
+      916.0,
+      932.0
+    ],
+    "target": [
+      58.4812692401886,
+      575.4903415213776,
+      933.655426545334,
+      811.1779627541351
+    ],
+    "legacy_override": {
+      "present": true,
+      "scope": "face",
+      "family": "U"
+    },
+    "note": "",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.8893872499349341,
+      0.0,
+      0.0,
+      0.6352766070963816,
+      53.59819105013156,
+      219.10016494030748
+    ],
+    "sx": 0.8893872499349341,
+    "sy": 0.6352766070963816
+  },
+  {
+    "id": "known_failure:synth:D-LR.on:丨",
+    "face": "source-han-sans-regular",
+    "atom": "丨",
+    "category": "known_failure",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      459.0,
+      -76.0,
+      538.0,
+      836.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "thin stroke in a side slot",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      1.4726249999999999,
+      0.0,
+      0.0,
+      1.051875,
+      -483.4535625,
+      -19.212499999999977
+    ],
+    "sx": 1.4726249999999999,
+    "sy": 1.051875
+  },
+  {
+    "id": "known_failure:synth:D-LR.on:口",
+    "face": "source-han-sans-regular",
+    "atom": "口",
+    "category": "known_failure",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      131.0,
+      -52.0,
+      873.0,
+      733.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "dense form in a side slot",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.6341603773584905,
+      0.0,
+      0.0,
+      0.8878245283018866,
+      -67.69850943396224,
+      78.19574811320763
+    ],
+    "sx": 0.6341603773584905,
+    "sy": 0.8878245283018866
+  },
+  {
+    "id": "known_failure:synth:U.lt:𠄡",
+    "face": "source-han-sans-regular",
+    "atom": "五",
+    "category": "known_failure",
+    "structural_context": "synthetic U.lt",
+    "family": "U",
+    "template": "U",
+    "slot": "lt",
+    "roman": null,
+    "source_ink": [
+      60.0,
+      -21.0,
+      943.0,
+      740.0
+    ],
+    "target": [
+      17.9,
+      -100.681175,
+      988.1,
+      556.446175
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "U"
+    },
+    "note": "legacy 𠄡; falls back to 五 if the outline is missing; outline from 五",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": false,
+    "transform": [
+      1.0987542468856173,
+      0.0,
+      0.0,
+      0.8635050591327201,
+      -48.02525481313705,
+      -82.54756875821286
+    ],
+    "sx": 1.0987542468856173,
+    "sy": 0.8635050591327201
+  },
+  {
+    "id": "representative:narrow:typical:丩",
+    "face": "source-han-sans-regular",
+    "atom": "丩",
+    "category": "representative",
+    "structural_context": "synthetic D-LR.on [narrow/typical]",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      203.0,
+      -76.0,
+      695.0,
+      835.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "stratum narrow/typical",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.9563963414634146,
+      0.0,
+      0.0,
+      1.0530296377607025,
+      -178.77195731707312,
+      -19.124747530186596
+    ],
+    "sx": 0.9563963414634146,
+    "sy": 1.0530296377607025
+  },
+  {
+    "id": "representative:square:full:会",
+    "face": "source-han-sans-regular",
+    "atom": "会",
+    "category": "representative",
+    "structural_context": "synthetic RA.on [square/full]",
+    "family": "RA",
+    "template": "RA",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      46.0,
+      -76.0,
+      960.0,
+      836.0
+    ],
+    "target": [
+      14.559833333333334,
+      -99.155,
+      323.4068333333333,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "RA"
+    },
+    "note": "stratum square/full",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.3379070021881837,
+      0.0,
+      0.0,
+      0.47306980306345714,
+      -0.9838887673230943,
+      200.73347483588628
+    ],
+    "sx": 0.3379070021881837,
+    "sy": 0.47306980306345714
+  },
+  {
+    "id": "representative:wide:typical:⺍",
+    "face": "source-han-sans-regular",
+    "atom": "⺍",
+    "category": "representative",
+    "structural_context": "synthetic D-TB.on [wide/typical]",
+    "family": "classical",
+    "template": "D-TB",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      79.0,
+      561.0,
+      916.0,
+      932.0
+    ],
+    "target": [
+      17.9,
+      397.38482500000003,
+      988.1,
+      862.650175
+    ],
+    "legacy_override": {
+      "present": true,
+      "scope": "face",
+      "family": "classical"
+    },
+    "note": "stratum wide/typical",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": false,
+    "transform": [
+      1.1591397849462366,
+      0.0,
+      0.0,
+      1.2540845013477089,
+      -73.67204301075276,
+      -306.1565802560647
+    ],
+    "sx": 1.1591397849462366,
+    "sy": 1.2540845013477089
+  },
+  {
+    "id": "representative:stack:丩",
+    "face": "source-han-sans-regular",
+    "atom": "丩",
+    "category": "representative",
+    "structural_context": "synthetic CC.o2c0on0",
+    "family": "CC",
+    "template": "CC",
+    "slot": "o2c0on0",
+    "roman": null,
+    "source_ink": [
+      203.0,
+      -76.0,
+      695.0,
+      835.0
+    ],
+    "target": [
+      15.3765,
+      397.38482500000003,
+      485.9235,
+      862.650175
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "CC"
+    },
+    "note": "extra stack context CC.o2c0",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.7150071240395168,
+      0.0,
+      0.0,
+      0.5107193743139407,
+      -70.38819869374308,
+      436.1994974478596
+    ],
+    "sx": 0.7150071240395168,
+    "sy": 0.5107193743139407
+  },
+  {
+    "id": "currently_good:丩",
+    "face": "source-han-sans-regular",
+    "atom": "丩",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      203.0,
+      -76.0,
+      695.0,
+      835.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": false,
+    "transform": [
+      0.9563963414634146,
+      0.0,
+      0.0,
+      1.0530296377607025,
+      -178.77195731707312,
+      -19.124747530186596
+    ],
+    "sx": 0.9563963414634146,
+    "sy": 1.0530296377607025
+  },
+  {
+    "id": "currently_good:会",
+    "face": "source-han-sans-regular",
+    "atom": "会",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      46.0,
+      -76.0,
+      960.0,
+      836.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.5148216630196936,
+      0.0,
+      0.0,
+      0.7207503282275709,
+      -8.305296498905847,
+      106.61487527352307
+    ],
+    "sx": 0.5148216630196936,
+    "sy": 0.7207503282275709
+  },
+  {
+    "id": "currently_good:朮",
+    "face": "source-han-sans-regular",
+    "atom": "朮",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      43.0,
+      -77.0,
+      935.0,
+      836.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.5275190582959641,
+      0.0,
+      0.0,
+      0.7385266816143498,
+      -7.306819506726441,
+      100.22912432735427
+    ],
+    "sx": 0.5275190582959641,
+    "sy": 0.7385266816143498
+  },
+  {
+    "id": "currently_good:压",
+    "face": "source-han-sans-regular",
+    "atom": "压",
+    "category": "currently_good",
+    "structural_context": "synthetic D-LR.on",
+    "family": "classical",
+    "template": "D-LR",
+    "slot": "on",
+    "roman": null,
+    "source_ink": [
+      36.0,
+      -78.0,
+      952.0,
+      789.0
+    ],
+    "target": [
+      15.3765,
+      -99.155,
+      485.9235,
+      860.155
+    ],
+    "legacy_override": {
+      "present": false,
+      "scope": "grid",
+      "family": "classical"
+    },
+    "note": "no authored design_box",
+    "renderer": "new",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": "adaptive-1.4",
+    "policy_definition": {
+      "kind": "contain",
+      "max_anisotropy": 1.4
+    },
+    "cap_engaged": true,
+    "transform": [
+      0.5136975982532751,
+      0.0,
+      0.0,
+      0.719176637554585,
+      -3.1166135371178996,
+      124.83270534934502
+    ],
+    "sx": 0.5136975982532751,
+    "sy": 0.719176637554585
+  },
+  {
+    "id": "special:wrap:s-left",
+    "face": "source-han-sans-regular",
+    "atom": "亻",
+    "category": "special",
+    "structural_context": "wrap s-left baa1",
+    "family": null,
+    "template": "s-left",
+    "slot": "sem",
+    "roman": "baa1",
+    "source_ink": null,
+    "target": null,
+    "legacy_override": {
+      "present": false,
+      "scope": "n/a",
+      "family": null
+    },
+    "note": "legacy renderer; wrap geometry unchanged",
+    "renderer": "legacy_wrap",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": null,
+    "policy_definition": null,
+    "cap_engaged": null,
+    "transform": null
+  },
+  {
+    "id": "special:tone:ei1",
+    "face": "source-han-sans-regular",
+    "atom": "̕",
+    "category": "special",
+    "structural_context": "tone ei1",
+    "family": null,
+    "template": "T",
+    "slot": "tone",
+    "roman": "ei1",
+    "source_ink": null,
+    "target": null,
+    "legacy_override": {
+      "present": false,
+      "scope": "n/a",
+      "family": null
+    },
+    "note": "legacy renderer; tone fitter unchanged",
+    "renderer": "legacy_tone",
+    "decision": "",
+    "trial": "adaptive-1.4",
+    "placement_engine": "v2",
+    "optical_schema": 1,
+    "policy": null,
+    "policy_definition": null,
+    "cap_engaged": null,
+    "transform": null
+  }
+]

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from jczspec.semanophores import load_classified_inventory
+from lab.semanophore_compose import EXPERIMENTAL_JSON
 
 PKG = Path(__file__).resolve().parents[1]
 REPO = PKG.parent
@@ -25,29 +27,10 @@ DEFAULT_SEM = {
 }
 
 
-def lab_inventory() -> dict:
-    """Explorer letter inventory plus wrap slots and semanophore atoms from all.json."""
-    from build.geometry_docs import load_layout_for_base
-    from samples.build_samples import inventory_payload
-
-    inv = inventory_payload()
-    layout = load_layout_for_base("source-han-sans-regular")
-    classified = load_classified_inventory()
-
-    wrap_meta = [{"id": "full", "sem": None, "gap": None, "tone_mode": None}]
+def _by_wrap_from_classified(classified: dict[str, Any]) -> dict[str, list[dict]]:
     by_wrap: dict[str, list[dict]] = {}
-    for row in classified["slots"]:
+    for row in classified.get("slots") or []:
         slot = row["slot"]
-        cfg = (layout.get("slots") or {}).get(slot) or {}
-        wrap_meta.append(
-            {
-                "id": slot,
-                "sem": cfg.get("sem", DEFAULT_SEM.get(slot)),
-                "gap": cfg.get("gap", 0.02),
-                "tone_mode": cfg.get("tone_mode", "nest"),
-                "by_class": row.get("by_class"),
-            }
-        )
         by_wrap[slot] = [
             {
                 "char": rec["char"],
@@ -60,9 +43,40 @@ def lab_inventory() -> dict:
                 {"char": ch, "thickness": None} for ch in row["radicals"]
             ]
         ]
+    return by_wrap
+
+
+def lab_inventory() -> dict:
+    """Explorer letter inventory plus wrap slots and semanophore atoms from all.json."""
+    from build.geometry_docs import load_layout_for_base
+    from samples.build_samples import inventory_payload
+
+    inv = inventory_payload()
+    layout = load_layout_for_base("source-han-sans-regular")
+    classified = load_classified_inventory()
+
+    wrap_meta = [{"id": "full", "sem": None, "gap": None, "tone_mode": None}]
+    by_wrap = _by_wrap_from_classified(classified)
+    for row in classified["slots"]:
+        slot = row["slot"]
+        cfg = (layout.get("slots") or {}).get(slot) or {}
+        wrap_meta.append(
+            {
+                "id": slot,
+                "sem": cfg.get("sem", DEFAULT_SEM.get(slot)),
+                "gap": cfg.get("gap", 0.02),
+                "tone_mode": cfg.get("tone_mode", "nest"),
+                "by_class": row.get("by_class"),
+            }
+        )
 
     inv["wraps"] = wrap_meta
     inv["semanophores_by_wrap"] = by_wrap
+    inv["experimental_by_wrap"] = (
+        _by_wrap_from_classified(load_classified_inventory(EXPERIMENTAL_JSON))
+        if EXPERIMENTAL_JSON.is_file()
+        else {}
+    )
     inv["unclassified"] = list(classified["unclassified"])
     inv["page_size"] = 200
     return inv

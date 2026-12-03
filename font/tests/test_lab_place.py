@@ -20,6 +20,7 @@ sys.path.insert(0, str(REPO))
 from build.place_golden import golden_cases, write_golden  # noqa: E402
 from lab.place import (  # noqa: E402
     cell_to_local,
+    design_box_for_ink,
     forward_ink,
     inverse_cell_from_ink,
     load_golden_vectors,
@@ -62,6 +63,22 @@ def test_fit_to_ink_gap_is_one_margin() -> None:
     assert _approx(c["design_box"], c["raw_ink"], 1e-12)
 
 
+def test_design_box_for_ink_roundtrip_and_scale() -> None:
+    cell = (0.0, 0.0, 0.5, 1.0)
+    raw = (200.0, 120.0, 700.0, 800.0)
+    frame = (50.0, 40.0, 950.0, 880.0)
+    visual = stretch_ink(cell, frame, raw, tuck=True)
+    back = design_box_for_ink(visual, cell, raw, tuck=True)
+    assert _approx(back, frame, 1e-4), (frame, back)
+    fit_visual = stretch_ink(cell, raw, raw, tuck=True)
+    vx, vy, vw, vh = fit_visual
+    big = (vx - 0.05 * vw, vy - 0.05 * vh, vw * 1.5, vh * 1.5)
+    small = design_box_for_ink(big, cell, raw, tuck=True)
+    assert (small[2] - small[0]) < (raw[2] - raw[0])
+    assert (small[3] - small[1]) < (raw[3] - raw[1])
+    assert _approx(stretch_ink(cell, small, raw, tuck=True), big, 1e-4)
+
+
 def test_inverse_roundtrip_stretch() -> None:
     ideo = (50.0, 40.0, 950.0, 880.0)
     letter = (200.0, 120.0, 700.0, 800.0)
@@ -87,14 +104,14 @@ def test_nest_roundtrip() -> None:
 
 
 def test_toned_s_bottom_radical_and_tone() -> None:
-    """Wrap square first, then FIT; tone stays at cell TONE."""
+    """Radical stays in its sem box; tone stays at cell TONE."""
     fit = (0.0, 0.0, 0.80, 1.0)
     wrap = (0.0, 0.0, 1.0, 0.65)
     sem = (0.0, 0.67, 1.0, 0.33)
     tone = (0.84, 0.0, 0.16, 0.30)
 
     sem_cell = local_to_cell(sem, wrap_inner=None, fit=fit, toned=True, kind="sem")
-    assert _approx(sem_cell, (0.0, 0.67, 0.80, 0.33), 1e-5)
+    assert _approx(sem_cell, sem, 1e-5)
     back_sem = cell_to_local(sem_cell, wrap_inner=None, fit=fit, toned=True, kind="sem")
     assert _approx(back_sem, sem, 1e-5)
 
@@ -145,6 +162,7 @@ def test_forward_ink_never_leaves_cell() -> None:
 if __name__ == "__main__":
     test_golden_regen_no_diff()
     test_fit_to_ink_gap_is_one_margin()
+    test_design_box_for_ink_roundtrip_and_scale()
     test_inverse_roundtrip_stretch()
     test_nest_roundtrip()
     test_toned_s_bottom_radical_and_tone()

@@ -17,9 +17,11 @@ sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(REPO))
 
 from build.compile_real import PAD, TUCK, apply_tuck  # noqa: E402
+from build.geometry_docs import cell_tuck_for  # noqa: E402
 from build.design_box import fit_to_ink  # noqa: E402
 from lab.place import (  # noqa: E402
     cell_to_local,
+    design_box_for_ink,
     ink_from_target,
     letter_fracs,
     local_to_cell,
@@ -49,10 +51,10 @@ def _fit_to_ink_gap_case() -> dict:
     fracs = letter_fracs(design_box, design_box)
     target = target_box(cell, tuck=True)
     ink_unit = ink_from_target(target, fracs)
-    tucked = apply_tuck(cell)
+    tucked = apply_tuck(cell, tuck=cell_tuck_for(None))
     # Expected: ink_unit == pad(tucked); gap on left = tuck + pad*tucked_w
     left_gap = ink_unit[0] - cell[0]
-    expected_left = TUCK + PAD * tucked[2]
+    expected_left = cell_tuck_for(None) + PAD * tucked[2]
     return {
         "mode": "fit_to_ink_gap",
         "cell": list(cell),
@@ -242,7 +244,45 @@ def golden_cases() -> list[dict]:
     )
 
     cases.append(_fit_to_ink_gap_case())
+    cases.extend(_design_box_for_ink_cases())
     return cases
+
+
+def _design_box_for_ink_cases() -> list[dict]:
+    """stretch_ink ↔ design_box_for_ink round-trip, plus larger-visual → smaller frame."""
+    cell = (0.0, 0.0, 0.5, 1.0)
+    raw = (200.0, 120.0, 700.0, 800.0)
+    frame = (50.0, 40.0, 950.0, 880.0)
+    visual = stretch_ink(cell, frame, raw, tuck=True)
+    recovered = design_box_for_ink(visual, cell, raw, tuck=True)
+    fit_visual = stretch_ink(cell, raw, raw, tuck=True)
+    vx, vy, vw, vh = fit_visual
+    big = (vx - 0.05 * vw, vy - 0.05 * vh, vw * 1.5, vh * 1.5)
+    small_frame = design_box_for_ink(big, cell, raw, tuck=True)
+    return [
+        {
+            "mode": "design_box_for_ink",
+            "label": "roundtrip",
+            "visual": list(visual),
+            "cell": list(cell),
+            "raw_ink": list(raw),
+            "tuck": True,
+            "design_box": list(frame),
+            "recovered": list(recovered),
+        },
+        {
+            "mode": "design_box_for_ink",
+            "label": "larger_visual_smaller_frame",
+            "visual": list(big),
+            "cell": list(cell),
+            "raw_ink": list(raw),
+            "tuck": True,
+            "design_box": list(small_frame),
+            "raw_w": raw[2] - raw[0],
+            "frame_w": small_frame[2] - small_frame[0],
+            "note": "from fit-to-ink, a larger painted box yields a smaller design_box than raw ink",
+        },
+    ]
 
 
 def write_golden(path: Path | None = None) -> Path:

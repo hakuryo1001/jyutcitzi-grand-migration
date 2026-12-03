@@ -3,7 +3,7 @@
   const STAGE = 360;
   const MAX_ASPECT = 4;
   const CJK =
-    '"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Songti SC",sans-serif';
+    '"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Songti SC","BabelStone Han",sans-serif';
   const PROBE = "\uE000";
   const IDC_CODES = new Set(["LR", "LL", "UD", "UU", "OC", "OD", "OL", "OR", "LD"]);
   const IDCS = [
@@ -25,6 +25,7 @@
     inv: null,
     wrap: "all",
     search: "",
+    experimental: false,
     result: null,
     error: "",
     hint: "IDC or letter",
@@ -142,10 +143,12 @@
     renderBar();
     let data;
     try {
+      const body = { seq, tokens: state.tokens };
+      if (state.experimental) body.include_experimental = true;
       const res = await fetch("/api/semanophore-compose", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ seq, tokens: state.tokens }),
+        body: JSON.stringify(body),
       });
       data = await res.json();
     } catch (e) {
@@ -336,21 +339,41 @@
     }
   }
 
+  function wrapMaps() {
+    if (state.experimental) {
+      return [(state.inv && state.inv.experimental_by_wrap) || {}];
+    }
+    return [(state.inv && state.inv.semanophores_by_wrap) || {}];
+  }
+
+  function allWrapKeys() {
+    const keys = [];
+    const seen = new Set();
+    for (const by of wrapMaps()) {
+      for (const w of Object.keys(by)) {
+        if (seen.has(w)) continue;
+        seen.add(w);
+        keys.push(w);
+      }
+    }
+    return keys;
+  }
+
   function allRadicals() {
-    const by = (state.inv && state.inv.semanophores_by_wrap) || {};
-    const wraps = Object.keys(by);
     const out = [];
     const seen = new Set();
     const filter = state.wrap;
     const q = state.search.trim();
-    for (const w of wraps) {
-      if (filter !== "all" && w !== filter) continue;
-      for (const rec of by[w] || []) {
-        const ch = rec.char;
-        if (!ch || seen.has(ch + "@" + w)) continue;
-        if (q && ch.indexOf(q) < 0) continue;
-        seen.add(ch + "@" + w);
-        out.push({ char: ch, wrap: w, thickness: rec.thickness });
+    for (const by of wrapMaps()) {
+      for (const w of Object.keys(by)) {
+        if (filter !== "all" && w !== filter) continue;
+        for (const rec of by[w] || []) {
+          const ch = rec.char;
+          if (!ch || seen.has(ch + "@" + w)) continue;
+          if (q && ch.indexOf(q) < 0) continue;
+          seen.add(ch + "@" + w);
+          out.push({ char: ch, wrap: w, thickness: rec.thickness });
+        }
       }
     }
     return out;
@@ -359,9 +382,7 @@
   function renderWraps() {
     const host = $("wraps");
     host.innerHTML = "";
-    const wraps = ["all"].concat(
-      Object.keys((state.inv && state.inv.semanophores_by_wrap) || {})
-    );
+    const wraps = ["all"].concat(allWrapKeys());
     for (const w of wraps) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -380,7 +401,8 @@
     const host = $("rads");
     host.innerHTML = "";
     const rows = allRadicals();
-    $("rad-count").textContent = rows.length + " classified";
+    $("rad-count").textContent =
+      rows.length + (state.experimental ? " experimental" : " classified");
     for (const rec of rows) {
       const b = document.createElement("button");
       b.type = "button";
@@ -402,6 +424,22 @@
       state.search = $("search").value;
       renderRads();
     };
+    const setSource = (experimental) => {
+      if (state.experimental === experimental) return;
+      state.experimental = experimental;
+      $("source-classified").classList.toggle("on", !experimental);
+      $("source-classified").setAttribute("aria-pressed", experimental ? "false" : "true");
+      $("include-experimental").classList.toggle("on", experimental);
+      $("include-experimental").setAttribute("aria-pressed", experimental ? "true" : "false");
+      if (state.wrap !== "all" && allWrapKeys().indexOf(state.wrap) < 0) {
+        state.wrap = "all";
+      }
+      renderWraps();
+      renderRads();
+      postTokens();
+    };
+    $("source-classified").onclick = () => setSource(false);
+    $("include-experimental").onclick = () => setSource(true);
     document.addEventListener("keydown", (ev) => {
       if (document.activeElement === $("search")) return;
       if (ev.key === "ArrowLeft") {
@@ -424,6 +462,10 @@
   async function boot() {
     renderIdcs();
     bind();
+    const rareReady =
+      document.fonts && document.fonts.load
+        ? document.fonts.load('48px "BabelStone Han"').catch(() => {})
+        : Promise.resolve();
     try {
       const res = await fetch("/api/inventory");
       state.inv = await res.json();
@@ -431,6 +473,7 @@
       status("Inventory failed.", "err");
       return;
     }
+    await rareReady;
     renderWraps();
     renderRads();
     await postTokens();

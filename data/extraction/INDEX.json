@@ -1,0 +1,96 @@
+{
+  "description": "Downloadable reference inventories; inspect completeness before using for comparison",
+  "source_files": [
+    {
+      "file": "BabelStone_IDS_full_SOURCE_ONLY.json",
+      "records": 0,
+      "source": "BabelStone_IDS_full",
+      "status": "manifest_only",
+      "limitation": ""
+    },
+    {
+      "file": "CJKVI_IDS_full_SOURCE_ONLY.json",
+      "records": 0,
+      "source": "CJKVI_IDS_full",
+      "status": "manifest_only",
+      "limitation": ""
+    },
+    {
+      "file": "CJKVI_ids_analysis_component_candidates_2461.json",
+      "records": 2461,
+      "source": "CJKVI ids-analysis.txt (derived glyph candidate inventory)",
+      "status": "populated",
+      "limitation": "all distinct single-Unicode-scalar component candidates found by parsing IDS expressions in ids-analysis.txt; the primary full ids.txt source remains untranscribed"
+    },
+    {
+      "file": "GF0011_2009_associated_forms_transcribed_83.json",
+      "records": 83,
+      "source": "GF0011_2009_associated_forms_transcribed_83",
+      "status": "populated",
+      "limitation": "partial; 83 explicitly enumerated and 15 stroke variants not counted here"
+    },
+    {
+      "file": "GF0011_2009_principal_201.json",
+      "records": 201,
+      "source": "GF0011_2009_principal_201",
+      "status": "populated",
+      "limitation": "complete 201 principal"
+    },
+    {
+      "file": "GF0014_2009_components_514.json",
+      "records": 514,
+      "source": "GF0014_2009_components_514",
+      "status": "populated",
+      "limitation": "complete 514 indexed glyph rows, source may contain transcription errors"
+    },
+    {
+      "file": "GF3001_1997_components_560.json",
+      "records": 560,
+      "source": "GF 3001-1997 (unicode IRG N2733R Table 1 transcription)",
+      "status": "populated",
+      "limitation": "all 560 indexed rows transcribed from searchable PDF with text-layer glyph limitations"
+    },
+    {
+      "file": "HanziFeed_semantic_94.json",
+      "records": 94,
+      "source": "HanziFeed_semantic_94",
+      "status": "populated",
+      "limitation": "all 94 from previous extraction"
+    },
+    {
+      "file": "Kangxi_radicals_214.json",
+      "records": 214,
+      "source": "Kangxi_radicals_214",
+      "status": "populated",
+      "limitation": "complete 214"
+    },
+    {
+      "file": "Shuowen_Jiezi_radicals_540.json",
+      "records": 540,
+      "source": "Shuowen_Jiezi_radicals_540",
+      "status": "populated",
+      "limitation": "complete 540"
+    },
+    {
+      "file": "Taiwan_CNS11643_component_reference_517.json",
+      "records": 517,
+      "source": "Taiwan_CNS11643_component_reference_517",
+      "status": "populated",
+      "limitation": "partial reconstruction of 517 components: exact CNS code positions and complete raw decomposition mapping not transcribed; verify against source"
+    },
+    {
+      "file": "Taiwan_CNS11643_full_decompositions_SOURCE_ONLY.json",
+      "records": 0,
+      "source": "Taiwan_CNS11643_full_decompositions",
+      "status": "manifest_only",
+      "limitation": ""
+    },
+    {
+      "file": "Unicode_CJK_Radicals_Supplement_115.json",
+      "records": 115,
+      "source": "Unicode_CJK_Radicals_Supplement_115",
+      "status": "populated",
+      "limitation": "complete 115 assigned characters"
+    }
+  ]
+}

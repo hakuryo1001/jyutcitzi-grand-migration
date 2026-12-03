@@ -26,10 +26,11 @@ sys.path.insert(0, str(PKG))
 from build.make_fea import generate_fea, atom_tag, var_name, sem_var
 from build.gen_variants import variants_for_inventory
 from build.design_box import resolve_design_box, stale_design_boxes
-from build.geometry_docs import design_grid_for
+from build.geometry_docs import cell_tuck_for, design_grid_for, load_designed_doc
 from build.ot_tables import install_gdef_gpos
+from build.wrap_mirror import mirror_cp
+from build import tone_fit as tone_fit_mod
 from build.tone_fit import (
-    TONE_BOX,
     apply_config,
     assert_tone_fit,
     load_tone_config,
@@ -49,7 +50,10 @@ from jczspec.johab import JCZ_JOINER_ZWJ_CP, dedicated_joiner_cp, letter_cp
 
 UPM, ASC, DESC = 1000, 880, -120
 PAD = 0.005
-TUCK = 0.015  # unit-square inset on shared edges (intimate, not fused)
+DEFAULT_TUCK = 0.015  # unit-square inset on shared edges; negative = overlap
+TUCK = DEFAULT_TUCK
+WEIGHT_K = 0.0
+WEIGHT_STEM = 0.0
 TONE_ASC_MARGIN = 8  # keep T.mk under typo ascender (USE_TYPO_METRICS clips)
 
 # Tone marks committed by johab / RIME (horizontal + vertical sets).
@@ -85,6 +89,46 @@ TONE6_GRAVE: tuple[tuple[str, float, float], ...] = (
     ("PMingLiU", 0.8, 0.11),
 )
 _TONE6_CACHE: dict[tuple, tuple] = {}
+
+
+def _assert_cmap12_has(font: TTFont, cps: list[int]) -> None:
+    """Fail if platform 3 / encoding 10 format 12 is missing any of ``cps``."""
+    sub = None
+    for t in font["cmap"].tables:
+        if t.platformID == 3 and t.platEncID == 10 and t.format == 12:
+            sub = t
+            break
+    if sub is None:
+        raise RuntimeError("cmap missing format-12 subtable (platform 3, encoding 10)")
+    missing = [cp for cp in cps if cp not in (sub.cmap or {})]
+    if missing:
+        shown = ", ".join(f"U+{c:04X}" for c in missing[:8])
+        raise RuntimeError(f"format-12 cmap missing {len(missing)} mirror(s): {shown}")
+
+
+def _map_semanophore(
+    cmap: dict[int, str],
+    uvs_entries: list[tuple[int, int, str]],
+    *,
+    seat_cp: int | None,
+    vs_cp: int | None,
+    is_default: bool,
+    glyph: str,
+) -> None:
+    """CJK radical + derived mirror onto the same sem glyph. UVS on both bases."""
+    if seat_cp is None:
+        return
+    m = mirror_cp(int(seat_cp))
+    if vs_cp is not None:
+        uvs_entries.append((int(seat_cp), int(vs_cp), glyph))
+        if m is not None:
+            uvs_entries.append((int(m), int(vs_cp), glyph))
+        return
+    if is_default:
+        if seat_cp not in cmap:
+            cmap[int(seat_cp)] = glyph
+        if m is not None:
+            cmap[int(m)] = glyph
 
 
 def _install_cmap14(font: TTFont, entries: list[tuple[int, int, str]]) -> None:
@@ -129,20 +173,47 @@ def font_sample_text() -> str:
     return "  ".join(parts)
 
 
-def apply_tuck(box: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
-    """Pull shared edges inward by TUCK of the em (unit square)."""
+def set_tuck(value: float | None) -> None:
+    """Publish face tuck into the module alias used by apply_tuck / Lab."""
+    global TUCK
+    TUCK = DEFAULT_TUCK if value is None else float(value)
+
+
+def set_weight_comp(k: float = 0.0, stem: float = 0.0) -> None:
+    """Publish designed.json weightComp into place_from_draw."""
+    global WEIGHT_K, WEIGHT_STEM
+    WEIGHT_K = max(0.0, float(k))
+    WEIGHT_STEM = max(0.0, float(stem))
+
+
+def load_weight_comp(base: str | None) -> tuple[float, float]:
+    if not base:
+        return 0.0, 0.0
+    try:
+        wc = load_designed_doc(base).get("weightComp") or {}
+    except Exception:
+        return 0.0, 0.0
+    return float(wc.get("k") or 0.0), float(wc.get("stem") or 0.0)
+
+
+def apply_tuck(
+    box: tuple[float, float, float, float],
+    tuck: float | None = None,
+) -> tuple[float, float, float, float]:
+    """Pull shared edges inward by tuck (unit square). Negative tuck overlaps."""
+    t = TUCK if tuck is None else float(tuck)
     x, y, w, h = box
     tx, ty, tw, th = x, y, w, h
     if x > 1e-6:
-        tx += TUCK
-        tw -= TUCK
+        tx += t
+        tw -= t
     if x + w < 1.0 - 1e-6:
-        tw -= TUCK
+        tw -= t
     if y > 1e-6:
-        ty += TUCK
-        th -= TUCK
+        ty += t
+        th -= t
     if y + h < 1.0 - 1e-6:
-        th -= TUCK
+        th -= t
     tw = max(tw, 0.05)
     th = max(th, 0.05)
     return (tx, ty, tw, th)
@@ -218,6 +289,29 @@ def ideo_unit_box_to_font(
     return cell_box_to_font(box, ideo, tuck=False, clamp_ymax=clamp_ymax)
 
 
+def _thicken_x(glyph, d: float):
+    """Union glyph with a copy shifted by *d* in x, then recenter by -d/2."""
+    if d <= 0:
+        return glyph
+    try:
+        import pathops
+    except ImportError:
+        return glyph
+    a = pathops.Path()
+    try:
+        glyph.draw(a.getPen(), None)
+    except Exception:
+        return glyph
+    b = a.transform(1, 0, 0, 1, d, 0)
+    try:
+        united = pathops.op(a, b, pathops.PathOp.UNION)
+    except Exception:
+        return glyph
+    pen = TTGlyphPen(None)
+    united.draw(TransformPen(pen, Transform(1, 0, 0, 1, -d / 2.0, 0)))
+    return pen.glyph()
+
+
 def place_from_draw(
     draw_fn,
     box,
@@ -243,10 +337,21 @@ def place_from_draw(
     sw, sh = max(sx1 - sx0, 1e-6), max(sy1 - sy0, 1e-6)
     tw, th = max(tx1 - tx0, 1e-6), max(ty1 - ty0, 1e-6)
     sx, sy = tw / sw, th / sh
+    d = 0.0
+    if WEIGHT_K > 0 and WEIGHT_STEM > 0 and sy > sx:
+        d = WEIGHT_K * WEIGHT_STEM * (sy - sx) / sy
+        if d > 0 and tw > 2 * d + 8:
+            tx0 += d
+            tx1 -= d
+            tw = max(tx1 - tx0, 1e-6)
+            sx = tw / sw
     t = Transform(sx, 0, 0, sy, tx0 - sx0 * sx, ty0 - sy0 * sy)
     ttpen = TTGlyphPen(None)
     draw_fn(TransformPen(Cu2QuPen(ttpen, max_err=1.0), t))
-    return ttpen.glyph()
+    glyph = ttpen.glyph()
+    if d > 0:
+        return _thicken_x(glyph, d)
+    return glyph
 
 
 def place_tone_draw(draw_fn, target, src_box) -> object:
@@ -870,6 +975,8 @@ def compile_real(
     tone_cfg = load_tone_config(base_id)
     apply_config(tone_cfg)
     assert_tone_fit(fit=tone_cfg["fit"], tone=tone_cfg["box"], gap=tone_cfg["gap"])
+    set_tuck(cell_tuck_for(base_id) if base_id else None)
+    set_weight_comp(*load_weight_comp(base_id))
     raw_tones = list(sl.get("tones") or TONE_ATOMS)
     tones: list[str] = []
     for t in raw_tones:
@@ -916,9 +1023,27 @@ def compile_real(
 
     host_hhea = src["hhea"]
     host_os2 = src["OS/2"]
-    typo_asc = int(getattr(host_os2, "sTypoAscender", None) or host_hhea.ascent or ASC)
-    typo_desc = int(getattr(host_os2, "sTypoDescender", None) or host_hhea.descent or DESC)
-    tone_clamp = float(typo_asc - TONE_ASC_MARGIN)
+    metric_scale = float(UPM) / float(src_upm)
+    def _host_metric(value: float | None, fallback: float) -> int:
+        raw = fallback if value is None else float(value)
+        return int(round(raw * metric_scale))
+
+    # Line box follows host hhea (Sans/Serif already have headroom above the
+    # square). Typo follows, because USE_TYPO_METRICS is on.
+    typo_asc = _host_metric(getattr(host_hhea, "ascent", None), ASC)
+    typo_desc = _host_metric(getattr(host_hhea, "descent", None), DESC)
+    host_line_gap = _host_metric(
+        getattr(host_hhea, "lineGap", None),
+        float(getattr(host_os2, "sTypoLineGap", 0) or 0),
+    )
+    host_win_asc = _host_metric(
+        getattr(host_os2, "usWinAscent", None), float(typo_asc)
+    )
+    host_win_desc = _host_metric(
+        getattr(host_os2, "usWinDescent", None), float(abs(typo_desc))
+    )
+    # Tone ink may sit above the square; do not clamp to the old typo 880.
+    tone_clamp = None
     cell_mode = tone_cfg.get("cell_frame") or "ideo"
     cell_frame = resolve_cell_frame(
         cell_mode, ideo, typo_asc=typo_asc, typo_desc=typo_desc
@@ -978,8 +1103,14 @@ def compile_real(
             alias = g["alias_of"]
             glyphs[name] = glyphs.get(alias) or empty_glyph()
             adv[name] = 1000
-            if g.get("is_default", True) and seat_cp is not None and seat_cp not in cmap:
-                cmap[seat_cp] = alias if alias in glyphs else name
+            _map_semanophore(
+                cmap,
+                uvs_entries,
+                seat_cp=seat_cp,
+                vs_cp=g.get("vs_cp"),
+                is_default=bool(g.get("is_default", True)),
+                glyph=alias if alias in glyphs else name,
+            )
             continue
         is_tone = atom in TONE_ATOM_SET or g.get("draw_atom") in TONE_ATOM_SET
         if kind == "linear" and not is_tone:
@@ -993,7 +1124,7 @@ def compile_real(
             )
             if tone_tag != "geom":
                 fallbacks.append(f"{draw_atom}:{tone_tag}")
-            unit = list(TONE_BOX) if kind == "linear" else box
+            unit = list(tone_fit_mod.TONE_BOX) if kind == "linear" else box
             target = cell_box_to_font(
                 unit, cell_frame, tuck=False, clamp_ymax=tone_clamp
             )
@@ -1035,7 +1166,9 @@ def compile_real(
 
         if how == "font":
             if base_id:
-                src_box = resolve_design_box(base_id, atom or "?", source="font")
+                src_box = resolve_design_box(
+                    base_id, atom or "?", source="font", family=g.get("family")
+                )
             else:
                 src_box = ideo
             ink_now = glyph_bounds(src_gs, ref)
@@ -1047,7 +1180,9 @@ def compile_real(
             )
         elif how == "font_fb":
             if base_id:
-                src_box = resolve_design_box(base_id, atom or "?", source="font_fb")
+                src_box = resolve_design_box(
+                    base_id, atom or "?", source="font_fb", family=g.get("family")
+                )
             else:
                 src_box = fb_ideo or (0.0, 0.0, float(fb_upm), float(fb_upm))
             ink_now = glyph_bounds(fb_gs, ref)
@@ -1064,6 +1199,7 @@ def compile_real(
                     atom or "?",
                     source="svg",
                     svg_ink=tuple(svg_ink) if svg_ink else None,
+                    family=g.get("family"),
                 )
             else:
                 src_box = svg_ink
@@ -1082,13 +1218,17 @@ def compile_real(
             cmap[seat_cp] = name
         if kind == "linear" and atom:
             cmap[ord(atom)] = name
-        # Semanophore bases: default wrap → cmap[cp]; alternate wraps → UVS (cmap14).
+        # Semanophore bases: default wrap → cmap[cp] + mirror; alternate → UVS
+        # on both the CJK radical and the mirror.
         if kind == "sem_base":
-            vs_cp = g.get("vs_cp")
-            if vs_cp is not None and seat_cp is not None:
-                uvs_entries.append((int(seat_cp), int(vs_cp), name))
-            elif g.get("is_default", True) and seat_cp is not None:
-                cmap[seat_cp] = name
+            _map_semanophore(
+                cmap,
+                uvs_entries,
+                seat_cp=seat_cp,
+                vs_cp=g.get("vs_cp"),
+                is_default=bool(g.get("is_default", True)),
+                glyph=name,
+            )
 
     # Classical dual single-glyph caches (Hangul Syllables analogue) — full wrap only.
     consonants = list(sl["consonants"])
@@ -1124,6 +1264,14 @@ def compile_real(
         elif leg_cp in cmap and mn_cp not in cmap:
             cmap[mn_cp] = cmap[leg_cp]
 
+    # Every CJK radical already in the cmap gets its display mirror. Covers
+    # rows that only went through the UVS branch and radicals whose default
+    # sem_base was an alias.
+    for cp, gname in list(cmap.items()):
+        m = mirror_cp(int(cp))
+        if m is not None and m not in cmap:
+            cmap[int(m)] = gname
+
     skip_seats = bool(sl.get("skip_seats") or sl.get("lab_slice"))
     seat_n = 0
     if not skip_seats:
@@ -1148,17 +1296,42 @@ def compile_real(
     fbld = FontBuilder(UPM, isTTF=True)
     fbld.setupGlyphOrder(order)
     fbld.setupCharacterMap(cmap)
+    probe_mirrors = [c for c in cmap if c >= 0xF732B]
+    if probe_mirrors:
+        _assert_cmap12_has(fbld.font, [0xF73E6, *probe_mirrors[:3]])
     fbld.setupGlyf(glyphs)
     if uvs_entries:
         _install_cmap14(fbld.font, uvs_entries)
     gt = fbld.font["glyf"]
 
-    # Match letter-host vertical metrics so mixed Honzi fallback shares one line box.
+    # Host hhea / usWin, then raise if a tone mark still overflows.
     asc = typo_asc
     desc = typo_desc
-    line_gap = int(getattr(host_os2, "sTypoLineGap", None) or host_hhea.lineGap or 0)
-    win_asc = int(getattr(host_os2, "usWinAscent", None) or max(asc, ASC))
-    win_desc = int(getattr(host_os2, "usWinDescent", None) or max(abs(desc), 120))
+    line_gap = host_line_gap
+    win_asc = max(host_win_asc, asc)
+    win_desc = max(host_win_desc, abs(desc))
+    for name in order:
+        is_tone = ".T.mk." in name or (
+            name.startswith("jcz.L.")
+            and any(name == f"jcz.L.u{ord(a):04X}" for a in TONE_ATOMS)
+        )
+        if not is_tone:
+            continue
+        g = gt[name]
+        ymax = getattr(g, "yMax", None)
+        ymin = getattr(g, "yMin", None)
+        if ymax is not None:
+            need = int(ymax) + TONE_ASC_MARGIN
+            if need > asc:
+                asc = need
+            if need > win_asc:
+                win_asc = need
+        if ymin is not None and int(ymin) < 0:
+            need_d = abs(int(ymin)) + TONE_ASC_MARGIN
+            if int(ymin) < desc:
+                desc = int(ymin)
+            if need_d > win_desc:
+                win_desc = need_d
 
     fbld.setupHorizontalMetrics({n: (adv[n], getattr(gt[n], "xMin", 0) or 0) for n in order})
     fbld.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=line_gap)
@@ -1174,7 +1347,7 @@ def compile_real(
         "designer": "Jyutcitzi johab pipeline",
         "description": (
             "Stand-alone Jyutcitzi johab. Algebraic closed-set seats; ZWJ letter "
-            "overlay; Mn tones in a FIT/TONE layout. Sample: coe4 sdwak1."
+            "overlay; Mn tones as modifier marks. Sample: coe4 sdwak1."
         ),
         "vendorURL": "https://github.com/",
         "typographicFamily": family,

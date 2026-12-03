@@ -82,6 +82,11 @@ gold.forEach((c, i) => {
       kind,
     });
     approx(back, c.back_local, `${tag}.back_local`);
+  } else if (c.mode === "design_box_for_ink") {
+    const recovered = P.designBoxForInk(c.visual, c.cell, c.raw_ink, c.tuck !== false);
+    approx(recovered, c.design_box, `${tag}.design_box`);
+    const again = P.stretchInk(c.cell, recovered, c.raw_ink, c.tuck !== false);
+    approx(again, c.visual, `${tag}.roundtrip`);
   } else if (c.mode === "tone") {
     const ink = P.toneInk(c.cell, c.src_box);
     approx(ink, c.ink, `${tag}.ink`);

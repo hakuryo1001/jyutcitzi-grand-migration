@@ -34,26 +34,44 @@ def resolve_design_box(
     *,
     source: SourceKind = "font",
     svg_ink: tuple[float, float, float, float] | None = None,
+    family: str | None = None,
+    doc: dict | None = None,
 ) -> tuple[float, float, float, float]:
     """Return the src_box for placement.
 
-    Explicit ``atoms.<atom>.design_box`` wins. Otherwise:
+    Most specific first: family override, then face-wide ``design_box``.
+    Otherwise:
     - font / font_fb → declared design_grid
-    - svg → frozen svg_ink (must be provided or pre-seeded)
+    - svg → design_grid.svg if declared, else frozen svg_ink
     """
-    explicit = atom_design_box(base, atom, source=source)
+    explicit = atom_design_box(base, atom, source=source, family=family, doc=doc)
     if explicit is not None:
         return explicit
-    grid = design_grid_for(base)
+    grid = design_grid_for(base) if doc is None else _grid_from_doc(doc, base)
     if source == "font":
         return grid["font"]
     if source == "font_fb":
         return grid["font_fb"]
-    # svg default: caller must pass today's ink (or it was seeded into glyphs.json)
+    if source == "svg" and grid.get("svg") is not None:
+        return grid["svg"]
     if svg_ink is not None:
         return tuple(float(x) for x in svg_ink)
-    # Last resort: full font grid (should not happen after seeding)
     return grid["font"]
+
+
+def _grid_from_doc(doc: dict, base: str) -> dict:
+    grid = doc.get("design_grid") if isinstance(doc.get("design_grid"), dict) else None
+    if grid and isinstance(grid.get("font"), (list, tuple)) and len(grid["font"]) == 4:
+        font = tuple(float(x) for x in grid["font"])
+        fb = grid.get("font_fb")
+        if not (isinstance(fb, (list, tuple)) and len(fb) == 4):
+            fb = font
+        out = {"font": font, "font_fb": tuple(float(x) for x in fb)}
+        svg = grid.get("svg")
+        if isinstance(svg, (list, tuple)) and len(svg) == 4:
+            out["svg"] = tuple(float(x) for x in svg)
+        return out
+    return design_grid_for(base)
 
 
 def stale_design_boxes(
@@ -69,22 +87,41 @@ def stale_design_boxes(
     for atom, entry in atoms.items():
         if not isinstance(entry, dict):
             continue
-        recorded = entry.get("ink_at_set")
-        if not (isinstance(recorded, (list, tuple)) and len(recorded) == 4):
-            continue
         cur = current_ink.get(atom)
         if cur is None:
             continue
-        rec = tuple(float(x) for x in recorded)
-        if any(abs(rec[i] - cur[i]) > tol for i in range(4)):
-            out.append(
-                {
-                    "atom": atom,
-                    "ink_at_set": list(rec),
-                    "current_ink": list(cur),
-                    "design_box": entry.get("design_box"),
-                }
-            )
+        recorded = entry.get("ink_at_set")
+        if isinstance(recorded, (list, tuple)) and len(recorded) == 4:
+            rec = tuple(float(x) for x in recorded)
+            if any(abs(rec[i] - cur[i]) > tol for i in range(4)):
+                out.append(
+                    {
+                        "atom": atom,
+                        "ink_at_set": list(rec),
+                        "current_ink": list(cur),
+                        "design_box": entry.get("design_box"),
+                    }
+                )
+        fams = entry.get("families") or {}
+        if not isinstance(fams, dict):
+            continue
+        for fam, fe in fams.items():
+            if not isinstance(fe, dict):
+                continue
+            recorded_f = fe.get("ink_at_set")
+            if not (isinstance(recorded_f, (list, tuple)) and len(recorded_f) == 4):
+                continue
+            rec_f = tuple(float(x) for x in recorded_f)
+            if any(abs(rec_f[i] - cur[i]) > tol for i in range(4)):
+                out.append(
+                    {
+                        "atom": atom,
+                        "family": fam,
+                        "ink_at_set": list(rec_f),
+                        "current_ink": list(cur),
+                        "design_box": fe.get("design_box"),
+                    }
+                )
     return out
 
 
@@ -94,15 +131,42 @@ def set_atom_design_box(
     design_box: tuple[float, float, float, float],
     *,
     ink_at_set: tuple[float, float, float, float] | None = None,
+    family: str | None = None,
 ) -> None:
     """Write one atom's design_box (+ optional ink_at_set) into glyphs.json."""
     doc = load_glyphs_doc(base)
     atoms = doc.setdefault("atoms", {})
     entry = dict(atoms.get(atom) or {})
-    entry["design_box"] = [float(x) for x in design_box]
-    if ink_at_set is not None:
-        entry["ink_at_set"] = [float(x) for x in ink_at_set]
+    box = [float(x) for x in design_box]
+    if family:
+        fams = dict(entry.get("families") or {})
+        fe = dict(fams.get(family) or {})
+        fe["design_box"] = box
+        if ink_at_set is not None:
+            fe["ink_at_set"] = [float(x) for x in ink_at_set]
+        fams[family] = fe
+        entry["families"] = fams
+    else:
+        entry["design_box"] = box
+        if ink_at_set is not None:
+            entry["ink_at_set"] = [float(x) for x in ink_at_set]
     atoms[atom] = entry
+    write_glyphs_doc(base, doc)
+
+
+def delete_family_design_box(base: str, atom: str, family: str) -> None:
+    """Drop one structure-family override. Leaves the face-wide box."""
+    doc = load_glyphs_doc(base)
+    atoms = doc.get("atoms") or {}
+    entry = atoms.get(atom)
+    if not isinstance(entry, dict):
+        return
+    fams = entry.get("families")
+    if not isinstance(fams, dict) or family not in fams:
+        return
+    del fams[family]
+    if not fams:
+        entry.pop("families", None)
     write_glyphs_doc(base, doc)
 
 

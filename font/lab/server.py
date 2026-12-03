@@ -47,6 +47,7 @@ from build.splits import set_split, SPLIT_WRAPS  # noqa: E402
 from lab.budget_count import budget_payload  # noqa: E402
 from lab.inventory_api import lab_inventory  # noqa: E402
 from lab.outlines import batch_outlines  # noqa: E402
+from lab.fit_preview import preview_fits  # noqa: E402
 from lab.scene import build_scene  # noqa: E402
 from lab.semanophore_compose import compose as compose_semanophore  # noqa: E402
 from lab.semanophore_compose import compose_tokens as compose_semanophore_tokens  # noqa: E402
@@ -349,7 +350,14 @@ def encode_samples(samples: list[str]) -> list[dict]:
     return rows
 
 
-def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dict:
+def build_slice(
+    base: str,
+    samples: list[str],
+    rules: dict,
+    layout: dict,
+    *,
+    include_experimental: bool = False,
+) -> dict:
     """Write scratch designed.json + glyphs.json, compile a slice TTF."""
     global _BUILDING
     t0 = time.perf_counter()
@@ -376,7 +384,9 @@ def build_slice(base: str, samples: list[str], rules: dict, layout: dict) -> dic
     report: dict = {}
     try:
         _BUILDING = True
-        man = build_slice_manifest(samples, base=base)
+        man = build_slice_manifest(
+            samples, base=base, include_experimental=include_experimental
+        )
         man_path = d / "manifest.json"
         man_path.write_text(
             json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -885,8 +895,14 @@ class Handler(BaseHTTPRequestHandler):
             nucleus = qs.get("nucleus", [None])[0]
             tone = qs.get("tone", [None])[0]
             siblings = int(qs.get("siblings", ["0"])[0] or 0)
+            include_exp = (qs.get("include_experimental", ["0"])[0] or "").lower() in (
+                "1",
+                "true",
+                "yes",
+            )
             ensure_scratch(base)
             rules, layout = load_scratch_rules_layout(base)
+            glyphs_doc = load_scratch_glyphs(base)
             try:
                 scene = build_scene(
                     roman,
@@ -900,6 +916,8 @@ class Handler(BaseHTTPRequestHandler):
                     nucleus=nucleus,
                     coda=coda or None,
                     tone=tone,
+                    glyphs=glyphs_doc,
+                    include_experimental=include_exp,
                 )
             except Exception as e:
                 return self._json(500, {"ok": False, "error": str(e)})
@@ -915,11 +933,21 @@ class Handler(BaseHTTPRequestHandler):
         if data.get("__error__"):
             return self._json(400, {"error": "bad json"})
 
+        if u.path == "/api/fit":
+            # Read-only. Cheap affine batch — do not open fonts or compile.
+            result = preview_fits(data)
+            return self._json(200 if result.get("ok") else 400, result)
+
         if u.path == "/api/semanophore-compose":
+            include_exp = bool(data.get("include_experimental"))
             if "tokens" in data:
-                result = compose_semanophore_tokens(data.get("tokens"))
+                result = compose_semanophore_tokens(
+                    data.get("tokens"), include_experimental=include_exp
+                )
             else:
-                result = compose_semanophore(data.get("tree"))
+                result = compose_semanophore(
+                    data.get("tree"), include_experimental=include_exp
+                )
             result["seq"] = data.get("seq")
             return self._json(200 if result.get("ok") else 400, result)
 
@@ -1064,6 +1092,7 @@ class Handler(BaseHTTPRequestHandler):
             atom = data.get("atom")
             box = data.get("design_box") or data.get("box")
             ink = data.get("ink_at_set")
+            family = data.get("family") or None
             if not atom or not isinstance(box, (list, tuple)) or len(box) != 4:
                 return self._json(400, {"error": "atom and design_box[4] required"})
             with _LOCK:
@@ -1071,25 +1100,64 @@ class Handler(BaseHTTPRequestHandler):
                 doc = load_scratch_glyphs(base)
                 atoms = doc.setdefault("atoms", {})
                 entry = dict(atoms.get(atom) or {})
-                entry["design_box"] = [float(x) for x in box]
-                if isinstance(ink, (list, tuple)) and len(ink) == 4:
-                    entry["ink_at_set"] = [float(x) for x in ink]
+                written = [float(x) for x in box]
+                ink_written = (
+                    [float(x) for x in ink]
+                    if isinstance(ink, (list, tuple)) and len(ink) == 4
+                    else None
+                )
+                if family:
+                    fams = dict(entry.get("families") or {})
+                    fe = dict(fams.get(family) or {})
+                    fe["design_box"] = written
+                    if ink_written is not None:
+                        fe["ink_at_set"] = ink_written
+                    fams[family] = fe
+                    entry["families"] = fams
+                else:
+                    entry["design_box"] = written
+                    if ink_written is not None:
+                        entry["ink_at_set"] = ink_written
                 atoms[atom] = entry
                 result = save_glyphs_scratch(base, doc, etag=data.get("etag"))
+            from tools.placement_report import report_for_base
+
+            report_for_base.cache_clear()
             return self._json(200 if result.get("ok") else 409, result)
 
         if u.path == "/api/glyphs/delete":
             base = data.get("base") or "source-han-sans-regular"
             atom = data.get("atom")
+            family = data.get("family") or None
             if not atom:
                 return self._json(400, {"error": "atom required"})
             with _LOCK:
                 doc = load_scratch_glyphs(base)
                 atoms = doc.get("atoms") or {}
-                if atom in atoms:
+                if family:
+                    entry = atoms.get(atom)
+                    if isinstance(entry, dict):
+                        fams = dict(entry.get("families") or {})
+                        fams.pop(family, None)
+                        if fams:
+                            entry["families"] = fams
+                        else:
+                            entry.pop("families", None)
+                        if (
+                            not entry.get("design_box")
+                            and not entry.get("families")
+                            and not entry.get("ink_at_set")
+                        ):
+                            del atoms[atom]
+                        else:
+                            atoms[atom] = entry
+                elif atom in atoms:
                     del atoms[atom]
                 doc["atoms"] = atoms
                 result = save_glyphs_scratch(base, doc, etag=data.get("etag"))
+            from tools.placement_report import report_for_base
+
+            report_for_base.cache_clear()
             return self._json(200 if result.get("ok") else 409, result)
 
         if u.path == "/api/glyphs/apply/preview":
@@ -1132,13 +1200,20 @@ class Handler(BaseHTTPRequestHandler):
             samples = data.get("samples") or DEFAULT_SAMPLES
             if isinstance(samples, str):
                 samples = [ln for ln in samples.splitlines() if ln.strip()]
+            include_exp = bool(data.get("include_experimental"))
             ensure_scratch(base)
             scratch_r, scratch_l = load_scratch_rules_layout(base)
             rules = data.get("rules") or scratch_r
             layout = data.get("layout") or scratch_l
             with _LOCK:
                 try:
-                    result = build_slice(base, samples, rules, layout)
+                    result = build_slice(
+                        base,
+                        samples,
+                        rules,
+                        layout,
+                        include_experimental=include_exp,
+                    )
                 except Exception as e:
                     return self._json(500, {"ok": False, "error": str(e)})
             return self._json(200, result)

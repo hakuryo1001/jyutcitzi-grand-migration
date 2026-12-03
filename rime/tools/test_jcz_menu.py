@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Menu-order checks for jcz_spell + jcz_wrap_filter (offline Lua, no Memory).
+
+Asserts:
+  * init does not require Memory (Squirrel / librime 1.7.3)
+  * every classical-parse syllable has the classical seat first (or its wrap)
+  * x keys: candidate 1 is classical seat + live joiner + first radical of that family
+  * bare classical seat still appears before linear
+"""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+LUA_DIR = REPO / "rime" / "lua"
+
+sys.path.insert(0, str(REPO))
+
+from jczspec.families import classify_family  # noqa: E402
+from jczspec.inventory import FINALS, ONSETS  # noqa: E402
+from jczspec.johab import dedicated_joiner_cp  # noqa: E402
+from jczspec.parse import parse_syllable  # noqa: E402
+from jczspec.semanophores import load_classified_inventory  # noqa: E402
+from jczspec.syllable_seat import to_johab_commit  # noqa: E402
+from jczspec.wrap_encode import mirror_cp, vs_for_wrap  # noqa: E402
+
+RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+-- Memory is intentionally undefined (librime 1.7.3).
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+
+local spell = require("jcz_spell")
+local filt = require("jcz_wrap_filter")
+local env = {engine = {schema = {schema_id = "jcz_johab"}}}
+spell.init(env)
+
+local function hexes(text)
+  local bits = {}
+  for _, cp in utf8.codes(text) do
+    bits[#bits + 1] = string.format("%X", cp)
+  end
+  return table.concat(bits, " ")
+end
+
+local function run_menu(input)
+  yielded = {}
+  spell.func(input, {start = 0, _end = #input}, env)
+  local raw = yielded
+  local i = 0
+  local src = {
+    iter = function()
+      return function()
+        i = i + 1
+        return raw[i]
+      end
+    end,
+  }
+  yielded = {}
+  filt(src, env)
+  return yielded
+end
+
+for line in io.lines() do
+  if line ~= "" then
+    local ok, cands_or_err = pcall(run_menu, line)
+    if not ok then
+      io.write("ERR\t" .. line .. "\t" .. tostring(cands_or_err) .. "\n")
+    else
+      io.write("IN\t" .. line .. "\n")
+      for n, c in ipairs(cands_or_err) do
+        io.write(
+          string.format("C\t%d\t%s\t%s\t%s\n", n, c.type, hexes(c.text), c.comment)
+        )
+      end
+      io.write("END\n")
+    end
+  end
+end
+"""
+
+FILTER_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+local filt = require("jcz_wrap_filter")
+local seat = utf8.char(0x1091EA)
+local raw = {
+  Candidate("table", 0, 3, seat, "dict"),
+  Candidate("jcz_spell", 0, 3, seat, ""),
+  Candidate("jcz_linear", 0, 3, "LIN", "linear"),
+}
+local i = 0
+local src = {
+  iter = function()
+    return function()
+      i = i + 1
+      return raw[i]
+    end
+  end,
+}
+filt(src, {})
+for n, c in ipairs(yielded) do
+  io.write(string.format("%d\t%s\t%s\n", n, c.type, c.comment))
+end
+"""
+
+
+def _hexes(text: str) -> str:
+    return " ".join(f"{ord(ch):X}" for ch in text)
+
+
+def _classical_seat(stem: str) -> str | None:
+    for p in parse_syllable(stem):
+        if classify_family(p) == "classical":
+            return to_johab_commit(p)
+    return None
+
+
+def _classical_seat_toned(stem: str, digit: str) -> str | None:
+    for p in parse_syllable(stem + digit):
+        if classify_family(p) == "classical":
+            return to_johab_commit(p)
+    return None
+
+
+def _first_wrap_payload(family_index: int) -> tuple[str, str, str]:
+    """(wrap_name, radical, vs) for wrap_families[family_index] (1-based)."""
+    inv = load_classified_inventory()
+    slot = inv["slots"][family_index - 1]
+    rec = slot["records"][0]
+    wrap = slot["slot"]
+    char = rec["char"]
+    vs = vs_for_wrap(char, wrap) or ""
+    m = mirror_cp(ord(char)) if len(char) == 1 else None
+    display = chr(m) if m is not None else char
+    return wrap, display, vs
+
+
+def _classical_stems() -> list[str]:
+    stems = ["zik", "sik", "bat", "gwaa"]
+    seen = set(stems)
+    for onset, letters in ONSETS.items():
+        if len(letters) != 1:
+            continue
+        for final in FINALS:
+            syl = onset + final
+            if syl in seen:
+                continue
+            parses = parse_syllable(syl)
+            if any(classify_family(p) == "classical" for p in parses):
+                stems.append(syl)
+                seen.add(syl)
+    return stems
+
+
+def _parse_menus(stdout: str) -> dict[str, list[dict]]:
+    menus: dict[str, list[dict]] = {}
+    cur: str | None = None
+    for line in stdout.splitlines():
+        if line.startswith("ERR\t"):
+            raise AssertionError(f"lua menu error: {line}")
+        if line.startswith("IN\t"):
+            cur = line.split("\t", 1)[1]
+            menus[cur] = []
+            continue
+        if line == "END":
+            cur = None
+            continue
+        if line.startswith("C\t") and cur is not None:
+            _, n, typ, hexes, cmt = line.split("\t", 4)
+            menus[cur].append(
+                {"n": int(n), "type": typ, "hexes": hexes, "comment": cmt}
+            )
+    return menus
+
+
+class JczMenuTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.lua = shutil.which("lua") or shutil.which("luajit")
+        if not cls.lua:
+            raise unittest.SkipTest("lua not installed")
+        cls.stems = _classical_stems()
+        cls.suffixes = ("", "v", "vv", "x", "xx", "xv", "vx")
+        keys: list[str] = []
+        for stem in cls.stems:
+            for suf in cls.suffixes:
+                keys.append(stem + suf)
+        runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            cls.runner = Path(f.name)
+        proc = subprocess.run(
+            [cls.lua, str(cls.runner)],
+            input="\n".join(keys) + "\n",
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            cls.runner.unlink(missing_ok=True)
+            raise AssertionError(f"lua runner failed: {proc.stderr}")
+        cls.menus = _parse_menus(proc.stdout)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        Path(getattr(cls, "runner", "")).unlink(missing_ok=True)
+
+    def test_parse_zik_classical_first(self) -> None:
+        parses = parse_syllable("zik")
+        self.assertGreaterEqual(len(parses), 2)
+        self.assertEqual(parses[0].kind, "classical")
+        self.assertEqual(classify_family(parses[0]), "classical")
+
+    def test_memory_undefined_does_not_error(self) -> None:
+        self.assertIn("zik", self.menus)
+        self.assertTrue(self.menus["zik"])
+
+    def test_classical_first_every_key(self) -> None:
+        wrap1_name, wrap1_char, wrap1_vs = _first_wrap_payload(1)
+        wrap2_name, wrap2_char, wrap2_vs = _first_wrap_payload(2)
+        self.assertEqual(wrap1_name, "s-left")
+        self.assertEqual(wrap2_name, "s-right")
+        self.assertEqual(ord(wrap1_char), 0xF73E6)
+
+        for stem in self.stems:
+            seat = _classical_seat(stem)
+            self.assertIsNotNone(seat, msg=stem)
+            seat_hex = _hexes(seat)
+            seat_t1 = _classical_seat_toned(stem, "1")
+            seat_t2 = _classical_seat_toned(stem, "2")
+            self.assertIsNotNone(seat_t1, msg=stem)
+            self.assertIsNotNone(seat_t2, msg=stem)
+
+            for suf in self.suffixes:
+                key = stem + suf
+                rows = self.menus.get(key)
+                self.assertTrue(rows, msg=f"no menu for {key}")
+                first = rows[0]
+                n_x = suf.count("x")
+                n_v = suf.count("v")
+
+                if n_x == 0:
+                    expect = _hexes(seat_t1 if n_v == 1 else seat_t2 if n_v == 2 else seat)
+                    self.assertEqual(first["type"], "jcz_spell", msg=key)
+                    self.assertEqual(first["hexes"], expect, msg=key)
+                else:
+                    base = seat_t1 if n_v else seat
+                    char, vs = (wrap1_char, wrap1_vs) if n_x == 1 else (wrap2_char, wrap2_vs)
+                    expect = _hexes(base + chr(dedicated_joiner_cp()) + char + vs)
+                    self.assertEqual(first["type"], "jcz_wrap", msg=key)
+                    self.assertEqual(first["hexes"], expect, msg=key)
+                    # Bare classical seat still before linear.
+                    types = [r["type"] for r in rows]
+                    self.assertIn("jcz_spell", types, msg=key)
+                    self.assertIn("jcz_linear", types, msg=key)
+                    self.assertLess(types.index("jcz_spell"), types.index("jcz_linear"), msg=key)
+                    bare = next(r for r in rows if r["type"] == "jcz_spell")
+                    bare_hex = _hexes(seat_t1 if n_v else seat)
+                    self.assertEqual(bare["hexes"], bare_hex, msg=key)
+
+    def test_sdwx_commits_display_mirror(self) -> None:
+        """sdwx candidate 1 is the open cluster + ZWJ + U+F73E6 (not 亻)."""
+        runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="sdwx\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            menus = _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+        rows = menus.get("sdwx")
+        self.assertTrue(rows, msg="no menu for sdwx")
+        first = rows[0]
+        self.assertEqual(first["type"], "jcz_wrap")
+        cps = first["hexes"].split()
+        self.assertIn("F73E6", cps)
+        self.assertNotIn("4EBB", cps)
+        self.assertEqual(cps[-1], "F73E6")
+        self.assertEqual(cps[-2], f"{dedicated_joiner_cp():X}")
+
+    def test_zik_plain_order(self) -> None:
+        rows = self.menus["zik"]
+        self.assertEqual(rows[0]["type"], "jcz_spell")
+        self.assertEqual(rows[0]["hexes"], _hexes(_classical_seat("zik")))
+        self.assertGreaterEqual(len(rows), 4)
+        self.assertEqual(rows[1]["type"], "jcz_spell")
+        self.assertEqual(rows[2]["type"], "jcz_linear")
+        self.assertEqual(rows[2]["comment"], "linear")
+
+    def test_filter_jcz_wins_dedupe(self) -> None:
+        runner = FILTER_RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            lines = [ln for ln in proc.stdout.splitlines() if ln]
+            self.assertTrue(lines)
+            self.assertTrue(lines[0].startswith("1\tjcz_spell"))
+            self.assertNotIn("dict", proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,12 +1,18 @@
 -- Reorder syllable-menu candidates from jcz_spell + script_translator.
--- Order: composed → semanophore wraps → linear → honzi / other.
--- Drops dictionary jyutcitzi (SPUA / IDS / ZWJ) so the menu is only the Lua tiers.
+-- With wraps: wraps → composed → linear → honzi.
+-- Without wraps: composed → linear → honzi.
+-- A jcz_spell / jcz_wrap / jcz_linear candidate wins dedupe over a dictionary
+-- row with the same text. Drops dictionary jyutcitzi when jcz_spell ran.
 -- Wired as: lua_filter@jcz_wrap_filter in jcz_johab / jcz_johab_ids schemas.
 
 local ZWJ = "\u{200d}"
+local DED_J = "\u{10F056}"
 
 local function is_johab_zwj(text)
-  return text and text:find(ZWJ, 1, true) ~= nil
+  if not text then
+    return false
+  end
+  return text:find(ZWJ, 1, true) ~= nil or text:find(DED_J, 1, true) ~= nil
 end
 
 local function has_cjk_ids(text)
@@ -80,53 +86,78 @@ local function has_tone_mark(text)
   return false
 end
 
+local function is_jcz_type(typ)
+  return typ == "jcz_spell" or typ == "jcz_wrap" or typ == "jcz_linear"
+end
+
 local function filter(input, env)
+  local chosen = {}
+  local order = {}
+
+  for cand in input:iter() do
+    local text = cand.text
+    if text then
+      local typ = cand.type or ""
+      local is_jcz = is_jcz_type(typ)
+      local prev = chosen[text]
+      if not prev then
+        chosen[text] = { cand = cand, is_jcz = is_jcz }
+        order[#order + 1] = text
+      elseif is_jcz and not prev.is_jcz then
+        chosen[text] = { cand = cand, is_jcz = true }
+      end
+    end
+  end
+
   local composed = {}
   local wraps_plain = {}
   local wraps_toned = {}
   local linear = {}
   local dict_jcz = {}
   local other = {}
-  local seen = {}
   local spell_active = false
 
-  for cand in input:iter() do
-    local text = cand.text
-    if text and not seen[text] then
-      seen[text] = true
-      local typ = cand.type or ""
-      if typ == "jcz_linear" then
-        linear[#linear + 1] = cand
-      elseif typ == "jcz_wrap" then
-        if has_tone_mark(text) then
-          wraps_toned[#wraps_toned + 1] = cand
-        else
-          wraps_plain[#wraps_plain + 1] = cand
-        end
-      elseif typ == "jcz_spell" then
-        spell_active = true
-        composed[#composed + 1] = cand
-      elseif is_jyutcitzi(text) then
-        dict_jcz[#dict_jcz + 1] = cand
+  for _, text in ipairs(order) do
+    local cand = chosen[text].cand
+    local typ = cand.type or ""
+    if typ == "jcz_linear" then
+      linear[#linear + 1] = cand
+    elseif typ == "jcz_wrap" then
+      if has_tone_mark(text) then
+        wraps_toned[#wraps_toned + 1] = cand
       else
-        other[#other + 1] = cand
+        wraps_plain[#wraps_plain + 1] = cand
       end
+    elseif typ == "jcz_spell" then
+      spell_active = true
+      composed[#composed + 1] = cand
+    elseif is_jyutcitzi(text) then
+      dict_jcz[#dict_jcz + 1] = cand
+    else
+      other[#other + 1] = cand
     end
   end
 
-  for _, c in ipairs(composed) do
-    yield(c)
-  end
-  for _, c in ipairs(wraps_plain) do
-    yield(c)
-  end
-  for _, c in ipairs(wraps_toned) do
-    yield(c)
+  -- x present: wraps first (classical-dual wraps already lead in translator).
+  if #wraps_plain > 0 or #wraps_toned > 0 then
+    for _, c in ipairs(wraps_plain) do
+      yield(c)
+    end
+    for _, c in ipairs(wraps_toned) do
+      yield(c)
+    end
+    for _, c in ipairs(composed) do
+      yield(c)
+    end
+  else
+    for _, c in ipairs(composed) do
+      yield(c)
+    end
   end
   for _, c in ipairs(linear) do
     yield(c)
   end
-  -- Exact-syllable menu: hide dictionary jyutcitzi (lettered / compounds for this code).
+  -- Exact-syllable menu: hide dictionary jyutcitzi (lettered / compounds).
   -- Phrases with no jcz_spell hit keep their dictionary jyutcitzi.
   if not spell_active then
     for _, c in ipairs(dict_jcz) do

@@ -13,7 +13,7 @@ This wiki documents the jyutcitzi standard and how this repository realises it w
 | Layer | What it is | What it is for |
 | --- | --- | --- |
 | **Recipe** | IDS (e.g. `⿲⿳厶大禾円⿱夫厶`, optional one wrap) | The real character. Survives without our font. |
-| **Johab text** | SPUA-B letters at `U+10F000+` joined by ZWJ (`U+200D`); optional linear form without joiner | What the IME commits and the font shapes. |
+| **Johab text** | SPUA-B letters at `U+10F000+` joined by the dedicated SPUA joiner (`jcz.J`); `U+200D` remains a cmap alias; optional linear form without joiner | What the IME commits and the font shapes. |
 | **Picture** | OpenType `ccmp` slot variants in [`font/dist/`](../font/dist/) | Makes the johab sequence look like one CJK square. |
 
 Do not promote a picture or a private seat into the recipe.

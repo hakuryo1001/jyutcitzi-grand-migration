@@ -21,6 +21,9 @@ from jczspec.semanophores import ALL_JSON  # noqa: E402
 from lab import semanophore_compose as sc  # noqa: E402
 from lab import server as lab_server  # noqa: E402
 
+# Experimental s-right thick; not in all.json.
+EXPERIMENTAL_LEAF = "\u43cd"  # 䏍
+
 
 def leaf(char: str | None = None) -> dict:
     node: dict = {"kind": "leaf"}
@@ -259,17 +262,52 @@ class TestSemanophoreCompose(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertEqual(r["error"], "more than 32 nodes")
 
+    def test_experimental_leaf_rejected_by_default(self) -> None:
+        r = sc.compose(leaf(EXPERIMENTAL_LEAF))
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["error"], "phonetic or unclassified leaf")
+
+    def test_experimental_leaf_accepted_when_flag_on(self) -> None:
+        r = sc.compose(leaf(EXPERIMENTAL_LEAF), include_experimental=True)
+        self.assertTrue(r["ok"], r)
+        self.assertTrue(r["complete"])
+        self.assertEqual(r["ids"], EXPERIMENTAL_LEAF)
+
+    def test_shipping_leaf_still_composes_with_experimental(self) -> None:
+        r = sc.compose(leaf("\u6728"), include_experimental=True)
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["ids"], "\u6728")
+
+    def test_pair_allowed_lab_experimental_flag(self) -> None:
+        self.assertFalse(sc.pair_allowed_lab(EXPERIMENTAL_LEAF, "s-right"))
+        self.assertTrue(
+            sc.pair_allowed_lab(
+                EXPERIMENTAL_LEAF, "s-right", include_experimental=True
+            )
+        )
+        self.assertTrue(sc.pair_allowed_lab("\u6728", "s-left"))
+        self.assertTrue(
+            sc.pair_allowed_lab("\u6728", "s-left", include_experimental=True)
+        )
+        self.assertEqual(
+            sc.thickness_for_lab(
+                EXPERIMENTAL_LEAF, "s-right", include_experimental=True
+            ),
+            "thick",
+        )
+
     def test_compose_does_not_touch_files(self) -> None:
         scratch_base = "source-han-sans-regular"
         lab_server.ensure_scratch(scratch_base)
         designed = lab_server.designed_scratch_path(scratch_base)
         glyphs = lab_server.glyphs_scratch_path(scratch_base)
-        watched = [designed, glyphs, ALL_JSON]
+        watched = [designed, glyphs, ALL_JSON, sc.EXPERIMENTAL_JSON]
         before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in watched}
         r = sc.compose(h(leaf("\u6728"), leaf("\u53e3"), leaf("\u706b")))
         self.assertTrue(r["ok"], r)
         sc.compose(h(h(leaf("\u6728"), leaf("\u53e3")), h(leaf("\u706b"), leaf("\u65e5"))))
         sc.compose(enclose("\u2ff5", "\u6728", leaf("\u53e3")))
+        sc.compose(leaf(EXPERIMENTAL_LEAF), include_experimental=True)
         after = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in watched}
         self.assertEqual(before, after)
         self.assertNotIn("/api/semanophore-compose", lab_server.LAYOUT_ENDPOINTS)
@@ -414,6 +452,43 @@ class TestSemanophoreCompose(unittest.TestCase):
         self.assertEqual(payload["hint"], "done")
         after = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in watched}
         self.assertEqual(before, after)
+
+    def test_http_tokens_accept_experimental_flag(self) -> None:
+        watched = [ALL_JSON, sc.EXPERIMENTAL_JSON]
+        before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in watched}
+        httpd = HTTPServer(("127.0.0.1", 0), lab_server.Handler)
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        try:
+            conn = HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=5)
+            body = json.dumps(
+                {
+                    "seq": 2,
+                    "tokens": [EXPERIMENTAL_LEAF],
+                    "include_experimental": True,
+                },
+                ensure_ascii=False,
+            ).encode("utf-8")
+            conn.request(
+                "POST",
+                "/api/semanophore-compose",
+                body=body,
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            payload = json.loads(resp.read().decode("utf-8"))
+            conn.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+        self.assertEqual(resp.status, 200)
+        self.assertTrue(payload["ok"], payload)
+        self.assertEqual(payload["seq"], 2)
+        self.assertEqual(payload["ids"], EXPERIMENTAL_LEAF)
+        after = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in watched}
+        self.assertEqual(before, after)
+        self.assertNotIn("/api/semanophore-compose", lab_server.LAYOUT_ENDPOINTS)
+        self.assertNotIn("/api/semanophore-compose", lab_server.GLYPH_ENDPOINTS)
 
 
 if __name__ == "__main__":

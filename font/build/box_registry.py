@@ -1,4 +1,4 @@
-"""Variant identity = (atom, box) rounded to one font unit."""
+"""Variant identity = (atom, box[, source frame]) rounded to one font unit."""
 
 from __future__ import annotations
 
@@ -9,6 +9,8 @@ class BoxRegistry:
     def __init__(self) -> None:
         self._ids: dict[tuple[float, float, float, float], int] = {}
         self._boxes: list[tuple[float, float, float, float]] = []
+        self._src_ids: dict[tuple[float, float, float, float], int] = {}
+        self._src_boxes: list[tuple[float, float, float, float]] = []
 
     @staticmethod
     def round_box(box: tuple[float, ...] | list[float]) -> tuple[float, float, float, float]:
@@ -22,6 +24,21 @@ class BoxRegistry:
             self._boxes.append(key)
         return self._ids[key]
 
+    def src_suffix(
+        self, src_box: tuple[float, ...] | list[float] | None
+    ) -> str:
+        """Stable suffix when a family source frame differs from face-wide.
+
+        Empty when ``src_box`` is None so no-override names stay identical.
+        """
+        if src_box is None:
+            return ""
+        key = tuple(round(float(x) * 10) / 10.0 for x in src_box)  # type: ignore
+        if key not in self._src_ids:
+            self._src_ids[key] = len(self._src_boxes)
+            self._src_boxes.append(key)
+        return f".s{self._src_ids[key]:04d}"
+
     def physical_name(
         self,
         atom: str,
@@ -29,8 +46,9 @@ class BoxRegistry:
         *,
         tf: bool = False,
         carrier: bool = False,
+        src_box: tuple[float, ...] | list[float] | None = None,
     ) -> str:
-        """Physical glyph name for (atom, box).
+        """Physical glyph name for (atom, box[, source frame]).
 
         ``carrier=True`` (advance 1000) must not share a glyph with a wrapped
         (advance 0) use of the same box — otherwise ``max(advance)`` steals
@@ -39,7 +57,7 @@ class BoxRegistry:
         from build.gen_variants import atom_tag
 
         bid = self.get_id(box)
-        base = f"jcz.v.{atom_tag(atom)}.b{bid:04d}"
+        base = f"jcz.v.{atom_tag(atom)}.b{bid:04d}{self.src_suffix(src_box)}"
         if tf:
             return f"{base}.tf"
         if carrier:

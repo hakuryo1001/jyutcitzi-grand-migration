@@ -1,0 +1,1553 @@
+{
+  "ime_sdwx_hex": "10F00A 200D 10F004 200D 10F012 200D F73E6",
+  "strings": {
+    "ime_sdwx": "10F00A 200D 10F004 200D 10F012 200D F73E6",
+    "seat_zwj_mirror": "109000 200D F73E6",
+    "legacy_亻": "109000 200D 4EBB",
+    "bare_seat": "109000",
+    "mixed": "61 62 109000 200D F73E6 6F22"
+  },
+  "johab_file_control": {
+    "width": 1000.0,
+    "gids": [
+      594,
+      29811,
+      727,
+      29811,
+      19200
+    ],
+    "names": null
+  },
+  "probe": {
+    "advance_unit": "em (1000 = 1 em at declared pointSize)",
+    "control": {
+      "ps": "JyutcitziJohabSans-Regular",
+      "name": "Jyutcitzi Johab Sans",
+      "resolved": true,
+      "cascades": {
+        "zh-Hant": [
+          "Helvetica",
+          "LucidaGrande",
+          ".AppleSymbolsFB",
+          "PingFangHK-Regular",
+          "PingFangSC-Regular",
+          "PingFangSC-Regular",
+          "PingFangTC-Regular",
+          "HiraginoSans-W3",
+          "HiraginoSansGB-W3",
+          "AppleSDGothicNeo-Regular",
+          "PingFangTC-Regular",
+          "PingFangSC-Regular",
+          "PingFangMO-Regular",
+          "PingFangSC-Regular",
+          "GeezaPro",
+          "NotoNastaliqUrdu",
+          "NotoSansMyanmar-Regular",
+          "NotoSansZawgyi-Regular",
+          "Thonburi",
+          "KohinoorDevanagari-Regular",
+          "Kailasa",
+          "KohinoorBangla-Regular",
+          "KohinoorGujarati-Regular",
+          "MuktaMahee-Regular",
+          "NotoSansKannada-Regular",
+          "KhmerSangamMN",
+          "LaoSangamMN",
+          "MalayalamSangamMN",
+          "NotoSansOriya",
+          "SinhalaSangamMN",
+          "TamilSangamMN",
+          "KohinoorTelugu-Regular",
+          "NotoSansArmenian-Regular",
+          "EuphemiaUCAS",
+          "Helvetica",
+          "Menlo-Regular",
+          "AppleSymbols",
+          "STIXTwoMath-Regular",
+          "Galvji",
+          "KefaIII-Regular",
+          "AppleColorEmoji"
+        ],
+        "en": [
+          "Helvetica",
+          "LucidaGrande",
+          ".AppleSymbolsFB",
+          "PingFangHK-Regular",
+          "PingFangSC-Regular",
+          "PingFangSC-Regular",
+          "PingFangTC-Regular",
+          "HiraginoSans-W3",
+          "HiraginoSansGB-W3",
+          "AppleSDGothicNeo-Regular",
+          "PingFangTC-Regular",
+          "PingFangSC-Regular",
+          "PingFangMO-Regular",
+          "PingFangSC-Regular",
+          "GeezaPro",
+          "NotoNastaliqUrdu",
+          "NotoSansMyanmar-Regular",
+          "NotoSansZawgyi-Regular",
+          "Thonburi",
+          "KohinoorDevanagari-Regular",
+          "Kailasa",
+          "KohinoorBangla-Regular",
+          "KohinoorGujarati-Regular",
+          "MuktaMahee-Regular",
+          "NotoSansKannada-Regular",
+          "KhmerSangamMN",
+          "LaoSangamMN",
+          "MalayalamSangamMN",
+          "NotoSansOriya",
+          "SinhalaSangamMN",
+          "TamilSangamMN",
+          "KohinoorTelugu-Regular",
+          "NotoSansArmenian-Regular",
+          "EuphemiaUCAS",
+          "Helvetica",
+          "Menlo-Regular",
+          "AppleSymbols",
+          "STIXTwoMath-Regular",
+          "Galvji",
+          "KefaIII-Regular",
+          "AppleColorEmoji"
+        ],
+        "zh-Hans": [
+          "Helvetica",
+          "LucidaGrande",
+          ".AppleSymbolsFB",
+          "PingFangSC-Regular",
+          "PingFangTC-Regular",
+          "PingFangHK-Regular",
+          "PingFangSC-Regular",
+          "HiraginoSans-W3",
+          "HiraginoSansGB-W3",
+          "AppleSDGothicNeo-Regular",
+          "PingFangTC-Regular",
+          "PingFangSC-Regular",
+          "PingFangMO-Regular",
+          "PingFangSC-Regular",
+          "GeezaPro",
+          "NotoNastaliqUrdu",
+          "NotoSansMyanmar-Regular",
+          "NotoSansZawgyi-Regular",
+          "Thonburi",
+          "KohinoorDevanagari-Regular",
+          "Kailasa",
+          "KohinoorBangla-Regular",
+          "KohinoorGujarati-Regular",
+          "MuktaMahee-Regular",
+          "NotoSansKannada-Regular",
+          "KhmerSangamMN",
+          "LaoSangamMN",
+          "MalayalamSangamMN",
+          "NotoSansOriya",
+          "SinhalaSangamMN",
+          "TamilSangamMN",
+          "KohinoorTelugu-Regular",
+          "NotoSansArmenian-Regular",
+          "EuphemiaUCAS",
+          "Helvetica",
+          "Menlo-Regular",
+          "AppleSymbols",
+          "STIXTwoMath-Regular",
+          "Galvji",
+          "KefaIII-Regular",
+          "AppleColorEmoji"
+        ]
+      },
+      "items": {
+        "seat_zwj_mirror": {
+          "declared_family": "Jyutcitzi Johab Sans",
+          "ct_em": 1000,
+          "tk_em": 1000,
+          "runs": [
+            {
+              "scalars": [
+                "109000",
+                "200D",
+                "F73E6"
+              ],
+              "ps": "JyutcitziJohabSans-Regular",
+              "utf16_location": 0,
+              "gids": [
+                594,
+                29811,
+                727,
+                29811,
+                19200
+              ],
+              "family": "Jyutcitzi Johab Sans",
+              "advances_em": [
+                0,
+                0,
+                0,
+                0,
+                1000
+              ],
+              "utf16_length": 5,
+              "glyph_count": 5
+            }
+          ],
+          "tk_declared_fonts": [
+            "JyutcitziJohabSans-Regular"
+          ],
+          "declared_ps": "JyutcitziJohabSans-Regular"
+        },
+        "bare_seat": {
+          "tk_em": 1000,
+          "declared_family": "Jyutcitzi Johab Sans",
+          "ct_em": 1000,
+          "tk_declared_fonts": [
+            "JyutcitziJohabSans-Regular"
+          ],
+          "runs": [
+            {
+              "scalars": [
+                "109000"
+              ],
+              "gids": [
+                19569
+              ],
+              "utf16_length": 2,
+              "advances_em": [
+                1000
+              ],
+              "family": "Jyutcitzi Johab Sans",
+              "utf16_location": 0,
+              "glyph_count": 1,
+              "ps": "JyutcitziJohabSans-Regular"
+            }
+          ],
+          "declared_ps": "JyutcitziJohabSans-Regular"
+        },
+        "legacy_亻": {
+          "ct_em": 1000,
+          "declared_family": "Jyutcitzi Johab Sans",
+          "tk_declared_fonts": [
+            "JyutcitziJohabSans-Regular"
+          ],
+          "tk_em": 1000,
+          "runs": [
+            {
+              "utf16_location": 0,
+              "utf16_length": 4,
+              "scalars": [
+                "109000",
+                "200D",
+                "4EBB"
+              ],
+              "glyph_count": 5,
+              "advances_em": [
+                0,
+                0,
+                0,
+                0,
+                1000
+              ],
+              "family": "Jyutcitzi Johab Sans",
+              "gids": [
+                594,
+                29811,
+                727,
+                29811,
+                19200
+              ],
+              "ps": "JyutcitziJohabSans-Regular"
+            }
+          ],
+          "declared_ps": "JyutcitziJohabSans-Regular"
+        },
+        "ime_sdwx": {
+          "ct_em": 1000,
+          "tk_em": 1000,
+          "runs": [
+            {
+              "utf16_location": 0,
+              "advances_em": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1000
+              ],
+              "ps": "JyutcitziJohabSans-Regular",
+              "glyph_count": 7,
+              "utf16_length": 11,
+              "scalars": [
+                "10F00A",
+                "200D",
+                "10F004",
+                "200D",
+                "10F012",
+                "200D",
+                "F73E6"
+              ],
+              "family": "Jyutcitzi Johab Sans",
+              "gids": [
+                8794,
+                29811,
+                9176,
+                29811,
+                9638,
+                29811,
+                19200
+              ]
+            }
+          ],
+          "tk_declared_fonts": [
+            "JyutcitziJohabSans-Regular"
+          ],
+          "declared_family": "Jyutcitzi Johab Sans",
+          "declared_ps": "JyutcitziJohabSans-Regular"
+        },
+        "mixed": {
+          "declared_ps": "JyutcitziJohabSans-Regular",
+          "declared_family": "Jyutcitzi Johab Sans",
+          "tk_declared_fonts": [
+            "Helvetica",
+            "JyutcitziJohabSans-Regular",
+            "PingFangHK-Regular"
+          ],
+          "runs": [
+            {
+              "ps": "Helvetica",
+              "advances_em": [
+                556.15234375,
+                556.15234375
+              ],
+              "utf16_length": 2,
+              "family": "Helvetica",
+              "scalars": [
+                "0061",
+                "0062"
+              ],
+              "glyph_count": 2,
+              "gids": [
+                68,
+                69
+              ],
+              "utf16_location": 0
+            },
+            {
+              "glyph_count": 5,
+              "utf16_location": 2,
+              "utf16_length": 5,
+              "gids": [
+                594,
+                29811,
+                727,
+                29811,
+                19200
+              ],
+              "ps": "JyutcitziJohabSans-Regular",
+              "family": "Jyutcitzi Johab Sans",
+              "scalars": [
+                "109000",
+                "200D",
+                "F73E6"
+              ],
+              "advances_em": [
+                0,
+                0,
+                0,
+                0,
+                1000
+              ]
+            },
+            {
+              "scalars": [
+                "6F22"
+              ],
+              "glyph_count": 1,
+              "advances_em": [
+                1000
+              ],
+              "utf16_location": 7,
+              "utf16_length": 1,
+              "family": "PingFang HK",
+              "gids": [
+                31520
+              ],
+              "ps": "PingFangHK-Regular"
+            }
+          ],
+          "tk_em": 3112.3046875,
+          "ct_em": 3112.3046875
+        }
+      },
+      "family": "Jyutcitzi Johab Sans"
+    },
+    "primaries": [
+      {
+        "name": "Helvetica",
+        "resolved": true,
+        "cascades": {
+          "zh-Hans": [
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangSC-Regular",
+            "PingFangTC-Regular",
+            "PingFangHK-Regular",
+            "PingFangSC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangSC-Regular",
+            "PingFangMO-Regular",
+            "PingFangSC-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ],
+          "zh-Hant": [
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangHK-Regular",
+            "PingFangSC-Regular",
+            "PingFangSC-Regular",
+            "PingFangTC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangSC-Regular",
+            "PingFangMO-Regular",
+            "PingFangSC-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ],
+          "en": [
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangHK-Regular",
+            "PingFangSC-Regular",
+            "PingFangSC-Regular",
+            "PingFangTC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangSC-Regular",
+            "PingFangMO-Regular",
+            "PingFangSC-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ]
+        },
+        "ps": "Helvetica",
+        "family": "Helvetica",
+        "items": {
+          "ime_sdwx": {
+            "ct_em": 1000,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "runs": [
+              {
+                "glyph_count": 7,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "advances_em": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "scalars": [
+                  "10F00A",
+                  "200D",
+                  "10F004",
+                  "200D",
+                  "10F012",
+                  "200D",
+                  "F73E6"
+                ],
+                "utf16_length": 11,
+                "gids": [
+                  8794,
+                  29811,
+                  9176,
+                  29811,
+                  9638,
+                  29811,
+                  19200
+                ],
+                "utf16_location": 0
+              }
+            ],
+            "declared_family": "Helvetica",
+            "tk_em": 1000,
+            "declared_ps": "Helvetica"
+          },
+          "bare_seat": {
+            "declared_family": "Helvetica",
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "declared_ps": "Helvetica",
+            "tk_em": 1000,
+            "ct_em": 1000,
+            "runs": [
+              {
+                "utf16_location": 0,
+                "gids": [
+                  19569
+                ],
+                "glyph_count": 1,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "scalars": [
+                  "109000"
+                ],
+                "advances_em": [
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "utf16_length": 2
+              }
+            ]
+          },
+          "seat_zwj_mirror": {
+            "runs": [
+              {
+                "advances_em": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1000
+                ],
+                "glyph_count": 5,
+                "utf16_length": 5,
+                "scalars": [
+                  "109000",
+                  "200D",
+                  "F73E6"
+                ],
+                "gids": [
+                  594,
+                  29811,
+                  727,
+                  29811,
+                  19200
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "family": "Jyutcitzi Johab PMingLiU",
+                "utf16_location": 0
+              }
+            ],
+            "declared_family": "Helvetica",
+            "declared_ps": "Helvetica",
+            "ct_em": 1000,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "tk_em": 1000
+          },
+          "mixed": {
+            "ct_em": 3112.3046875,
+            "tk_em": 3112.3046875,
+            "tk_declared_fonts": [
+              "Helvetica",
+              "JyutcitziJohabPmingliu-Regular",
+              "PingFangHK-Regular"
+            ],
+            "runs": [
+              {
+                "scalars": [
+                  "0061",
+                  "0062"
+                ],
+                "utf16_location": 0,
+                "gids": [
+                  68,
+                  69
+                ],
+                "ps": "Helvetica",
+                "advances_em": [
+                  556.15234375,
+                  556.15234375
+                ],
+                "glyph_count": 2,
+                "utf16_length": 2,
+                "family": "Helvetica"
+              },
+              {
+                "advances_em": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1000
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "glyph_count": 5,
+                "gids": [
+                  594,
+                  29811,
+                  727,
+                  29811,
+                  19200
+                ],
+                "scalars": [
+                  "109000",
+                  "200D",
+                  "F73E6"
+                ],
+                "utf16_location": 2,
+                "family": "Jyutcitzi Johab PMingLiU",
+                "utf16_length": 5
+              },
+              {
+                "utf16_length": 1,
+                "glyph_count": 1,
+                "advances_em": [
+                  1000
+                ],
+                "family": "PingFang HK",
+                "gids": [
+                  31520
+                ],
+                "utf16_location": 7,
+                "scalars": [
+                  "6F22"
+                ],
+                "ps": "PingFangHK-Regular"
+              }
+            ],
+            "declared_ps": "Helvetica",
+            "declared_family": "Helvetica"
+          },
+          "legacy_亻": {
+            "tk_em": 1000,
+            "ct_em": 1000,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "declared_ps": "Helvetica",
+            "runs": [
+              {
+                "utf16_length": 4,
+                "scalars": [
+                  "109000",
+                  "200D",
+                  "4EBB"
+                ],
+                "advances_em": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "glyph_count": 5,
+                "utf16_location": 0,
+                "gids": [
+                  594,
+                  29811,
+                  727,
+                  29811,
+                  19200
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular"
+              }
+            ],
+            "declared_family": "Helvetica"
+          }
+        }
+      },
+      {
+        "name": "Playfair Display",
+        "resolved": true,
+        "family": "Playfair Display",
+        "cascades": {
+          "en": [
+            "Helvetica",
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangHK-Regular",
+            "PingFangSC-Regular",
+            "PingFangSC-Regular",
+            "PingFangTC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangSC-Regular",
+            "PingFangMO-Regular",
+            "PingFangSC-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Helvetica",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ],
+          "zh-Hans": [
+            "Helvetica",
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangSC-Regular",
+            "PingFangTC-Regular",
+            "PingFangHK-Regular",
+            "PingFangSC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangSC-Regular",
+            "PingFangMO-Regular",
+            "PingFangSC-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Helvetica",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ],
+          "zh-Hant": [
+            "Helvetica",
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangHK-Regular",
+            "PingFangSC-Regular",
+            "PingFangSC-Regular",
+            "PingFangTC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangSC-Regular",
+            "PingFangMO-Regular",
+            "PingFangSC-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Helvetica",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ]
+        },
+        "ps": "PlayfairDisplay-Regular",
+        "items": {
+          "legacy_亻": {
+            "declared_family": "Playfair Display",
+            "declared_ps": "PlayfairDisplay-Regular",
+            "tk_em": 1000,
+            "runs": [
+              {
+                "utf16_location": 0,
+                "glyph_count": 1,
+                "advances_em": [
+                  1000
+                ],
+                "utf16_length": 3,
+                "scalars": [
+                  "109000",
+                  "200D"
+                ],
+                "gids": [
+                  19569
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "family": "Jyutcitzi Johab PMingLiU"
+              },
+              {
+                "gids": [
+                  38247
+                ],
+                "family": "PingFang HK",
+                "utf16_location": 3,
+                "advances_em": [
+                  1000
+                ],
+                "scalars": [
+                  "4EBB"
+                ],
+                "ps": "PingFangHK-Regular",
+                "utf16_length": 1,
+                "glyph_count": 1
+              }
+            ],
+            "ct_em": 2000,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ]
+          },
+          "seat_zwj_mirror": {
+            "declared_ps": "PlayfairDisplay-Regular",
+            "runs": [
+              {
+                "gids": [
+                  19569
+                ],
+                "utf16_location": 0,
+                "scalars": [
+                  "109000",
+                  "200D"
+                ],
+                "utf16_length": 3,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "glyph_count": 1,
+                "advances_em": [
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU"
+              },
+              {
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "gids": [
+                  225
+                ],
+                "utf16_length": 2,
+                "family": "Jyutcitzi Johab PMingLiU",
+                "utf16_location": 3,
+                "advances_em": [
+                  1000
+                ],
+                "scalars": [
+                  "F73E6"
+                ],
+                "glyph_count": 1
+              }
+            ],
+            "ct_em": 2000,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "declared_family": "Playfair Display",
+            "tk_em": 1000
+          },
+          "bare_seat": {
+            "declared_ps": "PlayfairDisplay-Regular",
+            "runs": [
+              {
+                "scalars": [
+                  "109000"
+                ],
+                "advances_em": [
+                  1000
+                ],
+                "gids": [
+                  19569
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "utf16_location": 0,
+                "utf16_length": 2,
+                "glyph_count": 1,
+                "ps": "JyutcitziJohabPmingliu-Regular"
+              }
+            ],
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "declared_family": "Playfair Display",
+            "tk_em": 1000,
+            "ct_em": 1000
+          },
+          "mixed": {
+            "declared_family": "Playfair Display",
+            "declared_ps": "PlayfairDisplay-Regular",
+            "tk_em": 3061,
+            "ct_em": 4061,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular",
+              "PingFangHK-Regular",
+              "PlayfairDisplay-Regular"
+            ],
+            "runs": [
+              {
+                "glyph_count": 2,
+                "scalars": [
+                  "0061",
+                  "0062"
+                ],
+                "family": "Playfair Display",
+                "ps": "PlayfairDisplay-Regular",
+                "utf16_length": 2,
+                "gids": [
+                  190,
+                  214
+                ],
+                "advances_em": [
+                  498,
+                  563
+                ],
+                "utf16_location": 0
+              },
+              {
+                "utf16_location": 2,
+                "utf16_length": 3,
+                "gids": [
+                  19569
+                ],
+                "glyph_count": 1,
+                "advances_em": [
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "scalars": [
+                  "109000",
+                  "200D"
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular"
+              },
+              {
+                "utf16_location": 5,
+                "scalars": [
+                  "F73E6"
+                ],
+                "glyph_count": 1,
+                "gids": [
+                  225
+                ],
+                "advances_em": [
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "utf16_length": 2
+              },
+              {
+                "advances_em": [
+                  1000
+                ],
+                "utf16_location": 7,
+                "gids": [
+                  31520
+                ],
+                "utf16_length": 1,
+                "ps": "PingFangHK-Regular",
+                "scalars": [
+                  "6F22"
+                ],
+                "glyph_count": 1,
+                "family": "PingFang HK"
+              }
+            ]
+          },
+          "ime_sdwx": {
+            "ct_em": 4000,
+            "declared_ps": "PlayfairDisplay-Regular",
+            "tk_em": 1000,
+            "declared_family": "Playfair Display",
+            "runs": [
+              {
+                "glyph_count": 1,
+                "scalars": [
+                  "10F00A",
+                  "200D"
+                ],
+                "gids": [
+                  21
+                ],
+                "utf16_location": 0,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "family": "Jyutcitzi Johab PMingLiU",
+                "advances_em": [
+                  1000
+                ],
+                "utf16_length": 3
+              },
+              {
+                "utf16_length": 3,
+                "utf16_location": 3,
+                "gids": [
+                  9
+                ],
+                "advances_em": [
+                  1000
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "family": "Jyutcitzi Johab PMingLiU",
+                "glyph_count": 1,
+                "scalars": [
+                  "10F004",
+                  "200D"
+                ]
+              },
+              {
+                "family": "Jyutcitzi Johab PMingLiU",
+                "gids": [
+                  37
+                ],
+                "scalars": [
+                  "10F012",
+                  "200D"
+                ],
+                "utf16_location": 6,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "glyph_count": 1,
+                "advances_em": [
+                  1000
+                ],
+                "utf16_length": 3
+              },
+              {
+                "family": "Jyutcitzi Johab PMingLiU",
+                "gids": [
+                  225
+                ],
+                "glyph_count": 1,
+                "utf16_length": 2,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "utf16_location": 9,
+                "scalars": [
+                  "F73E6"
+                ],
+                "advances_em": [
+                  1000
+                ]
+              }
+            ],
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ]
+          }
+        }
+      },
+      {
+        "name": "PingFang SC",
+        "ps": "PingFangSC-Regular",
+        "family": "PingFang SC",
+        "cascades": {
+          "zh-Hans": [
+            "Helvetica",
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangTC-Regular",
+            "PingFangHK-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangMO-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Helvetica",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ],
+          "en": [
+            "Helvetica",
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangHK-Regular",
+            "PingFangTC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangMO-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Helvetica",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ],
+          "zh-Hant": [
+            "Helvetica",
+            "LucidaGrande",
+            ".AppleSymbolsFB",
+            "PingFangHK-Regular",
+            "PingFangTC-Regular",
+            "HiraginoSans-W3",
+            "HiraginoSansGB-W3",
+            "AppleSDGothicNeo-Regular",
+            "PingFangTC-Regular",
+            "PingFangMO-Regular",
+            "GeezaPro",
+            "NotoNastaliqUrdu",
+            "NotoSansMyanmar-Regular",
+            "NotoSansZawgyi-Regular",
+            "Thonburi",
+            "KohinoorDevanagari-Regular",
+            "Kailasa",
+            "KohinoorBangla-Regular",
+            "KohinoorGujarati-Regular",
+            "MuktaMahee-Regular",
+            "NotoSansKannada-Regular",
+            "KhmerSangamMN",
+            "LaoSangamMN",
+            "MalayalamSangamMN",
+            "NotoSansOriya",
+            "SinhalaSangamMN",
+            "TamilSangamMN",
+            "KohinoorTelugu-Regular",
+            "NotoSansArmenian-Regular",
+            "EuphemiaUCAS",
+            "Helvetica",
+            "Menlo-Regular",
+            "AppleSymbols",
+            "STIXTwoMath-Regular",
+            "Galvji",
+            "KefaIII-Regular",
+            "AppleColorEmoji"
+          ]
+        },
+        "items": {
+          "ime_sdwx": {
+            "declared_family": "PingFang SC",
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "ct_em": 4000,
+            "declared_ps": "PingFangSC-Regular",
+            "tk_em": 1000,
+            "runs": [
+              {
+                "advances_em": [
+                  1000
+                ],
+                "utf16_length": 3,
+                "utf16_location": 0,
+                "gids": [
+                  21
+                ],
+                "glyph_count": 1,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "family": "Jyutcitzi Johab PMingLiU",
+                "scalars": [
+                  "10F00A",
+                  "200D"
+                ]
+              },
+              {
+                "utf16_location": 3,
+                "advances_em": [
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "glyph_count": 1,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "utf16_length": 3,
+                "scalars": [
+                  "10F004",
+                  "200D"
+                ],
+                "gids": [
+                  9
+                ]
+              },
+              {
+                "advances_em": [
+                  1000
+                ],
+                "utf16_location": 6,
+                "utf16_length": 3,
+                "family": "Jyutcitzi Johab PMingLiU",
+                "gids": [
+                  37
+                ],
+                "glyph_count": 1,
+                "scalars": [
+                  "10F012",
+                  "200D"
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular"
+              },
+              {
+                "advances_em": [
+                  1000
+                ],
+                "scalars": [
+                  "F73E6"
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "utf16_location": 9,
+                "glyph_count": 1,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "utf16_length": 2,
+                "gids": [
+                  225
+                ]
+              }
+            ]
+          },
+          "bare_seat": {
+            "declared_ps": "PingFangSC-Regular",
+            "tk_em": 1000,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "ct_em": 1000,
+            "runs": [
+              {
+                "utf16_length": 2,
+                "family": "Jyutcitzi Johab PMingLiU",
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "glyph_count": 1,
+                "utf16_location": 0,
+                "gids": [
+                  19569
+                ],
+                "scalars": [
+                  "109000"
+                ],
+                "advances_em": [
+                  1000
+                ]
+              }
+            ],
+            "declared_family": "PingFang SC"
+          },
+          "seat_zwj_mirror": {
+            "declared_family": "PingFang SC",
+            "declared_ps": "PingFangSC-Regular",
+            "tk_em": 1000,
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular"
+            ],
+            "ct_em": 2000,
+            "runs": [
+              {
+                "glyph_count": 1,
+                "gids": [
+                  19569
+                ],
+                "utf16_location": 0,
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "family": "Jyutcitzi Johab PMingLiU",
+                "utf16_length": 3,
+                "advances_em": [
+                  1000
+                ],
+                "scalars": [
+                  "109000",
+                  "200D"
+                ]
+              },
+              {
+                "gids": [
+                  225
+                ],
+                "utf16_length": 2,
+                "scalars": [
+                  "F73E6"
+                ],
+                "utf16_location": 3,
+                "family": "Jyutcitzi Johab PMingLiU",
+                "advances_em": [
+                  1000
+                ],
+                "glyph_count": 1,
+                "ps": "JyutcitziJohabPmingliu-Regular"
+              }
+            ]
+          },
+          "mixed": {
+            "runs": [
+              {
+                "advances_em": [
+                  559.7003784179688,
+                  586.3004760742186
+                ],
+                "gids": [
+                  19,
+                  58
+                ],
+                "utf16_length": 2,
+                "ps": "PingFangSC-Regular",
+                "utf16_location": 0,
+                "glyph_count": 2,
+                "scalars": [
+                  "0061",
+                  "0062"
+                ],
+                "family": "PingFang SC"
+              },
+              {
+                "gids": [
+                  19569
+                ],
+                "utf16_length": 3,
+                "advances_em": [
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU",
+                "scalars": [
+                  "109000",
+                  "200D"
+                ],
+                "utf16_location": 2,
+                "glyph_count": 1,
+                "ps": "JyutcitziJohabPmingliu-Regular"
+              },
+              {
+                "family": "Jyutcitzi Johab PMingLiU",
+                "glyph_count": 1,
+                "advances_em": [
+                  1000
+                ],
+                "utf16_location": 5,
+                "utf16_length": 2,
+                "gids": [
+                  225
+                ],
+                "scalars": [
+                  "F73E6"
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular"
+              },
+              {
+                "family": "PingFang SC",
+                "utf16_length": 1,
+                "ps": "PingFangSC-Regular",
+                "advances_em": [
+                  1000
+                ],
+                "utf16_location": 7,
+                "gids": [
+                  707
+                ],
+                "glyph_count": 1,
+                "scalars": [
+                  "6F22"
+                ]
+              }
+            ],
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular",
+              "PingFangSC-Regular"
+            ],
+            "ct_em": 4146.0008544921875,
+            "tk_em": 3146.0008544921875,
+            "declared_ps": "PingFangSC-Regular",
+            "declared_family": "PingFang SC"
+          },
+          "legacy_亻": {
+            "declared_family": "PingFang SC",
+            "runs": [
+              {
+                "utf16_location": 0,
+                "scalars": [
+                  "109000",
+                  "200D"
+                ],
+                "glyph_count": 1,
+                "utf16_length": 3,
+                "gids": [
+                  19569
+                ],
+                "ps": "JyutcitziJohabPmingliu-Regular",
+                "advances_em": [
+                  1000
+                ],
+                "family": "Jyutcitzi Johab PMingLiU"
+              },
+              {
+                "gids": [
+                  17014
+                ],
+                "glyph_count": 1,
+                "ps": "PingFangSC-Regular",
+                "family": "PingFang SC",
+                "scalars": [
+                  "4EBB"
+                ],
+                "utf16_location": 3,
+                "advances_em": [
+                  1000
+                ],
+                "utf16_length": 1
+              }
+            ],
+            "tk_declared_fonts": [
+              "JyutcitziJohabPmingliu-Regular",
+              "PingFangSC-Regular"
+            ],
+            "ct_em": 2000,
+            "declared_ps": "PingFangSC-Regular",
+            "tk_em": 2000
+          }
+        },
+        "resolved": true
+      }
+    ],
+    "point_size": 22
+  }
+}

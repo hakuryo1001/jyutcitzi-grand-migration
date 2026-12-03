@@ -5,8 +5,10 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from fontTools.misc.transform import Transform
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from build.compile_real import (
@@ -64,18 +66,82 @@ class _PathOnlyPen:
         return " ".join(self.parts)
 
 
-def _glyph_to_svg_d(src_gs, name: str) -> tuple[str, tuple[float, float, float, float] | None]:
+def _glyph_to_svg_d(
+    src_gs, name: str, *, scale: float = 1.0
+) -> tuple[str, tuple[float, float, float, float] | None]:
     pen = SVGPathPen(src_gs)
     bp = BoundsPen(src_gs)
+    draw_pen: object = pen
+    draw_bp: object = bp
+    if scale != 1.0:
+        t = Transform(scale, 0, 0, scale, 0, 0)
+        draw_pen = TransformPen(pen, t)
+        draw_bp = TransformPen(bp, t)
     try:
-        src_gs[name].draw(bp)
-        src_gs[name].draw(pen)
+        src_gs[name].draw(draw_bp)
+        src_gs[name].draw(draw_pen)
     except Exception:
         return "", None
     return pen.getCommands(), bp.bounds
 
 
-@lru_cache(maxsize=4)
+def _babelstone_path() -> Path | None:
+    """Installed BabelStone Han. Not a repo subset."""
+    names = ("BabelStoneHan.ttf", "BabelStone Han.ttf")
+    roots = (
+        Path.home() / "Library" / "Fonts",
+        Path("/Library/Fonts"),
+        Path("/System/Library/Fonts"),
+        Path("/System/Library/Fonts/Supplemental"),
+    )
+    for root in roots:
+        for name in names:
+            path = root / name
+            if path.is_file():
+                return path
+    return None
+
+
+@lru_cache(maxsize=1)
+def _open_babelstone() -> dict | None:
+    path = _babelstone_path()
+    if path is None:
+        return None
+    font, gs, cmap, upm = _open_host(str(path))
+    return {"font": font, "gs": gs, "cmap": cmap, "upm": upm}
+
+
+def _single_cp(atom: str) -> int | None:
+    cp = None
+    n = 0
+    for ch in atom or "":
+        n += 1
+        if n > 1:
+            return None
+        cp = ord(ch)
+    return cp
+
+
+def _babelstone_outline(host: dict, atom: str) -> dict | None:
+    """Scale a BabelStone Han glyph into the face em when the host has no outline."""
+    cp = _single_cp(atom)
+    src = _open_babelstone()
+    if cp is None or src is None or cp not in src["cmap"]:
+        return None
+    scale = float(host.get("upm") or 1000) / float(src["upm"] or 1024)
+    d, bounds = _glyph_to_svg_d(src["gs"], src["cmap"][cp], scale=scale)
+    if not d or bounds is None:
+        return None
+    return {
+        "d": d,
+        "ink": list(bounds),
+        "src_box": None,
+        "mode": "stretch",
+        "tag": "babelstone",
+    }
+
+
+@lru_cache(maxsize=8)
 def _open_host(letter_source: str) -> tuple[object, object, dict, int]:
     src = TTFont(letter_source)
     gs = src.getGlyphSet()
@@ -180,6 +246,9 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
             "mode": "stretch",
             "tag": tag,
         }
+    borrowed = _babelstone_outline(host, atom)
+    if borrowed is not None:
+        return borrowed
     return {
         "d": "",
         "ink": [0, 0, 1000, 1000],

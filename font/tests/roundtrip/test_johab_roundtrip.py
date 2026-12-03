@@ -54,6 +54,7 @@ def split_johab(j: str) -> list[str]:
 
 def main() -> int:
     fails = 0
+    ded = chr(dedicated_joiner_cp())
     for syl in CASES:
         for p in parse_syllable(syl):
             j = to_johab(p)
@@ -84,8 +85,11 @@ def main() -> int:
                 phon = to_johab(p)
                 if p.tone and phon.endswith(p.tone):
                     phon = phon[: -len(p.tone)]
-                ok_seat = sp == phon and compose(p) is not None
-                ok_rt = decompose(compose(p) or "") == phon
+                # Seat FEA still expands with U+200D; live to_johab uses the
+                # dedicated SPUA joiner. Compare after normalizing joiners.
+                phon_z = phon.replace(ded, JCZ_JOINER)
+                ok_seat = sp == phon_z and compose(p) is not None
+                ok_rt = decompose(compose(p) or "") == phon_z
                 commit = to_johab_commit(p)
                 if p.tone:
                     ok_commit = commit == (compose(p) or "") + p.tone

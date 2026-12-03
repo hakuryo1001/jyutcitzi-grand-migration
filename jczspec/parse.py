@@ -198,6 +198,8 @@ def parse_syllable(
             ):
                 _add(alt)
 
+    # Classical dual first; remaining-axis / cluster parses stay after.
+    out.sort(key=lambda p: 0 if p.kind == "classical" else 1)
     return out
 
 
