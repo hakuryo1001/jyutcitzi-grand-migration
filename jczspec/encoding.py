@@ -87,10 +87,6 @@ def ladder() -> tuple[str, ...]:
     return tuple(load_encoding()["ladder"])
 
 
-def pins() -> tuple[tuple[str, int], ...]:
-    return tuple((row["slot"], _hex(row["cp"])) for row in load_encoding()["pins"])
-
-
 def mirror_image(start: int, end: int, base: int) -> tuple[int, int]:
     return base, base + (end - start)
 
@@ -136,6 +132,5 @@ def _validate(data: dict) -> None:
     if not letter_lo <= joiner <= letter_hi:
         raise ValueError("joiner is outside the letter block")
 
-    pin_slots = [row["slot"] for row in data["pins"]]
-    if pin_slots != list(data["ladder"]):
-        raise ValueError("pins and the x-ladder name different slots")
+    if not data.get("ladder"):
+        raise ValueError("the x-ladder is empty")

@@ -1,9 +1,8 @@
 """Semanophore wrap encoding.
 
 Committed text names the radical by its frozen display mirror and nothing else.
-Slot and thickness live in the font, not in the text. A variation selector after
-a mirror is a reserved placement pin: nothing emits one, and the font draws it
-as the bare radical.
+The slot and the thickness are the radical's dictated rule. A caller may omit
+the slot, or pass that same slot. A different slot is refused.
 """
 
 from __future__ import annotations
@@ -11,14 +10,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .encoding import joiner_cp, ladder, mirror_blocks, pins, reserved_spans, spill_range
+from .encoding import joiner_cp, ladder, mirror_blocks, reserved_spans, spill_range
 
 REPO = Path(__file__).resolve().parents[1]
 SPEC = REPO / "spec"
-
-# VS1. VS15 (U+FE0E) and VS16 (U+FE0F) are text/emoji presentation and are never pins.
-VS_BASE = 0xFE00
-EMOJI_VS = frozenset({0xFE0E, 0xFE0F})
 
 # mirror = base + (cp - block_start). Rows live in spec/encoding.json.
 # Blocks with no row (Ext C and later, and Ext E / Ext G) use the spill pool.
@@ -33,10 +28,6 @@ LEGACY_SPUA_A = next(
 SPILL_BASE, SPILL_LIMIT = spill_range()
 SPILL_PATH = SPEC / "mirror_spill.json"
 
-# Reserved pins, in x-ladder order. Nothing emits these.
-# Later families take VS10–VS14 (U+FE09–U+FE0D), then U+E0100. Never VS15/VS16.
-SLOT_PINS: tuple[tuple[str, int], ...] = pins()
-PIN_CODEPOINTS: tuple[int, ...] = tuple(cp for _, cp in SLOT_PINS)
 PUBLISHED_LADDER: tuple[str, ...] = ladder()
 
 # Names the published ladder does not offer. They sort after it so a later
@@ -107,22 +98,6 @@ def mirror_cp(cp: int) -> int | None:
     return _load_spill().get(chr(cp))
 
 
-def is_pin(cp: int) -> bool:
-    if cp in EMOJI_VS:
-        return False
-    if 0xFE00 <= cp <= 0xFE0D:
-        return True
-    return 0xE0100 <= cp <= 0xE01EF
-
-
-def pin_for_slot(slot: str) -> str | None:
-    """Reserved selector for a slot. The encoder does not emit it."""
-    for name, cp in SLOT_PINS:
-        if name == slot:
-            return chr(cp)
-    return None
-
-
 def _known_semanophores(wrapslots: dict | None = None) -> set[str]:
     known = set(radical_slot_map(wrapslots))
     try:
@@ -153,25 +128,45 @@ def decode_mirror(ch: str, wrapslots: dict | None = None) -> str | None:
 
 
 def to_canonical(text: str, wrapslots: dict | None = None) -> str:
-    """Replace display mirrors with the real kanji and drop placement pins."""
+    """Replace display mirrors with the real kanji."""
     out: list[str] = []
     for ch in text:
-        if is_pin(ord(ch)):
-            continue
         rec = decode_mirror(ch, wrapslots)
         out.append(rec if rec is not None else ch)
     return "".join(out)
 
 
+def dictated_slot(char: str, wrapslots: dict | None = None) -> str | None:
+    """The one slot this radical is allowed to occupy."""
+    if wrapslots is not None:
+        slots = radical_slot_map(wrapslots).get(char) or []
+        return slots[0] if slots else None
+    from .semanophores import default_slot_for
+
+    slot = default_slot_for(char)
+    if slot:
+        return slot
+    try:
+        from .semanophore_ledger import ledger_row
+    except Exception:
+        return None
+    row = ledger_row(char)
+    if row and isinstance(row.get("slot"), str):
+        return row["slot"]
+    return None
+
+
 def encode_semanophore(
     char: str, wrap: str | None = None, wrapslots: dict | None = None
 ) -> str:
-    """Display form of a radical. ``wrap`` is ignored: the font chooses placement.
+    """Display mirror of a radical. The commit names the radical only.
+
+    ``wrap``, when given, must be that radical's dictated slot. Omitting it
+    returns the mirror. A different slot raises ValueError.
 
     Raises MissingMirror when the radical has no frozen mirror. Never falls
     back to the raw hanzi (a host CJK face can peel that off the cluster).
     """
-    del wrap  # slot is font data
     if not char:
         raise MissingMirror("empty semanophore")
     base = char
@@ -181,6 +176,12 @@ def encode_semanophore(
             base = rec
     if len(base) != 1:
         raise MissingMirror(f"not a single radical: {char!r}")
+    if wrap is not None:
+        slot = dictated_slot(base, wrapslots)
+        if wrap != slot:
+            raise ValueError(
+                f"spatial rule for {base!r} is {slot}, not {wrap}"
+            )
     m = mirror_cp(ord(base))
     if m is None:
         raise MissingMirror(f"no display mirror for {base!r} (U+{ord(base):04X})")
@@ -214,7 +215,7 @@ def radical_slot_map(wrapslots: dict | None = None) -> dict[str, list[str]]:
 
 
 def default_wrap(char: str, wrapslots: dict | None = None) -> str | None:
-    """Current font slot. Used by IDS export, not by committed text."""
+    """Dictated slot. Used by IDS export, not stored in committed text."""
     slots = radical_slot_map(wrapslots).get(char) or []
     return slots[0] if slots else None
 
@@ -222,8 +223,7 @@ def default_wrap(char: str, wrapslots: dict | None = None) -> str | None:
 def all_semanophore_rows(wrapslots: dict | None = None) -> list[dict]:
     """Flat list of {char, cp, wrap, mirror} for the font / RIME.
 
-    One row per radical. Pins are not per-row: every mirror accepts every
-    reserved pin as an alias of the bare glyph.
+    One row per radical. The wrap is that radical's dictated slot.
     """
     wrapslots = wrapslots or load_wrapslots()
     rows: list[dict] = []
@@ -246,14 +246,11 @@ def all_semanophore_rows(wrapslots: dict | None = None) -> list[dict]:
 
 
 def wrapslots_with_vs(wrapslots: dict | None = None) -> dict:
-    """Annotate wrapslots with the reserved pin table. Pins are not emitted."""
+    """Return wrapslots with any old placement-pin table removed."""
     wrapslots = wrapslots or load_wrapslots()
     out = dict(wrapslots)
-    out["pins"] = {slot: hex(cp) for slot, cp in SLOT_PINS}
-    out["note_pins"] = (
-        "Reserved placement pins, not emitted. Bare mirror means "
-        "'wherever this font puts the radical'. VS15/VS16 are never pins."
-    )
+    out.pop("pins", None)
+    out.pop("note_pins", None)
     return out
 
 

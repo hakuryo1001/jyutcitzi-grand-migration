@@ -55,17 +55,6 @@
     "end": "0x10FFFD",
     "note": "Not allocated."
   },
-  "pins": [
-    {"slot": "s-left", "cp": "0xFE00"},
-    {"slot": "s-right", "cp": "0xFE01"},
-    {"slot": "s-top", "cp": "0xFE02"},
-    {"slot": "s-bottom", "cp": "0xFE03"},
-    {"slot": "s-surrounding", "cp": "0xFE04"},
-    {"slot": "s-cap", "cp": "0xFE05"},
-    {"slot": "s-top-left-cover", "cp": "0xFE06"},
-    {"slot": "s-top-right-cover", "cp": "0xFE07"},
-    {"slot": "s-bottom-left-support", "cp": "0xFE08"}
-  ],
   "ladder": [
     "s-left",
     "s-right",
@@ -77,5 +66,5 @@
     "s-top-right-cover",
     "s-bottom-left-support"
   ],
-  "ladder_note": "Append-only. A new wrap family is added at the end. Nothing emits the pins; they are reserved, one per ladder entry, in this order. Later families take VS10–VS14 (U+FE09–U+FE0D), then U+E0100. VS15 and VS16 are never pins."
+  "ladder_note": "Append-only. A new wrap family is added at the end. The ladder is menu order. It does not assign a variation selector to a slot."
 }

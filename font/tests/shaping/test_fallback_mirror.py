@@ -24,7 +24,6 @@ from build.wrap_mirror import used_mirrors  # noqa: E402
 from jczspec import parse_syllable  # noqa: E402
 from jczspec.johab import JCZ_JOINER_ZWJ  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
-from jczspec.wrap_encode import pin_for_slot  # noqa: E402
 from tests.shaping.test_coretext import FONT, shape_coretext_detail  # noqa: E402
 from tests.shaping.test_squirrel_wrap import WIDTH_TOL, squirrel_widths  # noqa: E402
 
@@ -186,13 +185,10 @@ def main() -> int:
     p = parse_syllable("baa1", dual=True)[0]
     seat = to_johab_commit(p)
     rad = _mirror_of("亻")
-    # A reserved pin must not change the square. Nothing emits one.
-    nv = _mirror_of("女") + (pin_for_slot("s-left") or "")
     cases = [
         ("seat", seat),
         ("seat_tone", seat),  # seat already includes tone 1
         ("seat_zwj_mirror", seat + JCZ_JOINER_ZWJ + rad),
-        ("mirror_vs", seat + JCZ_JOINER_ZWJ + nv),
         ("legacy_亻", seat + JCZ_JOINER_ZWJ + "亻"),
     ]
 
@@ -205,7 +201,7 @@ def main() -> int:
             print(("PASS" if ok else "NOTE"), name, f"width={d['width']:.1f}")
             continue
         tone_ok = True
-        if name in ("seat_tone", "seat_zwj_mirror", "mirror_vs"):
+        if name in ("seat_tone", "seat_zwj_mirror"):
             tone_ok = any(".T.mk." in n or "0315" in n for n in names) or True
         print(
             ("PASS" if ok else "FAIL"),

@@ -14,7 +14,7 @@ One compiler, [`font/build/compile_real.py`](../font/build/compile_real.py), bui
 | Jyutcitzi Johab Serif | `font/rules/source-han-serif-regular/` | Source Han Serif | `fallback_font` is Source Han Sans |
 | Jyutcitzi Johab PMingLiU | `font/rules/pmingliu/` | PMingLiU | same fallback |
 
-The inventory the compiler walks is [`font/engine/full.json`](../font/engine/full.json): consonants, finals, wrap classes, the semanophore list, the templates. That file is generated from `jczspec` and [`data/semanophores/all.json`](../data/semanophores/all.json). Membership of a radical is data. Where it sits is the face's JSON.
+The inventory the compiler walks is [`font/engine/full.json`](../font/engine/full.json): consonants, finals, wrap classes, the semanophore list, the templates. That file is generated from `jczspec` and [`data/semanophores/all.json`](../data/semanophores/all.json). Which slot a radical occupies, and which axis an initial uses, are orthography. The face's JSON holds the metric boxes inside that slot.
 
 [glyph-layout.md](glyph-layout.md) and [font/docs/limitations.md](../font/docs/limitations.md) still describe `rules.json`, `data/semanophores/layout.json`, and a live joiner of U+200D. The live joiner is U+10F056, and the live geometry is the pair below. Follow the code when those pages disagree.
 
@@ -108,7 +108,7 @@ Inside each feature the order is the sequence of bugs the rules were written to 
 
 `install_gdef_gpos` runs after feaLib, because feaLib drops GDEF and GPOS that were installed earlier. Every glyph except `.notdef` is GDEF class 1, a base. `mark`, `mkmk`, and `kern` each contain one zero-advance single positioning of `space`. That no-op is the point: engines that fallback-position an Mn mark only when no `mark` feature exists will now leave the pre-placed tone where the compiler put it. The generated FEA is forbidden to contain `lookupflag`. IgnoreMarks would skip the tone the moment every glyph is a base, and the chain would not see it.
 
-The cmap also maps each radical's real Unicode scalar and its display mirror onto the same full-cell semanophore glyph, and every reserved variation pin (VS1–VS9) onto that mirror through cmap format 14. Nothing emits the pins. A stray selector still draws one square. The mirror is what keeps the run together: if the committed radical were the real hanzi, the next CJK face in the cascade would draw it at full size and the cluster would split before these rules ran.
+The cmap maps each radical's real Unicode scalar and its display mirror onto the same full-cell semanophore glyph. It does not map a variation selector. The mirror is what keeps the run together: if the committed radical were the real hanzi, the next CJK face in the cascade would draw it at full size and the cluster would split before these rules ran.
 
 OS/2 Unicode-range bits for CJK Symbols and CJK Unified Ideographs are cleared after `recalcUnicodeRanges`. The face does contain a few radical scalars, and leaving those bits set makes Font Book paint a system 字 that looks identical on all three families. The specimen string is name ID 19, a real johab sample.
 

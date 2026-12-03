@@ -24,8 +24,9 @@ def _empty() -> dict:
         "edition": 1,
         "note": (
             "Edition 1 is the first published list. After this edition the "
-            "ledger only grows. Mirrors never change. Status, slot, thickness, "
-            "and superseded_by may. A row is never removed."
+            "ledger only grows. Mirrors, slots, and thicknesses never change. "
+            "Status and superseded_by may. A row is never removed. Adding a "
+            "radical appends one slot and one thickness."
         ),
         "radicals": {},
     }
@@ -141,6 +142,15 @@ def sync_ledger(existing: dict | None = None) -> dict:
             raise ValueError(
                 f"mirror for {ch!r} changed from {prev.get('mirror')} to {row['mirror']}"
             )
+        if prev is not None and prev.get("slot") != row["slot"]:
+            raise ValueError(
+                f"slot for {ch!r} changed from {prev.get('slot')} to {row['slot']}"
+            )
+        if prev is not None and prev.get("thickness") != row.get("thickness"):
+            raise ValueError(
+                f"thickness for {ch!r} changed from {prev.get('thickness')} "
+                f"to {row.get('thickness')}"
+            )
         kept = {}
         if prev and prev.get("superseded_by"):
             kept["superseded_by"] = prev["superseded_by"]
@@ -149,7 +159,8 @@ def sync_ledger(existing: dict | None = None) -> dict:
         if ch not in active and row.get("status") != "retired":
             row["status"] = "retired"
         if ch not in active:
-            merged[ch] = _place_row(row)
+            # Retirement flips status. It does not rewrite the slot or thickness.
+            merged[ch] = row
     missing = [ch for ch in old_rows if ch not in merged]
     if missing:
         raise ValueError(f"ledger rows removed: {''.join(missing)}")
@@ -171,6 +182,15 @@ def assert_superset(base: dict, new: dict) -> None:
         if row.get("mirror") != prev.get("mirror"):
             raise AssertionError(
                 f"mirror for {ch!r} changed from {prev.get('mirror')} to {row.get('mirror')}"
+            )
+        if row.get("slot") != prev.get("slot"):
+            raise AssertionError(
+                f"slot for {ch!r} changed from {prev.get('slot')} to {row.get('slot')}"
+            )
+        if row.get("thickness") != prev.get("thickness"):
+            raise AssertionError(
+                f"thickness for {ch!r} changed from {prev.get('thickness')} "
+                f"to {row.get('thickness')}"
             )
 
 

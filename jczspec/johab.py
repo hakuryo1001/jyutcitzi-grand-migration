@@ -215,9 +215,9 @@ def to_johab(
     Live default joiner is the dedicated SPUA seat (cmap alias of ``jcz.J``).
     ``U+200D`` still maps to the same glyph; it splits into multiple johab
     CTRuns under Playfair / PingFang default cascade. Tone is a combining
-    mark appended with no joiner. ``wrapped_semanophore`` is a radical char,
-    or ``(char, wrap_slot)``. The slot is ignored: committed text is the
-    frozen display mirror only.
+    mark appended with no joiner.     ``wrapped_semanophore`` is a radical char,
+    or ``(char, wrap_slot)``. The slot, when given, must be that radical's
+    dictated slot. Committed text is the frozen display mirror only.
     Pass use_dedicated_joiner=False to emit ZWJ (old documents / alias tests).
     """
     j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER_ZWJ
@@ -264,7 +264,7 @@ def to_johab_linear(
         else:
             chars.append(a)
     if ch:
-        # Linear copy-out is the real hanzi. Placement is not stored.
+        # Linear copy-out is the real hanzi. The spatial rule is not stored.
         chars.append(ch)
     return "".join(chars)
 

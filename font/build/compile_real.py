@@ -117,14 +117,13 @@ def _map_semanophore(
 ) -> None:
     """Map the radical and its frozen mirror to one glyph.
 
-    Every reserved placement pin selects that same glyph. Pins are not
-    emitted; this keeps a stray selector from breaking the square.
-    ``vs_cp`` and ``is_default`` are accepted so older manifests still load.
+    A variation selector is not mapped. ``vs_cp`` and ``is_default`` are
+    accepted so older manifests still load.
     """
-    del vs_cp, is_default
+    del vs_cp, is_default, uvs_entries
     if seat_cp is None:
         return
-    from jczspec.wrap_encode import PIN_CODEPOINTS, MissingMirror
+    from jczspec.wrap_encode import MissingMirror
 
     m = mirror_cp(int(seat_cp))
     if m is None:
@@ -132,8 +131,6 @@ def _map_semanophore(
     if seat_cp not in cmap:
         cmap[int(seat_cp)] = glyph
     cmap[int(m)] = glyph
-    for pin in PIN_CODEPOINTS:
-        uvs_entries.append((int(m), int(pin), glyph))
 
 
 def _install_cmap14(font: TTFont, entries: list[tuple[int, int, str]]) -> None:

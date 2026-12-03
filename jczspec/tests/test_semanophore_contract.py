@@ -1,7 +1,7 @@
-"""Slot-free semanophore contract.
+"""Semanophore contract.
 
-Committed text names the radical. Moving it in all.json does not change
-those bytes. The ledger only grows.
+Committed text names the radical. The slot and the thickness are orthography:
+moving either fails the check. The ledger only grows.
 """
 
 from __future__ import annotations
@@ -44,44 +44,34 @@ def test_ladder_matches_inventory() -> None:
     assert slots == PUBLISHED_LADDER
 
 
-def test_encode_ignores_slot() -> None:
-    left = encode_semanophore("亻", "s-left")
-    bottom = encode_semanophore("亻", "s-bottom")
-    assert left == bottom == "\U000F73E6"
+def test_encode_names_the_radical_only() -> None:
+    bare = encode_semanophore("亻")
+    own = encode_semanophore("亻", "s-left")
+    assert bare == own == "\U000F73E6"
+    try:
+        encode_semanophore("亻", "s-bottom")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a different slot was accepted")
     # Ext-B formula row. The old seat block no longer covers this address.
     assert encode_semanophore("𩠐") == "\U00109810"
-    assert to_canonical(left + "\ufe00") == "亻"
+    assert to_canonical(bare) == "亻"
     assert decode_mirror("\U0010B000") is None  # seat, not a mirror
 
 
-def test_moving_slots_keeps_corpus() -> None:
-    inv = load_classified_inventory()
-    radicals = [ch for s in inv["slots"] for ch in s["radicals"][:3]]
-    romans = ["baa", "kis", "baams"]
-
-    def corpus(path: Path | None) -> list[str]:
-        from jczspec.semanophores import default_slot_for
-
-        out = []
-        for rom in romans:
-            parse = parse_syllable(rom, dual=True)[0]
-            for ch in radicals:
-                wrap = default_slot_for(ch, path) or "s-left"
-                out.append(to_johab(parse, wrapped_semanophore=(ch, wrap)))
-        return out
-
-    before = corpus(None)
+def test_moving_a_slot_is_refused() -> None:
     data = json.loads((REPO / "data/semanophores/all.json").read_text(encoding="utf-8"))
-    # Move the first left radical to the bottom list.
     left = data["classified"]["⿰"]["s-left"]["thin"]
     moved = left.pop(0)
     data["classified"]["⿱"]["s-bottom"]["thick"].append(moved)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "all.json"
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        after = corpus(path)
-    assert before == after
-    assert moved
+        problems = check_semanophores(path)
+    assert any(
+        p.startswith("spatial rule changed") and moved in p for p in problems
+    ), problems
 
 
 def test_ids_import_strips_structure() -> None:
@@ -95,10 +85,11 @@ def test_ids_import_strips_structure() -> None:
     linear = to_johab_linear(parse, wrapped_semanophore=("亻", "s-top"))
     assert "亻" in linear
     assert not any(_pua(ch) for ch in linear)
-    # Copy-out of committed text recovers the hanzi and drops a stray pin.
+    # Copy-out recovers the hanzi. A variation selector is not a placement pin.
     committed = to_johab(parse, wrapped_semanophore="亻")
     plain = to_canonical(committed + "\ufe00")
     assert "亻" in plain
+    assert "\ufe00" in plain
     assert "\U000F73E6" not in plain
 
 
@@ -162,8 +153,8 @@ def main() -> int:
     fails = 0
     tests = [
         test_ladder_matches_inventory,
-        test_encode_ignores_slot,
-        test_moving_slots_keeps_corpus,
+        test_encode_names_the_radical_only,
+        test_moving_a_slot_is_refused,
         test_ids_import_strips_structure,
         test_missing_mirror_refused,
         test_cross_slot_is_an_error,

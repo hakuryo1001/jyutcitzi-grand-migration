@@ -2,7 +2,8 @@
  * Segment johab decomposed text into atomic squares.
  *
  * One square is a closed seat, an open letter+joiner cluster, or either of
- * those plus a wrap tail (joiner + radical + optional VS + trailing Mn).
+ * those plus a wrap tail (joiner + radical + trailing Mn).
+ * A variation selector is not part of the square.
  * The live joiner is U+10F056. U+200D remains an alias.
  * Twin of font/samples/test_segment.py — keep the rules in lockstep.
  */
@@ -80,10 +81,6 @@
     ) {
       buf += chars[i] + chars[i + 1];
       i += 2;
-      if (i < chars.length && isVS(chars[i])) {
-        buf += chars[i];
-        i += 1;
-      }
       while (i < chars.length && MN.has(chars[i])) {
         buf += chars[i];
         i += 1;
@@ -122,10 +119,6 @@
           ) {
             buf += chars[i] + chars[i + 1];
             i += 2;
-            if (i < chars.length && isVS(chars[i])) {
-              buf += chars[i];
-              i += 1;
-            }
             continue;
           }
           if (MN.has(chars[i])) {

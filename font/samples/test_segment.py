@@ -109,9 +109,6 @@ def _consume_wrap_tail(chars: list[str], i: int, buf: str) -> tuple[int, str]:
     ):
         buf += chars[i] + chars[i + 1]
         i += 2
-        if i < len(chars) and is_vs(chars[i]):
-            buf += chars[i]
-            i += 1
         while i < len(chars) and chars[i] in MN:
             buf += chars[i]
             i += 1
@@ -146,9 +143,6 @@ def segment_squares(text: str) -> list[dict[str, str]]:
                 ):
                     buf += chars[i] + chars[i + 1]
                     i += 2
-                    if i < len(chars) and is_vs(chars[i]):
-                        buf += chars[i]
-                        i += 1
                     continue
                 if chars[i] in MN:
                     buf += chars[i]
@@ -217,11 +211,12 @@ def test_shou_zwj_she() -> None:
     assert squares == [text], squares
 
 
-def test_vs_wrap() -> None:
+def test_vs_is_not_a_square() -> None:
     text = _commit("baa") + ZWJ + "女" + VS1
     squares = _squares(text)
-    assert squares == [text], squares
-    assert VS1 in squares[0]
+    assert squares == [_commit("baa") + ZWJ + "女"], squares
+    units = segment_squares(text)
+    assert units[-1] == {"type": "other", "text": VS1}
 
 
 def test_extension_radical() -> None:
@@ -258,7 +253,7 @@ def main() -> int:
         test_sdw_cluster,
         test_baa_zwj_person,
         test_shou_zwj_she,
-        test_vs_wrap,
+        test_vs_is_not_a_square,
         test_extension_radical,
         test_two_squares_stay_two,
         test_js_ranges_match_spec,

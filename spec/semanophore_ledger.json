@@ -1,6 +1,6 @@
 {
   "edition": 1,
-  "note": "Edition 1 is the first published list. After this edition the ledger only grows. Mirrors never change. Status, slot, thickness, and superseded_by may. A row is never removed.",
+  "note": "Edition 1 is the first published list. After this edition the ledger only grows. Mirrors, slots, and thicknesses never change. Status and superseded_by may. A row is never removed. Adding a radical appends one slot and one thickness.",
   "radicals": {
     "⺈": {
       "mirror": "U+FDEF3",

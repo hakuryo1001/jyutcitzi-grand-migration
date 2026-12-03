@@ -121,9 +121,10 @@ def to_ids(
 
 
 def import_ids(text: str) -> str:
-    """Strip structure characters. Placement is not part of the identity.
+    """Strip structure characters.
 
-    The same IDS string imports to the same text in every font version.
-    A structure character is never turned into a placement pin.
+    The operators are a rendering of the frozen spatial rules. They are not
+    a choice a later face may reinterpret, and import does not store them.
+    The same IDS string imports to the same text under every face.
     """
     return "".join(ch for ch in text if not ("\u2ff0" <= ch <= "\u2fff"))

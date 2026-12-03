@@ -1368,17 +1368,5 @@
       "radicals_overrides": {},
       "subclasses": []
     }
-  ],
-  "pins": {
-    "s-left": "0xfe00",
-    "s-right": "0xfe01",
-    "s-top": "0xfe02",
-    "s-bottom": "0xfe03",
-    "s-surrounding": "0xfe04",
-    "s-cap": "0xfe05",
-    "s-top-left-cover": "0xfe06",
-    "s-top-right-cover": "0xfe07",
-    "s-bottom-left-support": "0xfe08"
-  },
-  "note_pins": "Reserved placement pins, not emitted. Bare mirror means 'wherever this font puts the radical'. VS15/VS16 are never pins."
+  ]
 }

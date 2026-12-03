@@ -4,7 +4,7 @@ This wiki documents the jyutcitzi standard and how this repository realises it w
 
 ## Goals
 
-1. **Compositional text.** A character's identity is its phonetic plus its semanophore. Johab text stores that. IDS is an export-time rendering of it through the current placement table. Display is a johab font (SPUA-B letter atoms + the dedicated joiner + OpenType `ccmp`) or an IDS renderer.
+1. **Compositional text.** A character's identity is its phonetic plus its semanophore. Johab text stores that. The spatial rules are frozen orthography: one axis per initial, one slot and one thickness per radical. IDS is an export-time rendering of those rules. Display is a johab font (SPUA-B letter atoms + the dedicated joiner + OpenType `ccmp`) or an IDS renderer.
 2. **Finite glyph budget.** Free semanophore pairing cannot mint one PUA seat per `(phonetic × radical × IDC)`. Fonts ship letter atoms, slot variants, and a narrow wrap set — not an unbounded cartesian product.
 3. **Leave goetsu alone.** Old BMP/SPUA-A jyutcitzi seats clash with goetsu-siauzy. Legacy maps live under [`data/legacy-pua/`](../data/legacy-pua/); the live font uses letter seats at `U+10F000+`.
 
@@ -12,7 +12,7 @@ This wiki documents the jyutcitzi standard and how this repository realises it w
 
 | Layer | What it is | What it is for |
 | --- | --- | --- |
-| **Recipe** | Phonetic + semanophore. IDS (e.g. `⿲⿳厶大禾円⿱夫厶`, optional one wrap) is how that looked when it was exported | The identity. IDS survives without our font; the structure character is the placement at export time, not part of the identity. |
+| **Recipe** | Phonetic + semanophore. IDS (e.g. `⿲⿳厶大禾円⿱夫厶`, optional one wrap) is the frozen rules rendered | The identity. IDS survives without our font. The structure character is that rendering, and import strips it. |
 | **Johab text** | SPUA-B letters at `U+10F000+` joined by the dedicated SPUA joiner (`jcz.J` at `U+10F056`); `U+200D` remains a cmap alias; the semanophore is its frozen display mirror | What the IME commits and the font shapes. |
 | **Picture** | OpenType `ccmp` slot variants in [`font/dist/`](../font/dist/) | Makes the johab sequence look like one CJK square. |
 

@@ -1,11 +1,38 @@
-"""Letter codepoints come from spec/letters.json and are not renumbered."""
+"""Letter codepoints and initial axes come from spec/letters.json and are frozen."""
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from jczspec.encoding import letter_range
-from jczspec.inventory import ALL_ATOMS
-from jczspec.johab import dedicated_joiner_cp, letters_json_payload, seats
+from jczspec.inventory import ALL_ATOMS, INITIAL_MODE
+from jczspec.johab import LETTERS_PATH, dedicated_joiner_cp, letters_json_payload, seats
 from jczspec.syllable_seat import SEAT_BASE, seat_count, seat_limit
+
+# Edition literal. Regenerating letters.json is not a way to flip an axis.
+EDITION_IDC = {
+    "比": "tb",
+    "并": "lr",
+    "文": "tb",
+    "夫": "lr",
+    "大": "tb",
+    "天": "tb",
+    "乃": "lr",
+    "力": "lr",
+    "止": "lr",
+    "此": "tb",
+    "厶": "tb",
+    "央": "tb",
+    "丩": "lr",
+    "臼": "tb",
+    "亾": "lr",
+    "乂": "tb",
+    "五": "tb",
+    "古": "lr",
+    "夸": "lr",
+    "禾": "tb",
+}
 
 
 def test_every_atom_has_a_frozen_row() -> None:
@@ -32,6 +59,15 @@ def test_payload_does_not_renumber() -> None:
         assert row["cp"] == table[atom]
 
 
+def test_initial_axis_is_frozen() -> None:
+    assert dict(INITIAL_MODE) == EDITION_IDC
+    data = json.loads(Path(LETTERS_PATH).read_text(encoding="utf-8"))
+    consonants = [row for row in data["letters"] if row.get("role") == "C"]
+    assert {row["atom"] for row in consonants} == set(EDITION_IDC)
+    for row in consonants:
+        assert row["idc"] == EDITION_IDC[row["atom"]]
+
+
 def test_seat_block_holds_the_closed_set() -> None:
     assert SEAT_BASE == 0x10B000
     assert SEAT_BASE + seat_count() - 1 <= seat_limit()
@@ -42,6 +78,7 @@ def main() -> int:
     for fn in (
         test_every_atom_has_a_frozen_row,
         test_payload_does_not_renumber,
+        test_initial_axis_is_frozen,
         test_seat_block_holds_the_closed_set,
     ):
         try:

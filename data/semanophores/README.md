@@ -10,7 +10,7 @@ The glyphs chosen here are not the "philosophical" ideals, but the visual glyphs
 | `experimental.json` | Lab-optional queue; not shipped. Holds radicals no shipping face can draw yet |
 | `rejected.json` | Culled from recent git history; not consumed. `from_experimental` is the experimental/unclassified queue drops; the rest are other inventory culls (e.g. one-placement). |
 
-Duplicates across different categories are never ever to be eliminated. A radical has one slot. Version 1 of the list is the radicals in `all.json`. Adding appends to `all.json`. Deleting after version 1 retires it in `spec/semanophore_ledger.json` (the font still draws it). Pre-v1 culls are in `rejected.json` under `pre_v1` and are not drawn. Replacing sets `superseded_by`. Moving it, or changing thin/medium/thick, redraws old documents in the new place; the bytes do not change. Placement pins (VS1–VS9) are reserved and not emitted.
+Duplicates across different categories are never ever to be eliminated. A radical has one slot and one thickness, and those are orthography, not a choice a later face makes. Version 1 of the list is the radicals in `all.json`. Adding appends to `all.json`. Deleting after version 1 retires it in `spec/semanophore_ledger.json` (the font still draws it, in the slot it had). Pre-v1 culls are in `rejected.json` under `pre_v1` and are not drawn. Replacing sets `superseded_by`. Changing an existing slot or thickness is an edition break: the ledger refuses it. The contract is [wiki/writing.md](../../wiki/writing.md).
 
 ## Some thoughts and decisions
 
