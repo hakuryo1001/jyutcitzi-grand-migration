@@ -36,14 +36,15 @@ Middle-dot (`·`) “web” orthography is **not** used. The retired precomposed
 
 ## Reading order
 
-1. [architecture.md](architecture.md) — packages, data flow, gates  
-2. [encoding.md](encoding.md) — classical duals, extended `ccc-[vc]-ccc`, IDS, johab text  
-3. [inventory.md](inventory.md) — letter atoms and finals  
-4. [glyph-layout.md](glyph-layout.md) — johab templates and slot variants  
-5. [pua-migration.md](pua-migration.md) — legacy maps only  
-6. [build.md](build.md) — venv, fonts, RIME, transliterate, tests  
-7. [rime.md](rime.md) / [transliterate.md](transliterate.md) — product surfaces  
-8. [later.md](later.md) — deferred work  
+1. [writing.md](writing.md) — the writing system and the input method  
+2. [architecture.md](architecture.md) — how a face is composed, the decisions, and what they cost later  
+3. [encoding.md](encoding.md) — classical duals, extended `ccc-[vc]-ccc`, IDS, johab text  
+4. [inventory.md](inventory.md) — letter atoms and finals  
+5. [glyph-layout.md](glyph-layout.md) — johab templates and slot variants  
+6. [pua-migration.md](pua-migration.md) — legacy maps only  
+7. [build.md](build.md) — venv, fonts, RIME, transliterate, tests  
+8. [rime.md](rime.md) / [transliterate.md](transliterate.md) — product surfaces  
+9. [later.md](later.md) — deferred work  
 
 ## Pipeline
 

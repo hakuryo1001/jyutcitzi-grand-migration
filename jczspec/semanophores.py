@@ -7,26 +7,18 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Iterator
 
+from .encoding import ladder
+
 REPO = Path(__file__).resolve().parents[1]
 ALL_JSON = REPO / "data" / "semanophores" / "all.json"
 
 # Kangxi Radicals block U+2F00..U+2FDF — host fonts often lack cmap.
 KANGXI_LO, KANGXI_HI = 0x2F00, 0x2FDF
 
-# Stable slot order (matches wrap_encode.WRAP_ORDER / all.json keys).
-SLOT_ORDER = [
-    "s-left",
-    "s-right",
-    "s-top",
-    "s-bottom",
-    "s-surrounding",
-    "s-cap",
-    "s-cup",
-    "s-left-parentheses",
-    "s-top-left-cover",
-    "s-top-right-cover",
-    "s-bottom-left-support",
-]
+# Published x-ladder, then names the ladder does not offer. A new family
+# belongs at the end of spec/encoding.json, not between these.
+_UNPUBLISHED_SLOTS = ["s-cup", "s-left-parentheses"]
+SLOT_ORDER = list(ladder()) + [s for s in _UNPUBLISHED_SLOTS if s not in ladder()]
 
 # Preferred thickness key order; any other class keys follow in file order.
 THICKNESS_ORDER = ("thin", "medium", "thick")
@@ -237,6 +229,11 @@ def _check_radical(
     seen.add(ch)
     classified_locs.setdefault(ch, []).append(loc)
     cp = ord(ch)
+    nfkc = unicodedata.normalize("NFKC", ch)
+    if nfkc != ch:
+        problems.append(
+            f"nfkc-unstable {loc}: {ch!r} (U+{cp:04X}) normalizes to {nfkc!r}"
+        )
     if KANGXI_LO <= cp <= KANGXI_HI:
         alt = _suggest_nfkc(ch)
         problems.append(
@@ -336,6 +333,8 @@ def check_semanophores(
                 f"cross-slot duplicate {ch!r} in {', '.join(uniq)}"
             )
 
+    _check_ladder(problems, data)
+
     unc = data.get("unclassified", [])
     if not isinstance(unc, list):
         problems.append("unclassified: expected array")
@@ -361,6 +360,35 @@ def check_semanophores(
                     f"(classified: {', '.join(slot_locs)})"
                 )
     return problems
+
+
+def _listed_slots(data: dict) -> list[str]:
+    """Slot names in the same order load_classified_inventory emits them."""
+    found: list[str] = []
+    classified = data.get("classified") or {}
+    if not isinstance(classified, dict):
+        return found
+    for groups in classified.values():
+        if not isinstance(groups, dict):
+            continue
+        ordered = [s for s in SLOT_ORDER if s in groups] + [
+            s for s in groups if s not in SLOT_ORDER
+        ]
+        for slot in ordered:
+            if slot not in found:
+                found.append(slot)
+    return found
+
+
+def _check_ladder(problems: list[str], data: dict) -> None:
+    """The file's slot order may only extend the published ladder at the end."""
+    published = list(ladder())
+    found = _listed_slots(data)
+    if found[: len(published)] != published:
+        problems.append(
+            "ladder is not an append-only extension of spec/encoding.json: "
+            + " ".join(found)
+        )
 
 
 def _normalize_radical_list(radicals: Any) -> list[str]:

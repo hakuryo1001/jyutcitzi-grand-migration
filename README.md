@@ -225,12 +225,12 @@ This is the same three-way as Modes, read as history. Jyutcitzi is expected to l
 
 ## Docs and build
 
-Architecture and encoding live in the in-repo wiki: **[wiki/Home.md](wiki/Home.md)**.
+The writing system and the input method are **[wiki/writing.md](wiki/writing.md)**. How a font is composed — the decisions, the tradeoffs, and what they cost a later fontmaker — is **[wiki/architecture.md](wiki/architecture.md)**. The rest of the wiki starts at **[wiki/Home.md](wiki/Home.md)**.
 
 | Package | Role |
 | --- | --- |
 | [`jczspec/`](jczspec/) | Shared Jyutping → IDS / johab encoder |
-| [`spec/`](spec/) | Letters, slots, wrapslots contract |
+| [`spec/`](spec/) | Edition-1 codepoint map, letters, seats, semanophore ledger |
 | [`font/`](font/) | Johab OpenType fonts (Sans / Serif / PMingLiU) |
 | [`rime/`](rime/) | IME schemas (johab + IDS) |
 | [`transliterate/`](transliterate/) | Honzi/Latin → jyutcitzi CLI |

@@ -227,9 +227,12 @@ def cmd_check_semanophores(args: argparse.Namespace) -> int:
         print(f"wrote normalized copy -> {out_path}")
     if any("JSON parse error" in p for p in problems):
         return 1
-    # One placement per radical is an error. Other notes stay warnings
-    # unless --strict.
-    if any(p.startswith("cross-slot duplicate") for p in problems):
+    # One placement per radical, an NFKC-unstable identity, or a ladder
+    # reorder is an error. Other notes stay warnings unless --strict.
+    if any(
+        p.startswith(("cross-slot duplicate", "nfkc-unstable", "ladder"))
+        for p in problems
+    ):
         print(f"check-semanophores: {len(problems)} issue(s)")
         return 1
     if args.strict and problems:

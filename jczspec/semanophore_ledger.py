@@ -1,8 +1,10 @@
-"""Every semanophore that has ever shipped.
+"""Semanophores shipped since edition 1.
 
-The ledger only grows. A radical leaves the input method by becoming
-``retired``; the font keeps drawing it. ``superseded_by`` draws the
-replacement's outline under the old mirror.
+Edition 1 is the first published list: the active rows in
+``data/semanophores/all.json`` at that cut. After edition 1 the ledger only
+grows. A radical leaves the input method by becoming ``retired``; the font
+keeps drawing it. ``superseded_by`` draws the replacement's outline under
+the old mirror.
 """
 
 from __future__ import annotations
@@ -19,8 +21,10 @@ LEDGER_PATH = REPO / "spec" / "semanophore_ledger.json"
 
 def _empty() -> dict:
     return {
+        "edition": 1,
         "note": (
-            "Append-only. Mirrors never change. Status, slot, thickness, "
+            "Edition 1 is the first published list. After this edition the "
+            "ledger only grows. Mirrors never change. Status, slot, thickness, "
             "and superseded_by may. A row is never removed."
         ),
         "radicals": {},
@@ -149,7 +153,11 @@ def sync_ledger(existing: dict | None = None) -> dict:
     missing = [ch for ch in old_rows if ch not in merged]
     if missing:
         raise ValueError(f"ledger rows removed: {''.join(missing)}")
-    return {"note": _empty()["note"], "radicals": merged}
+    return {
+        "edition": old.get("edition") or _empty()["edition"],
+        "note": _empty()["note"],
+        "radicals": merged,
+    }
 
 
 def assert_superset(base: dict, new: dict) -> None:
@@ -175,108 +183,14 @@ def write_ledger(data: dict, path: Path | None = None) -> Path:
         ch: radicals[ch]
         for ch in sorted(radicals, key=lambda c: ord(c) if len(c) == 1 else 0)
     }
-    out = {"note": data.get("note") or _empty()["note"], "radicals": ordered}
+    out = {
+        "edition": data.get("edition") or _empty()["edition"],
+        "note": data.get("note") or _empty()["note"],
+        "radicals": ordered,
+    }
     path.write_text(
         json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     return path
 
 
-def _harvest(data: dict) -> dict[str, dict]:
-    out: dict[str, dict] = {}
-    classified = data.get("classified") or {}
-    if not isinstance(classified, dict):
-        return out
-    for groups in classified.values():
-        if not isinstance(groups, dict):
-            continue
-        for slot, value in groups.items():
-            if isinstance(value, list):
-                pairs = [(None, value)]
-            elif isinstance(value, dict):
-                pairs = [
-                    (th, arr)
-                    for th, arr in value.items()
-                    if isinstance(arr, list)
-                ]
-            else:
-                continue
-            for th, arr in pairs:
-                for item in arr:
-                    if isinstance(item, str) and len(item.strip()) == 1:
-                        out[item.strip()] = {"slot": slot, "thickness": th}
-    return out
-
-
-def backfill_from_git() -> dict:
-    """Retired radicals from every parseable historical all.json, plus today.
-
-    A radical with no frozen mirror, or no outline in Source Han Sans, is
-    omitted. It was never a committable, drawable identity.
-    """
-    import subprocess
-
-    from fontTools.ttLib import TTFont
-
-    sans = REPO / (
-        "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/"
-        "SourceHanSansHWHC-Regular.otf"
-    )
-    drawable = set((TTFont(str(sans)).getBestCmap() or {})) if sans.is_file() else set()
-    commits = subprocess.check_output(
-        [
-            "git",
-            "rev-list",
-            "--all",
-            "--",
-            "data/semanophores/all.json",
-            "semanophores/all.json",
-        ],
-        cwd=REPO,
-        text=True,
-    ).split()
-    history: dict[str, dict] = {}
-    for rev in reversed(commits):
-        for path in ("data/semanophores/all.json", "semanophores/all.json"):
-            try:
-                raw = subprocess.check_output(
-                    ["git", "show", f"{rev}:{path}"],
-                    cwd=REPO,
-                    text=True,
-                    stderr=subprocess.DEVNULL,
-                )
-            except subprocess.CalledProcessError:
-                continue
-            if not raw.strip():
-                continue
-            try:
-                data = json.loads(raw)
-            except json.JSONDecodeError:
-                continue
-            for ch, info in _harvest(data).items():
-                if ord(ch) in drawable:
-                    history[ch] = info
-    return seed_history(history)
-
-
-def seed_history(history: dict[str, dict]) -> dict:
-    """Start a ledger from ``char → {slot, thickness}`` then sync the inventory.
-
-    Characters with no frozen mirror are omitted. They were never a committable
-    identity.
-    """
-    rows: dict[str, dict] = {}
-    for ch, info in history.items():
-        if len(ch) != 1:
-            continue
-        try:
-            mirror = _mirror_field(ch)
-        except MissingMirror:
-            continue
-        rows[ch] = {
-            "mirror": mirror,
-            "slot": info.get("slot"),
-            "thickness": info.get("thickness"),
-            "status": "retired",
-        }
-    return sync_ledger({"note": _empty()["note"], "radicals": rows})

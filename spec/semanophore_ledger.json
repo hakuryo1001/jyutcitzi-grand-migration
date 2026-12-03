@@ -1,22 +1,11 @@
 {
-  "note": "Append-only. Mirrors never change. Status, slot, thickness, and superseded_by may. A row is never removed.",
+  "edition": 1,
+  "note": "Edition 1 is the first published list. After this edition the ledger only grows. Mirrors never change. Status, slot, thickness, and superseded_by may. A row is never removed.",
   "radicals": {
     "⺈": {
       "mirror": "U+FDEF3",
       "slot": "s-top",
       "thickness": "medium",
-      "status": "active"
-    },
-    "⺟": {
-      "mirror": "U+FDF0A",
-      "slot": "s-bottom",
-      "thickness": "thick",
-      "status": "active"
-    },
-    "⺢": {
-      "mirror": "U+FDF0D",
-      "slot": "s-bottom",
-      "thickness": "thick",
       "status": "active"
     },
     "⺧": {
@@ -54,24 +43,6 @@
       "slot": "s-left",
       "thickness": "medium",
       "status": "active"
-    },
-    "⼭": {
-      "mirror": "U+FDF98",
-      "slot": "s-bottom",
-      "thickness": "thick",
-      "status": "active"
-    },
-    "⼱": {
-      "mirror": "U+FDF9C",
-      "slot": "s-bottom",
-      "thickness": "thick",
-      "status": "active"
-    },
-    "⾘": {
-      "mirror": "U+FE003",
-      "slot": "s-left",
-      "thickness": "medium",
-      "status": "retired"
     },
     "〇": {
       "mirror": "U+FE252",
@@ -151,12 +122,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "㕣": {
-      "mirror": "U+FC68E",
-      "slot": "s-bottom",
-      "thickness": "thick",
-      "status": "retired"
-    },
     "㕦": {
       "mirror": "U+FC691",
       "slot": "s-left",
@@ -204,12 +169,6 @@
       "slot": "s-left",
       "thickness": "thick",
       "status": "active"
-    },
-    "㣇": {
-      "mirror": "U+FC9F2",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
     },
     "㣺": {
       "mirror": "U+FCA25",
@@ -291,6 +250,12 @@
     },
     "丄": {
       "mirror": "U+F732F",
+      "slot": "s-left",
+      "thickness": "thick",
+      "status": "active"
+    },
+    "丅": {
+      "mirror": "U+F7330",
       "slot": "s-left",
       "thickness": "thick",
       "status": "active"
@@ -399,6 +364,12 @@
     },
     "丹": {
       "mirror": "U+F7364",
+      "slot": "s-left",
+      "thickness": "medium",
+      "status": "active"
+    },
+    "主": {
+      "mirror": "U+F7366",
       "slot": "s-left",
       "thickness": "medium",
       "status": "active"
@@ -781,12 +752,6 @@
       "thickness": "thin",
       "status": "active"
     },
-    "几": {
-      "mirror": "U+F770B",
-      "slot": "s-cap",
-      "thickness": "thin",
-      "status": "retired"
-    },
     "凵": {
       "mirror": "U+F7720",
       "slot": "s-bottom",
@@ -859,12 +824,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "勹": {
-      "mirror": "U+F7824",
-      "slot": "s-top-right-cover",
-      "thickness": "thick",
-      "status": "retired"
-    },
     "勿": {
       "mirror": "U+F782A",
       "slot": "s-left",
@@ -901,12 +860,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "匸": {
-      "mirror": "U+F7863",
-      "slot": "s-left",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "医": {
       "mirror": "U+F7866",
       "slot": "s-left",
@@ -917,6 +870,12 @@
       "mirror": "U+F786C",
       "slot": "s-bottom",
       "thickness": "thin",
+      "status": "active"
+    },
+    "卅": {
+      "mirror": "U+F7870",
+      "slot": "s-bottom",
+      "thickness": "thick",
       "status": "active"
     },
     "卆": {
@@ -985,12 +944,6 @@
       "thickness": "medium",
       "status": "active"
     },
-    "卬": {
-      "mirror": "U+F7897",
-      "slot": "s-top",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "卯": {
       "mirror": "U+F789A",
       "slot": "s-bottom",
@@ -1013,18 +966,6 @@
       "mirror": "U+F78AE",
       "slot": "s-left",
       "thickness": "thick",
-      "status": "active"
-    },
-    "厇": {
-      "mirror": "U+F78B2",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
-    },
-    "厸": {
-      "mirror": "U+F78E3",
-      "slot": "s-top",
-      "thickness": "medium",
       "status": "active"
     },
     "去": {
@@ -1111,6 +1052,12 @@
       "thickness": "thick",
       "status": "active"
     },
+    "君": {
+      "mirror": "U+F7946",
+      "slot": "s-left",
+      "thickness": "thick",
+      "status": "active"
+    },
     "呆": {
       "mirror": "U+F7971",
       "slot": "s-left",
@@ -1134,12 +1081,6 @@
       "slot": "s-right",
       "thickness": "thick",
       "status": "active"
-    },
-    "咢": {
-      "mirror": "U+F79CD",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
     },
     "咼": {
       "mirror": "U+F79E7",
@@ -1333,18 +1274,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "夗": {
-      "mirror": "U+F7E42",
-      "slot": "s-top",
-      "thickness": "medium",
-      "status": "retired"
-    },
-    "大": {
-      "mirror": "U+F7E52",
-      "slot": "s-top",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "夬": {
       "mirror": "U+F7E57",
       "slot": "s-right",
@@ -1381,12 +1310,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "子": {
-      "mirror": "U+F807B",
-      "slot": "s-bottom",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "孚": {
       "mirror": "U+F8085",
       "slot": "s-right",
@@ -1405,23 +1328,11 @@
       "thickness": "thin",
       "status": "active"
     },
-    "宁": {
-      "mirror": "U+F80AC",
-      "slot": "s-top",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "宝": {
       "mirror": "U+F80C8",
       "slot": "s-bottom",
       "thickness": "thick",
       "status": "active"
-    },
-    "宫": {
-      "mirror": "U+F80D6",
-      "slot": "s-left",
-      "thickness": "medium",
-      "status": "retired"
     },
     "宮": {
       "mirror": "U+F80D9",
@@ -1435,23 +1346,11 @@
       "thickness": "medium",
       "status": "active"
     },
-    "寽": {
-      "mirror": "U+F8128",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
-    },
     "尃": {
       "mirror": "U+F812E",
       "slot": "s-right",
       "thickness": "thick",
       "status": "active"
-    },
-    "小": {
-      "mirror": "U+F813A",
-      "slot": "s-top",
-      "thickness": "medium",
-      "status": "retired"
     },
     "尒": {
       "mirror": "U+F813D",
@@ -1530,12 +1429,6 @@
       "slot": "s-right",
       "thickness": "thick",
       "status": "active"
-    },
-    "工": {
-      "mirror": "U+F8310",
-      "slot": "s-bottom",
-      "thickness": "medium",
-      "status": "retired"
     },
     "巫": {
       "mirror": "U+F8316",
@@ -1693,12 +1586,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "彡": {
-      "mirror": "U+F848C",
-      "slot": "s-left",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "彳": {
       "mirror": "U+F849E",
       "slot": "s-left",
@@ -1720,18 +1607,6 @@
     "忝": {
       "mirror": "U+F8508",
       "slot": "s-right",
-      "thickness": "thick",
-      "status": "active"
-    },
-    "忩": {
-      "mirror": "U+F8514",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
-    },
-    "思": {
-      "mirror": "U+F8548",
-      "slot": "s-left",
       "thickness": "thick",
       "status": "active"
     },
@@ -1770,12 +1645,6 @@
       "slot": "s-right",
       "thickness": "thick",
       "status": "active"
-    },
-    "戶": {
-      "mirror": "U+F8761",
-      "slot": "s-left",
-      "thickness": "thick",
-      "status": "retired"
     },
     "户": {
       "mirror": "U+F8762",
@@ -1885,12 +1754,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "曰": {
-      "mirror": "U+F8C1B",
-      "slot": "s-left",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "曲": {
       "mirror": "U+F8C1D",
       "slot": "s-top",
@@ -1968,12 +1831,6 @@
       "slot": "s-left",
       "thickness": "thick",
       "status": "active"
-    },
-    "欠": {
-      "mirror": "U+F904B",
-      "slot": "s-bottom",
-      "thickness": "medium",
-      "status": "retired"
     },
     "步": {
       "mirror": "U+F9090",
@@ -2143,12 +2000,6 @@
       "thickness": "medium",
       "status": "active"
     },
-    "牛": {
-      "mirror": "U+F9786",
-      "slot": "s-left",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "牜": {
       "mirror": "U+F9787",
       "slot": "s-left",
@@ -2178,12 +2029,6 @@
       "slot": "s-bottom",
       "thickness": "thick",
       "status": "active"
-    },
-    "王": {
-      "mirror": "U+F98B6",
-      "slot": "s-bottom",
-      "thickness": "medium",
-      "status": "retired"
     },
     "瓜": {
       "mirror": "U+F9A07",
@@ -2335,12 +2180,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "皐": {
-      "mirror": "U+F9BBB",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
-    },
     "皮": {
       "mirror": "U+F9BD9",
       "slot": "s-left",
@@ -2367,18 +2206,6 @@
     },
     "盾": {
       "mirror": "U+F9C29",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "active"
-    },
-    "眉": {
-      "mirror": "U+F9C34",
-      "slot": "s-left",
-      "thickness": "thick",
-      "status": "active"
-    },
-    "眔": {
-      "mirror": "U+F9C3F",
       "slot": "s-right",
       "thickness": "thick",
       "status": "active"
@@ -2455,12 +2282,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "禾": {
-      "mirror": "U+F9EE9",
-      "slot": "s-bottom",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "秝": {
       "mirror": "U+F9F08",
       "slot": "s-top",
@@ -2472,12 +2293,6 @@
       "slot": "s-right",
       "thickness": "thick",
       "status": "active"
-    },
-    "穴": {
-      "mirror": "U+F9F9F",
-      "slot": "s-top",
-      "thickness": "medium",
-      "status": "retired"
     },
     "立": {
       "mirror": "U+F9FF6",
@@ -2671,12 +2486,6 @@
       "thickness": "medium",
       "status": "active"
     },
-    "臼": {
-      "mirror": "U+FA727",
-      "slot": "s-bottom",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "臽": {
       "mirror": "U+FA728",
       "slot": "s-right",
@@ -2779,18 +2588,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "虖": {
-      "mirror": "U+FAB81",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
-    },
-    "虘": {
-      "mirror": "U+FAB83",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
-    },
     "虫": {
       "mirror": "U+FAB96",
       "slot": "s-left",
@@ -2802,12 +2599,6 @@
       "slot": "s-bottom",
       "thickness": "thick",
       "status": "active"
-    },
-    "行": {
-      "mirror": "U+FAD77",
-      "slot": "s-bottom",
-      "thickness": "thick",
-      "status": "retired"
     },
     "衣": {
       "mirror": "U+FAD8E",
@@ -2892,12 +2683,6 @@
       "slot": "s-left",
       "thickness": "medium",
       "status": "active"
-    },
-    "豖": {
-      "mirror": "U+FB181",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
     },
     "象": {
       "mirror": "U+FB18C",
@@ -3019,12 +2804,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "金": {
-      "mirror": "U+FB6FC",
-      "slot": "s-left",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "釒": {
       "mirror": "U+FB6FD",
       "slot": "s-left",
@@ -3109,12 +2888,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "靑": {
-      "mirror": "U+FBC7C",
-      "slot": "s-right",
-      "thickness": "thick",
-      "status": "retired"
-    },
     "青": {
       "mirror": "U+FBC7D",
       "slot": "s-right",
@@ -3174,12 +2947,6 @@
       "slot": "s-bottom",
       "thickness": "thick",
       "status": "active"
-    },
-    "飞": {
-      "mirror": "U+FBE09",
-      "slot": "s-top-right-cover",
-      "thickness": "thin",
-      "status": "retired"
     },
     "食": {
       "mirror": "U+FBE0A",
@@ -3289,12 +3056,6 @@
       "thickness": "thick",
       "status": "active"
     },
-    "麻": {
-      "mirror": "U+FC3E6",
-      "slot": "s-top-left-cover",
-      "thickness": "medium",
-      "status": "retired"
-    },
     "黍": {
       "mirror": "U+FC3F8",
       "slot": "s-left",
@@ -3336,12 +3097,6 @@
       "slot": "s-left",
       "thickness": "thick",
       "status": "active"
-    },
-    "龜": {
-      "mirror": "U+FC4C7",
-      "slot": "s-bottom",
-      "thickness": "medium",
-      "status": "retired"
     },
     "龠": {
       "mirror": "U+FC4CB",
@@ -3481,12 +3236,6 @@
       "thickness": "medium",
       "status": "active"
     },
-    "𦉫": {
-      "mirror": "U+10626B",
-      "slot": "s-bottom",
-      "thickness": "thick",
-      "status": "retired"
-    },
     "𦍌": {
       "mirror": "U+10634C",
       "slot": "s-top",
@@ -3515,12 +3264,6 @@
       "mirror": "U+107FB7",
       "slot": "s-left",
       "thickness": "medium",
-      "status": "active"
-    },
-    "𩠐": {
-      "mirror": "U+10F057",
-      "slot": "s-right",
-      "thickness": "thick",
       "status": "active"
     }
   }

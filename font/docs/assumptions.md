@@ -4,9 +4,10 @@ Record every assumption made while building. Disagreements between the fresh enc
 
 ## Seats
 
-- Letter block starts at `U+10F000`. Consonants C, finals F, unary mark ⺍, legacy tone seats (aliases), then a reserved dedicated-joiner seat.
-- Closed-set syllable seats start at `U+109000` (see `spec/seat_indexes.json`).
-- Live IME / `to_johab` joiner is the dedicated SPUA-B seat (`dedicated_joiner_cp`). `U+200D` remains a cmap alias onto `jcz.J` (old text; johab-primary tests).
+- The private-use map is `spec/encoding.json` (edition 1).
+- Letter block is `U+10F000`–`U+10F0FF`. Codepoints are frozen in `spec/letters.json`: consonants, finals, unary mark ⺍, legacy tone aliases, then the live joiner at `U+10F056`. New letters append after the joiner and are never renumbered.
+- Closed-set syllable seats occupy `U+10B000`–`U+10DFFF` (see `spec/seat_indexes.json`). Ext-B mirrors occupy `U+100000`–`U+10A6DF` and do not overlap that block.
+- Live IME / `to_johab` joiner is `U+10F056`. `U+200D` remains a cmap alias onto `jcz.J` (old text; johab-primary tests).
 
 ## Orthography defaults (section 10 of the architecture memo)
 

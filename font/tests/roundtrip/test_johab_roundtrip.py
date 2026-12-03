@@ -10,9 +10,9 @@ PKG = Path(__file__).resolve().parents[2]
 REPO = PKG.parent
 sys.path.insert(0, str(PKG))
 
-from jczspec import parse_syllable, to_ids, to_johab, JCZ_JOINER
+from jczspec import parse_syllable, to_ids, to_johab
 from jczspec.inventory import TONE_ATOMS
-from jczspec.johab import dedicated_joiner_cp, seats
+from jczspec.johab import JCZ_JOINER_ZWJ, dedicated_joiner_cp, seats
 from jczspec.syllable_seat import (
     compose,
     compose_seat,
@@ -33,13 +33,13 @@ def split_johab(j: str) -> list[str]:
     """Split letters+ZWJ(+Mn) into phonetic atoms + optional trailing tone."""
     seat_rev = {cp: a for a, cp in seats().items() if a != "__DEDICATED_JOINER__"}
     ded = chr(dedicated_joiner_cp())
-    text = j.replace(ded, JCZ_JOINER)
+    text = j.replace(ded, JCZ_JOINER_ZWJ)
     tone = ""
     if text and text[-1] in TONE_SET:
         tone = text[-1]
         text = text[:-1]
     atoms = []
-    for ch in text.split(JCZ_JOINER):
+    for ch in text.split(JCZ_JOINER_ZWJ):
         if not ch:
             continue
         cp = ord(ch)
@@ -87,7 +87,7 @@ def main() -> int:
                     phon = phon[: -len(p.tone)]
                 # Seat FEA still expands with U+200D; live to_johab uses the
                 # dedicated SPUA joiner. Compare after normalizing joiners.
-                phon_z = phon.replace(ded, JCZ_JOINER)
+                phon_z = phon.replace(ded, JCZ_JOINER_ZWJ)
                 ok_seat = sp == phon_z and compose(p) is not None
                 ok_rt = decompose(compose(p) or "") == phon_z
                 commit = to_johab_commit(p)

@@ -1,6 +1,6 @@
 {
   "letter_base": 1110016,
-  "joiner_live": "0x200d",
+  "joiner_live": "0x10f056",
   "joiner_prototype": "0x200d",
   "joiner_dedicated": "0x10f056",
   "tones_live": [
@@ -708,7 +708,7 @@
       "cp": 1110102,
       "cp_hex": "0x10f056",
       "name": "jcz.J.dedicated",
-      "note": "reserved dedicated joiner seat; live text uses ZWJ"
+      "note": "live dedicated joiner seat; U+200D remains a cmap alias"
     }
   ],
   "tone_marks": [

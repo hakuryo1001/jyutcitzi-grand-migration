@@ -48,9 +48,10 @@ def test_encode_ignores_slot() -> None:
     left = encode_semanophore("亻", "s-left")
     bottom = encode_semanophore("亻", "s-bottom")
     assert left == bottom == "\U000F73E6"
-    assert encode_semanophore("𩠐") == "\U0010F057"
+    # Ext-B formula row. The old seat block no longer covers this address.
+    assert encode_semanophore("𩠐") == "\U00109810"
     assert to_canonical(left + "\ufe00") == "亻"
-    assert decode_mirror("\U000109810") is None  # seat, not 𩠐
+    assert decode_mirror("\U0010B000") is None  # seat, not a mirror
 
 
 def test_moving_slots_keeps_corpus() -> None:
@@ -140,6 +141,7 @@ def test_ledger_only_grows() -> None:
     rebuilt = sync_ledger(current)
     assert_superset(current, rebuilt)
     assert set(rebuilt["radicals"]) == set(current["radicals"])
+    assert rebuilt.get("edition") == current.get("edition")
     try:
         raw = subprocess.check_output(
             ["git", "show", "origin/main:spec/semanophore_ledger.json"],
@@ -149,7 +151,11 @@ def test_ledger_only_grows() -> None:
         )
     except subprocess.CalledProcessError:
         return
-    assert_superset(json.loads(raw), current)
+    origin = json.loads(raw)
+    # Edition 1 is a new allocation. Compare with origin only once both
+    # sides are that same edition; earlier ledgers are not a superset.
+    if origin.get("edition") == current.get("edition"):
+        assert_superset(origin, current)
 
 
 def main() -> int:

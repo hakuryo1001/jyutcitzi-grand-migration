@@ -15,9 +15,9 @@ Monosyllables come from `lua_translator@jcz_spell` for the **exact** code typed.
 
 ## Commit form (do not regress)
 
-A composed johab candidate is an **algebraic seat** (`U+109000+`, `to_johab_commit`) whenever the parse is closed-set (classical dual, remaining-axis, nucleus-coda, unary). Tone is an Mn mark appended with no joiner. Open clusters (e.g. `sdw`) have no seat and fall back to **SPUA-B letters joined by the dedicated SPUA joiner** (`dedicated_joiner_cp`, cmap alias of `jcz.J`). `U+200D` remains a cmap alias for old text.
+A composed johab candidate is an **algebraic seat** (`U+10B000+`, `to_johab_commit`) whenever the parse is closed-set (classical dual, remaining-axis, nucleus-coda, unary). Tone is an Mn mark appended with no joiner. Open clusters (e.g. `sdw`) have no seat and fall back to **SPUA-B letters joined by the dedicated SPUA joiner** (`U+10F056`, cmap alias of `jcz.J`). `U+200D` remains a cmap alias for old text. The ranges are [`spec/encoding.json`](../spec/encoding.json).
 
-A wrap is that commit text plus another dedicated joiner and the **display** radical (block-offset mirror of the kanji; `亻` → `U+F73E6`, plus VS when the slot is not that radical’s default). Linear is the hanzi letters themselves (`禾`, `円`, `乍`, …) with no joiner, no `⺍`, never wrapped, and never mirrored. A tone, when present, stays the Mn mark. Export / search uses `to_canonical`.
+A wrap is that commit text plus another dedicated joiner and the **display** radical (block-offset mirror of the kanji; `亻` → `U+F73E6`). Nothing emits a variation selector. Linear is the hanzi letters themselves (`禾`, `円`, `乍`, …) with no joiner, no `⺍`, never wrapped, and never mirrored. A tone, when present, stays the Mn mark. Export / search uses `to_canonical`.
 
 Seats expand under `ccmp`/`liga`/`rlig` into letters + ZWJ, then the same wrap chains apply. CoreText and HarfBuzz must both shape seat and seat+wrap runs to width 1000 with the carrier last — asserted by `font/tests/shaping/test_coretext.py`.
 
@@ -25,7 +25,7 @@ Backspace on macOS deletes one composed character: a seat (+ tone) is one charac
 
 ### Menu drawing (do not regress)
 
-A wrap row’s **candidate text** is the same cluster the font shapes: seat or letters, dedicated SPUA joiner, display-mirror radical, and a variation selector only when the slot is not that radical’s default. Squirrel must show **one** cell (width 1000, carrier last), not the phonetic square beside a full-size radical.
+A wrap row’s **candidate text** is the same cluster the font shapes: seat or letters, dedicated SPUA joiner, and the display-mirror radical. No variation selector is emitted. Squirrel must show **one** cell (width 1000, carrier last), not the phonetic square beside a full-size radical.
 
 The **comment** is the wrap-family name only (`s-left`, `s-top`, …). It is not an IDS recipe. Do not put `U+2FF0` (⿰) or a second copy of the radical in the comment — the johab face has no U+2FF0, so that used to draw as a dotted box plus a jumble next to the candidate.
 

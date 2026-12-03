@@ -1,8 +1,6 @@
 {
-  "base": "0x10F057",
-  "limit": "0x10FFFD",
-  "note": "Append-only display mirrors for radicals whose formula address is reserved or whose Unicode block has no formula row. Never renumber or reuse.",
-  "assignments": [
-    {"char": "𩠐", "cp": "0x10F057", "reason": "formula mirror U+109810 is a closed-set seat"}
-  ]
+  "base": "0x10E000",
+  "limit": "0x10EFFF",
+  "note": "Append-only display mirrors for radicals whose formula address is reserved or whose Unicode block has no formula row. Never renumber or reuse. Base and limit match spec/encoding.json.",
+  "assignments": []
 }

@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .encoding import joiner_cp, ladder, mirror_blocks, pins, reserved_spans, spill_range
+
 REPO = Path(__file__).resolve().parents[1]
 SPEC = REPO / "spec"
 
@@ -18,57 +20,31 @@ SPEC = REPO / "spec"
 VS_BASE = 0xFE00
 EMOJI_VS = frozenset({0xFE0E, 0xFE0F})
 
-# mirror = base + (cp - block_start). Existing bases never move.
-# Ext B uses U+100000 (probe: mapped Ext B mirrors resolved to a johab face).
-MIRROR_BLOCKS: tuple[tuple[int, int, int, str], ...] = (
-    (0x4E00, 0x9FFF, 0xF732B, "unified"),
-    (0x3400, 0x4DBF, 0xFC52B, "ext-a"),
-    (0x2E80, 0x2EFF, 0xFDEEB, "radicals-sup"),
-    (0x2F00, 0x2FDF, 0xFDF6B, "kangxi"),
-    (0xF900, 0xFAFF, 0xFE04B, "compat"),
-    (0x3000, 0x303F, 0xFE24B, "cjk-symbols"),
-    (0x2B820, 0x2CEAF, 0x10B38E, "ext-e"),
-    (0x30000, 0x3134F, 0x10CA1E, "ext-g"),
-    (0x20000, 0x2A6DF, 0x100000, "ext-b"),
-)
+# mirror = base + (cp - block_start). Rows live in spec/encoding.json.
+# Blocks with no row (Ext C and later, and Ext E / Ext G) use the spill pool.
+MIRROR_BLOCKS: tuple[tuple[int, int, int, str], ...] = mirror_blocks()
 
 assert 0xF732B + (0x4EBB - 0x4E00) == 0xF73E6
 
 # Old jyutcitzi documents. Not reused for mirrors.
-LEGACY_SPUA_A = (0xF0000, 0xF732A)
-# One past the dedicated joiner at U+10F056. Append-only; never recycle.
-SPILL_BASE = 0x10F057
-SPILL_LIMIT = 0x10FFFD
+LEGACY_SPUA_A = next(
+    (lo, hi) for name, lo, hi in reserved_spans() if name == "legacy-spua-a"
+)
+SPILL_BASE, SPILL_LIMIT = spill_range()
 SPILL_PATH = SPEC / "mirror_spill.json"
 
 # Reserved pins, in x-ladder order. Nothing emits these.
 # Later families take VS10–VS14 (U+FE09–U+FE0D), then U+E0100. Never VS15/VS16.
-SLOT_PINS: tuple[tuple[str, int], ...] = (
-    ("s-left", 0xFE00),
-    ("s-right", 0xFE01),
-    ("s-top", 0xFE02),
-    ("s-bottom", 0xFE03),
-    ("s-surrounding", 0xFE04),
-    ("s-cap", 0xFE05),
-    ("s-top-left-cover", 0xFE06),
-    ("s-top-right-cover", 0xFE07),
-    ("s-bottom-left-support", 0xFE08),
-)
+SLOT_PINS: tuple[tuple[str, int], ...] = pins()
 PIN_CODEPOINTS: tuple[int, ...] = tuple(cp for _, cp in SLOT_PINS)
-PUBLISHED_LADDER: tuple[str, ...] = tuple(slot for slot, _ in SLOT_PINS)
+PUBLISHED_LADDER: tuple[str, ...] = ladder()
 
-WRAP_ORDER = [
-    "s-left",
-    "s-right",
-    "s-top",
-    "s-bottom",
-    "s-surrounding",
-    "s-cap",
-    "s-cup",
-    "s-left-parentheses",
-    "s-top-left-cover",
-    "s-top-right-cover",
-    "s-bottom-left-support",
+# Names the published ladder does not offer. They sort after it so a later
+# family can only extend the ladder at the end.
+WRAP_ORDER = list(PUBLISHED_LADDER) + [
+    slot
+    for slot in ("s-cup", "s-left-parentheses")
+    if slot not in PUBLISHED_LADDER
 ]
 
 
@@ -92,15 +68,12 @@ def _formula_decode(cp: int) -> str | None:
 
 
 def _reserved_spans() -> list[tuple[int, int]]:
-    """Inclusive ranges a display mirror must not occupy."""
-    from .johab import LETTER_BASE, dedicated_joiner_cp
-    from .syllable_seat import SEAT_BASE, seat_count
+    """Inclusive ranges a display mirror must not occupy.
 
-    return [
-        (SEAT_BASE, SEAT_BASE + seat_count() - 1),
-        (LETTER_BASE, dedicated_joiner_cp()),
-        LEGACY_SPUA_A,
-    ]
+    The whole declared block is reserved, including unused headroom, so a
+    later letter or seat cannot land on a mirror.
+    """
+    return [(lo, hi) for _name, lo, hi in reserved_spans()]
 
 
 def address_blocked(cp: int) -> bool:
@@ -302,17 +275,36 @@ def assert_shipped_mirrors() -> None:
             if prev is not None and prev != ch:
                 raise AssertionError(f"U+{m:04X} mirrors both {prev!r} and {ch!r}")
             seen[m] = ch
+    if SPILL_PATH.is_file():
+        raw = json.loads(SPILL_PATH.read_text(encoding="utf-8"))
+        file_base = int(raw.get("base", "0"), 16)
+        file_limit = int(raw.get("limit", "0"), 16)
+        if file_base != SPILL_BASE or file_limit != SPILL_LIMIT:
+            raise AssertionError(
+                "spec/mirror_spill.json does not match the spill range in spec/encoding.json"
+            )
     spills = list(_load_spill().values())
     if spills != list(range(SPILL_BASE, SPILL_BASE + len(spills))):
-        raise AssertionError("spill pool is not an append-only prefix of U+10F057")
+        raise AssertionError(
+            f"spill pool is not an append-only prefix of U+{SPILL_BASE:04X}"
+        )
+    if any(cp > SPILL_LIMIT for cp in spills):
+        raise AssertionError("spill assignment is past the spill pool")
     if dedicated_joiner_ok() is False:
-        raise AssertionError("joiner moved into the spill pool")
+        raise AssertionError("joiner is outside the letter block or inside the spill pool")
 
 
 def dedicated_joiner_ok() -> bool:
+    """The joiner stays in the letter block and out of the spill pool."""
     from .johab import dedicated_joiner_cp
 
-    return dedicated_joiner_cp() + 1 == SPILL_BASE
+    joiner = dedicated_joiner_cp()
+    if joiner != joiner_cp():
+        return False
+    if SPILL_BASE <= joiner <= SPILL_LIMIT:
+        return False
+    letter = next((lo, hi) for name, lo, hi in reserved_spans() if name == "letters")
+    return letter[0] <= joiner <= letter[1]
 
 
 assert_shipped_mirrors()
