@@ -13,6 +13,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from build.compile_real import (
+    open_babelstone,
     resolve_outline,
     resolve_tone_outline,
 )
@@ -86,29 +87,12 @@ def _glyph_to_svg_d(
     return pen.getCommands(), bp.bounds
 
 
-def _babelstone_path() -> Path | None:
-    """Installed BabelStone Han. Not a repo subset."""
-    names = ("BabelStoneHan.ttf", "BabelStone Han.ttf")
-    roots = (
-        Path.home() / "Library" / "Fonts",
-        Path("/Library/Fonts"),
-        Path("/System/Library/Fonts"),
-        Path("/System/Library/Fonts/Supplemental"),
-    )
-    for root in roots:
-        for name in names:
-            path = root / name
-            if path.is_file():
-                return path
-    return None
-
-
 @lru_cache(maxsize=1)
 def _open_babelstone() -> dict | None:
-    path = _babelstone_path()
-    if path is None:
+    src = open_babelstone()
+    if src is None:
         return None
-    font, gs, cmap, upm = _open_host(str(path))
+    font, gs, cmap, upm = src
     return {"font": font, "gs": gs, "cmap": cmap, "upm": upm}
 
 

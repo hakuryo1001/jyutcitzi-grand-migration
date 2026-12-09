@@ -7,17 +7,17 @@
 <style>
   @font-face {
     font-family: "JCZJohabSans";
-    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf?v=stop") format("truetype");
+    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf?v=20261209") format("truetype");
     font-display: block;
   }
   @font-face {
     font-family: "JCZJohabSerif";
-    src: url("../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf?v=stop") format("truetype");
+    src: url("../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf?v=20261209") format("truetype");
     font-display: block;
   }
   @font-face {
     font-family: "JCZJohabPMing";
-    src: url("../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf?v=stop") format("truetype");
+    src: url("../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf?v=20261209") format("truetype");
     font-display: block;
   }
   :root {
@@ -406,7 +406,7 @@
 <script src="../lab/ui/explorer.js"></script>
 <script>
 async function main() {
-  const data = await (await fetch("demo-data.json")).json();
+  const data = await (await fetch("demo-data.json", { cache: "no-store" })).json();
   const inv = data.inventory;
   const facePick = document.getElementById("facePick");
   const sizePick = document.getElementById("sizePick");

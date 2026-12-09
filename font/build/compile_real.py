@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from functools import lru_cache
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
@@ -924,6 +925,49 @@ def load_svg_glyph(path: Path, em: float = 1000.0):
         return None, None
 
 
+_BABELSTONE_NAMES = ("BabelStoneHan.ttf", "BabelStone Han.ttf")
+
+
+def _babelstone_path() -> Path | None:
+    """Installed BabelStone Han. Not a repo subset."""
+    roots = (
+        Path.home() / "Library" / "Fonts",
+        Path("/Library/Fonts"),
+        Path("/System/Library/Fonts"),
+        Path("/System/Library/Fonts/Supplemental"),
+    )
+    for root in roots:
+        for name in _BABELSTONE_NAMES:
+            path = root / name
+            if path.is_file():
+                return path
+    return None
+
+
+@lru_cache(maxsize=1)
+def open_babelstone():
+    """Return (font, glyphset, cmap, upm) for installed BabelStone Han, or None."""
+    path = _babelstone_path()
+    if path is None:
+        return None
+    font = TTFont(str(path))
+    return font, font.getGlyphSet(), font.getBestCmap() or {}, int(font["head"].unitsPerEm)
+
+
+def babelstone_glyph(atom: str):
+    """(glyphset, name, upm) when BabelStone Han has ink for this one character."""
+    if not atom or len(atom) != 1:
+        return None
+    src = open_babelstone()
+    if src is None:
+        return None
+    _font, gs, cmap, upm = src
+    name = cmap.get(ord(atom))
+    if not name or glyph_bounds(gs, name) is None:
+        return None
+    return gs, name, upm
+
+
 def resolve_outline(
     atom: str,
     src_cmap: dict,
@@ -940,6 +984,7 @@ def resolve_outline(
     """Return (how, ref, upm_o, tag, ink_box_or_None).
 
     Order: host cmap, chars/special SVG, the peer traditional face, then Sans.
+    Semanophores that still miss are drawn from BabelStone Han in compile_real.
     """
     if atom in (
         "𦰩", "𠂢", "𦚏",
@@ -1104,12 +1149,16 @@ def compile_real(
         cell_mode, ideo, typo_asc=typo_asc, typo_desc=typo_desc
     )
 
+    sem_atoms = {s.get("char") for s in (sl.get("semanophores") or []) if s.get("char")}
+
     def _atom_has_outline(atom: str) -> bool:
         how, *_rest = resolve_outline(
             atom, src_cmap, src_gs, chars_dir, special_dir, fb_cmap, fb_gs,
             peer_cmap=peer_cmap, peer_gs=peer_gs,
         )
-        return how is not None
+        if how is not None:
+            return True
+        return atom in sem_atoms and babelstone_glyph(atom) is not None
 
     meta = variants_for_inventory(sl, base=base_id, atom_ok=_atom_has_outline)
     dropped_th = []
@@ -1213,7 +1262,8 @@ def compile_real(
             peer_cmap=peer_cmap, peer_gs=peer_gs,
             prefer_svg_mark=prefer_mark_svg,
         )
-        if how is None:
+        bs = babelstone_glyph(atom) if how is None and atom in sem_atoms else None
+        if how is None and bs is None:
             missing.append(atom or name)
             glyphs[name] = empty_glyph()
             adv[name] = int(g.get("advance", 0) or 0)
@@ -1224,7 +1274,28 @@ def compile_real(
         if tag and tag != "font":
             fallbacks.append(f"{atom}:{tag}")
 
-        if how == "font":
+        if bs is not None:
+            fallbacks.append(f"{atom}:babelstone")
+            bs_gs, bs_name, bs_upm = bs
+            scale = float(src_upm) / float(bs_upm or src_upm)
+            if base_id:
+                src_box = resolve_design_box(
+                    base_id, atom or "?", source="font", family=g.get("family")
+                )
+            else:
+                src_box = ideo
+            ink_now = glyph_bounds(bs_gs, bs_name)
+            if atom and ink_now is not None:
+                current_ink_for_stale[atom] = tuple(float(x) * scale for x in ink_now)
+
+            def _draw_bs(pen, _gs=bs_gs, _name=bs_name, _scale=scale):
+                _gs[_name].draw(TransformPen(pen, Transform(_scale, 0, 0, _scale, 0, 0)))
+
+            glyphs[name] = place_from_draw(
+                _draw_bs, box, src_box=src_box, src_upm=src_upm, tuck=tuck,
+                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            )
+        elif how == "font":
             if base_id:
                 src_box = resolve_design_box(
                     base_id, atom or "?", source="font", family=g.get("family")
