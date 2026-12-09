@@ -26,6 +26,7 @@ sys.path.insert(0, str(PKG))
 
 from build.make_fea import generate_fea, atom_tag, var_name, sem_var
 from build.gen_variants import variants_for_inventory
+from build.compose_radical import compose_draw
 from build.design_box import resolve_design_box, stale_design_boxes
 from build.geometry_docs import cell_tuck_for, design_grid_for, load_designed_doc
 from build.ot_tables import install_gdef_gpos
@@ -968,6 +969,11 @@ def babelstone_glyph(atom: str):
     return gs, name, upm
 
 
+# This face's cmap only. A miss skips SVG, the peer, and the Sans fallback
+# so compile_real draws BabelStone Han instead of another face's ink.
+_HOST_ELSE_BABELSTONE = frozenset("𢛳𦰩𥫗龷𠫓𡗗龹")
+
+
 def resolve_outline(
     atom: str,
     src_cmap: dict,
@@ -984,13 +990,21 @@ def resolve_outline(
     """Return (how, ref, upm_o, tag, ink_box_or_None).
 
     Order: host cmap, chars/special SVG, the peer traditional face, then Sans.
-    Semanophores that still miss are drawn from BabelStone Han in compile_real.
+    ``_HOST_ELSE_BABELSTONE`` uses only this face's cmap; a miss returns nothing
+    so compile_real draws BabelStone. Other semanophore misses are composed
+    from this face's cmap, then drawn from BabelStone Han.
     """
+    if atom in _HOST_ELSE_BABELSTONE:
+        cp = ord(atom)
+        if cp in src_cmap:
+            return ("font", src_cmap[cp], None, "font", None)
+        return (None, None, None, None, None)
+
     if atom in (
-        "𦰩", "𠂢", "𦚏",
-        "𠬝", "𠂤", "𢛳",
-        "龷", "龸", "𥫗", "𠆢", "龶",
-        "𠫓", "𡗗", "龹", "𦍌", "𤇾", "𦥯",
+        "𠂢", "𦚏",
+        "𠬝", "𠂤",
+        "龸", "𠆢", "龶",
+        "𦍌", "𤇾", "𦥯",
     ):
         for folder in (chars_dir, special_dir):
             if folder is None:
@@ -1158,6 +1172,8 @@ def compile_real(
         )
         if how is not None:
             return True
+        if atom in sem_atoms and compose_draw(atom, src_gs, src_cmap, ideo) is not None:
+            return True
         return atom in sem_atoms and babelstone_glyph(atom) is not None
 
     meta = variants_for_inventory(sl, base=base_id, atom_ok=_atom_has_outline)
@@ -1262,8 +1278,17 @@ def compile_real(
             peer_cmap=peer_cmap, peer_gs=peer_gs,
             prefer_svg_mark=prefer_mark_svg,
         )
-        bs = babelstone_glyph(atom) if how is None and atom in sem_atoms else None
-        if how is None and bs is None:
+        composed = (
+            compose_draw(atom, src_gs, src_cmap, ideo)
+            if how is None and atom in sem_atoms
+            else None
+        )
+        bs = (
+            babelstone_glyph(atom)
+            if how is None and composed is None and atom in sem_atoms
+            else None
+        )
+        if how is None and composed is None and bs is None:
             missing.append(atom or name)
             glyphs[name] = empty_glyph()
             adv[name] = int(g.get("advance", 0) or 0)
@@ -1274,7 +1299,19 @@ def compile_real(
         if tag and tag != "font":
             fallbacks.append(f"{atom}:{tag}")
 
-        if bs is not None:
+        if composed is not None:
+            draw_composed, comp_tag = composed
+            fallbacks.append(f"{atom}:{comp_tag}")
+            src_box = ideo
+            ink_pen = BoundsPen(None)
+            draw_composed(ink_pen)
+            if atom and ink_pen.bounds is not None:
+                current_ink_for_stale[atom] = tuple(float(x) for x in ink_pen.bounds)
+            glyphs[name] = place_from_draw(
+                draw_composed, box, src_box=src_box, src_upm=src_upm, tuck=tuck,
+                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            )
+        elif bs is not None:
             fallbacks.append(f"{atom}:babelstone")
             bs_gs, bs_name, bs_upm = bs
             scale = float(src_upm) / float(bs_upm or src_upm)

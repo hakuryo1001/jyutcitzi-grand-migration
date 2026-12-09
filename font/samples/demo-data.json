@@ -924,7 +924,6 @@
             "飠"
           ],
           "medium": [
-            "丨",
             "丿",
             "乡",
             "口",
@@ -941,6 +940,7 @@
             "丹",
             "予",
             "仌",
+            "分",
             "勿",
             "巿",
             "支",
@@ -989,7 +989,6 @@
             "舌",
             "舟",
             "虫",
-            "䖝",
             "呆",
             "声",
             "見",
@@ -1004,7 +1003,9 @@
             "舍",
             "虎",
             "亲",
-            "魚"
+            "県",
+            "魚",
+            "自"
           ],
           "thick": [
             "尸",
@@ -1012,19 +1013,16 @@
             "仐",
             "冄",
             "厃",
-            "户",
+            "戶",
             "耂",
             "屵",
             "瓜",
-            "仧",
-            "仺",
+            "𣥄",
             "㐆",
             "㕦",
             "伞",
             "危",
             "后",
-            "尗",
-            "旨",
             "朿",
             "虍",
             "㡀",
@@ -1041,18 +1039,18 @@
             "走",
             "身",
             "辛",
-            "㚔",
+            "龟",
             "京",
             "來",
             "兔",
+            "具",
             "叀",
-            "咅",
+            "果",
             "阜",
             "隶",
             "壴",
             "帝",
-            "是",
-            "耑",
+            "类",
             "軍",
             "酋",
             "重",
@@ -1070,7 +1068,6 @@
             "馬",
             "骨",
             "高",
-            "鬲",
             "鬼",
             "商",
             "堇",
@@ -1091,11 +1088,11 @@
             "黑",
             "黹",
             "鼠",
-            "果",
             "㡭",
             "鼻",
             "嘼",
-            "齒"
+            "齒",
+            "龜"
           ]
         }
       },
@@ -1127,10 +1124,10 @@
             "及",
             "攵",
             "𠬝",
+            "𫧇",
             "占",
             "𠂔",
             "䇂",
-            "圭",
             "曳",
             "𠂤",
             "串"
@@ -1138,9 +1135,9 @@
           "thick": [
             "㔾",
             "也",
-            "叉",
             "夂",
             "弋",
+            "㘝",
             "仑",
             "卆",
             "夬",
@@ -1156,12 +1153,17 @@
             "卡",
             "司",
             "壭",
+            "囟",
+            "因",
             "帇",
+            "甶",
             "艮",
             "色",
             "西",
             "𠂢",
             "𡵂",
+            "囧",
+            "囲",
             "尨",
             "弟",
             "邑",
@@ -1192,7 +1194,8 @@
             "僉",
             "廌",
             "黽",
-            "雚"
+            "雚",
+            "凿"
           ]
         }
       },
@@ -1208,16 +1211,12 @@
         "tone_mode": "corner",
         "by_class": {
           "thin": [
-            "亠",
             "冖",
             "宀",
             "㓁",
             "爫",
             "艹",
             "龷",
-            "罒",
-            "龸",
-            "覀",
             "𥫗"
           ],
           "medium": [
@@ -1229,26 +1228,26 @@
             "不",
             "龶",
             "癶",
-            "⺻"
+            "⺷",
+            "⺻",
+            "𠫓"
           ],
           "thick": [
             "丄",
             "士",
             "从",
             "父",
-            "𠫓",
             "丘",
             "业",
             "𡗗",
             "夶",
             "曲",
             "龹",
-            "⺷",
             "丽",
+            "炏",
             "雨",
             "非",
-            "髟",
-            "炏"
+            "髟"
           ]
         }
       },
@@ -1288,19 +1287,20 @@
             "刁",
             "力",
             "匚",
+            "㐄",
             "义",
             "亡",
             "尢",
             "川",
             "己",
-            "㐄",
             "㣺",
             "凶",
             "午",
+            "卍",
+            "卐",
             "巴",
             "币",
             "开",
-            "关",
             "弔",
             "心",
             "手",
@@ -1308,7 +1308,6 @@
             "毛",
             "水",
             "犬",
-            "㘝",
             "世",
             "丱",
             "乏",
@@ -1322,10 +1321,9 @@
             "可",
             "叵",
             "尔",
-            "戊",
+            "平",
             "氺",
             "瓦",
-            "𣥄",
             "用",
             "田",
             "电",
@@ -1337,29 +1335,24 @@
             "交",
             "兆",
             "共",
+            "关",
             "再",
-            "囟",
-            "因",
             "死",
-            "甶",
             "竹",
             "糸",
             "网",
             "羽",
             "肉",
-            "自",
             "艸",
             "血",
             "衣",
-            "囧",
-            "囲",
             "巫",
             "成",
             "束",
             "系",
             "足",
             "亞",
-            "凿"
+            "々"
           ]
         }
       },
@@ -1586,14 +1579,6 @@
           "mirror": "󻸋"
         },
         {
-          "char": "丨",
-          "cp": 20008,
-          "wrap": "s-left",
-          "thickness": "medium",
-          "is_default": true,
-          "mirror": "󷍓"
-        },
-        {
           "char": "丿",
           "cp": 20031,
           "wrap": "s-left",
@@ -1720,6 +1705,14 @@
           "thickness": "medium",
           "is_default": true,
           "mirror": "󷏷"
+        },
+        {
+          "char": "分",
+          "cp": 20998,
+          "wrap": "s-left",
+          "thickness": "medium",
+          "is_default": true,
+          "mirror": "󷜱"
         },
         {
           "char": "勿",
@@ -2106,14 +2099,6 @@
           "mirror": "󺮖"
         },
         {
-          "char": "䖝",
-          "cp": 17821,
-          "wrap": "s-left",
-          "thickness": "medium",
-          "is_default": true,
-          "mirror": "󽛈"
-        },
-        {
           "char": "呆",
           "cp": 21574,
           "wrap": "s-left",
@@ -2226,12 +2211,28 @@
           "mirror": "󷏝"
         },
         {
+          "char": "県",
+          "cp": 30476,
+          "wrap": "s-left",
+          "thickness": "medium",
+          "is_default": true,
+          "mirror": "󹰷"
+        },
+        {
           "char": "魚",
           "cp": 39770,
           "wrap": "s-left",
           "thickness": "medium",
           "is_default": true,
           "mirror": "󼂅"
+        },
+        {
+          "char": "自",
+          "cp": 33258,
+          "wrap": "s-left",
+          "thickness": "medium",
+          "is_default": true,
+          "mirror": "󺜕"
         },
         {
           "char": "尸",
@@ -2274,12 +2275,12 @@
           "mirror": "󷢮"
         },
         {
-          "char": "户",
-          "cp": 25143,
+          "char": "戶",
+          "cp": 25142,
           "wrap": "s-left",
           "thickness": "thick",
           "is_default": true,
-          "mirror": "󸝢"
+          "mirror": "󸝡"
         },
         {
           "char": "耂",
@@ -2306,20 +2307,12 @@
           "mirror": "󹨇"
         },
         {
-          "char": "仧",
-          "cp": 20199,
+          "char": "𣥄",
+          "cp": 145732,
           "wrap": "s-left",
           "thickness": "thick",
           "is_default": true,
-          "mirror": "󷐒"
-        },
-        {
-          "char": "仺",
-          "cp": 20218,
-          "wrap": "s-left",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󷐥"
+          "mirror": "􃥄"
         },
         {
           "char": "㐆",
@@ -2360,22 +2353,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󷤹"
-        },
-        {
-          "char": "尗",
-          "cp": 23575,
-          "wrap": "s-left",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󸅂"
-        },
-        {
-          "char": "旨",
-          "cp": 26088,
-          "wrap": "s-left",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󸬓"
         },
         {
           "char": "朿",
@@ -2506,12 +2483,12 @@
           "mirror": "󻓆"
         },
         {
-          "char": "㚔",
-          "cp": 13972,
+          "char": "龟",
+          "cp": 40863,
           "wrap": "s-left",
           "thickness": "thick",
           "is_default": true,
-          "mirror": "󼞿"
+          "mirror": "󼓊"
         },
         {
           "char": "京",
@@ -2538,6 +2515,14 @@
           "mirror": "󷙿"
         },
         {
+          "char": "具",
+          "cp": 20855,
+          "wrap": "s-left",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷚢"
+        },
+        {
           "char": "叀",
           "cp": 21440,
           "wrap": "s-left",
@@ -2546,12 +2531,12 @@
           "mirror": "󷣫"
         },
         {
-          "char": "咅",
-          "cp": 21637,
+          "char": "果",
+          "cp": 26524,
           "wrap": "s-left",
           "thickness": "thick",
           "is_default": true,
-          "mirror": "󷦰"
+          "mirror": "󸳇"
         },
         {
           "char": "阜",
@@ -2586,20 +2571,12 @@
           "mirror": "󸍈"
         },
         {
-          "char": "是",
-          "cp": 26159,
+          "char": "类",
+          "cp": 31867,
           "wrap": "s-left",
           "thickness": "thick",
           "is_default": true,
-          "mirror": "󸭚"
-        },
-        {
-          "char": "耑",
-          "cp": 32785,
-          "wrap": "s-left",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󺔼"
+          "mirror": "󺆦"
         },
         {
           "char": "軍",
@@ -2736,14 +2713,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󼀃"
-        },
-        {
-          "char": "鬲",
-          "cp": 39730,
-          "wrap": "s-left",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󼁝"
         },
         {
           "char": "鬼",
@@ -2906,14 +2875,6 @@
           "mirror": "󼑋"
         },
         {
-          "char": "果",
-          "cp": 26524,
-          "wrap": "s-left",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󸳇"
-        },
-        {
           "char": "㡭",
           "cp": 14445,
           "wrap": "s-left",
@@ -2944,6 +2905,14 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󼑽"
+        },
+        {
+          "char": "龜",
+          "cp": 40860,
+          "wrap": "s-left",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󼓇"
         }
       ],
       "s-right": [
@@ -3060,6 +3029,14 @@
           "mirror": "􀬝"
         },
         {
+          "char": "𫧇",
+          "cp": 178631,
+          "wrap": "s-right",
+          "thickness": "medium",
+          "is_default": true,
+          "mirror": "􎀂"
+        },
+        {
           "char": "占",
           "cp": 21344,
           "wrap": "s-right",
@@ -3082,14 +3059,6 @@
           "thickness": "medium",
           "is_default": true,
           "mirror": "󽋭"
-        },
-        {
-          "char": "圭",
-          "cp": 22317,
-          "wrap": "s-right",
-          "thickness": "medium",
-          "is_default": true,
-          "mirror": "󷱘"
         },
         {
           "char": "曳",
@@ -3132,14 +3101,6 @@
           "mirror": "󷎊"
         },
         {
-          "char": "叉",
-          "cp": 21449,
-          "wrap": "s-right",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󷣴"
-        },
-        {
           "char": "夂",
           "cp": 22786,
           "wrap": "s-right",
@@ -3154,6 +3115,14 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󸐶"
+        },
+        {
+          "char": "㘝",
+          "cp": 13853,
+          "wrap": "s-right",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󼝈"
         },
         {
           "char": "仑",
@@ -3276,12 +3245,36 @@
           "mirror": "󷸘"
         },
         {
+          "char": "囟",
+          "cp": 22239,
+          "wrap": "s-right",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷰊"
+        },
+        {
+          "char": "因",
+          "cp": 22240,
+          "wrap": "s-right",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷰋"
+        },
+        {
           "char": "帇",
           "cp": 24071,
           "wrap": "s-right",
           "thickness": "thick",
           "is_default": true,
           "mirror": "󸌲"
+        },
+        {
+          "char": "甶",
+          "cp": 30006,
+          "wrap": "s-right",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󹩡"
         },
         {
           "char": "艮",
@@ -3322,6 +3315,22 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "􁵂"
+        },
+        {
+          "char": "囧",
+          "cp": 22247,
+          "wrap": "s-right",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷰒"
+        },
+        {
+          "char": "囲",
+          "cp": 22258,
+          "wrap": "s-right",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷰝"
         },
         {
           "char": "尨",
@@ -3570,17 +3579,17 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󻰅"
+        },
+        {
+          "char": "凿",
+          "cp": 20991,
+          "wrap": "s-right",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷜪"
         }
       ],
       "s-top": [
-        {
-          "char": "亠",
-          "cp": 20128,
-          "wrap": "s-top",
-          "thickness": "thin",
-          "is_default": true,
-          "mirror": "󷏋"
-        },
         {
           "char": "冖",
           "cp": 20886,
@@ -3628,30 +3637,6 @@
           "thickness": "thin",
           "is_default": true,
           "mirror": "󼓢"
-        },
-        {
-          "char": "罒",
-          "cp": 32594,
-          "wrap": "s-top",
-          "thickness": "thin",
-          "is_default": true,
-          "mirror": "󺑽"
-        },
-        {
-          "char": "龸",
-          "cp": 40888,
-          "wrap": "s-top",
-          "thickness": "thin",
-          "is_default": true,
-          "mirror": "󼓣"
-        },
-        {
-          "char": "覀",
-          "cp": 35200,
-          "wrap": "s-top",
-          "thickness": "thin",
-          "is_default": true,
-          "mirror": "󺺫"
         },
         {
           "char": "𥫗",
@@ -3726,12 +3711,28 @@
           "mirror": "󹮡"
         },
         {
+          "char": "⺷",
+          "cp": 11959,
+          "wrap": "s-top",
+          "thickness": "medium",
+          "is_default": true,
+          "mirror": "󽼢"
+        },
+        {
           "char": "⺻",
           "cp": 11963,
           "wrap": "s-top",
           "thickness": "medium",
           "is_default": true,
           "mirror": "󽼦"
+        },
+        {
+          "char": "𠫓",
+          "cp": 133843,
+          "wrap": "s-top",
+          "thickness": "medium",
+          "is_default": true,
+          "mirror": "􀫓"
         },
         {
           "char": "丄",
@@ -3764,14 +3765,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󹝡"
-        },
-        {
-          "char": "𠫓",
-          "cp": 133843,
-          "wrap": "s-top",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "􀫓"
         },
         {
           "char": "丘",
@@ -3822,20 +3815,20 @@
           "mirror": "󼓤"
         },
         {
-          "char": "⺷",
-          "cp": 11959,
-          "wrap": "s-top",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󽼢"
-        },
-        {
           "char": "丽",
           "cp": 20029,
           "wrap": "s-top",
           "thickness": "thick",
           "is_default": true,
           "mirror": "󷍨"
+        },
+        {
+          "char": "炏",
+          "cp": 28815,
+          "wrap": "s-top",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󹖺"
         },
         {
           "char": "雨",
@@ -3860,14 +3853,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󼀊"
-        },
-        {
-          "char": "炏",
-          "cp": 28815,
-          "wrap": "s-top",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󹖺"
         }
       ],
       "s-bottom": [
@@ -4032,6 +4017,14 @@
           "mirror": "󷡅"
         },
         {
+          "char": "㐄",
+          "cp": 13316,
+          "wrap": "s-bottom",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󼔯"
+        },
+        {
           "char": "义",
           "cp": 20041,
           "wrap": "s-bottom",
@@ -4072,14 +4065,6 @@
           "mirror": "󸌜"
         },
         {
-          "char": "㐄",
-          "cp": 13316,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󼔯"
-        },
-        {
           "char": "㣺",
           "cp": 14586,
           "wrap": "s-bottom",
@@ -4104,6 +4089,22 @@
           "mirror": "󷡳"
         },
         {
+          "char": "卍",
+          "cp": 21325,
+          "wrap": "s-bottom",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷡸"
+        },
+        {
+          "char": "卐",
+          "cp": 21328,
+          "wrap": "s-bottom",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷡻"
+        },
+        {
           "char": "巴",
           "cp": 24052,
           "wrap": "s-bottom",
@@ -4126,14 +4127,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󸐫"
-        },
-        {
-          "char": "关",
-          "cp": 20851,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󷚞"
         },
         {
           "char": "弔",
@@ -4190,14 +4183,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󹟗"
-        },
-        {
-          "char": "㘝",
-          "cp": 13853,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󼝈"
         },
         {
           "char": "世",
@@ -4304,12 +4289,12 @@
           "mirror": "󸄿"
         },
         {
-          "char": "戊",
-          "cp": 25098,
+          "char": "平",
+          "cp": 24179,
           "wrap": "s-bottom",
           "thickness": "thick",
           "is_default": true,
-          "mirror": "󸜵"
+          "mirror": "󸎞"
         },
         {
           "char": "氺",
@@ -4326,14 +4311,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󹨑"
-        },
-        {
-          "char": "𣥄",
-          "cp": 145732,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "􃥄"
         },
         {
           "char": "用",
@@ -4424,6 +4401,14 @@
           "mirror": "󷚜"
         },
         {
+          "char": "关",
+          "cp": 20851,
+          "wrap": "s-bottom",
+          "thickness": "thick",
+          "is_default": true,
+          "mirror": "󷚞"
+        },
+        {
           "char": "再",
           "cp": 20877,
           "wrap": "s-bottom",
@@ -4432,36 +4417,12 @@
           "mirror": "󷚸"
         },
         {
-          "char": "囟",
-          "cp": 22239,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󷰊"
-        },
-        {
-          "char": "因",
-          "cp": 22240,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󷰋"
-        },
-        {
           "char": "死",
           "cp": 27515,
           "wrap": "s-bottom",
           "thickness": "thick",
           "is_default": true,
           "mirror": "󹂦"
-        },
-        {
-          "char": "甶",
-          "cp": 30006,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󹩡"
         },
         {
           "char": "竹",
@@ -4504,14 +4465,6 @@
           "mirror": "󺖴"
         },
         {
-          "char": "自",
-          "cp": 33258,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󺜕"
-        },
-        {
           "char": "艸",
           "cp": 33400,
           "wrap": "s-bottom",
@@ -4534,22 +4487,6 @@
           "thickness": "thick",
           "is_default": true,
           "mirror": "󺶎"
-        },
-        {
-          "char": "囧",
-          "cp": 22247,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󷰒"
-        },
-        {
-          "char": "囲",
-          "cp": 22258,
-          "wrap": "s-bottom",
-          "thickness": "thick",
-          "is_default": true,
-          "mirror": "󷰝"
         },
         {
           "char": "巫",
@@ -4600,12 +4537,12 @@
           "mirror": "󷏉"
         },
         {
-          "char": "凿",
-          "cp": 20991,
+          "char": "々",
+          "cp": 12293,
           "wrap": "s-bottom",
           "thickness": "thick",
           "is_default": true,
-          "mirror": "󷜪"
+          "mirror": "󾉐"
         }
       ],
       "s-surrounding": [

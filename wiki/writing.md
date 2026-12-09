@@ -82,7 +82,7 @@ Plane 15
 Plane 16
   U+100000–U+10A6DF Ext-B formula mirrors
   U+10B000–U+10DFFF syllable seats (9,102 used; the rest is headroom)
-  U+10E000–U+10EFFF spill pool, append-only. Edition 1 started empty. 𬀷 is U+10E000 and 𮥶 is U+10E001
+  U+10E000–U+10EFFF spill pool, append-only. Edition 1 started empty. 𬀷 is U+10E000, 𮥶 is U+10E001, and 𫧇 is U+10E002
   U+10F000–U+10F0FF letters, unary mark, legacy tone aliases, joiner
   U+10F100–U+10F1FF reserved controls, nothing emits them
   U+10F200–U+10FFFD unassigned

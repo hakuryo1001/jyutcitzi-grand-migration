@@ -2,59 +2,54 @@
   "source": "data/semanophores/all.json",
   "strokes_source": "data/semanophores/unihan_strokes.json",
   "totals": {
-    "unique_semanophores": 403,
-    "slot_placements": 403,
+    "unique_semanophores": 396,
+    "slot_placements": 396,
     "wrap_families": 9,
     "unclassified": 0,
     "multi_slot_chars": 0,
-    "avg_strokes": 5.97,
-    "median_strokes": 5,
+    "avg_strokes": 5.997,
+    "median_strokes": 5.0,
     "min_strokes": 1,
     "max_strokes": 18,
     "strokes_coverage": {
-      "with": 399,
-      "missing": 4,
-      "missing_chars": [
-        "关",
-        "币",
-        "果",
-        "炏"
-      ]
+      "with": 396,
+      "missing": 0,
+      "missing_chars": []
     }
   },
   "by_thickness": {
     "thin": {
-      "semanophores": 44,
-      "count_with_strokes": 44,
+      "semanophores": 40,
+      "count_with_strokes": 40,
       "count_missing_strokes": 0,
-      "avg_strokes": 3.818,
-      "median_strokes": 3.5,
+      "avg_strokes": 3.75,
+      "median_strokes": 3.0,
       "min_strokes": 1,
       "max_strokes": 9,
       "font_glyphs_sum": 6211,
-      "font_radical_outlines_sum": 44
+      "font_radical_outlines_sum": 40
     },
     "medium": {
-      "semanophores": 111,
-      "count_with_strokes": 111,
+      "semanophores": 114,
+      "count_with_strokes": 114,
       "count_missing_strokes": 0,
-      "avg_strokes": 4.793,
-      "median_strokes": 5,
+      "avg_strokes": 4.833,
+      "median_strokes": 5.0,
       "min_strokes": 1,
       "max_strokes": 11,
       "font_glyphs_sum": 3732,
-      "font_radical_outlines_sum": 110
+      "font_radical_outlines_sum": 116
     },
     "thick": {
-      "semanophores": 247,
-      "count_with_strokes": 243,
-      "count_missing_strokes": 4,
-      "avg_strokes": 6.909,
+      "semanophores": 241,
+      "count_with_strokes": 241,
+      "count_missing_strokes": 0,
+      "avg_strokes": 6.934,
       "median_strokes": 6,
       "min_strokes": 2,
       "max_strokes": 18,
       "font_glyphs_sum": 6451,
-      "font_radical_outlines_sum": 247
+      "font_radical_outlines_sum": 245
     },
     "unclassified": {
       "semanophores": 1,
@@ -71,7 +66,7 @@
   "by_wrap": {
     "s-left": {
       "idc": "⿰",
-      "semanophores": 186,
+      "semanophores": 183,
       "by_thickness": {
         "thin": {
           "semanophores": 16,
@@ -85,46 +80,46 @@
           "font_radical_outlines": 16
         },
         "medium": {
-          "semanophores": 81,
-          "count_with_strokes": 81,
+          "semanophores": 82,
+          "count_with_strokes": 82,
           "count_missing_strokes": 0,
-          "avg_strokes": 5.111,
-          "median_strokes": 5,
+          "avg_strokes": 5.183,
+          "median_strokes": 5.0,
           "min_strokes": 1,
           "max_strokes": 11,
           "font_glyphs": 933,
-          "font_radical_outlines": 81
+          "font_radical_outlines": 84
         },
         "thick": {
-          "semanophores": 89,
-          "count_with_strokes": 88,
-          "count_missing_strokes": 1,
-          "avg_strokes": 8.602,
-          "median_strokes": 9.0,
+          "semanophores": 85,
+          "count_with_strokes": 85,
+          "count_missing_strokes": 0,
+          "avg_strokes": 8.753,
+          "median_strokes": 9,
           "min_strokes": 3,
-          "max_strokes": 15,
+          "max_strokes": 16,
           "font_glyphs": 933,
-          "font_radical_outlines": 89
+          "font_radical_outlines": 88
         }
       },
-      "count_with_strokes": 185,
-      "count_missing_strokes": 1,
-      "avg_strokes": 6.746,
+      "count_with_strokes": 183,
+      "count_missing_strokes": 0,
+      "avg_strokes": 6.809,
       "median_strokes": 6,
       "min_strokes": 1,
-      "max_strokes": 15,
+      "max_strokes": 16,
       "font_by_thickness": {
         "unclassified": {
-          "glyphs": 194,
+          "glyphs": 196,
           "radicals": 0
         },
         "medium": {
           "glyphs": 933,
-          "radicals": 81
+          "radicals": 84
         },
         "thick": {
           "glyphs": 933,
-          "radicals": 89
+          "radicals": 88
         },
         "thin": {
           "glyphs": 933,
@@ -134,7 +129,7 @@
     },
     "s-right": {
       "idc": "⿰",
-      "semanophores": 78,
+      "semanophores": 84,
       "by_thickness": {
         "thin": {
           "semanophores": 2,
@@ -151,43 +146,43 @@
           "semanophores": 19,
           "count_with_strokes": 19,
           "count_missing_strokes": 0,
-          "avg_strokes": 4.105,
+          "avg_strokes": 4.0,
           "median_strokes": 4,
           "min_strokes": 1,
           "max_strokes": 7,
           "font_glyphs": 933,
-          "font_radical_outlines": 19
+          "font_radical_outlines": 20
         },
         "thick": {
-          "semanophores": 57,
-          "count_with_strokes": 57,
+          "semanophores": 63,
+          "count_with_strokes": 63,
           "count_missing_strokes": 0,
-          "avg_strokes": 7.439,
+          "avg_strokes": 7.46,
           "median_strokes": 7,
           "min_strokes": 2,
           "max_strokes": 18,
           "font_glyphs": 933,
-          "font_radical_outlines": 57
+          "font_radical_outlines": 64
         }
       },
-      "count_with_strokes": 78,
+      "count_with_strokes": 84,
       "count_missing_strokes": 0,
-      "avg_strokes": 6.487,
+      "avg_strokes": 6.548,
       "median_strokes": 6.0,
       "min_strokes": 1,
       "max_strokes": 18,
       "font_by_thickness": {
         "unclassified": {
-          "glyphs": 78,
+          "glyphs": 86,
           "radicals": 0
         },
         "medium": {
           "glyphs": 933,
-          "radicals": 19
+          "radicals": 20
         },
         "thick": {
           "glyphs": 933,
-          "radicals": 57
+          "radicals": 64
         },
         "thin": {
           "glyphs": 933,
@@ -197,70 +192,70 @@
     },
     "s-top": {
       "idc": "⿱",
-      "semanophores": 37,
+      "semanophores": 33,
       "by_thickness": {
         "thin": {
-          "semanophores": 11,
-          "count_with_strokes": 11,
+          "semanophores": 7,
+          "count_with_strokes": 7,
           "count_missing_strokes": 0,
-          "avg_strokes": 4.091,
+          "avg_strokes": 3.857,
           "median_strokes": 4,
           "min_strokes": 2,
           "max_strokes": 6,
           "font_glyphs": 773,
-          "font_radical_outlines": 11
+          "font_radical_outlines": 7
         },
         "medium": {
-          "semanophores": 9,
-          "count_with_strokes": 9,
+          "semanophores": 11,
+          "count_with_strokes": 11,
           "count_missing_strokes": 0,
-          "avg_strokes": 3.778,
+          "avg_strokes": 4.0,
           "median_strokes": 4,
           "min_strokes": 2,
           "max_strokes": 6,
           "font_glyphs": 933,
-          "font_radical_outlines": 9
+          "font_radical_outlines": 11
         },
         "thick": {
-          "semanophores": 17,
-          "count_with_strokes": 16,
-          "count_missing_strokes": 1,
-          "avg_strokes": 5.625,
-          "median_strokes": 5.5,
+          "semanophores": 15,
+          "count_with_strokes": 15,
+          "count_missing_strokes": 0,
+          "avg_strokes": 5.867,
+          "median_strokes": 6,
           "min_strokes": 2,
           "max_strokes": 10,
           "font_glyphs": 933,
-          "font_radical_outlines": 17
+          "font_radical_outlines": 15
         }
       },
-      "count_with_strokes": 36,
-      "count_missing_strokes": 1,
-      "avg_strokes": 4.694,
-      "median_strokes": 4.0,
+      "count_with_strokes": 33,
+      "count_missing_strokes": 0,
+      "avg_strokes": 4.818,
+      "median_strokes": 4,
       "min_strokes": 2,
       "max_strokes": 10,
       "font_by_thickness": {
         "unclassified": {
-          "glyphs": 37,
+          "glyphs": 33,
           "radicals": 0
         },
         "medium": {
           "glyphs": 933,
-          "radicals": 9
+          "radicals": 11
         },
         "thick": {
           "glyphs": 933,
-          "radicals": 17
+          "radicals": 15
         },
         "thin": {
           "glyphs": 773,
-          "radicals": 11
+          "radicals": 7
         }
       }
     },
     "s-bottom": {
       "idc": "⿱",
-      "semanophores": 92,
+      "semanophores": 86,
       "by_thickness": {
         "thin": {
           "semanophores": 11,
@@ -283,31 +278,31 @@
           "max_strokes": 1
         },
         "thick": {
-          "semanophores": 80,
-          "count_with_strokes": 78,
-          "count_missing_strokes": 2,
-          "avg_strokes": 4.91,
+          "semanophores": 74,
+          "count_with_strokes": 74,
+          "count_missing_strokes": 0,
+          "avg_strokes": 4.649,
           "median_strokes": 5.0,
           "min_strokes": 2,
-          "max_strokes": 12,
+          "max_strokes": 8,
           "font_glyphs": 853,
-          "font_radical_outlines": 80
+          "font_radical_outlines": 74
         }
       },
-      "count_with_strokes": 90,
-      "count_missing_strokes": 2,
-      "avg_strokes": 4.611,
+      "count_with_strokes": 86,
+      "count_missing_strokes": 0,
+      "avg_strokes": 4.372,
       "median_strokes": 5.0,
       "min_strokes": 1,
-      "max_strokes": 12,
+      "max_strokes": 8,
       "font_by_thickness": {
         "unclassified": {
-          "glyphs": 92,
+          "glyphs": 86,
           "radicals": 0
         },
         "thick": {
           "glyphs": 853,
-          "radicals": 80
+          "radicals": 74
         },
         "thin": {
           "glyphs": 773,
@@ -524,30 +519,30 @@
   },
   "by_idc": {
     "⿰": {
-      "semanophores": 264,
+      "semanophores": 267,
       "wraps": [
         "s-left",
         "s-right"
       ],
-      "count_with_strokes": 263,
-      "count_missing_strokes": 1,
-      "avg_strokes": 6.669,
+      "count_with_strokes": 267,
+      "count_missing_strokes": 0,
+      "avg_strokes": 6.727,
       "median_strokes": 6,
       "min_strokes": 1,
       "max_strokes": 18
     },
     "⿱": {
-      "semanophores": 129,
+      "semanophores": 119,
       "wraps": [
         "s-bottom",
         "s-top"
       ],
-      "count_with_strokes": 126,
-      "count_missing_strokes": 3,
-      "avg_strokes": 4.635,
-      "median_strokes": 5.0,
+      "count_with_strokes": 119,
+      "count_missing_strokes": 0,
+      "avg_strokes": 4.496,
+      "median_strokes": 5,
       "min_strokes": 1,
-      "max_strokes": 12
+      "max_strokes": 10
     },
     "⿴": {
       "semanophores": 1,
@@ -612,16 +607,18 @@
   },
   "unicode": {
     "planes": {
-      "BMP": 389,
-      "TIP": 14
+      "BMP": 381,
+      "TIP": 15
     },
     "blocks": {
-      "CJK-URO": 367,
-      "Ext-A": 17,
+      "CJK-URO": 360,
+      "Ext-A": 15,
       "Ext-B": 13,
       "CJK-Radicals-Supplement": 4,
       "CJK-Symbols": 1,
-      "Ext-F": 1
+      "Ext-E": 1,
+      "Ext-F": 1,
+      "other-U+3005": 1
     }
   },
   "multi_slot": {},
