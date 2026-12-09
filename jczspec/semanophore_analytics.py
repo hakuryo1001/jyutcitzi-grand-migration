@@ -414,7 +414,9 @@ def format_condensed_report(
         lines.append(f"unicode  {bits}")
 
     chars = chars if chars is not None else inventory_chars()
-    lines.append(f"grid  {len(chars)}")
+    strokes = _load_strokes()
+    chars = sorted(chars, key=lambda ch: (strokes.get(ch, 10_000), ord(ch)))
+    lines.append(f"grid  {len(chars)}  (by strokes)")
     cols = max(1, grid_cols)
     for i in range(0, len(chars), cols):
         lines.append("".join(chars[i : i + cols]))
