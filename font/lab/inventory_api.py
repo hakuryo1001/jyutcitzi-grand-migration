@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from jczspec.semanophores import load_classified_inventory
+from jczspec.wrap_encode import MissingMirror, encode_semanophore
 from lab.semanophore_compose import EXPERIMENTAL_JSON
 
 PKG = Path(__file__).resolve().parents[1]
@@ -27,10 +28,21 @@ DEFAULT_SEM = {
 }
 
 
+def _mirror_for(char: str, wrap: str) -> str | None:
+    """Display mirror the dist font shapes, or None when it must not be committed."""
+    try:
+        return encode_semanophore(char, wrap)
+    except (MissingMirror, ValueError):
+        return None
+
+
 def _by_wrap_from_classified(classified: dict[str, Any]) -> dict[str, list[dict]]:
     by_wrap: dict[str, list[dict]] = {}
     for row in classified.get("slots") or []:
         slot = row["slot"]
+        records = row.get("records") or [
+            {"char": ch, "thickness": None} for ch in row["radicals"]
+        ]
         by_wrap[slot] = [
             {
                 "char": rec["char"],
@@ -38,10 +50,9 @@ def _by_wrap_from_classified(classified: dict[str, Any]) -> dict[str, list[dict]
                 "wrap": slot,
                 "thickness": rec.get("thickness"),
                 "is_default": True,
+                "mirror": _mirror_for(rec["char"], slot),
             }
-            for rec in row.get("records") or [
-                {"char": ch, "thickness": None} for ch in row["radicals"]
-            ]
+            for rec in records
         ]
     return by_wrap
 

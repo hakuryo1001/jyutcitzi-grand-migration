@@ -237,13 +237,13 @@ then regenerate. Every number below is annotated with its source.
 
 ## Wrap slots
 
-- **s-left** (`⿰`) sem=`[0.0, 0.0, 0.33, 1.0]` inner=`[0.35, 0.0, 0.65, 1.0]` tone_mode=`nest` count=178
-- **s-right** (`⿰`) sem=`[0.67, 0.0, 0.33, 1.0]` inner=`[0.0, 0.0, 0.65, 1.0]` tone_mode=`nest` count=76
-- **s-top** (`⿱`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`nest` count=41
-- **s-bottom** (`⿱`) sem=`[0.0, 0.67, 1.0, 0.33]` inner=`[0.0, 0.0, 1.0, 0.65]` tone_mode=`nest` count=120
+- **s-left** (`⿰`) sem=`[0.0, 0.0, 0.33, 1.0]` inner=`[0.35, 0.0, 0.65, 1.0]` tone_mode=`nest` count=201
+- **s-right** (`⿰`) sem=`[0.67, 0.0, 0.33, 1.0]` inner=`[0.0, 0.0, 0.65, 1.0]` tone_mode=`nest` count=158
+- **s-top** (`⿱`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`nest` count=42
+- **s-bottom** (`⿱`) sem=`[0.0, 0.67, 1.0, 0.33]` inner=`[0.0, 0.0, 1.0, 0.65]` tone_mode=`nest` count=126
 - **s-surrounding** (`⿴`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.2, 0.2, 0.6, 0.6]` tone_mode=`nest` count=1
-- **s-cap** (`⿵`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.06, 0.35, 0.88, 0.65]` tone_mode=`nest` count=4
+- **s-cap** (`⿵`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.06, 0.35, 0.88, 0.65]` tone_mode=`nest` count=3
 - **s-top-left-cover** (`⿸`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.24, 0.24, 0.76, 0.76]` tone_mode=`nest` count=4
-- **s-top-right-cover** (`⿹`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.0, 0.24, 0.76, 0.76]` tone_mode=`nest` count=2
+- **s-top-right-cover** (`⿹`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.0, 0.24, 0.76, 0.76]` tone_mode=`nest` count=1
 - **s-bottom-left-support** (`⿺`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.24, 0.0, 0.76, 0.76]` tone_mode=`nest` count=2
 

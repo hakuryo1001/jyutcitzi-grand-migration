@@ -175,7 +175,8 @@ def generate_fea(
         lines.append(
             f"lookup {lookup} useExtension {{ sub {src_cls} by @{lookup}; }} {lookup};"
         )
-        # Toneful lookups reuse the unscaled outlines (NAME_MAP *.tf → same glyph).
+        # Toneful lookups alias the same glyphs as toneless (NAME_MAP *.tf).
+        # The letter keeps its advance; T.mk.full follows at advance 0.
         if with_tf:
             tf_names = [
                 var_name(a, template, slot, wrap, tf=True, thickness=thickness)
@@ -196,7 +197,7 @@ def generate_fea(
         *,
         tf: bool = False,
     ) -> None:
-        # Last-slot one-to-one. Tone-fit twins (`.tf`) shrink into FIT; last keeps em.
+        # Last-slot one-to-one. `.tf` names alias the same glyph.
         body = " ".join(
             f"sub {atom_glyph(a)} by {var_name(a, template, slot, w, tf=tf)};"
             for a in atoms
@@ -456,7 +457,8 @@ def generate_fea(
             f"lookup SEMV_{wkey}_tf useExtension {{ {body_tf} }} SEMV_{wkey}_tf;"
         )
 
-    # Tone mark overlays: T.mk.full carries the em when toned; wrapped tones adv 0.
+    # Tone mark overlays: T.mk.full is advance 0 with ink shifted one em left
+    # (it follows the letter carrier). Wrapped tones stay advance 0, unshifted.
     # Map both Mn and legacy SPUA seats → T.mk variants (by draw identity).
     for w in wrap_classes:
         wkey = w.replace("-", "_")
@@ -467,17 +469,15 @@ def generate_fea(
         lines.append(
             f"lookup SUB_T_mk_{wkey} useExtension {{ {' '.join(body_parts)} }} SUB_T_mk_{wkey};"
         )
-    # Linear letter + Mn (no ZWJ): shrink letter into FIT, tone is carrier.
-    lin_tf = [f"jcz.L.{atom_tag(a)}.tf" for a in letters]
-    lines.append(f"@SUB_LIN_fit = [{' '.join(lin_tf)}];")
-    lines.append("lookup SUB_LIN_fit useExtension { sub @L by @SUB_LIN_fit; } SUB_LIN_fit;")
+    # Linear letter + Mn (no ZWJ): the letter keeps advance 1000.
+    # The unary mark still goes to its zero-advance mark-slot glyph.
     lines.append(
         f"lookup SUB_U_lin_fit useExtension {{ sub {atom_glyph(unary)} by jcz.L.{atom_tag(unary)}.tf; }} SUB_U_lin_fit;"
     )
     lines.append("")
 
     def tf_lookup(name: str, wrap: str = "full", *, toneful: bool) -> str:
-        """Toneful chains use *.tf (wrap square then FIT; tone at cell TONE)."""
+        """Toneful chains use *.tf names, which alias the unscaled glyph."""
         del wrap  # wrap no longer gates .tf (kept for call-site clarity)
         if not toneful:
             return name
@@ -778,8 +778,8 @@ def generate_fea(
         if sem_any
         else None,
         "  ignore sub @L' @T' jcz.J @SEM_ANY;" if sem_any else None,
-        "  sub @U' lookup SUB_U_lin_fit @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;",
-        "  sub @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;",
+        "  sub @U' lookup SUB_U_lin_fit @L' @T' lookup SUB_T_mk_full;",
+        "  sub @L' @T' lookup SUB_T_mk_full;",
     ]
     def thickness_ok(w: str, th: str | None) -> bool:
         if th is None:

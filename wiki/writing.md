@@ -16,7 +16,7 @@ Jyutcitzi has one letter inventory and three registers that share it.
 
 A composed square is a generator, not an entry in a list. Classical Cantonese is a closed dual, one initial plus one final, on the order of a thousand syllables. Extended Jyutcitzi adds consonant clusters up to `ccc-[vc]-ccc`, and any finished phonetic may take one semanophore. Enumerating every drawable square as its own character cannot fit in a font, a dictionary, or a Unicode proposal.
 
-The identity of a square is its phonetic plus, at most, one semanophore. The spatial rules are orthography, on the same terms as Hangul jamo slots and Tibetan stacking. An initial has one axis. A radical has one slot and one thickness. A face may change ink and metrics inside those rules. It may not reclassify 比 as left–right, or move 言 from the left to the top. Sandwich wraps (as in 街) and stacked wraps are refused, so the number of shapes stays finite.
+The identity of a square is its phonetic plus, at most, one semanophore. The spatial rules are orthography, on the same terms as Hangul jamo slots and Tibetan stacking. An initial has one axis. A radical has one slot and one thickness at a time, recorded in [`data/semanophores/all.json`](../data/semanophores/all.json). That placement may be edited there. A face may change ink and metrics inside the current placement. It may not invent a second slot for the same radical, reclassify 比 as left–right, or draw 言 on the top while the inventory still puts it on the left. Sandwich wraps (as in 街) and stacked wraps are refused, so the number of shapes stays finite.
 
 ## Three layers
 
@@ -45,26 +45,26 @@ A picture and a private-use seat are not the recipe. Copying text out of the sys
 | Closed-set phonetic | One seat at `U+10B000+` (`to_johab_commit`) | Classical duals, remaining-axis `c[v]c`, nucleus plus one coda, and unaries. Backspace deletes the syllable in one keypress. The seat expands under `ccmp` to letters plus `U+200D` |
 | Open cluster | SPUA-B letters joined by `U+10F056` | There is no seat. `U+200D` stays a cmap alias of that joiner, because a host font itemizes a new run at ZWJ and the ligature never fires |
 | Tone | A Unicode combining mark appended with no joiner | Eight marks, digits 1–8. Tone does not multiply the seat table. The mark is Mn, so it follows the carrier |
-| Semanophore | The joiner plus the radical's mirror | The commit names the radical. Its slot and thickness are the dictated rule in [`data/semanophores/all.json`](../data/semanophores/all.json) and the ledger. A different slot is refused |
+| Semanophore | The joiner plus the radical's mirror | The commit names the radical. Its slot and thickness are the current rule in [`data/semanophores/all.json`](../data/semanophores/all.json). Encoding a different slot is refused |
 | Linear candidate | The hanzi letters, the combining tone, no joiner, no ⺍, no mirror | The mundane register. It is ordinary Unicode |
 
 Unary squares (a lone vowel, a lone final, or a lone consonant) are headed by ⺍ so they are not read as linear text. A dual or a cluster is already a square and does not take ⺍. A wrap does not add ⺍ by itself.
 
 ## Semanophores
 
-The shipping list is [`data/semanophores/all.json`](../data/semanophores/all.json). [`spec/semanophore_ledger.json`](../spec/semanophore_ledger.json) is edition 1 of every radical that has shipped. After this edition the ledger only grows: a mirror, a slot, and a thickness never change, and a row is never removed. The same rule for initials is the `idc` field of [`spec/letters.json`](../spec/letters.json). This page is the contract. [encoding.md](encoding.md) restates it for the byte layout.
+The shipping list is [`data/semanophores/all.json`](../data/semanophores/all.json). It is the only inventory: add a radical, move its slot or thickness, or remove it by editing that file. A removed radical leaves the input method and the next font. An initial's axis stays the `idc` field of [`spec/letters.json`](../spec/letters.json) and does not move with a font revision. This page is the contract. [encoding.md](encoding.md) restates it for the byte layout.
 
 The axes that are code, and stay code, are these. Unary is always ⺍ on top. A classical dual uses the initial's own axis: 比 is top–bottom, 并 is left–right, from `INITIAL_MODE` and the `idc` field of [`spec/letters.json`](../spec/letters.json). Nucleus-plus-coda is always side by side. Consonant stacks are always vertical. A remaining-axis coda is always the right column. Those choices select the template (`U`, `D-TB`, `D-LR`, `NC`, `CO`, `RA`, `CC`). They are not numbers in a face's `designed.json`.
 
 | What the authority does | What happens to old documents |
 | --- | --- |
 | Add a radical | Append it to `all.json` with one slot and one thickness. Its mirror comes from the formula, or from the next spill address |
-| Retire one | The ledger marks it retired. The IME stops offering it. Every face keeps drawing it in the slot it had |
-| Replace the outline | Set `superseded_by`. The old mirror draws the new outline |
+| Move one | Change its slot or thickness in `all.json`. The next font and the next dictionaries draw the new placement. Documents already committed keep the same mirror; they shape in the new slot |
+| Remove one | Delete it from `all.json`. The input method stops offering it. The next font stops drawing it. Old documents that used that mirror no longer form that square |
 
-Changing an existing initial's axis, or an existing radical's slot or thickness, is an edition break. It is not a font revision, and the ledger refuses the write. Every face carries every radical retired after edition 1. A face still decides ink and metrics: `design_box`, tuck, the numeric split of a thickness class, and weight, in [`font/rules/<base>/designed.json`](../font/rules/source-han-sans-regular/designed.json). Thin, medium, and thick stay the structural classes (1:3, 1:2, 1:1).
+Changing an existing initial's axis is an edition break. It is not a font revision. Moving a radical's slot or thickness is an inventory edit. A face still decides ink and metrics: `design_box`, tuck, the numeric split of a thickness class, and weight, in [`font/rules/<base>/designed.json`](../font/rules/source-han-sans-regular/designed.json). Thin, medium, and thick stay the structural classes (1:3, 1:2, 1:1).
 
-A radical whose NFKC form is a different character is not admitted, because search engines and identifiers fold it into that other character. ⺟ is the case that came up: NFKC makes it 母. It is recorded in [`data/semanophores/rejected.json`](../data/semanophores/rejected.json) and is not in the ledger.
+A radical whose NFKC form is a different character is not admitted, because search engines and identifiers fold it into that other character. ⺟ is the case that came up: NFKC makes it 母. It is recorded in [`data/semanophores/rejected.json`](../data/semanophores/rejected.json) and is not in `all.json`.
 
 The x-ladder only grows at the end. Inserting a family in the middle would change what N presses of `x` select. There is no variation-selector pin for a slot. A stray selector is not part of the square.
 
@@ -82,7 +82,7 @@ Plane 15
 Plane 16
   U+100000–U+10A6DF Ext-B formula mirrors
   U+10B000–U+10DFFF syllable seats (9,102 used; the rest is headroom)
-  U+10E000–U+10EFFF spill pool, append-only, empty in edition 1
+  U+10E000–U+10EFFF spill pool, append-only. Edition 1 started empty. 𬀷 is U+10E000 and 𮥶 is U+10E001
   U+10F000–U+10F0FF letters, unary mark, legacy tone aliases, joiner
   U+10F100–U+10F1FF reserved controls, nothing emits them
   U+10F200–U+10FFFD unassigned
@@ -115,7 +115,7 @@ The typed syllable is the syllable. There is no prefix completion. Phrases and t
 
 The decisions behind the face, and what they cost a later fontmaker, are in [architecture.md](architecture.md). What the writing system requires of that face is this.
 
-The shaper does not move glyphs. GDEF marks every glyph as a base, and the `mark`, `mkmk`, and `kern` features are no-ops, so a shaper does not fallback-position the combining tone. Exactly one glyph in a cluster has advance 1000, and it is the last glyph: the last phonetic when there is no tone, the tone when there is one, the semanophore when the square is wrapped. The phonetic and the radical keep the boxes they have in the toneless square. The tone sits in its own box, outside that ink and inside the line box.
+The shaper does not move glyphs. GDEF marks every glyph as a base, and the `mark`, `mkmk`, and `kern` features are no-ops, so a shaper does not fallback-position the combining tone. Exactly one glyph in a cluster has advance 1000: the last phonetic when the square is unwrapped, the semanophore when it is wrapped. An unwrapped tone follows that phonetic with advance 0, its outline drawn one em to the left. The phonetic and the radical keep the boxes they have in the toneless square. The tone sits in its own box, outside that ink and inside the line box.
 
 Geometry is data. Layout boxes live in [`font/rules/<base>/`](../font/rules/). Code nests a box inside a box; it does not invent a new mechanism when the fix is a number in `designed.json`. Letter outlines come from the host CJK fonts named in [`font/engine/full.json`](../font/engine/full.json). Three faces are built: Sans, Serif, and PMingLiU. Serif and PMingLiU borrow Source Han Sans outlines for radicals their own hosts lack.
 
@@ -136,13 +136,13 @@ A build is done when the geometry oracle is green on HarfBuzz and on CoreText wi
 
 - **Old documents.** `tools/migrate-jcz` is not written. It has to follow `glyph_id` to johab or IDS. See [later.md](later.md) and [pua-migration.md](pua-migration.md).
 - **Compound and word-scope semanophores.** The control block is reserved. The grammar, the names of the semantic letters, and attaching one radical to a whole word are not specified.
-- **A Unicode encoding.** Private-use text means nothing outside these fonts. The portable forms are IDS and `to_canonical`. The mirrors are a display device a proposal can drop. The ledger, the letter table, and the rule that each initial and each radical has one spatial rule are what would have to survive.
+- **A Unicode encoding.** Private-use text means nothing outside these fonts. The portable forms are IDS and `to_canonical`. The mirrors are a display device a proposal can drop. The letter table, `all.json`, and the rule that each initial and each radical has one spatial rule at a time are what would have to survive.
 
 ## Packages
 
 ```text
 jczspec/          shared core: tokenize, parse, ids, johab, inventory, families, rime_encode, cli
-spec/             encoding.json (the map), letters, seats, ledger, slots, wrapslots, spill
+spec/             encoding.json (the map), letters, seats, slots, wrapslots, spill
 font/             johab font builder (bases, rules, build, engine, lab, samples, dist)
 rime/             schemas + generated dicts (johab, ids)
 transliterate/    Honzi/Latin → jyutcitzi CLI

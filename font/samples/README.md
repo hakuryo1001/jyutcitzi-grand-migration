@@ -29,7 +29,7 @@ PYTHONPATH=font python font/samples/build_samples.py
 
 | File | Role |
 | --- | --- |
-| `index.html` | Slot / letter explorer (all combinations) |
+| `index.html` | Lab pick column (slots, letters, wrap, radicals); cells are the dist font |
 | `demo-data.json` | Explorer payload (inventory + curated cases) |
 | `cmp-three-faces.png` | Sans / Serif / PMingLiU strip |
 | `rendition-hbview.png` | HarfBuzz Sans render |

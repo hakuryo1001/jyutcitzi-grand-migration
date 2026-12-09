@@ -4,7 +4,7 @@ This wiki documents the jyutcitzi standard and how this repository realises it w
 
 ## Goals
 
-1. **Compositional text.** A character's identity is its phonetic plus its semanophore. Johab text stores that. The spatial rules are frozen orthography: one axis per initial, one slot and one thickness per radical. IDS is an export-time rendering of those rules. Display is a johab font (SPUA-B letter atoms + the dedicated joiner + OpenType `ccmp`) or an IDS renderer.
+1. **Compositional text.** A character's identity is its phonetic plus its semanophore. Johab text stores that. Each initial has one axis. Each radical has one slot and one thickness at a time, in [`data/semanophores/all.json`](../data/semanophores/all.json). IDS is an export-time rendering of those rules. Display is a johab font (SPUA-B letter atoms + the dedicated joiner + OpenType `ccmp`) or an IDS renderer.
 2. **Finite glyph budget.** Free semanophore pairing cannot mint one PUA seat per `(phonetic × radical × IDC)`. Fonts ship letter atoms, slot variants, and a narrow wrap set — not an unbounded cartesian product.
 3. **Leave goetsu alone.** Old BMP/SPUA-A jyutcitzi seats clash with goetsu-siauzy. Legacy maps live under [`data/legacy-pua/`](../data/legacy-pua/); the live font uses letter seats at `U+10F000+`.
 

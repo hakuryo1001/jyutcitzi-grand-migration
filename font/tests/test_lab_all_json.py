@@ -71,6 +71,8 @@ def test_lab_inventory_equals_classified() -> None:
     assert thin["thickness"] == "thin"
     assert medium["thickness"] == "medium"
     assert thick["thickness"] == "thick"
+    assert thin["mirror"] and thin["mirror"] != "亻"
+    assert medium["mirror"] and medium["mirror"] != "木"
 
     assert inv.get("unclassified") == classified["unclassified"]
 

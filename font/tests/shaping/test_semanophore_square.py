@@ -1,8 +1,8 @@
 """Every shipped semanophore still draws as one square.
 
 HarfBuzz on Sans, Serif, and PMingLiU. CoreText on macOS for the same
-strings against Sans. A move of slot or thickness must not be required
-for the square: the text only names the radical.
+strings against Sans. The text only names the radical; the slot comes
+from the current inventory.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import uharfbuzz as hb  # noqa: E402
 from fontTools.ttLib import TTFont  # noqa: E402
 
 from jczspec import parse_syllable, to_johab  # noqa: E402
-from jczspec.semanophore_ledger import load_ledger  # noqa: E402
+from jczspec.semanophores import load_classified_inventory  # noqa: E402
 from jczspec.wrap_encode import encode_semanophore  # noqa: E402
 from tests.shaping.test_geometry import ShapedGlyph  # noqa: E402
 
@@ -39,7 +39,7 @@ def _texts() -> list[str]:
             raise SystemExit(f"unparsed sample {rom}")
         parses.append(found[0])
     out = []
-    for ch in load_ledger()["radicals"]:
+    for ch in load_classified_inventory()["char_to_slots"]:
         mirror = encode_semanophore(ch)
         for parse in parses:
             text = to_johab(parse, wrapped_semanophore=ch)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -161,6 +162,20 @@ def load_host(base_cfg: dict) -> dict:
     fb_upm = upm
     if fb and fb.exists():
         _fb, fb_gs, fb_cmap, fb_upm = _open_host(str(fb))
+    peer_gs = peer_cmap = None
+    peer_upm = upm
+    peer_ideo = None
+    peer_id = base_cfg.get("peer_base")
+    if peer_id:
+        full_path = REPO / "font" / "engine" / "full.json"
+        bases = {}
+        if full_path.exists():
+            bases = (json.loads(full_path.read_text(encoding="utf-8")).get("bases") or {})
+        peer_rel = (bases.get(peer_id) or {}).get("letter_source")
+        peer_path = REPO / peer_rel if peer_rel else None
+        if peer_path is not None and peer_path.exists():
+            _peer, peer_gs, peer_cmap, peer_upm = _open_host(str(peer_path))
+            peer_ideo = design_grid_for(peer_id)["font"]
     return {
         "gs": gs,
         "cmap": cmap,
@@ -170,6 +185,10 @@ def load_host(base_cfg: dict) -> dict:
         "fb_gs": fb_gs,
         "fb_cmap": fb_cmap,
         "fb_upm": fb_upm,
+        "peer_gs": peer_gs,
+        "peer_cmap": peer_cmap,
+        "peer_upm": peer_upm,
+        "peer_ideo": peer_ideo,
         "letter_source": letter_source,
         "family": base_cfg.get("family") or "",
     }
@@ -226,6 +245,8 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
         host["special_dir"],
         host["fb_cmap"],
         host["fb_gs"],
+        peer_cmap=host.get("peer_cmap"),
+        peer_gs=host.get("peer_gs"),
         prefer_svg_mark=(atom == UNARY_MARK),
     )
     if how == "font":
@@ -235,6 +256,10 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
     if how == "font_fb" and host["fb_gs"] is not None:
         d, bounds = _glyph_to_svg_d(host["fb_gs"], ref)
         ink = bounds or (0.0, 0.0, float(host["fb_upm"]), float(host["fb_upm"]))
+        return {"d": d, "ink": list(ink), "src_box": None, "mode": "stretch", "tag": tag}
+    if how == "font_peer" and host.get("peer_gs") is not None:
+        d, bounds = _glyph_to_svg_d(host["peer_gs"], ref)
+        ink = bounds or (0.0, 0.0, float(host.get("peer_upm") or 1000), float(host.get("peer_upm") or 1000))
         return {"d": d, "ink": list(ink), "src_box": None, "mode": "stretch", "tag": tag}
     if how == "svg" and callable(ref):
         pen = _PathOnlyPen()

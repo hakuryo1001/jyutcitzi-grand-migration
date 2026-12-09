@@ -11,7 +11,7 @@ The live compositor is **OpenType `ccmp`**, not the retired SVG layout engine.
 3. [`font/build/make_fea.py`](../font/build/make_fea.py) substitutes ZWJ-joined letter sequences (+ optional Mn tone + radical) into those overlays.
 4. [`font/build/compile_real.py`](../font/build/compile_real.py) pulls host outlines, installs GDEF/GPOS, writes `font/dist/<base>/`.
 
-Carrier is always last (advance 1000). Geometry knobs: `font/rules/<base>/rules.json` (tone FIT/TONE) and `data/semanophores/layout.json` (wrap sem/gap/tone_mode). Workflow: [font/docs/workflow.md](../font/docs/workflow.md).
+Exactly one glyph has advance 1000. Unwrapped, that is the last phonetic, and a tone may follow it at advance 0. Wrapped, the semanophore is last. Geometry knobs: `font/rules/<base>/rules.json` (tone FIT/TONE) and `data/semanophores/layout.json` (wrap sem/gap/tone_mode). Workflow: [font/docs/workflow.md](../font/docs/workflow.md).
 
 ## Templates (families)
 

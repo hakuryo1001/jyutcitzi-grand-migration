@@ -99,14 +99,7 @@ def mirror_cp(cp: int) -> int | None:
 
 
 def _known_semanophores(wrapslots: dict | None = None) -> set[str]:
-    known = set(radical_slot_map(wrapslots))
-    try:
-        from .semanophore_ledger import radical_set
-
-        known |= radical_set()
-    except Exception:
-        pass
-    return known
+    return set(radical_slot_map(wrapslots))
 
 
 def decode_mirror(ch: str, wrapslots: dict | None = None) -> str | None:
@@ -143,17 +136,7 @@ def dictated_slot(char: str, wrapslots: dict | None = None) -> str | None:
         return slots[0] if slots else None
     from .semanophores import default_slot_for
 
-    slot = default_slot_for(char)
-    if slot:
-        return slot
-    try:
-        from .semanophore_ledger import ledger_row
-    except Exception:
-        return None
-    row = ledger_row(char)
-    if row and isinstance(row.get("slot"), str):
-        return row["slot"]
-    return None
+    return default_slot_for(char)
 
 
 def encode_semanophore(

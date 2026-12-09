@@ -1,23 +1,17 @@
 """Semanophore contract.
 
-Committed text names the radical. The slot and the thickness are orthography:
-moving either fails the check. The ledger only grows.
+Committed text names the radical. Slot and thickness live in all.json.
+A radical occupies one slot at a time. Encoding a different slot is refused.
 """
 
 from __future__ import annotations
 
 import json
-import subprocess
 import tempfile
 from pathlib import Path
 
 from jczspec import parse_syllable, to_ids, to_johab, to_johab_linear
 from jczspec.ids import import_ids
-from jczspec.semanophore_ledger import (
-    assert_superset,
-    load_ledger,
-    sync_ledger,
-)
 from jczspec.semanophores import check_semanophores, load_classified_inventory
 from jczspec.wrap_encode import (
     MissingMirror,
@@ -60,7 +54,7 @@ def test_encode_names_the_radical_only() -> None:
     assert decode_mirror("\U0010B000") is None  # seat, not a mirror
 
 
-def test_moving_a_slot_is_refused() -> None:
+def test_moving_a_slot_is_allowed() -> None:
     data = json.loads((REPO / "data/semanophores/all.json").read_text(encoding="utf-8"))
     left = data["classified"]["⿰"]["s-left"]["thin"]
     moved = left.pop(0)
@@ -69,9 +63,8 @@ def test_moving_a_slot_is_refused() -> None:
         path = Path(tmp) / "all.json"
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         problems = check_semanophores(path)
-    assert any(
-        p.startswith("spatial rule changed") and moved in p for p in problems
-    ), problems
+    assert not any("spatial rule changed" in p for p in problems), problems
+    assert not any(moved in p and "cross-slot" in p for p in problems), problems
 
 
 def test_ids_import_strips_structure() -> None:
@@ -115,51 +108,15 @@ def test_cross_slot_is_an_error() -> None:
     assert any(p.startswith("cross-slot duplicate") for p in problems)
 
 
-def test_retired_use_a_live_slot() -> None:
-    sized = {
-        s["slot"]
-        for s in load_classified_inventory()["slots"]
-        if any(isinstance(r.get("thickness"), str) for r in s.get("records") or [])
-    }
-    for ch, row in load_ledger()["radicals"].items():
-        assert row.get("slot") in PUBLISHED_LADDER, ch
-        if row.get("slot") in sized:
-            assert isinstance(row.get("thickness"), str), (ch, row.get("slot"))
-
-
-def test_ledger_only_grows() -> None:
-    current = load_ledger()
-    rebuilt = sync_ledger(current)
-    assert_superset(current, rebuilt)
-    assert set(rebuilt["radicals"]) == set(current["radicals"])
-    assert rebuilt.get("edition") == current.get("edition")
-    try:
-        raw = subprocess.check_output(
-            ["git", "show", "origin/main:spec/semanophore_ledger.json"],
-            cwd=REPO,
-            text=True,
-            stderr=subprocess.DEVNULL,
-        )
-    except subprocess.CalledProcessError:
-        return
-    origin = json.loads(raw)
-    # Edition 1 is a new allocation. Compare with origin only once both
-    # sides are that same edition; earlier ledgers are not a superset.
-    if origin.get("edition") == current.get("edition"):
-        assert_superset(origin, current)
-
-
 def main() -> int:
     fails = 0
     tests = [
         test_ladder_matches_inventory,
         test_encode_names_the_radical_only,
-        test_moving_a_slot_is_refused,
+        test_moving_a_slot_is_allowed,
         test_ids_import_strips_structure,
         test_missing_mirror_refused,
         test_cross_slot_is_an_error,
-        test_retired_use_a_live_slot,
-        test_ledger_only_grows,
     ]
     for fn in tests:
         try:

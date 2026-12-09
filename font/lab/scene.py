@@ -268,9 +268,15 @@ def build_scene(
         mode_fit = "tone" if is_tone or ol.get("mode") == "tone" else "stretch"
         fam_id = family_id_for(template, slot) if kind == "slot" else None
         try:
+            src_kind = "font"
+            if ol.get("tag") == "font_peer":
+                src_kind = "font_peer"
+            elif ol.get("tag") == "fallback_font":
+                src_kind = "font_fb"
             dbox = (
                 resolve_design_box(
-                    base, atom, source="font", family=fam_id, doc=glyphs
+                    base, atom, source=src_kind, family=fam_id, doc=glyphs,
+                    peer_grid=host.get("peer_ideo"),
                 )
                 if base and atom
                 else ideo

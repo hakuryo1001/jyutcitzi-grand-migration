@@ -210,14 +210,21 @@ def ink_in_frame(
 
 
 def check_carrier_last(glyphs: list[ShapedGlyph]) -> list[str]:
+    """Exactly one advance-1000 glyph.
+
+    Toneless unwrapped and every wrap: that glyph is last.
+    Toned unwrapped: it is the last phonetic, and a zero-advance tone follows.
+    """
     fails: list[str] = []
     carriers = [i for i, g in enumerate(glyphs) if abs(g.ax - 1000) < 1.0]
     if len(carriers) != 1:
         fails.append(f"expected exactly 1 carrier (adv 1000), got {len(carriers)} indices={carriers}")
         return fails
-    if carriers[0] != len(glyphs) - 1:
+    tail = glyphs[carriers[0] + 1 :]
+    if tail and not all(is_tone_name(g.name) and abs(g.ax) < 1.0 for g in tail):
         fails.append(
-            f"carrier must be last glyph: carrier_idx={carriers[0]} last={len(glyphs)-1} "
+            f"carrier must be last, or followed only by a zero-advance tone: "
+            f"carrier_idx={carriers[0]} last={len(glyphs)-1} "
             f"names={[g.name for g in glyphs]}"
         )
     return fails
@@ -370,6 +377,32 @@ def check_tone_overlap(
             fails.append(f"{tg.name} overlap {frac:.3f} exceeds 30% of mark bbox")
         elif frac > 0.05:
             fails.append(f"{tg.name} overlap {frac:.3f} exceeds 5% of mark bbox")
+    return fails
+
+
+def check_tone_over_cell(
+    glyphs: list[ShapedGlyph],
+    frame: tuple[float, float, float, float],
+) -> list[str]:
+    """Tone ink must sit over this square.
+
+    ``T.mk.full`` is drawn after an advance of 1000. Without the one-em left
+    shift its ink lands on the next cell and does not overlap this square, so
+    the overlap check alone does not catch it.
+    """
+    fails: list[str] = []
+    fx0, _, fx1, _ = frame
+    for g in glyphs:
+        if not is_tone_name(g.name):
+            continue
+        ink = absolute_ink(g)
+        if ink is None:
+            continue
+        if ink[2] < fx0 - TOL or ink[0] > fx1 + TOL:
+            fails.append(
+                f"{g.name} ink x {ink[0]:.1f}..{ink[2]:.1f} "
+                f"not over cell {fx0:.1f}..{fx1:.1f} (x={g.x:.1f})"
+            )
     return fails
 
 
@@ -619,6 +652,7 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
             + check_ink_in_cell(glyphs, frame)
             + check_ascender(glyphs, typo_asc)
             + check_tone_overlap(glyphs, hard_zero=tone_above)
+            + check_tone_over_cell(glyphs, frame)
             + check_tone_in_line(glyphs, line_top)
         )
         if case.get("parity"):

@@ -1,5 +1,5 @@
 {
-  "description": "Full phonetic johab inventory; 544 semanophores (active plus retired). Placement is font data, not a variation selector.",
+  "description": "Full phonetic johab inventory; 510 semanophores. Placement is font data, not a variation selector.",
   "consonants": [
     "比",
     "并",
@@ -84,30 +84,9 @@
   "unary_mark": "⺍",
   "semanophores": [
     {
-      "char": "⺈",
-      "cp": 11912,
-      "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "⺧",
-      "cp": 11943,
-      "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "⺪",
       "cp": 11946,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "⺴",
-      "cp": 11956,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -126,8 +105,8 @@
       "is_default": true
     },
     {
-      "char": "⺼",
-      "cp": 11964,
+      "char": "⻊",
+      "cp": 11978,
       "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
@@ -135,20 +114,6 @@
     {
       "char": "〇",
       "cp": 12295,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "㐁",
-      "cp": 13313,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "㐄",
-      "cp": 13316,
       "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
@@ -294,16 +259,9 @@
       "is_default": true
     },
     {
-      "char": "㫗",
-      "cp": 15063,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "㲋",
       "cp": 15499,
-      "wrap": "s-bottom",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -373,14 +331,14 @@
     {
       "char": "丄",
       "cp": 19972,
-      "wrap": "s-left",
+      "wrap": "s-top",
       "vs_cp": null,
       "is_default": true
     },
     {
       "char": "丅",
       "cp": 19973,
-      "wrap": "s-left",
+      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -408,7 +366,7 @@
     {
       "char": "且",
       "cp": 19988,
-      "wrap": "s-bottom",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -430,13 +388,6 @@
       "char": "业",
       "cp": 19994,
       "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "丣",
-      "cp": 20003,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -576,7 +527,7 @@
     {
       "char": "也",
       "cp": 20063,
-      "wrap": "s-bottom",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -744,7 +695,7 @@
     {
       "char": "仐",
       "cp": 20176,
-      "wrap": "s-bottom",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -779,7 +730,7 @@
     {
       "char": "伞",
       "cp": 20254,
-      "wrap": "s-bottom",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -800,7 +751,7 @@
     {
       "char": "傘",
       "cp": 20632,
-      "wrap": "s-bottom",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -896,6 +847,13 @@
       "is_default": true
     },
     {
+      "char": "冊",
+      "cp": 20874,
+      "wrap": "s-bottom",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
       "char": "冋",
       "cp": 20875,
       "wrap": "s-bottom",
@@ -903,22 +861,8 @@
       "is_default": true
     },
     {
-      "char": "册",
-      "cp": 20876,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "再",
       "cp": 20877,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "冏",
-      "cp": 20879,
       "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
@@ -973,13 +917,6 @@
       "is_default": true
     },
     {
-      "char": "凷",
-      "cp": 20983,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "凸",
       "cp": 20984,
       "wrap": "s-bottom",
@@ -1025,13 +962,6 @@
       "char": "刃",
       "cp": 20995,
       "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "刍",
-      "cp": 21005,
-      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -1099,13 +1029,6 @@
       "is_default": true
     },
     {
-      "char": "卅",
-      "cp": 21317,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "卆",
       "cp": 21318,
       "wrap": "s-right",
@@ -1123,13 +1046,6 @@
       "char": "半",
       "cp": 21322,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "卌",
-      "cp": 21324,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -1179,13 +1095,6 @@
       "char": "卪",
       "cp": 21354,
       "wrap": "s-right",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "卯",
-      "cp": 21359,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -1241,7 +1150,7 @@
     {
       "char": "及",
       "cp": 21450,
-      "wrap": "s-left",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -1290,7 +1199,7 @@
     {
       "char": "司",
       "cp": 21496,
-      "wrap": "s-bottom",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -1393,13 +1302,6 @@
       "is_default": true
     },
     {
-      "char": "囙",
-      "cp": 22233,
-      "wrap": "s-right",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "四",
       "cp": 22235,
       "wrap": "s-bottom",
@@ -1428,13 +1330,6 @@
       "is_default": true
     },
     {
-      "char": "囱",
-      "cp": 22257,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "囲",
       "cp": 22258,
       "wrap": "s-bottom",
@@ -1452,13 +1347,6 @@
       "char": "土",
       "cp": 22303,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "圥",
-      "cp": 22309,
-      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -1575,13 +1463,6 @@
       "is_default": true
     },
     {
-      "char": "夭",
-      "cp": 22829,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "夶",
       "cp": 22838,
       "wrap": "s-top",
@@ -1631,13 +1512,6 @@
       "is_default": true
     },
     {
-      "char": "宝",
-      "cp": 23453,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "宮",
       "cp": 23470,
       "wrap": "s-left",
@@ -1659,9 +1533,9 @@
       "is_default": true
     },
     {
-      "char": "尒",
-      "cp": 23570,
-      "wrap": "s-right",
+      "char": "尔",
+      "cp": 23572,
+      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -1787,7 +1661,7 @@
     {
       "char": "巿",
       "cp": 24063,
-      "wrap": "s-bottom",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -1809,13 +1683,6 @@
       "char": "帝",
       "cp": 24093,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "幵",
-      "cp": 24181,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -1851,13 +1718,6 @@
       "char": "廴",
       "cp": 24308,
       "wrap": "s-bottom-left-support",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "廾",
-      "cp": 24318,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -1960,13 +1820,6 @@
       "is_default": true
     },
     {
-      "char": "惪",
-      "cp": 24810,
-      "wrap": "s-right",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "戈",
       "cp": 25096,
       "wrap": "s-right",
@@ -2051,13 +1904,6 @@
       "is_default": true
     },
     {
-      "char": "文",
-      "cp": 25991,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "斗",
       "cp": 26007,
       "wrap": "s-right",
@@ -2089,13 +1935,6 @@
       "char": "日",
       "cp": 26085,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "旦",
-      "cp": 26086,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -2303,20 +2142,6 @@
       "is_default": true
     },
     {
-      "char": "氶",
-      "cp": 27702,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "永",
-      "cp": 27704,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "氺",
       "cp": 27706,
       "wrap": "s-bottom",
@@ -2439,13 +2264,6 @@
       "char": "玄",
       "cp": 29572,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "玉",
-      "cp": 29577,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -2719,13 +2537,6 @@
       "char": "礻",
       "cp": 31035,
       "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "禸",
-      "cp": 31160,
-      "wrap": "s-bottom",
       "vs_cp": null,
       "is_default": true
     },
@@ -3017,13 +2828,6 @@
       "is_default": true
     },
     {
-      "char": "舛",
-      "cp": 33307,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "舟",
       "cp": 33311,
       "wrap": "s-left",
@@ -3055,13 +2859,6 @@
       "char": "艹",
       "cp": 33401,
       "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "艾",
-      "cp": 33406,
-      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3290,13 +3087,6 @@
       "is_default": true
     },
     {
-      "char": "辵",
-      "cp": 36789,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "辶",
       "cp": 36790,
       "wrap": "s-bottom-left-support",
@@ -3423,16 +3213,9 @@
       "is_default": true
     },
     {
-      "char": "雈",
-      "cp": 38600,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "雚",
       "cp": 38618,
-      "wrap": "s-left",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3467,7 +3250,7 @@
     {
       "char": "面",
       "cp": 38754,
-      "wrap": "s-bottom",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3516,7 +3299,7 @@
     {
       "char": "飛",
       "cp": 39131,
-      "wrap": "s-bottom",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3544,7 +3327,7 @@
     {
       "char": "香",
       "cp": 39321,
-      "wrap": "s-right",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3635,7 +3418,7 @@
     {
       "char": "鹿",
       "cp": 40575,
-      "wrap": "s-bottom",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3656,7 +3439,7 @@
     {
       "char": "黑",
       "cp": 40657,
-      "wrap": "s-bottom",
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3670,7 +3453,7 @@
     {
       "char": "黽",
       "cp": 40701,
-      "wrap": "s-bottom",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3703,20 +3486,6 @@
       "is_default": true
     },
     {
-      "char": "龱",
-      "cp": 40881,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "龵",
-      "cp": 40885,
-      "wrap": "s-left",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "龶",
       "cp": 40886,
       "wrap": "s-top",
@@ -3745,9 +3514,9 @@
       "is_default": true
     },
     {
-      "char": "𠂆",
-      "cp": 131206,
-      "wrap": "s-top-left-cover",
+      "char": "龺",
+      "cp": 40890,
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3761,7 +3530,7 @@
     {
       "char": "𠂢",
       "cp": 131234,
-      "wrap": "s-left",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3776,20 +3545,6 @@
       "char": "𠆢",
       "cp": 131490,
       "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "𠔿",
-      "cp": 132415,
-      "wrap": "s-bottom",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "𠦝",
-      "cp": 133533,
-      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3815,9 +3570,9 @@
       "is_default": true
     },
     {
-      "char": "𡰪",
-      "cp": 138282,
-      "wrap": "s-left",
+      "char": "𡵂",
+      "cp": 138562,
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3836,9 +3591,9 @@
       "is_default": true
     },
     {
-      "char": "𤴔",
-      "cp": 150804,
-      "wrap": "s-left",
+      "char": "𤰇",
+      "cp": 150535,
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3850,16 +3605,16 @@
       "is_default": true
     },
     {
-      "char": "𦈢",
-      "cp": 156194,
-      "wrap": "s-left",
+      "char": "𦍌",
+      "cp": 156492,
+      "wrap": "s-top",
       "vs_cp": null,
       "is_default": true
     },
     {
-      "char": "𦍌",
-      "cp": 156492,
-      "wrap": "s-top",
+      "char": "𦚏",
+      "cp": 157327,
+      "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
     },
@@ -3873,7 +3628,7 @@
     {
       "char": "𦰩",
       "cp": 158761,
-      "wrap": "s-left",
+      "wrap": "s-right",
       "vs_cp": null,
       "is_default": true
     },
@@ -3885,8 +3640,15 @@
       "is_default": true
     },
     {
-      "char": "𧾷",
-      "cp": 163767,
+      "char": "𬀷",
+      "cp": 180279,
+      "wrap": "s-right",
+      "vs_cp": null,
+      "is_default": true
+    },
+    {
+      "char": "𮥶",
+      "cp": 190838,
       "wrap": "s-left",
       "vs_cp": null,
       "is_default": true
@@ -3926,6 +3688,7 @@
       "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/SourceHanSerifTW-Regular.otf",
       "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/chars",
       "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/special",
+      "peer_base": "pmingliu",
       "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf"
     },
     "pmingliu": {
@@ -3933,6 +3696,7 @@
       "letter_source": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/PMingLiU-Regular.ttf",
       "chars_dir": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/chars",
       "special_dir": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/special",
+      "peer_base": "source-han-serif-regular",
       "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf"
     }
   }

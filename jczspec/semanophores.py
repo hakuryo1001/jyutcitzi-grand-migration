@@ -167,27 +167,11 @@ def load_classified_inventory(path: Path | None = None) -> dict[str, Any]:
 def thickness_for(
     char: str, wrap: str, path: Path | None = None
 ) -> str | None:
-    """Thickness class for (char, wrap), or None if plain-list / unknown.
-
-    A retired radical keeps the thickness recorded in the ledger.
-    """
+    """Thickness class for (char, wrap), or None if plain-list / unknown."""
     if not char or not wrap or wrap == "full":
         return None
     inv = load_classified_inventory(path)
-    hit = inv["thickness_of"].get((char, wrap))
-    if hit:
-        return hit
-    if path is not None:
-        return None
-    try:
-        from .semanophore_ledger import ledger_row
-    except Exception:
-        return None
-    row = ledger_row(char)
-    if row and row.get("slot") == wrap:
-        th = row.get("thickness")
-        return th if isinstance(th, str) else None
-    return None
+    return inv["thickness_of"].get((char, wrap))
 
 
 def pair_allowed(char: str, wrap: str, path: Path | None = None) -> bool:
@@ -334,7 +318,6 @@ def check_semanophores(
             )
 
     _check_ladder(problems, data)
-    _check_spatial_rules(problems, path)
 
     unc = data.get("unclassified", [])
     if not isinstance(unc, list):
@@ -361,37 +344,6 @@ def check_semanophores(
                     f"(classified: {', '.join(slot_locs)})"
                 )
     return problems
-
-
-def _check_spatial_rules(problems: list[str], path: Path) -> None:
-    """An existing radical keeps the slot and thickness recorded in the ledger.
-
-    A radical the ledger does not yet name may be appended. Absence from this
-    file is retirement, which the ledger records without moving the row.
-    """
-    from .semanophore_ledger import load_ledger
-
-    ledger = load_ledger().get("radicals") or {}
-    if not ledger:
-        return
-    inv = load_classified_inventory(path)
-    for ch, slots in inv["char_to_slots"].items():
-        row = ledger.get(ch)
-        if not isinstance(row, dict):
-            continue
-        dictated = row.get("slot")
-        if slots != [dictated]:
-            problems.append(
-                f"spatial rule changed {ch!r}: ledger slot {dictated}, "
-                f"inventory {slots}"
-            )
-            continue
-        thickness = inv["thickness_of"].get((ch, dictated))
-        if thickness != row.get("thickness"):
-            problems.append(
-                f"spatial rule changed {ch!r}: ledger thickness "
-                f"{row.get('thickness')}, inventory {thickness}"
-            )
 
 
 def _listed_slots(data: dict) -> list[str]:

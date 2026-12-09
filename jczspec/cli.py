@@ -152,7 +152,6 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
         "inner_classes": ["full"] + [s["slot"] for s in slots],
         "slots": slots,
     }
-    from .semanophore_ledger import load_ledger, sync_ledger, write_ledger
     from .wrap_encode import all_semanophore_rows, wrapslots_with_vs
 
     out = wrapslots_with_vs(out)
@@ -161,31 +160,11 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrap_slots={len(slots)} unique_radicals={len(unique)} -> {path}")
 
-    ledger = sync_ledger(load_ledger())
-    write_ledger(ledger)
-    print(f"ledger radicals={len(ledger['radicals'])} -> spec/semanophore_ledger.json")
-
-    # Sync font/engine/full.json semanophores from the classified inventory
-    # plus retired radicals the font must still draw.
+    # Sync font/engine/full.json semanophores from the classified inventory.
     full_path = REPO / "font" / "engine" / "full.json"
     if full_path.exists():
         full = json.loads(full_path.read_text(encoding="utf-8"))
         rows = all_semanophore_rows(out)
-        seen = {r["char"] for r in rows}
-        for ch, rec in ledger["radicals"].items():
-            if ch in seen or len(ch) != 1:
-                continue
-            rows.append(
-                {
-                    "char": ch,
-                    "cp": ord(ch),
-                    "wrap": rec.get("slot") or "s-left",
-                    "mirror": None,
-                    "vs": None,
-                    "vs_cp": None,
-                    "is_default": True,
-                }
-            )
         full["semanophores"] = [
             {
                 "char": r["char"],
@@ -197,8 +176,8 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
             for r in rows
         ]
         full["description"] = (
-            f"Full phonetic johab inventory; {len(rows)} semanophores "
-            f"(active plus retired). Placement is font data, not a variation selector."
+            f"Full phonetic johab inventory; {len(rows)} semanophores. "
+            f"Placement is font data, not a variation selector."
         )
         # Match classified slots from all.json (keep "full" first).
         slot_ids = [s["slot"] for s in slots]
@@ -390,16 +369,12 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
 
 
 def cmd_analytics_semanophores(_: argparse.Namespace) -> int:
-    from .semanophore_analytics import write_analytics
+    from .semanophore_analytics import format_condensed_report, write_analytics
 
     path = write_analytics()
     report = json.loads(path.read_text(encoding="utf-8"))
-    t = report["totals"]
-    print(
-        f"analytics-semanophores: unique={t['unique_semanophores']} "
-        f"placements={t['slot_placements']} wraps={t['wrap_families']} "
-        f"avg_strokes={t['avg_strokes']} -> {path}"
-    )
+    print(format_condensed_report(report))
+    print(f"-> {path}")
     return 0
 
 

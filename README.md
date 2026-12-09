@@ -230,7 +230,7 @@ The writing system and the input method are **[wiki/writing.md](wiki/writing.md)
 | Package | Role |
 | --- | --- |
 | [`jczspec/`](jczspec/) | Shared Jyutping → IDS / johab encoder |
-| [`spec/`](spec/) | Edition-1 codepoint map, letters, seats, semanophore ledger |
+| [`spec/`](spec/) | Edition-1 codepoint map, letters, seats, slots, wrapslots |
 | [`font/`](font/) | Johab OpenType fonts (Sans / Serif / PMingLiU) |
 | [`rime/`](rime/) | IME schemas (johab + IDS) |
 | [`transliterate/`](transliterate/) | Honzi/Latin → jyutcitzi CLI |

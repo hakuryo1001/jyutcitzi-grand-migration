@@ -371,6 +371,24 @@ def place_tone_draw(draw_fn, target, src_box) -> object:
     return ttpen.glyph()
 
 
+def _shift_glyph_x(glyph, dx: float):
+    """Move outline ink by dx font units. Advance is left unchanged.
+
+    ``T.mk.full`` is drawn after a carrier of advance 1000, so dx is −1000
+    and the ink lands back in the TONE box. The pen moves by hmtx advance,
+    not by the ideographic cell width.
+    """
+    if not dx or glyph is None or getattr(glyph, "numberOfContours", 0) <= 0:
+        return glyph
+    pen = TTGlyphPen(None)
+    shifted = TransformPen(pen, Transform(1, 0, 0, 1, dx, 0))
+    try:
+        glyph.draw(shifted, None)
+    except TypeError:
+        glyph.draw(shifted)
+    return pen.glyph()
+
+
 def glyph_bounds(src_gs, src_name: str):
     bp = BoundsPen(src_gs)
     src_gs[src_name].draw(bp)
@@ -915,9 +933,27 @@ def resolve_outline(
     fallback_cmap=None,
     fallback_gs=None,
     *,
+    peer_cmap=None,
+    peer_gs=None,
     prefer_svg_mark: bool = False,
 ):
-    """Return (how, ref, upm_o, tag, ink_box_or_None)."""
+    """Return (how, ref, upm_o, tag, ink_box_or_None).
+
+    Order: host cmap, chars/special SVG, the peer traditional face, then Sans.
+    """
+    if atom in (
+        "𦰩", "𠂢", "𦚏",
+        "𠬝", "𠂤", "𢛳",
+        "龷", "龸", "𥫗", "𠆢", "龶",
+        "𠫓", "𡗗", "龹", "𦍌", "𤇾", "𦥯",
+    ):
+        for folder in (chars_dir, special_dir):
+            if folder is None:
+                continue
+            draw, ink = load_svg_glyph(folder / f"{atom}.svg")
+            if draw is not None:
+                return ("svg", draw, 1000, f"svg:{atom}.svg", ink)
+
     if prefer_svg_mark or atom in (UNARY_MARK, "⺍", "𭕄"):
         candidates = []
         if chars_dir:
@@ -945,6 +981,8 @@ def resolve_outline(
         draw, ink = load_svg_glyph(p)
         if draw is not None:
             return ("svg", draw, 1000, f"svg:{p.name}", ink)
+    if peer_cmap and cp in peer_cmap and peer_gs is not None:
+        return ("font_peer", peer_cmap[cp], None, "font_peer", None)
     if fallback_cmap and cp in fallback_cmap and fallback_gs is not None:
         return ("font_fb", fallback_cmap[cp], None, "fallback_font", None)
     return (None, None, None, None, None)
@@ -973,6 +1011,21 @@ def compile_real(
         fb_gs = fb.getGlyphSet()
         fb_cmap = fb.getBestCmap() or {}
         fb_upm = int(fb["head"].unitsPerEm)
+
+    peer_cmap = peer_gs = None
+    peer_upm = src_upm
+    peer_ideo = None
+    if base_id:
+        peer_id = ((sl.get("bases") or {}).get(base_id) or {}).get("peer_base")
+        peer_cfg = (sl.get("bases") or {}).get(peer_id) if peer_id else None
+        peer_rel = peer_cfg.get("letter_source") if isinstance(peer_cfg, dict) else None
+        peer_path = REPO / peer_rel if peer_rel else None
+        if peer_path is not None and peer_path.exists():
+            peer = TTFont(str(peer_path))
+            peer_gs = peer.getGlyphSet()
+            peer_cmap = peer.getBestCmap() or {}
+            peer_upm = int(peer["head"].unitsPerEm)
+            peer_ideo = design_grid_for(peer_id)["font"]
 
     tone_cfg = load_tone_config(base_id)
     apply_config(tone_cfg)
@@ -1053,7 +1106,8 @@ def compile_real(
 
     def _atom_has_outline(atom: str) -> bool:
         how, *_rest = resolve_outline(
-            atom, src_cmap, src_gs, chars_dir, special_dir, fb_cmap, fb_gs
+            atom, src_cmap, src_gs, chars_dir, special_dir, fb_cmap, fb_gs,
+            peer_cmap=peer_cmap, peer_gs=peer_gs,
         )
         return how is not None
 
@@ -1085,10 +1139,6 @@ def compile_real(
         if kind == "meta":
             continue
         atom = g.get("atom")
-        if atom:
-            from jczspec.semanophore_ledger import replacement_atom
-
-            atom = replacement_atom(atom) or atom
         if name not in order:
             order.append(name)
 
@@ -1134,7 +1184,10 @@ def compile_real(
             target = cell_box_to_font(
                 unit, cell_frame, tuck=False, clamp_ymax=tone_clamp
             )
-            glyphs[name] = place_tone_draw(draw_tone, target, tone_src)
+            glyphs[name] = _shift_glyph_x(
+                place_tone_draw(draw_tone, target, tone_src),
+                float(g.get("shift_x") or 0),
+            )
             adv[name] = int(g.get("advance", 0) or 0)
             if seat_cp is not None and kind == "linear":
                 cmap[seat_cp] = name
@@ -1157,6 +1210,7 @@ def compile_real(
             src_cmap, src_gs,
             chars_dir, special_dir,
             fb_cmap, fb_gs,
+            peer_cmap=peer_cmap, peer_gs=peer_gs,
             prefer_svg_mark=prefer_mark_svg,
         )
         if how is None:
@@ -1196,6 +1250,21 @@ def compile_real(
                 current_ink_for_stale[atom] = tuple(float(x) for x in ink_now)
             glyphs[name] = place_glyph(
                 fb_gs, ref, box, src_box=src_box, src_upm=fb_upm, tuck=tuck,
+                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            )
+        elif how == "font_peer":
+            if base_id:
+                src_box = resolve_design_box(
+                    base_id, atom or "?", source="font_peer",
+                    family=g.get("family"), peer_grid=peer_ideo,
+                )
+            else:
+                src_box = peer_ideo or ideo
+            ink_now = glyph_bounds(peer_gs, ref)
+            if atom and ink_now is not None:
+                current_ink_for_stale[atom] = tuple(float(x) for x in ink_now)
+            glyphs[name] = place_glyph(
+                peer_gs, ref, box, src_box=src_box, src_upm=peer_upm, tuck=tuck,
                 cell_frame=cell_frame, clamp_ymax=tone_clamp,
             )
         else:

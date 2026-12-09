@@ -41,7 +41,7 @@ Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or repla
 
 ## Invariants
 
-1. **One carrier, and it is last.** Exactly one glyph in a composed cluster has advance 1000; it is the last glyph. Toneless: last phonetic. Toned: the tone. Wrapped: the semanophore.
+1. **One carrier.** Exactly one glyph in a composed cluster has advance 1000. Toneless unwrapped: the last phonetic, and it is last. Toned unwrapped: that same phonetic; the tone follows with advance 0 and its outline drawn one em to the left. Wrapped: the semanophore, and it is last.
 2. **The square stays unshrunk; the tone sits outside its ink.** Phonetic and radical keep their toneless boxes and stay inside the cell. The tone sits in the TONE box, outside the square's ink, and inside the line box (`hhea` / `usWin`).
 3. **The engine moves nothing.** GDEF marks all glyphs as base; GPOS has a no-op under `mark`/`mkmk`/`kern` so shapers do not fallback-position Mn tones.
 4. **Geometry is data.** Layout boxes live in `font/rules/<base>/{default,designed}.json`. Per-atom `design_box` and the declared `design_grid` live in `font/rules/<base>/glyphs.json`. Code only nests. See [font/docs/placement.md](font/docs/placement.md).

@@ -2,5 +2,8 @@
   "base": "0x10E000",
   "limit": "0x10EFFF",
   "note": "Append-only display mirrors for radicals whose formula address is reserved or whose Unicode block has no formula row. Never renumber or reuse. Base and limit match spec/encoding.json.",
-  "assignments": []
+  "assignments": [
+    {"char": "𬀷", "cp": "0x10E000"},
+    {"char": "𮥶", "cp": "0x10E001"}
+  ]
 }

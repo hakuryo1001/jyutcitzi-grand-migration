@@ -14,7 +14,7 @@ One compiler, [`font/build/compile_real.py`](../font/build/compile_real.py), bui
 | Jyutcitzi Johab Serif | `font/rules/source-han-serif-regular/` | Source Han Serif | `fallback_font` is Source Han Sans |
 | Jyutcitzi Johab PMingLiU | `font/rules/pmingliu/` | PMingLiU | same fallback |
 
-The inventory the compiler walks is [`font/engine/full.json`](../font/engine/full.json): consonants, finals, wrap classes, the semanophore list, the templates. That file is generated from `jczspec` and [`data/semanophores/all.json`](../data/semanophores/all.json). Which slot a radical occupies, and which axis an initial uses, are orthography. The face's JSON holds the metric boxes inside that slot.
+The inventory the compiler walks is [`font/engine/full.json`](../font/engine/full.json): consonants, finals, wrap classes, the semanophore list, the templates. That file is generated from `jczspec` and [`data/semanophores/all.json`](../data/semanophores/all.json). A radical's slot and thickness are the current row in `all.json`. An initial's axis is the `idc` in [`spec/letters.json`](../spec/letters.json). The face's JSON holds the metric boxes inside that slot.
 
 [glyph-layout.md](glyph-layout.md) and [font/docs/limitations.md](../font/docs/limitations.md) still describe `rules.json`, `data/semanophores/layout.json`, and a live joiner of U+200D. The live joiner is U+10F056, and the live geometry is the pair below. Follow the code when those pages disagree.
 
@@ -81,13 +81,13 @@ The phonetic box inside a wrap resolves most specific first: `layout.slots.<wrap
 Two extra bits exist because a shared outline is not always a shared glyph:
 
 - `.car` when the glyph is the advance-1000 carrier. A wrapped use of the same box has advance 0. Sharing one glyph made `max(advance)` steal the em, and the wrapped cluster drew at width 2000.
-- A `.tf` logical name for a toneful chain. It reuses the advance-0 outline of the same box. The square is not squashed to make room for the tone. When the toneless glyph was itself the carrier, an advance-0 twin is minted so the tone can carry the em instead.
+- A `.tf` logical name for a toneful chain. It aliases the same physical glyph as the toneless name, including the `.car` glyph when that slot carries. The square is not squashed to make room for the tone, and no advance-0 twin is minted so the tone can carry the em.
 
-The carrier rule, applied in `add_var` and repeated by the shaper tests: exactly one glyph in the cluster has advance 1000, and it is the last. Toneless and unwrapped, that is the last phonetic. Toned, it is `jcz.v.<tone>.T.mk.full`. Wrapped, every phonetic and the tone have advance 0, and `jcz.s.<cp>.<wrap>.k0` carries. Wrapped tones share one physical glyph per tone (`T.mk.wrap`) because the box and the advance are the same for every wrap.
+The carrier rule, applied in `add_var` and repeated by the shaper tests: exactly one glyph in the cluster has advance 1000. Toneless and unwrapped, that is the last phonetic. Toned and unwrapped, it is still the last phonetic; `T.mk.full` follows with advance 0 and its outline shifted −1000. Wrapped, every phonetic and the tone have advance 0, and `jcz.s.<cp>.<wrap>.k0` carries. Wrapped tones share one physical glyph per tone (`T.mk.wrap`) because the box and the advance are the same for every wrap, and they are drawn before the carrier so they are not shifted.
 
 ## Tones
 
-Tones are the eight Mn marks. They are placed glyphs, not marks the shaper attaches.
+Tones are the eight Mn marks. They are placed glyphs, not marks the shaper attaches. Unwrapped, `T.mk.full` has advance 0 and the outline is translated −1000, so after the letter's advance the ink sits in the TONE box. Wrapped tones are drawn at the cluster origin, before the radical, and are not shifted.
 
 [`font/build/tone_fit.py`](../font/build/tone_fit.py) loads `designed.json` → `tone`. `fit` is the rectangle the phonetic would shrink into. `box` is the TONE rectangle. `gap` is the minimum clearance. The current design leaves `fit` as the full square, so the phonetic and the radical keep the boxes they have with no tone, and the tone sits outside that ink. `assert_tone_fit` only checks clearance and the 0.75 stroke floor when `fit` is actually smaller than the cell. A shrinking fit that collides with the tone fails the build.
 
@@ -102,7 +102,7 @@ Inside each feature the order is the sequence of bugs the rules were written to 
 1. `SEAT_EXPAND_TONED`, then `SEAT_EXPAND`. A closed-set seat is an empty glyph, advance 1000, cmap'd at U+10B000 plus the index (`jcz.seat.XXXXX`, 9,102 of them). The first lookup expands it to the linear letter glyphs plus `jcz.J` only when a tone follows, so the tone is not eaten. The second expands a toneless seat. After that, a seat and a letter spelling are the same sequence.
 2. Extended and wrapped chains, toneful before toneless, longer arities before shorter (CC, then CO height 3 before 2, NC the same, then RA, U, then wrapped duals). Each atom is a contextual substitution: the input glyph is replaced in place by the variant for its slot. The trailing radical is replaced by its `jcz.s.*` variant, which carries the advance. Tone, when present, follows the last letter with no joiner and is replaced by `T.mk.*`.
 3. The linear letter-plus-tone rules. These have no joiner. They come last on purpose. HarfBuzz treats ZWJ as default-ignorable and will match a letter and a tone straight across a joiner, so an earlier linear rule used to consume `U J L T J SEM` as if it were `U L T`. Ignore rules now refuse a linear match when `jcz.J` and a radical follow.
-4. The classical-dual liga, with its own ignore rules. A bare toneless dual `C J F` becomes one precomposed glyph, `jcz.pre.D-TB.…` or `jcz.pre.D-LR.…`, whose contours are the onset variant and the nucleus variant concatenated (`merge_glyphs` in `compile_real`). That is the Hangul-syllable cache: one glyph, one advance, for the pairs people type all day. The ignore rules stop that liga from taking the prefix of a toneful dual, a remaining-axis form, or a wrap. Wrapped dual caches used to exist and were removed once the registry made them share geometry with the overlay glyphs. Toneful duals stay an overlay, because the tone has to be the carrier and a baked pair cannot grow a tone after the fact.
+4. The classical-dual liga, with its own ignore rules. A bare toneless dual `C J F` becomes one precomposed glyph, `jcz.pre.D-TB.…` or `jcz.pre.D-LR.…`, whose contours are the onset variant and the nucleus variant concatenated (`merge_glyphs` in `compile_real`). That is the Hangul-syllable cache: one glyph, one advance, for the pairs people type all day. The ignore rules stop that liga from taking the prefix of a toneful dual, a remaining-axis form, or a wrap. Wrapped dual caches used to exist and were removed once the registry made them share geometry with the overlay glyphs. Toneful duals stay an overlay. A baked pair could be followed by the zero-width tone, but the liga is not extended to them.
 
 `jcz.J` is an empty glyph, advance 0, cmap'd at U+10F056 and at U+200D. The feature source still writes `jcz.J`. Old text that contains ZWJ and new text that contains the dedicated joiner hit the same glyph, which matters because a host font itemizes a new run at ZWJ and would otherwise split the cluster before `ccmp` runs.
 
@@ -114,7 +114,7 @@ OS/2 Unicode-range bits for CJK Symbols and CJK Unified Ideographs are cleared a
 
 ## Budget
 
-`budget.py` measures `numGlyphs` on the built TTFs. The ceiling is 65,535. The pass line keeps a reserve of 1,500. The last full build of each shipping face was 29,111 glyphs.
+`budget.py` measures `numGlyphs` on the built TTFs. The ceiling is 65,535. The pass line keeps a reserve of 1,500. The last full build of each shipping face was 28,723 glyphs.
 
 Most of that count is phonetic variants, then the 9,102 empty seats, then one semanophore variant per radical per slot. Seats are cheap in outline size and expensive in count. A new radical in an existing slot adds a handful of glyphs and no new chain shape. A new inner subclass multiplies every phonetic variant that uses that inner box. What prices that change is the report itself: headroom, the per-wrap glyph table, and the structure-keyed warning. [font/docs/workflow.md](../font/docs/workflow.md) still names `price_one_more_nest_class` and `subclasses_affordable_at_nest_price`; the current `budget.py` does not emit them.
 
@@ -126,7 +126,7 @@ Most of that count is phonetic variants, then the 9,102 empty seats, then one se
 
 **Geometry is data.** A bad gap is a number in `designed.json`. The grid is the exception: widening it moves every default atom, so only `change_grid.py` writes it, and it bumps `design_grid.version`, rebuilds, and appends [`font/docs/defects.md`](../font/docs/defects.md). The lab cannot write `default.json` either. Hand-editing a `.fea` or a TTF under `font/dist/` is lost on the next build.
 
-**The shaper moves nothing.** Mark attachment and kerning are unavailable, on purpose. A new diacritic has to be placed at compile time, as a base glyph, before the carrier. Leaving it as a Unicode mark for the shaper reintroduces the fallback that the no-op GPOS exists to stop. A second tone, or a compound radical, has to be inserted before the carrier. After the carrier, the cluster has two advances and the cursor splits the square.
+**The shaper moves nothing.** Mark attachment and kerning are unavailable, on purpose. A new diacritic has to be placed at compile time, as a base glyph. The unwrapped tone is the one glyph allowed after the carrier: advance 0, outline drawn one em to the left, so it lands in the TONE box. Leaving it as a Unicode mark for the shaper reintroduces the fallback that the no-op GPOS exists to stop. Anything else after the carrier adds a second advance and the cursor splits the square.
 
 **The square is not shrunk for the tone.** Phonetic geometry is independent of tone, so the toneless and toned squares match and the tone variants can share outlines. The cost is line-box headroom: the tone lives outside the square's ink and inside `hhea` / `usWin`, and a face whose host has no headroom must have its metrics lifted at the end of compile. Going back to a shrinking FIT is legal — `assert_tone_fit` already guards it — and it would change every toned box.
 
@@ -136,7 +136,7 @@ Most of that count is phonetic variants, then the 9,102 empty seats, then one se
 
 **Bare duals are precomposed, everything else is an overlay.** The cache is one glyph per classical pair and makes the common case a single advance with no chain. It cannot represent a tone or a wrap, so those stay overlays, and the liga is wrapped in ignore rules so it does not eat them. Growing the cache to cover wraps was tried and removed. Growing it to cover the extended templates would approach one glyph per square, which is the cartesian product this builder exists to avoid.
 
-**Retired radicals stay drawable.** After edition 1 the ledger only grows. The input method can stop offering a radical; every face keeps the mirror and the outline, so old documents still shape. The cost is monotonic glyph growth. `superseded_by` makes the old mirror draw the new outline (`replacement_atom` at compile time) without a new codepoint.
+**The inventory is `all.json`.** Adding, moving, or removing a radical is an edit to that file, then `enumerate-wraps` and a rebuild. A removed radical leaves the input method and the next font. Old documents that committed its mirror no longer form that square. Glyph count follows the live list.
 
 ## What is done
 

@@ -17,7 +17,7 @@ from build.geometry_docs import (
     write_glyphs_doc,
 )
 
-SourceKind = Literal["font", "font_fb", "svg"]
+SourceKind = Literal["font", "font_fb", "font_peer", "svg"]
 
 
 def fit_to_ink(ink: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
@@ -36,12 +36,15 @@ def resolve_design_box(
     svg_ink: tuple[float, float, float, float] | None = None,
     family: str | None = None,
     doc: dict | None = None,
+    peer_grid: tuple[float, float, float, float] | None = None,
 ) -> tuple[float, float, float, float]:
     """Return the src_box for placement.
 
     Most specific first: family override, then face-wide ``design_box``.
     Otherwise:
-    - font / font_fb → declared design_grid
+    - font → this face's design_grid
+    - font_peer → the other traditional face's design_grid (``peer_grid``)
+    - font_fb → Sans design_grid, used only after the peer misses
     - svg → design_grid.svg if declared, else frozen svg_ink
     """
     explicit = atom_design_box(base, atom, source=source, family=family, doc=doc)
@@ -50,6 +53,8 @@ def resolve_design_box(
     grid = design_grid_for(base) if doc is None else _grid_from_doc(doc, base)
     if source == "font":
         return grid["font"]
+    if source == "font_peer" and peer_grid is not None:
+        return tuple(float(x) for x in peer_grid)
     if source == "font_fb":
         return grid["font_fb"]
     if source == "svg" and grid.get("svg") is not None:
