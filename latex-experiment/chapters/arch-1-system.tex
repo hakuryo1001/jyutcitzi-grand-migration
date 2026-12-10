@@ -1,0 +1,105 @@
+\chapter{Three registers, three layers}
+
+\section*{What a reader meets}
+\addcontentsline{toc}{section}{What a reader meets}
+
+Jyutcitzi has one letter inventory and three registers that share it. Ordinary Chinese characters stay ordinary Chinese characters. The same letters can also sit in a row, like kana, or fuse into a square the size of one character. A semanophore, when there is one, is a radical that occupies a single place beside, above, below, or around that square.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Register & What a reader sees & What is stored \\
+\midrule
+Honzi & 你　好 & those characters \\
+Linear & 乃丌　亾冇 & the hanzi letters, plus a combining tone \\
+Composed & \sq{\X{exHelloNei}}\ \sq{\X{exHelloHou}} & johab text \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The line above is the word for hello, \emph{nei5 hou2}. The linear row is the letters themselves: 乃 with 丌, then 亾 with 冇. The composed row is the same syllables as the font draws them. Tone~5 sits on the first square and tone~2 on the second, outside the ink of the letters.
+
+A composed square is a generator. Classical Cantonese is a closed table, one initial and one final, on the order of a thousand syllables. Extended Jyutcitzi adds consonant stacks up to three on each side of a single nucleus, and any finished phonetic may take one semanophore. Writing every drawable square down as its own character cannot fit in a font, a dictionary, or a character-set proposal. The square exists because a small set of rules draws it.
+
+\section*{Recipe, text, picture}
+\addcontentsline{toc}{section}{Recipe, text, picture}
+
+Three layers keep that generator honest. They are easy to collapse into each other, and the font goes wrong as soon as they are.
+
+\begin{center}
+\begin{tabular}{@{}lp{96mm}@{}}
+\toprule
+Layer & Job \\
+\midrule
+Recipe &
+The phonetic, and at most one semanophore. An Ideographic Description Sequence is one rendering of that recipe. The structure character (⿰, ⿱, and the rest) is drawn from the rules at export time, and stripped again on import. \\
+Johab text &
+What the input method commits and what the font shapes. Private-use letters, a joiner, a combining tone, and a display mirror of the radical. \\
+Picture &
+OpenType substitutions in the three faces under \texttt{font/dist}. They make the johab sequence look like one square. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The picture is allowed to change. A new gap, a new host outline, a new face: the recipe is the same square. A private-use seat is also a picture-side convenience. It lets backspace delete a closed-set syllable in one key. It is an alias of the letters, computed from \texttt{spec/seat\_indexes.json}, and it is expanded back into those letters before any wrap is drawn.
+
+Copying text out of the system goes through a canonical form, in which a mirror becomes the real radical again, or through an IDS string. A PDF such as this one embeds the drawn squares. Selecting a square out of the PDF may yield the private-use sequence, which means something only while one of these faces is the font.
+
+\section*{What the design is solving}
+\addcontentsline{toc}{section}{What the design is solving}
+
+The first pressure is the cartesian product. A codepoint per phonetic, per radical, per position does not fit. Daily syllables are an algebraic table, the same idea as Hangul's precomposed syllables: 9{,}102 empty seats at \texttt{U+10B000}, decomposed back to letters. Extended clusters and every wrap have no seat. They are spelled with letters and a joiner, and the font draws the square. The face ships letter atoms, slot variants, and one placed outline per radical. It does not ship one glyph per pair.
+
+The second pressure is a collision with another private-use writing system, goetsu-siauzy, which already occupies the Basic Multilingual Plane private-use area and the start of Supplementary Private Use Area-A. The live map uses none of \texttt{U+E000}--\texttt{U+F8FF}. \texttt{U+F0000}--\texttt{U+F732A} is left empty so a later migrator can still read old documents.
+
+The third pressure is the host font. If the committed radical were the real character 亻, the next CJK face in the cascade would draw it at full size and the cluster would split into two runs. The substitution rules would never see the radical. Committed text therefore names the radical by a display mirror: a private-use codepoint that only a johab face maps. 亻 (\texttt{U+4EBB}) commits as \texttt{U+F73E6}. The canonical export turns the mirror back into 亻.
+
+\section*{Where the numbers live}
+\addcontentsline{toc}{section}{Where the numbers live}
+
+Edition~1 of the map is \texttt{spec/encoding.json}. Code loads that file. The numbers are not constants copied between modules.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Span & Contents \\
+\midrule
+\texttt{U+F0000}--\texttt{U+F732A} & legacy documents, kept free \\
+\texttt{U+F732B}--\texttt{U+FE28A} & formula mirrors for the early blocks \\
+\texttt{U+FE28B}--\texttt{U+FFFFD} & free, for formula rows of later blocks \\
+\texttt{U+100000}--\texttt{U+10A6DF} & Extension~B mirrors \\
+\texttt{U+10B000}--\texttt{U+10DFFF} & syllable seats (9{,}102 used) \\
+\texttt{U+10E000}--\texttt{U+10EFFF} & spill pool, append-only \\
+\texttt{U+10F000}--\texttt{U+10F0FF} & letters, the unary mark, the joiner \\
+\texttt{U+10F100}--\texttt{U+10F1FF} & reserved controls; nothing emits them \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A mirror in a block that has a formula row is \texttt{base + (codepoint − block start)}. A radical from a block with no row, or whose formula address falls inside a reserved span, takes the next codepoint in the spill pool. The pool started empty. 𬀷 is \texttt{U+10E000}, 𮥶 is \texttt{U+10E001}, and 𫧇 is \texttt{U+10E002}.
+
+Letter codepoints are frozen in \texttt{spec/letters.json}. A new letter is appended after the joiner \texttt{U+10F056}, inside the letter block. Renumbering a letter would invalidate every document already written. \texttt{U+200D} remains a cmap alias of that same joiner glyph, so old text still hits the lookups. The live commit uses \texttt{U+10F056}, because a host font itemizes a new run at the zero-width joiner and the ligature would never fire.
+
+The reserved block \texttt{U+10F100}--\texttt{U+10F1FF} is held for a word-scope and compound-semanophore grammar: a radical attached to a whole word, or a semanophore built from several atoms. Edition~1 does not define those marks. Reserving the block now means the spill pool and the letter block cannot grow into it.
+
+\section*{The path through the repository}
+\addcontentsline{toc}{section}{The path through the repository}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{72mm}@{}}
+\toprule
+From & To & What moves \\
+\midrule
+README, \texttt{letters.json} & \texttt{jczspec} & parses, each initial's axis \\
+\texttt{all.json} & \texttt{enumerate-wraps} & slot, thickness, menu order \\
+\texttt{jczspec} & \texttt{spec/}, RIME & mirrors, seats, both dictionaries \\
+\texttt{spec/} and the rules JSON & \texttt{compile\_real.py} & Sans, Serif, PMingLiU \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{jczspec} is the shared encoder. The font compiler and the input-method dictionaries are two clients of it. A change to a radical's slot is an edit to \texttt{all.json}, then \texttt{enumerate-wraps}, then a font rebuild and a dictionary rebuild. A change to a gap is an edit to that face's \texttt{designed.json} and a font rebuild only. The dictionaries do not move when the ink moves, and the ink does not move when a dictionary is deployed.
+
+The rest of this book follows that split. The next chapter is the square itself, drawn. The chapter after it is \texttt{all.json}, which decides where every radical sits. Then the three faces, the way a glyph is cut, the contract imposed on the shaper, the lab and the input method, the inventory drawn in full, and the cost of each kind of edit.

@@ -1,0 +1,87 @@
+\chapter{Three faces, one compiler}
+
+\section*{The same square, three hosts}
+\addcontentsline{toc}{section}{The same square, three hosts}
+
+One compiler, \texttt{font/build/compile\_real.py}, builds three faces. Each face is a host outline font plus a rules directory. The composer is shared. A new face is a host file, a fallback for radicals the host lacks, and a rules directory. It is not a new layout engine.
+
+The square below is \emph{baa1} with the person radical, the same commit text in each face. Sans takes its outlines from Source Han Sans. Serif takes its letters from Source Han Serif and borrows Sans where that host has a hole. PMingLiU takes its letters from PMingLiU, with the same Sans fallback, and with SVG outlines for a few atoms the TrueType file does not carry.
+
+\begin{center}
+\faces{\X{exToneWrap}}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Face & Rules & Host & Fallback \\
+\midrule
+Jyutcitzi Johab Sans & \texttt{source-han-sans-regular} & Source Han Sans & the donor \\
+Jyutcitzi Johab Serif & \texttt{source-han-serif-regular} & Source Han Serif & Source Han Sans \\
+Jyutcitzi Johab PMingLiU & \texttt{pmingliu} & PMingLiU & Source Han Sans \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Borrowed outlines make Serif and PMingLiU disagree with their own host on those radicals. That is accepted, so a radical can ship before every host has drawn it. A handful of atoms (𢛳, 𦰩, 𥫗, 龷, 𠫓, 𡗗, 龹) use only the compiling face's cmap; a miss skips the SVG, the peer face, and the Sans fallback, and is drawn from BabelStone Han. A semanophore that is still missing after the peer and the Sans fallback is drawn from a declared host composition in \texttt{font/rules/composed.json} when every part is in this face's cmap, and otherwise from the installed BabelStone Han, scaled into the host em and fitted on that face's design grid. A thickness class whose radicals all lack outlines is dropped and reported, so the face does not ship an empty class.
+
+Vertical metrics are copied from the letter host, so a matched fallback shares one ideographic line with the surrounding Chinese text. A mismatched fallback still shapes, and looks uneven. Ordinary hanzi are not in these files. They arrive from the next face in the cascade. The OS/2 Unicode-range bits for CJK symbols and CJK ideographs are cleared after the ranges are recalculated, because the face does contain a few radical scalars, and leaving those bits set makes Font Book paint a system 字 that looks identical on all three families.
+
+\section*{Where an outline is found}
+\addcontentsline{toc}{section}{Where an outline is found}
+
+For each atom the compiler resolves an outline, in order:
+
+\begin{enumerate}
+\item The unary mark prefers its SVG (\texttt{chars/<atom>.svg}, then \texttt{special/three\_dots.svg}).
+\item Otherwise the host cmap.
+\item Otherwise an SVG.
+\item Otherwise the peer face.
+\item Otherwise the fallback font.
+\end{enumerate}
+
+The source rectangle that outline is fitted from is also most-specific-first: a per-family \texttt{design\_box} on the atom, then the face-wide \texttt{design\_box}, then the declared design grid (\texttt{design\_grid.font}, or \texttt{design\_grid.font\_fb} for a fallback outline). SVG atoms use \texttt{design\_grid.svg} or the frozen SVG ink. \texttt{fit\_to\_ink} stores raw ink with no margin. \texttt{ink\_at\_set} records the ink at the time the box was written. A later redraw that moves the ink is printed as a stale box. It does not silently stop filling its region.
+
+The three design grids, in font units, version 1, each frozen so that adding a letter cannot recompute the cell:
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Face & \texttt{design\_grid.font} \\
+\midrule
+Sans & \texttt{[13, −104, 993, 865]} \\
+Serif & \texttt{[11, −104, 997, 867]} \\
+PMingLiU & \texttt{[−13.48, −191.48, 1036.48, 816.48]} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cell frame is \texttt{ideo}: that declared grid, mapped so a johab square sits on the same baseline as 漢. \texttt{em} is the other mode, typo ascender to descender and a full em wide, selected by \texttt{designed.json} \(\to\) \texttt{cell.frame}. All three shipping faces use \texttt{ideo}.
+
+\section*{The same budget, three times}
+\addcontentsline{toc}{section}{The same budget, three times}
+
+\texttt{font/build/budget.py} measures \texttt{numGlyphs} on the built files. The OpenType ceiling is 65{,}535. The pass line keeps a reserve of 1{,}500. The build currently on disk:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Face & glyphs & seats & variants & dual cache & sem. & linear \\
+\midrule
+Sans & 29{,}183 & 9{,}102 & 18{,}059 & 1{,}140 & 792 & 87 \\
+Serif & 29{,}184 & 9{,}102 & 18{,}060 & 1{,}140 & 792 & 87 \\
+PMingLiU & 29{,}183 & 9{,}102 & 18{,}059 & 1{,}140 & 792 & 87 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Headroom on the Sans face, under the reserve, is 34{,}852 glyph ids. Most of the count is phonetic variants, then the 9{,}102 empty seats, then the semanophores. The 792 semanophore glyphs are 396 full-cell cmap glyphs (\texttt{jcz.sem.<cp>.<slot>}) and 396 placed carriers (\texttt{jcz.s.<cp>.<slot>.k0}). The real radical and its mirror both cmap to the full-cell glyph. The placed glyph is the one that carries the advance when the square is wrapped.
+
+Seats are cheap in outline size and expensive in count. A new radical in an existing slot adds a handful of glyphs and no new chain shape. A new inner subclass multiplies every phonetic variant that uses that inner box. The report is what prices that change: headroom, the per-wrap glyph table, and a warning when an enclosure inner has been keyed by structure. A lab save can put that blow-up back.
+
+Serif carries one extra phonetic variant. The semanophore count matches. With no per-family source-frame overrides, names and counts stay in step across faces; the single extra variant is the exception visible in this build.
+
+A face is finished when three things are true, and glyph names alone are none of them. The geometry oracle is green on HarfBuzz, and on macOS on CoreText, both on shaped positions. The contact sheet at \texttt{font/dist/<base>/sheet.png} has been looked at. The budget report shows every shipping face under the ceiling with the reserve intact. \texttt{hb.repack} may warn that it does not know how to split a GSUB lookup type~1. The compile still writes the file. That warning is not a failed build.

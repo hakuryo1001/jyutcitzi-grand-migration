@@ -1,0 +1,151 @@
+\chapter{What a square is}
+
+\section*{One phonetic, one radical}
+\addcontentsline{toc}{section}{One phonetic, one radical}
+
+The identity of a square is its phonetic plus, at most, one semanophore. The phonetic is a parse of a Jyutping syllable: an onset of up to three consonant letters, one nucleus, and a coda of up to three consonant letters. Thirty-five shapes fall out of that bound. They are drawn by seven templates. A wrap is the same phonetic placed again inside a smaller box, beside the radical. It is a second pass over those templates, one per thickness the slot actually uses.
+
+The name of the writing system, set in the Sans face, is three classical squares. The input method's first candidate for each syllable is the one shown. \emph{jyut6} is also parseable as a remaining-axis cluster, and so is \emph{cit3}. Classical comes first.
+
+\begin{center}
+\showsq{\X{exNameJyut}}{\emph{jyut6} · 央乙 · tone 6}
+\showsq{\X{exNameCit}}{\emph{cit3} · 此必 · tone 3}
+\showsq{\X{exNameZi}}{\emph{zi6} · 止子 · tone 6}
+\end{center}
+
+央 is a top--bottom initial, so 乙 sits under it. 此 is top--bottom, so 必 sits under it. 止 is left--right, so 子 sits beside it. That axis belongs to the initial. It is the \texttt{idc} field of \texttt{spec/letters.json}. \texttt{all.json} does not move it, and a face does not move it. Changing an existing initial's axis is an edition break. Moving a radical's slot is an inventory edit.
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+& letter & axis & with 乍 \\
+\midrule
+b & 比 & ⿱ & \sq{\X{exBaa}} \\
+p & 并 & ⿰ & \sq{\X{exPaa}} \\
+\multicolumn{4}{@{}l@{}}{\footnotesize The other initials, axis only: 文⿱ 夫⿰ 大⿱ 天⿱ 乃⿰ 力⿰ 止⿰ 此⿱ 厶⿱ 央⿱ 丩⿰ 臼⿱ 亾⿰ 乂⿱ 古⿰ 夸⿰ 禾⿱.} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Syllabic \emph{m} is 五, and inside a consonant stack \emph{m} is also 五. Classical \emph{m} as a single onset stays 文. \emph{gw} and \emph{kw} are whole-slot letters. They may be an entire onset or an entire coda. They are never stacked beside another consonant, so \emph{sgw} is 厶丩禾.
+
+The nucleus is exactly one final letter. A vowel after a vowel starts a new square. Finals split into pure vowels (乍, 下, 子, \ldots) and vowel-plus-ending atoms that stay one letter (彡, 円, 欠, \ldots). Where a loanword can be spelled either as a vowel-plus-ending nucleus with a shorter coda, or as a pure vowel with a longer coda, both parses are valid. English \emph{strengths}, \emph{sdwenfs}, is the usual pair. Both are one em wide. That is the point of the compiler: the long cluster costs no more horizontal space than \emph{baa}.
+
+\begin{center}
+\showsq{\X{exBaa}}{\emph{baa}\\⿱比乍}
+\showsq{\X{exStrengthA}}{\emph{sdw-en-fs}\\⿲⿳厶大禾円⿱夫厶}
+\showsq{\X{exStrengthB}}{\emph{sdw-e-nfs}\\⿲⿳厶大禾旡⿳乃夫厶}
+\end{center}
+
+\section*{The seven templates}
+\addcontentsline{toc}{section}{The seven templates}
+
+Unary squares are a single letter with ⺍ on top, so a lone vowel is read as a square rather than as linear text. A dual or a cluster is already a square and takes no ⺍. A wrap does not add ⺍ by itself.
+
+\begin{center}
+\showsq{\X{exAa}}{unary \emph{aa}\\⿱⺍乍}
+\showsq{\X{exM}}{unary \emph{m}\\⿱⺍五}
+\showsq{\X{exBaa}}{classical, top--bottom\\⿱比乍}
+\showsq{\X{exPaa}}{classical, left--right\\⿰并乍}
+\end{center}
+
+\begin{center}
+\showsq{\X{exKis}}{remaining axis\\⿰⿱臼子厶}
+\showsq{\X{exPaas}}{remaining axis\\⿲并乍厶}
+\showsq{\X{exAs}}{nucleus then coda\\⿰下厶}
+\showsq{\X{exSm}}{consonant stack\\⿱厶五}
+\end{center}
+
+\begin{center}
+\showsq{\X{exZzz}}{three consonants\\⿳止止止}
+\showsq{\X{exSdaa}}{onset stack, nucleus\\⿰⿱厶大乍}
+\end{center}
+
+The templates, and the default split the compiler starts from:
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{78mm}@{}}
+\toprule
+Template & Case & Default split \\
+\midrule
+U & ⺍ over one letter & mark on top, letter below; both skip the tuck \\
+D-TB / D-LR & classical dual, by the onset's axis & halves, top--bottom or left--right \\
+RA & one onset, a pure vowel, one coda & top--bottom nests the dual in the left two thirds; left--right is three equal columns \\
+NC & nucleus, then a coda stack & last coda consonant carries the advance \\
+CO & consonants only, height 2 or 3 & last consonant carries the advance \\
+CC & onset stack, nucleus, coda stack & last piece carries the advance \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{kis} and \emph{paas} are the same template. 臼 is top--bottom, so the dual is nested and the coda 厶 is a right column. 并 is left--right, so the three letters are three columns. The family id used for a per-letter design box merges D-TB and D-LR into \texttt{classical}. RA, U, and the structure-keyed stacks (a consonant stack of a given height, a cluster of a given arity) keep their own ids. A tone and a linear letter stay face-wide, so they never pick up a structure override.
+
+In every unwrapped square, exactly one glyph has advance 1000, and it is the last phonetic. The pieces before it have advance 0 and are already drawn in their slots. The cursor advances once.
+
+\section*{The tone sits outside the ink}
+\addcontentsline{toc}{section}{The tone sits outside the ink}
+
+There are eight tones, digits 1--8, stored as combining marks: \texttt{U+0315}, \texttt{U+0301}, \texttt{U+0300}, \texttt{U+0308}, \texttt{U+030B}, \texttt{U+3099}, \texttt{U+0304}, \texttt{U+030E}. The mark follows the phonetic with no joiner. Tone does not multiply the seat table. The same seat is \emph{baa} with any of the eight marks after it.
+
+\begin{center}
+\showsq{\X{exBaaToneA}}{1}
+\showsq{\X{exBaaToneB}}{2}
+\showsq{\X{exBaaToneC}}{3}
+\showsq{\X{exBaaToneD}}{4}
+\end{center}
+\begin{center}
+\showsq{\X{exBaaToneE}}{5}
+\showsq{\X{exBaaToneF}}{6}
+\showsq{\X{exBaaToneG}}{7}
+\showsq{\X{exBaaToneH}}{8}
+\end{center}
+
+Each face's \texttt{designed.json} holds a tone record. On all three shipping faces the fit rectangle is the full cell, \texttt{[0, 0, 1, 1]}, and the tone box is \texttt{[0.76, −0.13, 0.16, 0.12]} in the unit square whose origin is the top left and whose $y$ grows downward. The negative $y$ puts the mark above the square. The gap is \texttt{0.04}. Letters may be scaled differently in $x$ and in $y$. A tone is scaled uniformly and aligned to the top right of that box.
+
+Because the fit is the full cell, the phonetic and the radical keep the boxes they have when there is no tone. The toneless square and the toned square match, and the tone glyphs can share outlines. The line box (\texttt{hhea}, and \texttt{usWin}) is raised after the glyphs exist if a mark still sticks out, by eight font units. Applications that honour typographic metrics take that raised line.
+
+An unwrapped tone is the one glyph allowed after the carrier. Its advance is 0 and its outline is drawn one em to the left, so after the carrier's advance the ink lands in the tone box. Leaving the mark for the shaper to position would reintroduce the fallback the font is built to prevent.
+
+\section*{One wrap, and the thickness is the radical's}
+\addcontentsline{toc}{section}{One wrap, and the thickness is the radical's}
+
+A finished phonetic takes one radical. The committed text names that radical and nothing else. Which slot it occupies, and whether it is thin, medium, or thick, are the current row of \texttt{all.json}. Encoding a different slot for the same radical is refused.
+
+The four side wraps start from a ratio of semanophore to phonetic, in \texttt{font/rules/splits.json}: thin \(1{:}3\), medium \(1{:}2\), thick \(1{:}1\). The two regions abut and tile the cell. Below, the same phonetic \emph{baa} takes a thin left radical, a medium left radical, and a thick left radical.
+
+\begin{center}
+\showsq{\X{exThin}}{亻 · s-left · thin}
+\showsq{\X{exMedium}}{口 · s-left · medium}
+\showsq{\X{exThick}}{馬 · s-left · thick}
+\end{center}
+
+The other slots, one radical each, on the same phonetic:
+
+\begin{center}
+\showsq{\X{exRight}}{刂 · s-right}
+\showsq{\X{exTop}}{艹 · s-top}
+\showsq{\X{exBottom}}{心 · s-bottom}
+\showsq{\X{exSurround}}{囗 · surrounding}
+\end{center}
+
+\begin{center}
+\showsq{\X{exCap}}{冂 · cap}
+\showsq{\X{exCover}}{厂 · top-left cover}
+\showsq{\X{exGas}}{气 · top-right cover}
+\showsq{\X{exWalk}}{辶 · bottom-left support}
+\end{center}
+
+Enclosure wraps ship one inner box per thickness rather than a side ratio. Surrounding, in the current file, is a plain list of one radical, 囗, so it has a slot and no thickness class.
+
+When the square is wrapped, every phonetic and the tone have advance 0, and the radical's placed glyph carries the em. The tone is drawn at the cluster origin, before the radical, and is not shifted. Wrapped tones share one physical glyph per tone, because the box and the advance are the same for every wrap.
+
+\begin{center}
+\showsq{\X{exToneWrap}}{\emph{baa1} with 亻}
+\showsq{\X{exEiPerson}}{\emph{ei} with 亻\\⿰亻⿱⺍丌}
+\showsq{\X{exAaiArrow}}{\emph{aai} with 矢\\⿰矢⿱⺍介}
+\end{center}
+
+The last pair is the README's example of the two squares for ``AI'': a unary 丌 and a unary 介, each with its own left radical. The phonetic is unchanged by the wrap. ⺍ is still there, because each square was unary before the radical arrived.
+
+Sandwich wraps, in the manner of 街, and stacked wraps are refused, so the number of shapes stays finite. A radical whose NFKC form is a different character is refused as well, because search and identifiers would fold it into that other character. ⺟ is the case that came up: NFKC makes it 母. It lives in \texttt{rejected.json}.

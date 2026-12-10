@@ -1,0 +1,55 @@
+\chapter{The lab and the input method}
+
+\section*{Two surfaces, two permissions}
+\addcontentsline{toc}{section}{Two surfaces, two permissions}
+
+The inventory and the rectangles are edited in different places, and the split is the point.
+
+The lab is the design surface for a face. It is a local page served by \texttt{font/lab/server.py}. Layout mode writes \texttt{designed.json}. Glyph mode writes \texttt{design\_box} entries in \texttt{glyphs.json}. Neither mode writes \texttt{all.json}, neither mode writes the design grid, and neither mode writes \texttt{default.json}. A slice build drops a scratch font under \texttt{font/lab/scratch/} so a gap can be looked at against 漢 before it is saved. When the number is right, Save writes the one store that mode owns, and the real face is rebuilt from the compiler.
+
+The input method is the surface for text. Two RIME schemas are built by \texttt{rime/tools/build\_dicts.py} from \texttt{jczspec}:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{108mm}@{}}
+\toprule
+Schema & What a candidate commits \\
+\midrule
+\texttt{jcz\_johab} &
+a seat when one exists, otherwise letters joined by \texttt{U+10F056}. A wrap appends the joiner and the mirror. A linear candidate follows. \\
+\texttt{jcz\_johab\_ids} &
+the same keystrokes, emitted as an Ideographic Description Sequence \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The schemas use the \texttt{jcz\_} prefix so they sit beside a classical install's \texttt{jyutcitzi\_*} schemas and do not replace them. On macOS, \texttt{python rime/tools/install\_macos\_rime.py} copies the \texttt{jcz\_*} files and the Lua, merges schema ids into the existing custom files, and deploys. It does not overwrite \texttt{installation.yaml}, \texttt{user.yaml}, or the classical schemas.
+
+\section*{What the keys do}
+\addcontentsline{toc}{section}{What the keys do}
+
+The typed syllable is the syllable. There is no prefix completion. \texttt{v} is the tone key: \(N\) presses offers tones \(N\) through 8, tone \(N\) first. No \texttt{v} means no tone marks. \texttt{x} selects a wrap family: \(N\) presses picks family \(N\) of the ladder. More presses than there are families, and the wrap tier is absent. \texttt{x} may sit before or after the \texttt{v}'s.
+
+The tiers, when the keys call for them:
+
+\begin{enumerate}
+\item Wrapped squares, only when \(x\) selected a family. Classical-dual wraps first, then wraps of the other parses.
+\item Composed squares, toneless, or tones \(N\)--8 once \texttt{v} was typed. Classical first.
+\item Linear: the hanzi letters, no joiner, no ⺍, no mirror, never wrapped. Always toneless.
+\item Honzi last.
+\end{enumerate}
+
+A wrap row's candidate text is the same cluster the font shapes. The comment is the family name only. Squirrel is expected to show one cell of width 1000, the carrier last, rather than the phonetic square beside a full-size radical. The geometry oracle forces a Core Text line on the johab face alone. A green oracle does not by itself prove the menu, because Squirrel draws with TextKit and the cascade. A separate test sets the same wrap string under a Squirrel-like cascade.
+
+Backspace on macOS deletes one composed character. A seat, with its tone, is one character. A wrap's radical is a second character, so the first backspace removes the radical and the second removes the syllable. An open cluster spelled with letters and the joiner still deletes one letter at a time.
+
+Phrases and the lettered tables commit seats only. The IDS schema uses the same key rules and emits IDS instead of seats.
+
+\section*{What a rebuild does, and what it does not}
+\addcontentsline{toc}{section}{What a rebuild does, and what it does not}
+
+A font rebuild is installed with \texttt{swift font/tools/install\_macos\_fonts.swift font}. Font Book's Install button, used alone, leaves the previous face registered, and TextEdit keeps drawing the old file. After the installer, TextEdit and Squirrel are quit and reopened. The three families are Jyutcitzi Johab Sans, Jyutcitzi Johab Serif, and Jyutcitzi Johab PMingLiU.
+
+A font-only rebuild does not rebuild the dictionaries and does not need a RIME deploy. Encoding is unchanged; the new ink is picked up by reinstalling the faces. An inventory edit is the other case. \texttt{all.json} changed, so \texttt{enumerate-wraps} and \texttt{build\_dicts.py} run, and then the installer deploys the schemas. Old documents that committed a mirror keep that codepoint. If the radical moved, they shape in the new slot. If the radical was deleted, they no longer form that square.
+
+The transliterate tool is the batch surface of the same encoder: honzi or Latin in, IDS or johab out. It is not a third orthography.

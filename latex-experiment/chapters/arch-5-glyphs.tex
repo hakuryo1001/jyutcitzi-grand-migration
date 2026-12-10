@@ -1,0 +1,72 @@
+\chapter{How a glyph is cut}
+
+\section*{Designers draw. Tables place.}
+\addcontentsline{toc}{section}{Designers draw. Tables place.}
+
+The decision the builder is organized around: designers draw letters, and they do not place them. The typography tables place every member of a class with one transform. Adding or redrawing one letter must not move another.
+
+Two stores, and a floor that ordinary work cannot write:
+
+\begin{center}
+\begin{tabular}{@{}lp{78mm}@{}}
+\toprule
+File & What it holds \\
+\midrule
+\texttt{default.json} &
+The L0 floor. The lab cannot write it. Loaders prefer \texttt{designed.json}, so an experiment cannot become the floor by being saved. \\
+\texttt{designed.json} &
+The live layout: slot boxes, gaps, the tone fit and the tone box, the tuck, \texttt{weightComp}, per-radical overrides, split chips. Layout mode saves here. \\
+\texttt{glyphs.json} &
+Each atom's \texttt{design\_box}, per-family overrides, and the declared \texttt{design\_grid}. Glyph mode saves the boxes. Only \texttt{font/tools/change\_grid.py} writes the grid. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lab is one tool with one toggle, \texttt{font/lab/server.py}, on \texttt{127.0.0.1:8765} unless another port is given. Each mode is a write permission. Layout mode edits class regions; the ink is a read-only guide. Glyph mode drags the painted letter's \texttt{design\_box} for the structure family on screen; the dashed slot is a preview and is not written. Scratch fonts land under \texttt{font/lab/scratch/}. Save writes exactly one of the two stores. Generated feature files and \texttt{font/dist/} are build products. Editing them by hand is lost on the next build.
+
+\section*{A rectangle inside a rectangle}
+\addcontentsline{toc}{section}{A rectangle inside a rectangle}
+
+Every layout number is a rectangle in the unit square, origin at the top left, \(y\) downward: \texttt{[x, y, w, h]}.
+
+Nesting is one function, used both for phonetic slots and for the inner box of a wrap. An inner rectangle \((ix, iy, iw, ih)\) placed in an outer rectangle \((ox, oy, ow, oh)\) lands at
+
+\[
+(ox + ix\cdot ow,\ \ oy + iy\cdot oh,\ \ iw\cdot ow,\ \ ih\cdot oh).
+\]
+
+\texttt{cell\_box\_to\_font} is the only conversion into the font. It maps that unit square into the cell frame, flips \(y\) so font \(y\) points up, optionally tucks shared edges, then applies a pad. Host hanzi and a johab square share that frame, which is why the square sits on the baseline of 漢.
+
+The tuck on all three shipping faces is \(-0.02\): a shared edge is pulled outward, a slight overlap, so the two letters meet. The code default discussed in the placement notes is an inset; the live number is the overlap, and it lives only in this mapping. The pad is \texttt{0.005} of the target box, applied in the same function. Putting either into \texttt{design\_box} insets twice.
+
+A class is a slot plus a family: left and thin, left and medium, and so on. Every member of the class gets the same scale and the same anchor. A letter gets bigger or smaller inside the class only by changing its own \texttt{design\_box}. \texttt{place\_from\_draw} applies one linear transform from the source box onto the target. Scale may differ in \(x\) and in \(y\). Distortion is reported. It is not clamped.
+
+\texttt{weightComp} is the one exception to that linear map. When the target is taller than it is wide, the outline can be thickened in \(x\) by a union with a shifted copy, so a horizontally squashed radical does not become a hairline. The model is \texttt{linear-in-scale}. The live coefficient \(k\) is \(0\) on all three faces, so the thickening is armed and idle. The stem width waiting behind it is 75 font units on Sans, 100 on Serif, and 107 on PMingLiU. Tones do not use this path.
+
+\section*{Glyph identity}
+\addcontentsline{toc}{section}{Glyph identity}
+
+\texttt{font/build/box\_registry.py} dedupes. The key is the placed box, rounded to one thousandth of the unit square. The name is \texttt{jcz.v.uXXXX.bNNNN}, plus \texttt{.sNNNN} only when a family's source frame differs from the face-wide frame. Two uses of 比 that land on the same rectangle are one glyph.
+
+Two extra bits exist because a shared outline is not always a shared glyph.
+
+A \texttt{.car} suffix marks the advance-1000 carrier. A wrapped use of the same box has advance 0. Sharing one glyph made the maximum advance steal the em, and the wrapped cluster drew at width 2000. The carrier and the zero-advance copy are different glyphs even when the ink matches.
+
+A \texttt{.tf} logical name is a toneful chain. It aliases the same physical glyph as the toneless name, including the carrier when that slot carries. The square is not squashed to make room for the tone, and no advance-0 twin is minted so the tone can carry the em.
+
+The carrier rule, applied when the variant is added and checked again by the shaper tests: exactly one glyph in the cluster has advance 1000. Toneless and unwrapped, that is the last phonetic, and it is last. Toned and unwrapped, it is still the last phonetic; the tone follows with advance 0 and its outline drawn one em to the left. Wrapped, the semanophore is last and carries.
+
+\section*{The ladder when one radical looks wrong}
+\addcontentsline{toc}{section}{The ladder when one radical looks wrong}
+
+One awkward radical cannot be nudged by giving it a private scale in the identity key. A second scale parameter was rejected. Non-linear fits have nowhere to live. The ladder, cheapest first:
+
+\begin{enumerate}
+\item Change the slot default. Every member of the class moves together, which is usually what a class wants.
+\item A per-radical \texttt{sem} override under \texttt{layout.slots.<slot>.radicals}. One glyph. No new phonetic variants.
+\item A named subclass, which changes the inner box the phonetic is placed in. That multiplies phonetic variants. The budget report is the price.
+\end{enumerate}
+
+If a future look is not a nest of rectangles, it is a new mechanism, and it has to earn that against the rule that geometry is data. A bad gap is a number in \texttt{designed.json}. The grid is the exception: widening it moves every default atom, so only \texttt{change\_grid.py} writes it. The tool bumps \texttt{design\_grid.version}, rebuilds, and appends a row to \texttt{font/docs/defects.md}.
+
+The phonetic box inside a wrap resolves most specific first: a box keyed by wrap, thickness, and template slot; then a per-atom box on the template; then the template slot; then the equal-split default. The radical's own box resolves as a per-radical override, then the thickness class, then the slot's semanophore rectangle.
