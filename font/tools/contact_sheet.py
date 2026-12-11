@@ -60,6 +60,18 @@ WRAP_SAMPLES = [
     ("s-bottom-left-support", "baa1", "辶"),
 ]
 
+WRAP_TONE_SLOTS = [
+    ("s-cap", "門"),
+    ("s-top-right-cover", "气"),
+    ("s-top-left-cover", "广"),
+    ("s-surrounding", "囗"),
+    ("s-top", "艹"),
+    ("s-left", "亻"),
+    ("s-bottom", "灬"),
+]
+WRAP_TONE_DIGITS = ("1", "2", "4", "6")
+BODY_LATIN = "àáâäē"
+
 
 def cps_hex(text: str) -> str:
     return ",".join(f"{ord(c):04X}" for c in text)
@@ -205,6 +217,35 @@ def main() -> int:
                 tile = td_path / f"wrap_{slot}.png"
                 if render_one(font, text, raw):
                     if pair_with_honzi(raw, host, tile, label=slot):
+                        tiles.append(tile)
+            for slot, rad in WRAP_TONE_SLOTS:
+                for digit in WRAP_TONE_DIGITS:
+                    parses = parse_syllable(f"baa{digit}", dual=True)
+                    if not parses:
+                        continue
+                    text = to_johab_commit(parses[0]) + zwj + rad
+                    raw = td_path / f"wt_{slot}_{digit}_raw.png"
+                    tile = td_path / f"wt_{slot}_{digit}.png"
+                    if render_one(font, text, raw):
+                        if pair_with_honzi(raw, host, tile, label=f"{slot}/{digit}"):
+                            tiles.append(tile)
+            attr_left = to_johab_commit(parse_syllable("baa1", dual=True)[0])
+            attr_right = to_johab_commit(parse_syllable("baa", dual=True)[0]) + zwj + "亻"
+            raw = td_path / "attr_raw.png"
+            tile = td_path / "attr.png"
+            if render_one(font, attr_left + attr_right, raw):
+                if pair_with_honzi(raw, host, tile, label="attr baa1+亻"):
+                    tiles.append(tile)
+            for size in (14, 16):
+                parts = []
+                for d in "12345678":
+                    p = parse_syllable(f"baa{d}", dual=True)
+                    if p:
+                        parts.append(to_johab_commit(p[0]))
+                raw = td_path / f"body_{size}_raw.png"
+                tile = td_path / f"body_{size}.png"
+                if render_one(font, "".join(parts) + BODY_LATIN, raw, size=size):
+                    if pair_with_honzi(raw, host, tile, label=f"{size}px", size=size):
                         tiles.append(tile)
             suffix = f"_{args.fit_label}" if args.fit_label else ""
             out = PKG / "dist" / base / f"sheet{suffix}.png"

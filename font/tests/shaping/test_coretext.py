@@ -288,8 +288,15 @@ def _family_samples() -> list[tuple[str, str, str | None]]:
 
 
 def _carrier_ok(advances: list[float]) -> bool:
+    """One advance-1000 glyph. It is last, or only zero advances follow it.
+
+    A toned unwrapped cluster ends on the zero-advance tone. A wrap still
+    ends on the semanophore.
+    """
     carriers = [i for i, a in enumerate(advances) if abs(a - 1000.0) < 1.0]
-    return len(carriers) == 1 and carriers[0] == len(advances) - 1
+    if len(carriers) != 1:
+        return False
+    return all(abs(a) < 1.0 for a in advances[carriers[0] + 1 :])
 
 
 _GLYPH_ORDER: list[str] | None = None

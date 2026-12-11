@@ -85,6 +85,27 @@
     return inkFromTarget(targetBox(cell, tuck !== false), letterFracs(ideo, letterInk));
   }
 
+  function designBoxForInk(visual, cell, rawInk, tuck) {
+    const [px, py, pw0, ph0] = targetBox(cell, tuck !== false);
+    const [ix, iy, iw, ih] = visual;
+    const [lx0, ly0, lx1, ly1] = rawInk;
+    const pw = Math.max(pw0, 1e-9);
+    const ph = Math.max(ph0, 1e-9);
+    const fl = (ix - px) / pw;
+    const ft = (iy - py) / ph;
+    const fw = Math.max(iw, 1e-9) / pw;
+    const fh = Math.max(ih, 1e-9) / ph;
+    const lw = Math.max(lx1 - lx0, 1e-9);
+    const lh = Math.max(ly1 - ly0, 1e-9);
+    const sw = lw / fw;
+    const sh = lh / fh;
+    const sx0 = lx0 - fl * sw;
+    const sx1 = sx0 + sw;
+    const sy1 = ly1 + ft * sh;
+    const sy0 = sy1 - sh;
+    return [sx0, sy0, sx1, sy1];
+  }
+
   function toneInk(cell, src) {
     const [tx0, ty0, tw, th] = cell;
     const tx1 = tx0 + tw;
@@ -165,15 +186,11 @@
   function localToCell(local, opts) {
     opts = opts || {};
     const kind = opts.kind || "slot";
-    // tone/fit stay cell-level (outermost); toned sem nests into FIT.
+    // tone/fit stay cell-level; the square is not nested into FIT.
     if (kind === "tone" || kind === "fit") return local.slice();
-    if (kind === "sem" || kind === "inner") {
-      if (opts.toned && opts.fit) return nest(opts.fit, local);
-      return local.slice();
-    }
+    if (kind === "sem" || kind === "inner") return local.slice();
     let placed = local.slice();
     if (opts.wrapInner) placed = wrapBox(placed, opts.wrapInner);
-    if (opts.toned && opts.fit) placed = nest(opts.fit, placed);
     return placed;
   }
 
@@ -181,12 +198,8 @@
     opts = opts || {};
     const kind = opts.kind || "slot";
     if (kind === "tone" || kind === "fit") return cell.slice();
-    if (kind === "sem" || kind === "inner") {
-      if (opts.toned && opts.fit) return unnest(opts.fit, cell);
-      return cell.slice();
-    }
+    if (kind === "sem" || kind === "inner") return cell.slice();
     let cur = cell.slice();
-    if (opts.toned && opts.fit) cur = unnest(opts.fit, cur);
     if (opts.wrapInner) cur = unnest(opts.wrapInner, cur);
     return cur;
   }
@@ -231,6 +244,59 @@
     return `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`;
   }
 
+  function composeAffine(first, second) {
+    // Apply first, then second. Axis-aligned (b = c = 0).
+    return {
+      a: second.a * first.a,
+      b: 0,
+      c: 0,
+      d: second.d * first.d,
+      e: second.a * first.e + second.e,
+      f: second.d * first.f + second.f,
+    };
+  }
+
+  function fontToStage(frame, stageSize) {
+    const fx0 = frame[0], fy0 = frame[1], fx1 = frame[2], fy1 = frame[3];
+    const fw = fx1 - fx0, fh = fy1 - fy0;
+    const S = stageSize == null ? 1000 : stageSize;
+    return {
+      a: S / fw,
+      b: 0,
+      c: 0,
+      d: -S / fh,
+      e: -fx0 * S / fw,
+      f: fy1 * S / fh,
+    };
+  }
+
+  function svgTransformFromFontAffine(tf, frame, stageSize) {
+    const first = Array.isArray(tf)
+      ? { a: tf[0], b: tf[1], c: tf[2], d: tf[3], e: tf[4], f: tf[5] }
+      : tf;
+    return composeAffine(first, fontToStage(frame, stageSize));
+  }
+
+  function fontRectToUnit(rect, frame) {
+    const fx0 = frame[0], fy0 = frame[1], fx1 = frame[2], fy1 = frame[3];
+    const fw = fx1 - fx0, fh = fy1 - fy0;
+    const left = (rect[0] - fx0) / fw;
+    const right = (rect[2] - fx0) / fw;
+    const top = (fy1 - rect[3]) / fh;
+    const bot = (fy1 - rect[1]) / fh;
+    return [left, top, right - left, bot - top];
+  }
+
+  function applyAffine(tf, x, y) {
+    const a = Array.isArray(tf) ? tf[0] : tf.a;
+    const b = Array.isArray(tf) ? tf[1] : tf.b;
+    const c = Array.isArray(tf) ? tf[2] : tf.c;
+    const d = Array.isArray(tf) ? tf[3] : tf.d;
+    const e = Array.isArray(tf) ? tf[4] : tf.e;
+    const f = Array.isArray(tf) ? tf[5] : tf.f;
+    return [a * x + b * y + e, c * x + d * y + f];
+  }
+
   function boxesOverlapStrict(a, b, eps) {
     eps = eps == null ? 1e-6 : eps;
     const ax = a[0], ay = a[1], aw = a[2], ah = a[3];
@@ -253,6 +319,7 @@
     targetBox,
     letterFracs,
     stretchInk,
+    designBoxForInk,
     toneInk,
     forwardInk,
     inverseCellFromInk,
@@ -262,6 +329,11 @@
     cellToLocal,
     svgTransformForStretch,
     svgTransformForTone,
+    svgTransformFromFontAffine,
+    composeAffine,
+    fontToStage,
+    fontRectToUnit,
+    applyAffine,
     matrixAttr,
     boxesOverlapStrict,
   };

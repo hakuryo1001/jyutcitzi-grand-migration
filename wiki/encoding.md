@@ -34,9 +34,9 @@ Example — English *strengths* → `sdwenfs`:
 | Surface | Mode | Form for `baa1` |
 | --- | --- | --- |
 | IDS (interchange) | `ids` | IDC sequence for 比+乍, plus Unicode tone mark |
-| Johab decomposed | `johab` spelling | SPUA-B(比) + ZWJ + SPUA-B(乍) + Mn(tone 1) |
-| Johab IME commit | `johab` spelling | Closed-set: algebraic seat (`U+109000+`, `to_johab_commit`) + Mn(tone). Open clusters: SPUA-B letters + ZWJ + Mn. Seats expand under `ccmp`/`liga`/`rlig` then the same wrap chains — see [rime.md](rime.md) |
-| Linear letters | (bare) | SPUA letters + Mn tone (no joiner) |
+| Johab decomposed | `johab` spelling | SPUA-B(比) + dedicated joiner + SPUA-B(乍) + Mn(tone 1) |
+| Johab IME commit | `johab` spelling | Closed-set: algebraic seat (`U+10B000+`, `to_johab_commit`) + Mn(tone). Open clusters: SPUA-B letters + dedicated SPUA joiner (`U+10F056`) + Mn. A wrap appends that joiner and the **display** radical (block-offset mirror, `亻` → `U+F73E6`). `U+200D` remains a cmap alias. Seats expand under `ccmp`/`liga`/`rlig` then the same wrap chains — see [rime.md](rime.md) |
+| Linear letters | (bare) | Hanzi letters + Mn tone (no joiner, no `⺍`) |
 
 Decomposed johab is interchange (export, search, tokenizer input). Closed-set seats are a local alias under `compose` / `decompose` ([`spec/seat_indexes.json`](../spec/seat_indexes.json)); copy out of our web surface yields the decomposed form. Extended and wrapped squares are never seated.
 
@@ -61,4 +61,20 @@ Encoder: [`jczspec`](../jczspec/) (`parse_syllable`, `to_ids`, `to_johab`).
 
 ## Semanophores
 
-A finished phonetic may take **one** wrap (IDC + radical). Radical lists live in [`data/semanophores/`](../data/semanophores/). The full johab inventory currently ships narrow wraps 亻 / 艹 only. IME attach of arbitrary wraps remains deferred — see [later.md](later.md).
+A finished phonetic may take **one** radical. The committed text names that radical and nothing else. Which slot it sits in, and whether it is thin, medium, or thick, are the radical's current rule in [`data/semanophores/all.json`](../data/semanophores/all.json). The writing-system statement is [writing.md](writing.md). An initial's axis is the `idc` field of [`spec/letters.json`](../spec/letters.json): 比 is top–bottom, 并 is left–right. Unary stays ⺍ on top, nucleus-plus-coda stays side by side, consonant stacks stay vertical, and a remaining-axis coda stays the right column.
+
+**Contract.**
+
+- **Add.** Append the radical to `all.json` with one slot and one thickness. It takes the next spill mirror only when its formula address is reserved or its Unicode block has no formula row.
+- **Move.** Change its slot or thickness in `all.json`. The next font and the next dictionaries use that placement. A radical may not occupy two slots at once: `check_semanophores` reports a cross-slot duplicate.
+- **Delete.** Remove it from `all.json`. The input method stops offering it and the next font stops drawing it. Culls kept for the record live in [`data/semanophores/rejected.json`](../data/semanophores/rejected.json) and are not drawn. A radical whose NFKC form is a different character is not admitted.
+
+Changing an existing initial's axis is an edition break. Moving a radical's slot or thickness is an inventory edit, then a rebuild. A face may still change the numeric split of a thickness class in its own `designed.json`.
+
+**Display vs canonical.** The IME commits a display mirror so PingFang (and any other CJK face) cannot steal the radical and split the GSUB run. The allocation is [`spec/encoding.json`](../spec/encoding.json) (edition 1). `mirror = base + (cp − block_start)` for the formula rows in that file: unified, Ext-A, the radicals supplement, Kangxi, compatibility, CJK symbols, and Ext-B. `亻` (`U+4EBB`) is `U+F73E6`. Ext-B mirrors occupy `U+100000`–`U+10A6DF`. A formula address that lands in a reserved span (legacy `U+F0000`–`U+F732A`, seats `U+10B000`–`U+10DFFF`, letters `U+10F000`–`U+10F0FF`, controls `U+10F100`–`U+10F1FF`) is not used. Radicals from a block with no formula row take the next codepoint in the spill pool at `U+10E000`–`U+10EFFF` ([`spec/mirror_spill.json`](../spec/mirror_spill.json)). The pool is append-only. `encode_semanophore` refuses a radical with no mirror rather than committing the raw hanzi.
+
+**Letters and seats.** Letter codepoints and each initial's `idc` are frozen in [`spec/letters.json`](../spec/letters.json). The live joiner is `U+10F056`; new letters append after it, inside `U+10F000`–`U+10F0FF`, and nothing is renumbered. Closed-set seats start at `U+10B000`. `U+10F100`–`U+10F1FF` is reserved for a future word-scope and compound-semanophore grammar and is not emitted. The x-ladder only grows at the end. There is no variation selector for a slot.
+
+**IDS.** `to_ids` writes the structure character from the frozen rules. `import_ids` strips those characters. The same IDS string imports to the same text because the rules do not depend on which face draws it.
+
+**Fallback face.** With Sans, Serif, and PMingLiU all installed, CoreText may pick more than one johab face for a line of mirrors. A document set in `Jyutcitzi Johab Sans` still shapes from that file. Serif and PMingLiU borrow Source Han Sans outlines for radicals their own hosts lack. A radical no shipping face can draw stays in [`data/semanophores/experimental.json`](../data/semanophores/experimental.json) and is not committed.

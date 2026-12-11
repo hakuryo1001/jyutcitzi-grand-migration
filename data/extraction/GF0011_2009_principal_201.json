@@ -1,0 +1,1014 @@
+{
+  "source": "GF0011_2009_principal_201",
+  "description": "Principal radicals from GF0011 (2009); associated forms in separate file",
+  "source_url": "https://github.com/zispace/hanzi-chars-ext/blob/main/%E6%B1%89%E5%AD%97%E9%83%A8%E4%BB%B6/GF%200011-2009%E3%80%8A%E6%B1%89%E5%AD%97%E9%83%A8%E9%A6%96%E8%A1%A8%E3%80%8B.txt",
+  "record_count": 201,
+  "records": [
+    {
+      "character": "一",
+      "strokes": 1,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "丨",
+      "strokes": 1,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "丶",
+      "strokes": 1,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "丿",
+      "strokes": 1,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "乛",
+      "strokes": 1,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "十",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "厂",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "匚",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "卜",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "冂",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "八",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "人",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "勹",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "儿",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "匕",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "几",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "亠",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "冫",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "冖",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "凵",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "卩",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "刀",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "力",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "又",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "厶",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "廴",
+      "strokes": 2,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "干",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "工",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "土",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "艹",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "寸",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "廾",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "大",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "尢",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "弋",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "小",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "口",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "囗",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "山",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "巾",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "彳",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "彡",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "夕",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "夂",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "丬",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "广",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "门",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "宀",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "辶",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "彐",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "尸",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "己",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "弓",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "子",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "屮",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "女",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "飞",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "马",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "么",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "巛",
+      "strokes": 3,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "王",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "无",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "韦",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "木",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "支",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "犬",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "歹",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "车",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "牙",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "戈",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "比",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "瓦",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "止",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "攴",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "日",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "贝",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "水",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "见",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "牛",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "手",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "气",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "毛",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "长",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "片",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "斤",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "爪",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "父",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "月",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "氏",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "欠",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "风",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "殳",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "文",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "方",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "火",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "斗",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "户",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "心",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "毋",
+      "strokes": 4,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "示",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "甘",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "石",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "龙",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "业",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "目",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "田",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "罒",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "皿",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "生",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "矢",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "禾",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "白",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "瓜",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鸟",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "疒",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "立",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "穴",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "疋",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "皮",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "癶",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "矛",
+      "strokes": 5,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "耒",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "老",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "耳",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "臣",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "覀",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "而",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "页",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "至",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "虍",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "虫",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "肉",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "缶",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "舌",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "竹",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "臼",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "自",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "血",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "舟",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "色",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "齐",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "衣",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "羊",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "米",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "聿",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "艮",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "羽",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "糸",
+      "strokes": 6,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "麦",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "走",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "赤",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "豆",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "酉",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "辰",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "豕",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "卤",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "里",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "足",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "邑",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "身",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "釆",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "谷",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "豸",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "龟",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "角",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "言",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "辛",
+      "strokes": 7,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "青",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "龺",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "雨",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "非",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "齿",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "黾",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "隹",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "阜",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "金",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鱼",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "隶",
+      "strokes": 8,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "革",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "面",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "韭",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "骨",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "香",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鬼",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "食",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "音",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "首",
+      "strokes": 9,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "髟",
+      "strokes": 10,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鬲",
+      "strokes": 10,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鬥",
+      "strokes": 10,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "高",
+      "strokes": 10,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "黄",
+      "strokes": 11,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "麻",
+      "strokes": 11,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鹿",
+      "strokes": 11,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鼎",
+      "strokes": 12,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "黑",
+      "strokes": 12,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "黍",
+      "strokes": 12,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鼓",
+      "strokes": 13,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鼠",
+      "strokes": 13,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "鼻",
+      "strokes": 14,
+      "standard": "GF 0011-2009 principal radical"
+    },
+    {
+      "character": "龠",
+      "strokes": 17,
+      "standard": "GF 0011-2009 principal radical"
+    }
+  ],
+  "completeness": "complete 201 principal"
+}

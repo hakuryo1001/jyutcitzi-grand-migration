@@ -13,30 +13,30 @@ then regenerate. Every number below is annotated with its source.
 
 ## Cell frame (per face)
 
-- **pmingliu** frame=`ideo` — source `font/rules/pmingliu/rules.json#cell`
-- **pmingliu-kage** frame=`ideo` — source `font/rules/pmingliu-kage/rules.json#cell`
-- **source-han-sans-bold** frame=`ideo` — source `font/rules/source-han-sans-bold/rules.json#cell`
-- **source-han-sans-regular** frame=`ideo` — source `font/rules/source-han-sans-regular/rules.json#cell`
-- **source-han-serif-regular** frame=`ideo` — source `font/rules/source-han-serif-regular/rules.json#cell`
+- **pmingliu** frame=`ideo` — source `font/rules/pmingliu/designed.json#cell`
+- **pmingliu-kage** frame=`ideo` — source `font/rules/pmingliu-kage/designed.json#cell`
+- **source-han-sans-bold** frame=`ideo` — source `font/rules/source-han-sans-bold/designed.json#cell`
+- **source-han-sans-regular** frame=`ideo` — source `font/rules/source-han-sans-regular/designed.json#cell`
+- **source-han-serif-regular** frame=`ideo` — source `font/rules/source-han-serif-regular/designed.json#cell`
 
 ## Tone (per face)
 
 ### pmingliu
 
-- FIT `[0.0, 0.0, 0.8, 1.0]` — source `font/rules/pmingliu/rules.json#tone`
-- TONE `[0.84, 0.0, 0.16, 0.3]` — same
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/pmingliu/designed.json#tone`
+- TONE `[0.76, -0.13, 0.16, 0.12]` — same
 - gap `0.04`
 
 ### source-han-sans-regular
 
-- FIT `[0.0, 0.0, 0.8, 1.0]` — source `font/rules/source-han-sans-regular/rules.json#tone`
-- TONE `[0.84, 0.0, 0.16, 0.3]` — same
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/source-han-sans-regular/designed.json#tone`
+- TONE `[0.76, -0.13, 0.16, 0.12]` — same
 - gap `0.04`
 
 ### source-han-serif-regular
 
-- FIT `[0.0, 0.0, 0.8, 1.0]` — source `font/rules/source-han-serif-regular/rules.json#tone`
-- TONE `[0.84, 0.0, 0.16, 0.3]` — same
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/source-han-serif-regular/designed.json#tone`
+- TONE `[0.76, -0.13, 0.16, 0.12]` — same
 - gap `0.04`
 
 ## Phonetic templates (35 shapes)
@@ -237,15 +237,13 @@ then regenerate. Every number below is annotated with its source.
 
 ## Wrap slots
 
-- **s-left** (`⿰`) sem=`[0.0, 0.0, 0.33, 1.0]` inner=`[0.35, 0.0, 0.65, 1.0]` tone_mode=`nest` count=207
-- **s-right** (`⿰`) sem=`[0.67, 0.0, 0.33, 1.0]` inner=`[0.0, 0.0, 0.65, 1.0]` tone_mode=`nest` count=60
-- **s-top** (`⿱`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`corner` count=40
-- **s-bottom** (`⿱`) sem=`[0.0, 0.67, 1.0, 0.33]` inner=`[0.0, 0.0, 1.0, 0.65]` tone_mode=`corner` count=107
-- **s-surrounding** (`⿴`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.1, 0.1, 0.85, 0.85]` tone_mode=`nest` count=1
-- **s-cap** (`⿵`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`corner` count=2
-- **s-cup** (`⿶`) sem=`[0.0, 0.67, 1.0, 0.33]` inner=`[0.0, 0.0, 1.0, 0.65]` tone_mode=`corner` count=1
-- **s-left-parentheses** (`⿷`) sem=`[0.0, 0.0, 0.28, 1.0]` inner=`[0.3, 0.0, 0.7, 1.0]` tone_mode=`nest` count=1
-- **s-top-left-cover** (`⿸`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.05, 0.05, 0.9, 0.9]` tone_mode=`nest` count=9
-- **s-top-right-cover** (`⿹`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.05, 0.05, 0.9, 0.9]` tone_mode=`nest` count=4
-- **s-bottom-left-support** (`⿺`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.05, 0.05, 0.9, 0.9]` tone_mode=`corner` count=8
+- **s-left** (`⿰`) sem=`[0.0, 0.0, 0.33, 1.0]` inner=`[0.35, 0.0, 0.65, 1.0]` tone_mode=`nest` count=201
+- **s-right** (`⿰`) sem=`[0.67, 0.0, 0.33, 1.0]` inner=`[0.0, 0.0, 0.65, 1.0]` tone_mode=`nest` count=158
+- **s-top** (`⿱`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`nest` count=42
+- **s-bottom** (`⿱`) sem=`[0.0, 0.67, 1.0, 0.33]` inner=`[0.0, 0.0, 1.0, 0.65]` tone_mode=`nest` count=126
+- **s-surrounding** (`⿴`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.2, 0.2, 0.6, 0.6]` tone_mode=`nest` count=1
+- **s-cap** (`⿵`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.06, 0.35, 0.88, 0.65]` tone_mode=`nest` count=3
+- **s-top-left-cover** (`⿸`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.24, 0.24, 0.76, 0.76]` tone_mode=`nest` count=4
+- **s-top-right-cover** (`⿹`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.0, 0.24, 0.76, 0.76]` tone_mode=`nest` count=1
+- **s-bottom-left-support** (`⿺`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.24, 0.0, 0.76, 0.76]` tone_mode=`nest` count=2
 

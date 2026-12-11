@@ -1,0 +1,215 @@
+\documentclass[a5paper, 12pt, openany]{book} % A5 paper size
+
+% \usepackage[paperwidth=148mm, paperheight=210mm, top=1.27cm, bottom=1.27cm, inner=1.9cm, outer=1.27cm, headsep=1.5cm, footskip=1.75cm]{geometry} % Custom dimensions and margins
+% Adjusted margins to ensure space for page numbers
+\usepackage[paperwidth=148mm, paperheight=210mm, 
+         top=1.27cm, bottom=2.5cm, inner=2.2cm, outer=1.27cm, 
+         headsep=1.5cm, footskip=1.5cm]{geometry}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage{ctex}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+% \fancyfoot[C]{\thepage} % Center the page number at the bottom
+% Define left and right page numbering
+\fancyfoot[LE]{\thepage} % Left side for even pages
+\fancyfoot[RO]{\thepage} % Right side for odd pages
+% Ensure the chapter pages (plain style) also have this layout
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+
+
+
+% *-----------------------------------------------------------------------*
+% | Fonts and typography                                                  |
+% *-----------------------------------------------------------------------*
+
+% Set CJK main font (for Chinese/Japanese/Korean characters)
+
+% \setmainfont{Times New Roman}
+\setCJKmainfont{BabelStone Han}
+% doesn't work
+% \setCJKmainfont{JyutcitziJohabSerif-Regular}[
+% Renderer=HarfBuzz,
+% UprightFont = * ,
+% FallbackFonts={BabelStone Han}
+% ]
+
+
+
+% You can also use \newfontfamily for custom non-CJK fonts if needed
+% \setCJKmainfont{JyutcitziJohabPmingliu-Regular}[Path = ../font/dist/pmingliu/, Extension = .ttf]
+% \setCJKmainfont{JyutcitziJohabSerif-Regular}[Path = ../font/dist/source-han-serif-regular/, Extension = .ttf]
+
+
+
+\newfontfamily{\jczPMingLiU}{JyutcitziJohabPmingliu-Regular}[
+  Path = ../font/dist/pmingliu/,
+  Extension = .ttf,
+  Renderer=HarfBuzz,
+  RawFeature={+ccmp,+liga,+rlig}
+]
+\newfontfamily{\jcz}{JyutcitziJohabSerif-Regular}[
+  Path = ../font/dist/source-han-serif-regular/,
+  Extension = .ttf,
+  Renderer=HarfBuzz,
+  RawFeature={+ccmp,+liga,+rlig}
+]
+\newfontfamily{\batang}{batang}[Path = ../fonts/, Extension = .ttf]
+\newCJKfontfamily\koreanfont{Batang}[Path = ../fonts/, Extension = .ttf]
+\newfontfamily{\taigi}{GentiumBookPlus-Regular}[Path = ../fonts/, Extension = .ttf]
+
+
+
+
+
+% *-----------------------------------------------------------------------*
+% | Formatting     |
+% *-----------------------------------------------------------------------*
+% Set global paragraph indentation and spacing
+\setlength{\parindent}{2em} % Adjust this value for the desired indentation
+\setlength{\parskip}{0pt}   % No space between paragraphs
+
+% for quotes
+\usepackage{epigraph} 
+
+
+\makeatletter
+\renewcommand{\@makefntext}[1]{\jcz{\@thefnmark.} #1}
+\makeatother
+% to control itemise spacing
+\usepackage{enumitem}
+
+
+
+% *-----------------------------------------------------------------------*
+% | Math & Equations     |
+% *-----------------------------------------------------------------------*
+\usepackage{amsmath} % For advanced math formatting
+\usepackage{amssymb} % For mathematical symbols
+% \usepackage{tikz} % For drawing logic decision trees
+
+
+% *-----------------------------------------------------------------------*
+% | Table Management                                                      |
+% *-----------------------------------------------------------------------*
+
+
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tabularray}
+
+\usepackage{float}      % Add the float package
+\usepackage{longtable}
+
+
+\usepackage[table,xcdraw]{xcolor}
+% 
+
+% Load ruby package for furigana (Ruby text)
+\usepackage{ruby}
+% \renewcommand{\ruby}[2]{%
+%   \ruby{\jcz{#1}}{\jcz{#2}}%
+% }
+
+
+% *-----------------------------------------------------------------------*
+% | Chinese and Soochow Numerals               |
+% *-----------------------------------------------------------------------*
+
+% Define Chinese numerals for numbers 1-99
+% 〇〡〢 〣 〤 〥 〦 〧 〨 〩 十 〹 〺 卅
+% Include the numerals file
+\input{styles/numerals.tex}
+
+% *-----------------------------------------------------------------------*
+% | Table of contents & Chapter for chapter management |
+% *-----------------------------------------------------------------------*
+
+\renewcommand{\figurename}{圗} % So figures would be labeled with 圗 instead of "figure"
+
+% * * * Now for the table of contents
+\renewcommand{\contentsname}{目錄} % Traditional Chinese characters for "Contents"
+\setcounter{secnumdepth}{0} % no numbering for sections 
+% Increase chapter title size in TOC
+\usepackage{tocloft} % For customizing table of contents
+\renewcommand{\cftchapfont}{\Large\bfseries} % Large and bold chapter titles
+\renewcommand{\cftchappagefont}{\Large\bfseries} % Large and bold page numbers
+\renewcommand{\cftchapnumwidth}{3em} % Adjust the width for chapter numbers (increase the space)
+
+% Custom chapter numbering in the TOC with Soochow numerals
+\renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}} % Dotted line between chapter and page number
+\renewcommand{\cftchapaftersnum}{\quad} % Space between Soochow numeral and chapter title
+
+% Redefine how chapter numbers are displayed in the TOC using Soochow numerals
+\makeatletter
+\renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}} % Dotted line between chapter and page number
+\renewcommand{\cftchapaftersnum}{\quad} % Space between Soochow numeral and chapter title
+% comment this out if you don't want to use the soochow numerlas
+\renewcommand{\numberline}[1]{\soochowNumeral{#1}\hspace{1em}} % Use Soochow numerals for TOC chapter numbers
+\makeatother
+
+
+% create index - run \makeindex in the document
+\usepackage{makeidx}
+\makeindex
+
+
+
+% % Custom chapter title formatting with Chinese numeral chapter numbers
+\usepackage{titlesec}
+
+% Custom chapter title formatting with Chinese numeral chapter numbers
+\titleformat{\chapter}[block] % 'block' means the title appears on a new line
+  {\Huge\bfseries} % Font size and bold formatting for the title
+  {\soochowNumeral{\thechapter}} % Chinese character for chapter number
+  {1em} % Space between the number and the title
+  {\Huge} % Custom style for the chapter title itself (can modify)
+
+% Remove the default LaTeX behavior of forcing new chapters to start on a new page
+\makeatletter
+\renewcommand\chapter{\if@openright\cleardoublepage\else\clearpage\fi
+  \thispagestyle{plain}%
+  \global\@topnum\z@
+  \@afterindentfalse
+  \secdef\@chapter\@schapter}
+\makeatother
+
+
+
+
+
+
+% *-----------------------------------------------------------------------*
+\begin{document}
+% to avoid overfull hbox
+\sloppy
+% % \jcz{} must be run so the document can process jyutcitzi 
+\jcz{}
+
+
+% % \jczSourceHan{}
+
+\tableofcontents
+\newpage
+{\koreanfont
+丷	하	加	더	可	가	又	로	卜	와	匕	니
+亽	라	尸	시	口	고	丆	면	刀	도	木	든
+矢	지	大	대	曰	리	果	과	 	나 	乙	을
+罖	라	已	기	仒	어	利	리	里	리	弋	대
+夕	다	覀	서	五	오	彳	행	舍	사	小	소
+印	인	米	미	士	사	牙	아	厂	애	𠃌	야
+余	여	厶	의	户	호	厼	며	〢	리	寸	시
+丁	정	氐	저	录	록	這	저	乀	이	兮	혜
+打	타	言	언	巨	커	去	거	叱	잇	毛	모
+勿	물	飛	나	戶	러	馬	마	厂	애	古	고
+刃	인	下	하	子	자	之	지	申	신	土	토
+万	만	豆	두	大	대	力	가	牙	아	𠃍	은
+表 11 口訣表（一）
+}
+\end{document}

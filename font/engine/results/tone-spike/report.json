@@ -1,0 +1,2899 @@
+{
+  "thresholds": {
+    "p95": 0.05,
+    "max": 0.3,
+    "arm3": "hard-zero"
+  },
+  "source-han-sans-regular": {
+    "frame": [
+      13.0,
+      -104.0,
+      993.0,
+      865.0
+    ],
+    "old_box": [
+      0.84,
+      0.0,
+      0.16,
+      0.3
+    ],
+    "arms": {
+      "1-incell": {
+        "box": [
+          0.84,
+          0.0,
+          0.16,
+          0.3
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            836.9839999999999,
+            575.7534999999999,
+            992.216,
+            863.5465
+          ]
+        },
+        "p95": 0.828798185941043,
+        "max": 0.9312287414965986,
+        "n_le_5pct": 2,
+        "n": 20,
+        "gate": false,
+        "line": {
+          "hhea_ascent": 1160,
+          "hhea_gap": 0,
+          "win_ascent": 1160,
+          "tone_top_max": 864,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.5782312925170068,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.3330498866213152,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0239",
+              "jcz.J",
+              "jcz.v.u4E0C.b0259",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.5305059523809523,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0140",
+              "jcz.J",
+              "jcz.v.u5B50.b0160",
+              "jcz.J",
+              "jcz.v.u53B6.b0179",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.828798185941043,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0576",
+              "jcz.J",
+              "jcz.v.u5927.b0574",
+              "jcz.J",
+              "jcz.v.u79BE.b0594",
+              "jcz.J",
+              "jcz.v.u5186.b0219",
+              "jcz.J",
+              "jcz.v.u592B.b0433",
+              "jcz.J",
+              "jcz.v.u53B6.b0453",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.3747874149659864,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.6649659863945578,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.8014455782312925,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.33783304988662133,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.5867346938775511,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.09672619047619048,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.5110189909297053,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.548469387755102,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.9312287414965986,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.5843253968253969,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0200",
+              "jcz.J",
+              "jcz.v.u4E4D.b0220",
+              "jcz.J",
+              "jcz.v.u53B6.b0180",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.09672619047619048,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0153",
+              "jcz.J",
+              "jcz.v.u5B50.b0172",
+              "jcz.J",
+              "jcz.v.u53B6.b0192",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0250",
+              "jcz.J",
+              "jcz.v.u4E0C.b0270",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.40117302052785925,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.5620071684587814,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0534",
+              "jcz.J",
+              "jcz.v.u79BE.b0554",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.8014455782312925,
+            "tone_top": 864,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      },
+      "2-corner": {
+        "box": [
+          0.9,
+          0.0,
+          0.1,
+          0.1
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            895.49,
+            768.5845,
+            992.51,
+            864.5155
+          ]
+        },
+        "p95": 0.5720628415300546,
+        "max": 0.6610314207650273,
+        "n_le_5pct": 7,
+        "n": 20,
+        "gate": false,
+        "line": {
+          "hhea_ascent": 1160,
+          "hhea_gap": 0,
+          "win_ascent": 1160,
+          "tone_top_max": 865,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.31028005464480873,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.02151639344262295,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0239",
+              "jcz.J",
+              "jcz.v.u4E0C.b0259",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.13114754098360656,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0140",
+              "jcz.J",
+              "jcz.v.u5B50.b0160",
+              "jcz.J",
+              "jcz.v.u53B6.b0179",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.6610314207650273,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0576",
+              "jcz.J",
+              "jcz.v.u5927.b0574",
+              "jcz.J",
+              "jcz.v.u79BE.b0594",
+              "jcz.J",
+              "jcz.v.u5186.b0219",
+              "jcz.J",
+              "jcz.v.u592B.b0433",
+              "jcz.J",
+              "jcz.v.u53B6.b0453",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.04439890710382514,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.43169398907103823,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.5720628415300546,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.05259562841530055,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.3259904371584699,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.0,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.02185792349726776,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.25529371584699456,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.31369535519125685,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.1598360655737705,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0200",
+              "jcz.J",
+              "jcz.v.u4E4D.b0220",
+              "jcz.J",
+              "jcz.v.u53B6.b0180",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.0,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0153",
+              "jcz.J",
+              "jcz.v.u5B50.b0172",
+              "jcz.J",
+              "jcz.v.u53B6.b0192",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0250",
+              "jcz.J",
+              "jcz.v.u4E0C.b0270",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.07832532051282051,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.2633101851851852,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0534",
+              "jcz.J",
+              "jcz.v.u79BE.b0554",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.5720628415300546,
+            "tone_top": 865,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      },
+      "3-above": {
+        "box": [
+          0.8,
+          -0.26,
+          0.2,
+          0.22
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            797.98,
+            904.8259,
+            992.02,
+            1115.8741
+          ]
+        },
+        "p95": 0.0,
+        "max": 0.0,
+        "n_le_5pct": 20,
+        "n": 20,
+        "gate": true,
+        "line": {
+          "hhea_ascent": 1160,
+          "hhea_gap": 0,
+          "win_ascent": 1160,
+          "tone_top_max": 1116,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0239",
+              "jcz.J",
+              "jcz.v.u4E0C.b0259",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0140",
+              "jcz.J",
+              "jcz.v.u5B50.b0160",
+              "jcz.J",
+              "jcz.v.u53B6.b0179",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0576",
+              "jcz.J",
+              "jcz.v.u5927.b0574",
+              "jcz.J",
+              "jcz.v.u79BE.b0594",
+              "jcz.J",
+              "jcz.v.u5186.b0219",
+              "jcz.J",
+              "jcz.v.u592B.b0433",
+              "jcz.J",
+              "jcz.v.u53B6.b0453",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0200",
+              "jcz.J",
+              "jcz.v.u4E4D.b0220",
+              "jcz.J",
+              "jcz.v.u53B6.b0180",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0153",
+              "jcz.J",
+              "jcz.v.u5B50.b0172",
+              "jcz.J",
+              "jcz.v.u53B6.b0192",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0250",
+              "jcz.J",
+              "jcz.v.u4E0C.b0270",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0534",
+              "jcz.J",
+              "jcz.v.u79BE.b0554",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.0,
+            "tone_top": 1116,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "source-han-serif-regular": {
+    "frame": [
+      11.0,
+      -104.0,
+      997.0,
+      867.0
+    ],
+    "old_box": [
+      0.84,
+      0.0,
+      0.16,
+      0.3
+    ],
+    "arms": {
+      "1-incell": {
+        "box": [
+          0.84,
+          0.0,
+          0.16,
+          0.3
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            840.0288,
+            577.1565,
+            996.2112,
+            865.5435
+          ]
+        },
+        "p95": 0.7577437778796848,
+        "max": 0.7908450410639096,
+        "n_le_5pct": 0,
+        "n": 20,
+        "gate": false,
+        "line": {
+          "hhea_ascent": 1151,
+          "hhea_gap": 0,
+          "win_ascent": 1151,
+          "tone_top_max": 866,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.4435736023679493,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.23612790261391586,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0219",
+              "jcz.J",
+              "jcz.v.u4E0C.b0239",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.6172093217159295,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0120",
+              "jcz.J",
+              "jcz.v.u5B50.b0140",
+              "jcz.J",
+              "jcz.v.u53B6.b0159",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.7908450410639096,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0556",
+              "jcz.J",
+              "jcz.v.u5927.b0554",
+              "jcz.J",
+              "jcz.v.u79BE.b0574",
+              "jcz.J",
+              "jcz.v.u5186.b0199",
+              "jcz.J",
+              "jcz.v.u592B.b0413",
+              "jcz.J",
+              "jcz.v.u53B6.b0433",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.45524659190394795,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.5544670029599367,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.7577437778796848,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.33393087922624753,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.45357902197023386,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.10805853170467336,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.2633926710301413,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.4929753616542294,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.5830658273231334,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.7087172218284904,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.6857881352399217,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0180",
+              "jcz.J",
+              "jcz.v.u4E4D.b0200",
+              "jcz.J",
+              "jcz.v.u53B6.b0160",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.2633926710301413,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0133",
+              "jcz.J",
+              "jcz.v.u5B50.b0152",
+              "jcz.J",
+              "jcz.v.u53B6.b0172",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.10805853170467336,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0230",
+              "jcz.J",
+              "jcz.v.u4E0C.b0250",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.5861099684629096,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.6039040996668116,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0514",
+              "jcz.J",
+              "jcz.v.u79BE.b0534",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.7577437778796848,
+            "tone_top": 866,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      },
+      "2-corner": {
+        "box": [
+          0.9,
+          0.0,
+          0.1,
+          0.1
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            898.893,
+            770.3855,
+            996.507,
+            866.5145
+          ]
+        },
+        "p95": 0.4966646452395391,
+        "max": 0.5991510006064281,
+        "n_le_5pct": 5,
+        "n": 20,
+        "gate": false,
+        "line": {
+          "hhea_ascent": 1151,
+          "hhea_gap": 0,
+          "win_ascent": 1151,
+          "tone_top_max": 867,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.11805134424903982,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.0,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0219",
+              "jcz.J",
+              "jcz.v.u4E0C.b0239",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.26318981200727715,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0120",
+              "jcz.J",
+              "jcz.v.u5B50.b0140",
+              "jcz.J",
+              "jcz.v.u53B6.b0159",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.5991510006064281,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0556",
+              "jcz.J",
+              "jcz.v.u5927.b0554",
+              "jcz.J",
+              "jcz.v.u79BE.b0574",
+              "jcz.J",
+              "jcz.v.u5186.b0199",
+              "jcz.J",
+              "jcz.v.u592B.b0413",
+              "jcz.J",
+              "jcz.v.u53B6.b0433",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.13543561754598746,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.2656155245603396,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.4966646452395391,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.16575702445926824,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.12775419446128966,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.0,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.06771780877299373,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.2935112189205579,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.13826561552456035,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.3226197695573075,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0180",
+              "jcz.J",
+              "jcz.v.u4E4D.b0200",
+              "jcz.J",
+              "jcz.v.u53B6.b0160",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.0,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0133",
+              "jcz.J",
+              "jcz.v.u5B50.b0152",
+              "jcz.J",
+              "jcz.v.u53B6.b0172",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0230",
+              "jcz.J",
+              "jcz.v.u4E0C.b0250",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.29520536737031583,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.43054342128254414,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0514",
+              "jcz.J",
+              "jcz.v.u79BE.b0534",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.4966646452395391,
+            "tone_top": 867,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      },
+      "3-above": {
+        "box": [
+          0.8,
+          -0.26,
+          0.2,
+          0.22
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            800.7860000000001,
+            906.9081,
+            996.014,
+            1118.3919
+          ]
+        },
+        "p95": 0.0,
+        "max": 0.0,
+        "n_le_5pct": 20,
+        "n": 20,
+        "gate": true,
+        "line": {
+          "hhea_ascent": 1151,
+          "hhea_gap": 0,
+          "win_ascent": 1151,
+          "tone_top_max": 1119,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0219",
+              "jcz.J",
+              "jcz.v.u4E0C.b0239",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0120",
+              "jcz.J",
+              "jcz.v.u5B50.b0140",
+              "jcz.J",
+              "jcz.v.u53B6.b0159",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0556",
+              "jcz.J",
+              "jcz.v.u5927.b0554",
+              "jcz.J",
+              "jcz.v.u79BE.b0574",
+              "jcz.J",
+              "jcz.v.u5186.b0199",
+              "jcz.J",
+              "jcz.v.u592B.b0413",
+              "jcz.J",
+              "jcz.v.u53B6.b0433",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0180",
+              "jcz.J",
+              "jcz.v.u4E4D.b0200",
+              "jcz.J",
+              "jcz.v.u53B6.b0160",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0133",
+              "jcz.J",
+              "jcz.v.u5B50.b0152",
+              "jcz.J",
+              "jcz.v.u53B6.b0172",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0230",
+              "jcz.J",
+              "jcz.v.u4E0C.b0250",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0514",
+              "jcz.J",
+              "jcz.v.u79BE.b0534",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.0,
+            "tone_top": 1119,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "pmingliu": {
+    "frame": [
+      -13.48,
+      -191.48,
+      1036.48,
+      816.48
+    ],
+    "old_box": [
+      0.84,
+      0.0,
+      0.16,
+      0.3
+    ],
+    "arms": {
+      "1-incell": {
+        "box": [
+          0.84,
+          0.0,
+          0.16,
+          0.3
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            869.326368,
+            515.6039400000001,
+            1035.640032,
+            814.96806
+          ]
+        },
+        "p95": 0.6586056084383843,
+        "max": 0.6845529052886913,
+        "n_le_5pct": 2,
+        "n": 20,
+        "gate": false,
+        "line": {
+          "hhea_ascent": 824,
+          "hhea_gap": 199,
+          "win_ascent": 824,
+          "tone_top_max": 816,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.3685177698555625,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.25212245948031903,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0237",
+              "jcz.J",
+              "jcz.v.u4E0C.b0257",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.27876805468778715,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0138",
+              "jcz.J",
+              "jcz.v.u5B50.b0158",
+              "jcz.J",
+              "jcz.v.u53B6.b0177",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.6845529052886913,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0574",
+              "jcz.J",
+              "jcz.v.u5927.b0572",
+              "jcz.J",
+              "jcz.v.u79BE.b0592",
+              "jcz.J",
+              "jcz.v.u5186.b0217",
+              "jcz.J",
+              "jcz.v.u592B.b0431",
+              "jcz.J",
+              "jcz.v.u53B6.b0451",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.2855672755338307,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.4979969862913007,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.6586056084383843,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.2212870741298835,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.3780366790400235,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.20375611011062517,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.27645264434562095,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.5520967326987394,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.5443419456797384,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.37671358741592853,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0198",
+              "jcz.J",
+              "jcz.v.u4E4D.b0218",
+              "jcz.J",
+              "jcz.v.u53B6.b0178",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.20375611011062517,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0151",
+              "jcz.J",
+              "jcz.v.u5B50.b0170",
+              "jcz.J",
+              "jcz.v.u53B6.b0190",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0248",
+              "jcz.J",
+              "jcz.v.u4E0C.b0268",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.11077844311377245,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.20082911100875173,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0532",
+              "jcz.J",
+              "jcz.v.u79BE.b0552",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.6586056084383843,
+            "tone_top": 815,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      },
+      "2-corner": {
+        "box": [
+          0.9,
+          0.0,
+          0.1,
+          0.1
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            932.0089800000001,
+            716.1879799999999,
+            1035.95502,
+            815.9760200000001
+          ]
+        },
+        "p95": 0.35368421052631577,
+        "max": 0.4515789473684211,
+        "n_le_5pct": 15,
+        "n": 20,
+        "gate": false,
+        "line": {
+          "hhea_ascent": 824,
+          "hhea_gap": 199,
+          "win_ascent": 824,
+          "tone_top_max": 816,
+          "in_line": true
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.03736842105263158,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0237",
+              "jcz.J",
+              "jcz.v.u4E0C.b0257",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.002631578947368421,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0138",
+              "jcz.J",
+              "jcz.v.u5B50.b0158",
+              "jcz.J",
+              "jcz.v.u53B6.b0177",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.4515789473684211,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0574",
+              "jcz.J",
+              "jcz.v.u5927.b0572",
+              "jcz.J",
+              "jcz.v.u79BE.b0592",
+              "jcz.J",
+              "jcz.v.u5186.b0217",
+              "jcz.J",
+              "jcz.v.u592B.b0431",
+              "jcz.J",
+              "jcz.v.u53B6.b0451",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.19929824561403509,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.35368421052631577,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.04105263157894737,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.24842105263157896,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.02526315789473684,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.014035087719298246,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u5E76.b0198",
+              "jcz.J",
+              "jcz.v.u4E4D.b0218",
+              "jcz.J",
+              "jcz.v.u53B6.b0178",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u81FC.b0151",
+              "jcz.J",
+              "jcz.v.u5B50.b0170",
+              "jcz.J",
+              "jcz.v.u53B6.b0190",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u2E8D.b0248",
+              "jcz.J",
+              "jcz.v.u4E0C.b0268",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.0,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E94.b0532",
+              "jcz.J",
+              "jcz.v.u79BE.b0552",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.35368421052631577,
+            "tone_top": 816,
+            "in_line": true,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      },
+      "3-above": {
+        "box": [
+          0.8,
+          -0.26,
+          0.2,
+          0.22
+        ],
+        "remap": {
+          "tones": 24,
+          "ymax": null,
+          "new_font": [
+            827.5379600000001,
+            857.907156,
+            1035.43004,
+            1077.440844
+          ]
+        },
+        "p95": 0.0,
+        "max": 0.0,
+        "n_le_5pct": 20,
+        "n": 20,
+        "gate": false,
+        "line": {
+          "hhea_ascent": 824,
+          "hhea_gap": 199,
+          "win_ascent": 824,
+          "tone_top_max": 1078,
+          "in_line": false
+        },
+        "clusters": [
+          {
+            "label": "classical-baa1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0000",
+              "jcz.J",
+              "jcz.v.u4E4D.b0020",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "unary-ei1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u2E8D.b0237",
+              "jcz.J",
+              "jcz.v.u4E0C.b0257",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "ra-kis1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u81FC.b0138",
+              "jcz.J",
+              "jcz.v.u5B50.b0158",
+              "jcz.J",
+              "jcz.v.u53B6.b0177",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "cc-sdwenfs1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u53B6.b0574",
+              "jcz.J",
+              "jcz.v.u5927.b0572",
+              "jcz.J",
+              "jcz.v.u79BE.b0592",
+              "jcz.J",
+              "jcz.v.u5186.b0217",
+              "jcz.J",
+              "jcz.v.u592B.b0431",
+              "jcz.J",
+              "jcz.v.u53B6.b0451",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "linear-aa1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.L.u4E4D.tf",
+              "jcz.v.u0315.T.mk.full"
+            ]
+          },
+          {
+            "label": "s-left",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0001",
+              "jcz.J",
+              "jcz.v.u4E4D.b0022",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-right",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0005",
+              "jcz.J",
+              "jcz.v.u4E4D.b0029",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          },
+          {
+            "label": "s-top",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0007",
+              "jcz.J",
+              "jcz.v.u4E4D.b0034",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-bottom",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0009",
+              "jcz.J",
+              "jcz.v.u4E4D.b0038",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0011",
+              "jcz.J",
+              "jcz.v.u4E4D.b0042",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-cap",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0013",
+              "jcz.J",
+              "jcz.v.u4E4D.b0045",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-top-left-cover",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0014",
+              "jcz.J",
+              "jcz.v.u4E4D.b0048",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.5E7F.s-top-left-cover.k0"
+            ]
+          },
+          {
+            "label": "s-top-right-cover",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0017",
+              "jcz.J",
+              "jcz.v.u4E4D.b0053",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6C14.s-top-right-cover.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-left-support",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u6BD4.b0018",
+              "jcz.J",
+              "jcz.v.u4E4D.b0056",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8FB6.s-bottom-left-support.k0"
+            ]
+          },
+          {
+            "label": "s-left-paas1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u5E76.b0198",
+              "jcz.J",
+              "jcz.v.u4E4D.b0218",
+              "jcz.J",
+              "jcz.v.u53B6.b0178",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.4EBB.s-left.k0"
+            ]
+          },
+          {
+            "label": "s-cap-kis1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u81FC.b0151",
+              "jcz.J",
+              "jcz.v.u5B50.b0170",
+              "jcz.J",
+              "jcz.v.u53B6.b0190",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.9580.s-cap.k0"
+            ]
+          },
+          {
+            "label": "s-surrounding-ei1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u2E8D.b0248",
+              "jcz.J",
+              "jcz.v.u4E0C.b0268",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.56D7.s-surrounding.k0"
+            ]
+          },
+          {
+            "label": "s-bottom-sm4",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u53B6.b0009",
+              "jcz.J",
+              "jcz.v.u4E94.b0038",
+              "jcz.v.u0308.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.706C.s-bottom.k0"
+            ]
+          },
+          {
+            "label": "s-top-mwui2",
+            "overlap": 0.0,
+            "tone_top": 1078,
+            "in_line": false,
+            "names": [
+              "jcz.v.u4E94.b0532",
+              "jcz.J",
+              "jcz.v.u79BE.b0552",
+              "jcz.J",
+              "jcz.v.u4F1A.b0087",
+              "jcz.v.u0301.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.8279.s-top.k0"
+            ]
+          },
+          {
+            "label": "s-right-as1",
+            "overlap": 0.0,
+            "tone_top": 1077,
+            "in_line": false,
+            "names": [
+              "jcz.v.u4E0B.b0065",
+              "jcz.J",
+              "jcz.v.u53B6.b0085",
+              "jcz.v.u0315.T.mk.wrap",
+              "jcz.J",
+              "jcz.s.6535.s-right.k0"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

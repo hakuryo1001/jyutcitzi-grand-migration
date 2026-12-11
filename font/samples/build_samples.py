@@ -194,7 +194,10 @@ def curated_entries() -> list[dict]:
 
 def main() -> None:
     rows = curated_entries()
-    inv = inventory_payload()
+    # Imported here: lab_inventory imports inventory_payload from this module.
+    from lab.inventory_api import lab_inventory
+
+    inv = lab_inventory()
     samples = Path(__file__).parent
     examples = REPO / "examples"
     examples.mkdir(parents=True, exist_ok=True)
@@ -242,9 +245,13 @@ def main() -> None:
     (samples / "demo-data.json").write_text(
         json.dumps(demo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    n_sem = sum(len(v) for v in (inv.get("semanophores_by_wrap") or {}).values())
+    n_exp = sum(len(v) for v in (inv.get("experimental_by_wrap") or {}).values())
     print(
         f"curated={len(rows)} consonants={len(inv['consonants'])} "
         f"finals_v={len(inv['finals_v'])} finals_vc={len(inv['finals_vc'])} "
+        f"wraps={len(inv.get('wraps') or [])} semanophores={n_sem} "
+        f"experimental={n_exp} "
         f"-> examples/ + samples/demo-data.json"
     )
 

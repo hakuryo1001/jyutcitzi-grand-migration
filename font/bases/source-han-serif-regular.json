@@ -3,6 +3,7 @@
   "family": "Source Han Serif",
   "weight": "Regular",
   "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/SourceHanSerifTW-Regular.otf",
+  "peer_base": "pmingliu",
   "letter_source_note": "Regional TW subset; full pan-CJK Serif file preferred when available (missing 11 letters).",
   "backend": "outline",
   "licence": "SIL OFL 1.1",

@@ -3,42 +3,58 @@
 from __future__ import annotations
 
 from jczspec import parse_syllable, to_ids, to_johab
+from jczspec.ids import import_ids
 from jczspec.wrap_encode import (
     all_semanophore_rows,
-    default_wrap,
+    decode_mirror,
     encode_semanophore,
-    vs_for_wrap,
+    to_canonical,
 )
 
 
 def test_default_encode_bare():
     rows = [r for r in all_semanophore_rows() if r["char"] == "亻"]
     assert rows and rows[0]["is_default"]
-    assert encode_semanophore("亻", rows[0]["wrap"]) == "亻"
+    enc = encode_semanophore("亻", rows[0]["wrap"])
+    assert enc == encode_semanophore("亻")
+    assert enc == "\U000F73E6"
+    try:
+        encode_semanophore("亻", "s-bottom")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a different slot was accepted")
+    assert decode_mirror(enc) == "亻"
+    assert to_canonical(enc) == "亻"
+    assert to_canonical(enc + "\ufe00") == "亻\ufe00"
+    assert decode_mirror("\U000F0000") is None
 
 
-def test_multi_slot_vs():
-    # 女 appears in multiple slots in all.json
-    wraps = {r["wrap"] for r in all_semanophore_rows() if r["char"] == "女"}
-    if len(wraps) < 2:
-        return  # inventory may not include 女 in multiple slots
-    default = default_wrap("女")
-    assert default is not None
-    assert vs_for_wrap("女", default) is None
-    alt = next(w for w in wraps if w != default)
-    vs = vs_for_wrap("女", alt)
-    assert vs is not None
-    assert encode_semanophore("女", alt) == "女" + vs
+def test_one_slot_per_radical():
+    left = encode_semanophore("女", "s-left")
+    try:
+        encode_semanophore("女", "s-right")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("女 was given a second slot")
+    assert import_ids(to_ids(parse_syllable("baa", dual=True)[0], wrapped_semanophore=("女", "s-left"))).find("女") != -1
+    assert left
 
 
 def test_johab_wrap_order():
     p = parse_syllable("baa1", dual=True)[0]
     text = to_johab(p, wrapped_semanophore="亻")
-    # tone before wrap joiner: … Mn ZWJ radical
-    assert "\u200d亻" in text or text.endswith("亻")
+    # tone before wrap joiner: … Mn + live joiner + radical
+    from jczspec.johab import dedicated_joiner_cp
+
+    live = chr(dedicated_joiner_cp())
+    assert live + "\U000F73E6" in text or "\u200d\U000F73E6" in text or text.endswith(
+        "\U000F73E6"
+    )
     # Mn (U+0315) should appear before the radical
     i_tone = text.find("\u0315")
-    i_rad = text.find("亻")
+    i_rad = text.find("\U000F73E6")
     assert i_tone != -1 and i_rad != -1 and i_tone < i_rad
 
 
@@ -54,7 +70,7 @@ def main() -> int:
     fails = 0
     for fn in (
         test_default_encode_bare,
-        test_multi_slot_vs,
+        test_one_slot_per_radical,
         test_johab_wrap_order,
         test_ids_wrap,
     ):

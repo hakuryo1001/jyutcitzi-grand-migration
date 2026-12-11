@@ -30,8 +30,10 @@
     this.wrap = "full";
     /** @type {Set<string>} selected radicals for the active wrap (multi). */
     this.selectedSems = new Set();
-    /** Thickness filter: "all" | "thin" | "medium" | "thick". */
+    /** Thickness filter: "all" | "thin" | "medium" | "thick" | …. */
     this.thicknessFilter = "all";
+    /** When true, radical chips are only experimental.json for the active wrap. */
+    this.experimental = false;
     this.page = 0;
     this.product = [];
     this.shape = { ok: false, label: "—" };
@@ -53,12 +55,43 @@
     this.wrap = "full";
     this.selectedSems = new Set();
     this.thicknessFilter = "all";
+    this.experimental = false;
     this.page = 0;
   };
 
   LabExplorer.prototype.wrapSemSig = function () {
     const sems = [...this.selectedSems].sort().join("");
-    return (this.wrap || "full") + "|" + sems + "|" + (this.thicknessFilter || "all");
+    return (
+      (this.wrap || "full") +
+      "|" +
+      sems +
+      "|" +
+      (this.thicknessFilter || "all") +
+      "|" +
+      (this.experimental ? "exp" : "ship")
+    );
+  };
+
+  LabExplorer.prototype.setExperimental = function (on) {
+    this.experimental = !!on;
+    const allowed = new Set(this.allSemsForWrap().map((s) => s.char));
+    for (const ch of [...this.selectedSems]) {
+      if (!allowed.has(ch)) this.selectedSems.delete(ch);
+    }
+    if (this.wrap !== "full" && this.selectedSems.size === 0) {
+      const first = this.allSemsForWrap()[0];
+      if (first) this.selectedSems.add(first.char);
+    }
+    const occupied = this.occupiedThicknesses();
+    if (
+      this.thicknessFilter !== "all" &&
+      occupied.indexOf(this.thicknessFilter) < 0
+    ) {
+      this.thicknessFilter = "all";
+    }
+    this.page = 0;
+    if (this._renderSems) this._renderSems();
+    if (this.opts.onChange) this.opts.onChange(this);
   };
 
   LabExplorer.prototype.onsetCount = function () {
@@ -170,10 +203,10 @@
         if (this.wrap === "full") {
           this.product.push({ ...base, wrap: "full", sem: null });
         } else {
-          // One card per selected radical (insertion order) so they sit side by side.
+          // One card per selected radical, in catalog order, so a re-tick returns to the same slot.
           const byChar = {};
           for (const s of this.allSemsForWrap()) byChar[s.char] = s;
-          for (const sem of this.selectedSems) {
+          for (const sem of this.orderedSelectedSems()) {
             if (!byChar[sem]) continue;
             this.product.push({
               ...base,
@@ -297,14 +330,43 @@
 
   LabExplorer.prototype.allSemsForWrap = function () {
     if (this.wrap === "full") return [];
-    const by = this.inv.semanophores_by_wrap || {};
-    return by[this.wrap] || [];
+    const source = this.experimental
+      ? this.inv.experimental_by_wrap
+      : this.inv.semanophores_by_wrap;
+    return ((source || {})[this.wrap] || []).slice();
   };
 
   LabExplorer.prototype.semsForWrap = function () {
     const all = this.allSemsForWrap();
     if (this.thicknessFilter === "all") return all;
     return all.filter((s) => s.thickness === this.thicknessFilter);
+  };
+
+  /** Selected radicals in catalog order, which is the grid order. */
+  LabExplorer.prototype.orderedSelectedSems = function () {
+    const picked = this.selectedSems;
+    return this.allSemsForWrap()
+      .filter((s) => picked.has(s.char))
+      .map((s) => s.char);
+  };
+
+  /** Stay on the page that already shows this radical; otherwise open the page of its first card. */
+  LabExplorer.prototype.revealSem = function (ch) {
+    this.buildProduct();
+    const size = this.pageSize || 200;
+    const start = this.page * size;
+    const end = start + size;
+    let idx = -1;
+    for (let i = 0; i < this.product.length; i++) {
+      if (this.product[i].sem !== ch) continue;
+      if (idx < 0) idx = i;
+      if (i >= start && i < end) {
+        idx = i;
+        break;
+      }
+    }
+    this.focusSem = idx < 0 ? null : ch;
+    if (idx >= 0) this.page = Math.floor(idx / size);
   };
 
   LabExplorer.prototype.wrapHasClasses = function () {
@@ -314,17 +376,23 @@
   /** Thicknesses that actually list radicals, in thin / medium / thick order. */
   LabExplorer.prototype.occupiedThicknesses = function () {
     const order = ["thin", "medium", "thick"];
+    const seen = [];
+    const add = (k) => {
+      if (k && seen.indexOf(k) < 0) seen.push(k);
+    };
     const wrapMeta = (this.inv.wraps || []).find((w) => w.id === this.wrap);
     const by = wrapMeta && wrapMeta.by_class;
     if (by) {
       const extra = Object.keys(by).filter((k) => order.indexOf(k) < 0);
-      return order.concat(extra).filter((k) => (by[k] || []).length);
+      for (const k of order.concat(extra)) {
+        if ((by[k] || []).length) add(k);
+      }
     }
-    const seen = [];
     for (const s of this.allSemsForWrap()) {
-      if (s.thickness && seen.indexOf(s.thickness) < 0) seen.push(s.thickness);
+      if (s.thickness) add(s.thickness);
     }
-    return order.filter((k) => seen.indexOf(k) >= 0);
+    const extras = seen.filter((k) => order.indexOf(k) < 0);
+    return order.filter((k) => seen.indexOf(k) >= 0).concat(extras);
   };
 
   /** Mount pickers into DOM hosts. opts: {onChange} */
@@ -481,7 +549,7 @@
         const picked = document.createElement("p");
         picked.className = "help sem-selected-line" + (n ? "" : " empty");
         picked.textContent = n
-          ? "On stage: " + [...self.selectedSems].join(" ")
+          ? "On stage: " + self.orderedSelectedSems().join(" ")
           : "None selected";
         head.appendChild(picked);
         host.appendChild(head);
@@ -499,10 +567,13 @@
             (s.is_default ? "" : " (alt)") +
             " · click to toggle";
           btn.onclick = () => {
-            if (self.selectedSems.has(s.char)) self.selectedSems.delete(s.char);
-            else self.selectedSems.add(s.char);
+            const turningOn = !self.selectedSems.has(s.char);
+            if (turningOn) self.selectedSems.add(s.char);
+            else self.selectedSems.delete(s.char);
             renderSems({ focusChar: s.char });
-            onChange();
+            if (turningOn) self.revealSem(s.char);
+            else self.focusSem = null;
+            if (self.opts.onChange) self.opts.onChange(self);
           };
           grid.appendChild(btn);
         }

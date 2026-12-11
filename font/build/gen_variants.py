@@ -22,13 +22,11 @@ from jczspec.inventory import (
 )
 from jczspec.families import slots_for_template
 from build.box_registry import BoxRegistry
+from build import tone_fit as tone_fit_mod
 from build.tone_fit import (
-    FIT_BOX,
-    TONE_BOX,
     apply_config,
     assert_tone_fit,
     load_tone_config,
-    nest as nest_fit,
 )
 
 # Logical → physical glyph names for FEA (filled by variants_for_inventory).
@@ -92,6 +90,22 @@ _SEM_BOX_DEFAULT = dict(SEM_BOX)
 _TONE_MODE_DEFAULT = dict(TONE_MODE)
 
 THICKNESSES = ("thin", "medium", "thick")
+
+
+def family_id_for(template: str, slot: str = "") -> str | None:
+    """Structure-family id for a phonetic variant. None = face-wide only.
+
+    D-LR and D-TB share ``classical``. LIN / T (and anything else) stay face-wide.
+    """
+    if template in ("LIN", "T"):
+        return None
+    if template in ("D-LR", "D-TB"):
+        return "classical"
+    if template in ("RA", "U"):
+        return template
+    if template in ("CO", "NC", "CC"):
+        return structure_id_for(template, slot)
+    return None
 
 
 def structure_id_for(template: str, slot: str) -> str:
@@ -319,9 +333,13 @@ def reachable_thickness_map(
 ) -> tuple[dict[tuple[str, str], list[str]], list[tuple[str, str, str]]]:
     """(wrap, thickness) → radicals that have an outline; plus dropped triples."""
     try:
+        from build.inventory_path import inventory_path
         from jczspec.semanophores import thickness_for as _thickness_for
     except Exception:  # pragma: no cover
-        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+        def _thickness_for(char: str, wrap: str, path=None) -> str | None:  # type: ignore
+            return None
+
+        def inventory_path():  # type: ignore
             return None
 
     present: dict[tuple[str, str], list[str]] = {}
@@ -331,7 +349,7 @@ def reachable_thickness_map(
         ch = s.get("char")
         if not w or not ch:
             continue
-        th = _thickness_for(ch, w)
+        th = _thickness_for(ch, w, inventory_path())
         if not th:
             continue
         if atom_ok is not None and not atom_ok(ch):
@@ -442,6 +460,26 @@ def dual_slots(mode: str):
     return [("on", (0, 0, 0.5, 1)), ("nu", (0.5, 0, 0.5, 1))]
 
 
+def source_frame_key(
+    base: str | None,
+    atom: str,
+    family: str | None,
+) -> tuple[float, float, float, float] | None:
+    """Resolved family src frame when it differs from face-wide; else None."""
+    if not base or not family or not atom:
+        return None
+    from build.design_box import resolve_design_box
+
+    try:
+        fam_box = resolve_design_box(base, atom, source="font", family=family)
+        face_box = resolve_design_box(base, atom, source="font", family=None)
+    except Exception:
+        return None
+    if fam_box == face_box:
+        return None
+    return fam_box
+
+
 def variants_for_inventory(
     sl: dict,
     *,
@@ -452,8 +490,11 @@ def variants_for_inventory(
 ) -> list[dict]:
     """Full (or slice) variant enumeration. Alias: variants_for_slice.
 
-    Carrier rule: toneless full-wrap last phonetic has advance 1000; toned chains
-    give advance 1000 to T.mk.full (``.tf`` twins always advance 0).
+    Carrier rule: exactly one glyph has advance 1000. Toneless unwrapped, that
+    is the last phonetic. Toned unwrapped, the same phonetic still carries;
+    ``T.mk.full`` follows at advance 0 with its outline shifted one em left.
+    Wrapped, the semanophore carries. Toneful logical names (``.tf``) alias
+    the same glyph as the toneless name.
     """
     reload_geometry(base=base, layout=layout)
     if rules is not None:
@@ -512,26 +553,14 @@ def variants_for_inventory(
 
     for a in consonants + finals:
         add_linear(a)
-        # Linear FIT twin: letter + Mn with no ZWJ (RIME linear candidates).
-        # No cmap — substituted only via FEA.
-        out.append({
-            "name": f"jcz.L.{atom_tag(a)}.tf",
-            "kind": "variant",
-            "atom": a,
-            "template": "LIN",
-            "slot": "lt",
-            "wrap": "full",
-            "box": list(FIT_BOX),
-            "advance": 0,
-            "tone_fit": True,
-        })
     if unary not in consonants and unary not in finals:
         add_linear(unary)
-    # Live Mn tones: cmap at real codepoints. Linear Mn seats advance 0;
-    # T.mk.full (below) is the toned-cluster carrier (advance 1000).
+    # Live Mn tones: cmap at real codepoints, advance 0, unshifted.
+    # A bare mark is not drawn after a carrier. T.mk.full (below) is the
+    # unwrapped tone that follows one: advance 0, outline shifted −1000.
     # Legacy SPUA seats share these glyphs via cmap (compile_real).
     for a in tones:
-        add_linear(a, advance=0, cp=ord(a), box=list(TONE_BOX))
+        add_linear(a, advance=0, cp=ord(a), box=list(tone_fit_mod.TONE_BOX))
     # Zero-advance linear unary mark (used in linear unary + Mn chains).
     # Box from designed.json templates.U (same mark the composed unary uses).
     lin_mk = resolve_slot_box(
@@ -590,14 +619,6 @@ def variants_for_inventory(
             hit = CLASS_PHONETIC.get((wrap, thickness, f"{template}.{slot}"))
             if hit is not None:
                 return hit
-            # Thickness family never inherits shared templates.*.slots.
-            if atom:
-                cfg = template_cfgs.get(template) or {}
-                atoms = (cfg.get("atoms") or {}).get(slot) or {}
-                abox = atoms.get(atom) if isinstance(atoms, dict) else None
-                if isinstance(abox, (list, tuple)) and len(abox) == 4:
-                    return tuple(float(x) for x in abox)  # type: ignore[return-value]
-            return default_box
         return resolve_slot_box(
             template, slot, default_box, template_cfgs, atom=atom
         )
@@ -620,9 +641,10 @@ def variants_for_inventory(
             thickness=thickness,
             atom=atom,
         )
-        # Last slot of an unwrapped toneless block carries the em.
-        # Tone-fit twins (.tf) always advance 0 — T.mk.full is the toned carrier.
+        # Last slot of an unwrapped block carries the em, toned or not.
+        # T.mk.full follows that carrier at advance 0.
         advance = 1000 if cell_end and wrap == "full" else 0
+        fam = family_id_for(template, slot)
         structure = structure_id_for(template, slot) if thickness else None
         region = resolve_class_inner(wrap, thickness, structure)
         placed = wrap_box(local, region)
@@ -630,10 +652,11 @@ def variants_for_inventory(
         if thickness:
             wkey = f"{wkey}_{thickness}"
         logical = f"jcz.v.{atom_tag(atom)}.{template}.{slot}.{wkey}"
+        src_box = source_frame_key(base, atom, fam)
         # Carrier (adv 1000) and wrapped (adv 0) must not share a physical glyph
         # when geometry coincides — see BoxRegistry.physical_name(carrier=…).
         phys = registry.physical_name(
-            atom, placed, tf=False, carrier=(advance == 1000)
+            atom, placed, tf=False, carrier=(advance == 1000), src_box=src_box
         )
         row = {
             "name": phys,
@@ -643,6 +666,7 @@ def variants_for_inventory(
             "slot": slot,
             "wrap": wrap,
             "thickness": thickness,
+            "family": fam,
             "box": list(registry.round_box(placed)),
             "advance": advance,
             "box_id": registry.get_id(placed),
@@ -653,26 +677,10 @@ def variants_for_inventory(
         else:
             _emit_physical(row)
         name_map[logical] = phys
-        # Tone-fit twin: nest the wrapped square into FIT (tone sits at cell TONE).
+        # Toneful logical name aliases the same glyph. The letter keeps its
+        # advance; no advance-0 twin is minted so a tone can carry the em.
         if template != "T":
-            fit_box = nest_fit(FIT_BOX, placed)
-            logical_tf = f"{logical}.tf"
-            phys_tf = registry.physical_name(atom, fit_box, tf=True)
-            row_tf = {
-                "name": phys_tf,
-                "kind": "variant",
-                "atom": atom,
-                "template": template,
-                "slot": slot,
-                "wrap": wrap,
-                "thickness": thickness,
-                "box": list(registry.round_box(fit_box)),
-                "advance": 0,
-                "tone_fit": True,
-                "box_id": registry.get_id(fit_box),
-            }
-            _emit_physical(row_tf)
-            name_map[logical_tf] = phys_tf
+            name_map[f"{logical}.tf"] = phys
 
     def add_var_wraps(
         atom: str,
@@ -816,20 +824,20 @@ def variants_for_inventory(
                             if logical_long in name_map:
                                 name_map[logical_short] = name_map[logical_long]
 
-    # Tone mark overlays: always at cell TONE (outermost). T.mk.full is the
-    # toned-cluster carrier (advance 1000); wrapped T.mk.* stay advance 0
-    # and share one physical glyph per tone (same box, same advance).
+    # Tone mark overlays: always at cell TONE (outermost).
+    # T.mk.full follows the unwrapped carrier: advance 0, outline shifted one
+    # em left so the ink lands in the TONE box. Wrapped T.mk.* are drawn
+    # before the radical, so they stay advance 0 and unshifted, and share
+    # one physical glyph per tone (same box, same advance).
     for w in wraps:
         for a in tones:
             wkey = w.replace("-", "_")
             mode = TONE_MODE.get(w, "nest")
-            placed = tuple(TONE_BOX)
-            adv = 1000 if w == "full" else 0
-            # One physical glyph per tone for every wrap (same box, advance 0);
-            # full wrap keeps its own carrier (advance 1000).
+            placed = tuple(tone_fit_mod.TONE_BOX)
+            full = w == "full"
             phys = (
                 f"jcz.v.{atom_tag(a)}.T.mk.full"
-                if adv == 1000
+                if full
                 else f"jcz.v.{atom_tag(a)}.T.mk.wrap"
             )
             logical = f"jcz.v.{atom_tag(a)}.T.mk.{wkey}"
@@ -841,22 +849,28 @@ def variants_for_inventory(
                 "slot": "mk",
                 "wrap": w,
                 "box": list(placed),
-                "advance": adv,
-                "tone_mode": mode if w != "full" else "nest",
+                "advance": 0,
+                "tone_mode": mode if not full else "nest",
             }
+            if full:
+                row["shift_x"] = -1000
             if phys not in physical:
                 _emit_physical(row)
             name_map[logical] = phys
 
     try:
+        from build.inventory_path import inventory_path
         from jczspec.semanophores import thickness_for as _thickness_for
     except Exception:  # pragma: no cover
-        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+        def _thickness_for(char: str, wrap: str, path=None) -> str | None:  # type: ignore
+            return None
+
+        def inventory_path():  # type: ignore
             return None
 
     for s in sl["semanophores"]:
         w = s["wrap"]
-        th = _thickness_for(s["char"], w)
+        th = _thickness_for(s["char"], w, inventory_path())
         box = SEM_OVERRIDES.get((s["char"], w))
         if box is None and th:
             box = CLASS_SEM.get((w, th))
@@ -870,17 +884,6 @@ def variants_for_inventory(
             "box": list(box),
             # Wrap chains end on the semanophore variant (replaces jcz.cell).
             "advance": 1000,
-        })
-        # Tone-fit twin: shrink the radical with the phonetic square into FIT.
-        fit_box = nest_fit(FIT_BOX, tuple(box))
-        out.append({
-            "name": f"jcz.s.{s['cp']:04X}.{w}.k0.tf",
-            "kind": "sem_var",
-            "atom": s["char"],
-            "wrap": w,
-            "box": list(fit_box),
-            "advance": 1000,
-            "tone_fit": True,
         })
     # Dedicated SPUA joiner is the live cmap; ZWJ alias added in compile_real.
     out.append({

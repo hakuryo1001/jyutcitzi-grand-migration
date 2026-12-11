@@ -1,0 +1,814 @@
+{
+  "source": "Unicode_CJK_Radicals_Supplement_115",
+  "description": "Unicode CJK Radicals Supplement code points",
+  "source_url": "https://www.unicode.org/charts/PDF/U2E80.pdf",
+  "record_count": 115,
+  "records": [
+    {
+      "radical_symbol": "⺀",
+      "codepoint": "U+2E80",
+      "unicode_name": "CJK RADICAL REPEAT",
+      "NFKC": "⺀",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺁",
+      "codepoint": "U+2E81",
+      "unicode_name": "CJK RADICAL CLIFF",
+      "NFKC": "⺁",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺂",
+      "codepoint": "U+2E82",
+      "unicode_name": "CJK RADICAL SECOND ONE",
+      "NFKC": "⺂",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺃",
+      "codepoint": "U+2E83",
+      "unicode_name": "CJK RADICAL SECOND TWO",
+      "NFKC": "⺃",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺄",
+      "codepoint": "U+2E84",
+      "unicode_name": "CJK RADICAL SECOND THREE",
+      "NFKC": "⺄",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺅",
+      "codepoint": "U+2E85",
+      "unicode_name": "CJK RADICAL PERSON",
+      "NFKC": "⺅",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺆",
+      "codepoint": "U+2E86",
+      "unicode_name": "CJK RADICAL BOX",
+      "NFKC": "⺆",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺇",
+      "codepoint": "U+2E87",
+      "unicode_name": "CJK RADICAL TABLE",
+      "NFKC": "⺇",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺈",
+      "codepoint": "U+2E88",
+      "unicode_name": "CJK RADICAL KNIFE ONE",
+      "NFKC": "⺈",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺉",
+      "codepoint": "U+2E89",
+      "unicode_name": "CJK RADICAL KNIFE TWO",
+      "NFKC": "⺉",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺊",
+      "codepoint": "U+2E8A",
+      "unicode_name": "CJK RADICAL DIVINATION",
+      "NFKC": "⺊",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺋",
+      "codepoint": "U+2E8B",
+      "unicode_name": "CJK RADICAL SEAL",
+      "NFKC": "⺋",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺌",
+      "codepoint": "U+2E8C",
+      "unicode_name": "CJK RADICAL SMALL ONE",
+      "NFKC": "⺌",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺍",
+      "codepoint": "U+2E8D",
+      "unicode_name": "CJK RADICAL SMALL TWO",
+      "NFKC": "⺍",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺎",
+      "codepoint": "U+2E8E",
+      "unicode_name": "CJK RADICAL LAME ONE",
+      "NFKC": "⺎",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺏",
+      "codepoint": "U+2E8F",
+      "unicode_name": "CJK RADICAL LAME TWO",
+      "NFKC": "⺏",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺐",
+      "codepoint": "U+2E90",
+      "unicode_name": "CJK RADICAL LAME THREE",
+      "NFKC": "⺐",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺑",
+      "codepoint": "U+2E91",
+      "unicode_name": "CJK RADICAL LAME FOUR",
+      "NFKC": "⺑",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺒",
+      "codepoint": "U+2E92",
+      "unicode_name": "CJK RADICAL SNAKE",
+      "NFKC": "⺒",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺓",
+      "codepoint": "U+2E93",
+      "unicode_name": "CJK RADICAL THREAD",
+      "NFKC": "⺓",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺔",
+      "codepoint": "U+2E94",
+      "unicode_name": "CJK RADICAL SNOUT ONE",
+      "NFKC": "⺔",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺕",
+      "codepoint": "U+2E95",
+      "unicode_name": "CJK RADICAL SNOUT TWO",
+      "NFKC": "⺕",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺖",
+      "codepoint": "U+2E96",
+      "unicode_name": "CJK RADICAL HEART ONE",
+      "NFKC": "⺖",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺗",
+      "codepoint": "U+2E97",
+      "unicode_name": "CJK RADICAL HEART TWO",
+      "NFKC": "⺗",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺘",
+      "codepoint": "U+2E98",
+      "unicode_name": "CJK RADICAL HAND",
+      "NFKC": "⺘",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺙",
+      "codepoint": "U+2E99",
+      "unicode_name": "CJK RADICAL RAP",
+      "NFKC": "⺙",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺛",
+      "codepoint": "U+2E9B",
+      "unicode_name": "CJK RADICAL CHOKE",
+      "NFKC": "⺛",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺜",
+      "codepoint": "U+2E9C",
+      "unicode_name": "CJK RADICAL SUN",
+      "NFKC": "⺜",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺝",
+      "codepoint": "U+2E9D",
+      "unicode_name": "CJK RADICAL MOON",
+      "NFKC": "⺝",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺞",
+      "codepoint": "U+2E9E",
+      "unicode_name": "CJK RADICAL DEATH",
+      "NFKC": "⺞",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺟",
+      "codepoint": "U+2E9F",
+      "unicode_name": "CJK RADICAL MOTHER",
+      "NFKC": "母",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺠",
+      "codepoint": "U+2EA0",
+      "unicode_name": "CJK RADICAL CIVILIAN",
+      "NFKC": "⺠",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺡",
+      "codepoint": "U+2EA1",
+      "unicode_name": "CJK RADICAL WATER ONE",
+      "NFKC": "⺡",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺢",
+      "codepoint": "U+2EA2",
+      "unicode_name": "CJK RADICAL WATER TWO",
+      "NFKC": "⺢",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺣",
+      "codepoint": "U+2EA3",
+      "unicode_name": "CJK RADICAL FIRE",
+      "NFKC": "⺣",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺤",
+      "codepoint": "U+2EA4",
+      "unicode_name": "CJK RADICAL PAW ONE",
+      "NFKC": "⺤",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺥",
+      "codepoint": "U+2EA5",
+      "unicode_name": "CJK RADICAL PAW TWO",
+      "NFKC": "⺥",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺦",
+      "codepoint": "U+2EA6",
+      "unicode_name": "CJK RADICAL SIMPLIFIED HALF TREE TRUNK",
+      "NFKC": "⺦",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺧",
+      "codepoint": "U+2EA7",
+      "unicode_name": "CJK RADICAL COW",
+      "NFKC": "⺧",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺨",
+      "codepoint": "U+2EA8",
+      "unicode_name": "CJK RADICAL DOG",
+      "NFKC": "⺨",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺩",
+      "codepoint": "U+2EA9",
+      "unicode_name": "CJK RADICAL JADE",
+      "NFKC": "⺩",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺪",
+      "codepoint": "U+2EAA",
+      "unicode_name": "CJK RADICAL BOLT OF CLOTH",
+      "NFKC": "⺪",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺫",
+      "codepoint": "U+2EAB",
+      "unicode_name": "CJK RADICAL EYE",
+      "NFKC": "⺫",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺬",
+      "codepoint": "U+2EAC",
+      "unicode_name": "CJK RADICAL SPIRIT ONE",
+      "NFKC": "⺬",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺭",
+      "codepoint": "U+2EAD",
+      "unicode_name": "CJK RADICAL SPIRIT TWO",
+      "NFKC": "⺭",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺮",
+      "codepoint": "U+2EAE",
+      "unicode_name": "CJK RADICAL BAMBOO",
+      "NFKC": "⺮",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺯",
+      "codepoint": "U+2EAF",
+      "unicode_name": "CJK RADICAL SILK",
+      "NFKC": "⺯",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺰",
+      "codepoint": "U+2EB0",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED SILK",
+      "NFKC": "⺰",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⺱",
+      "codepoint": "U+2EB1",
+      "unicode_name": "CJK RADICAL NET ONE",
+      "NFKC": "⺱",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺲",
+      "codepoint": "U+2EB2",
+      "unicode_name": "CJK RADICAL NET TWO",
+      "NFKC": "⺲",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺳",
+      "codepoint": "U+2EB3",
+      "unicode_name": "CJK RADICAL NET THREE",
+      "NFKC": "⺳",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺴",
+      "codepoint": "U+2EB4",
+      "unicode_name": "CJK RADICAL NET FOUR",
+      "NFKC": "⺴",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺵",
+      "codepoint": "U+2EB5",
+      "unicode_name": "CJK RADICAL MESH",
+      "NFKC": "⺵",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺶",
+      "codepoint": "U+2EB6",
+      "unicode_name": "CJK RADICAL SHEEP",
+      "NFKC": "⺶",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺷",
+      "codepoint": "U+2EB7",
+      "unicode_name": "CJK RADICAL RAM",
+      "NFKC": "⺷",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺸",
+      "codepoint": "U+2EB8",
+      "unicode_name": "CJK RADICAL EWE",
+      "NFKC": "⺸",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺹",
+      "codepoint": "U+2EB9",
+      "unicode_name": "CJK RADICAL OLD",
+      "NFKC": "⺹",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺺",
+      "codepoint": "U+2EBA",
+      "unicode_name": "CJK RADICAL BRUSH ONE",
+      "NFKC": "⺺",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺻",
+      "codepoint": "U+2EBB",
+      "unicode_name": "CJK RADICAL BRUSH TWO",
+      "NFKC": "⺻",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺼",
+      "codepoint": "U+2EBC",
+      "unicode_name": "CJK RADICAL MEAT",
+      "NFKC": "⺼",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺽",
+      "codepoint": "U+2EBD",
+      "unicode_name": "CJK RADICAL MORTAR",
+      "NFKC": "⺽",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺾",
+      "codepoint": "U+2EBE",
+      "unicode_name": "CJK RADICAL GRASS ONE",
+      "NFKC": "⺾",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⺿",
+      "codepoint": "U+2EBF",
+      "unicode_name": "CJK RADICAL GRASS TWO",
+      "NFKC": "⺿",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻀",
+      "codepoint": "U+2EC0",
+      "unicode_name": "CJK RADICAL GRASS THREE",
+      "NFKC": "⻀",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻁",
+      "codepoint": "U+2EC1",
+      "unicode_name": "CJK RADICAL TIGER",
+      "NFKC": "⻁",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻂",
+      "codepoint": "U+2EC2",
+      "unicode_name": "CJK RADICAL CLOTHES",
+      "NFKC": "⻂",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻃",
+      "codepoint": "U+2EC3",
+      "unicode_name": "CJK RADICAL WEST ONE",
+      "NFKC": "⻃",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻄",
+      "codepoint": "U+2EC4",
+      "unicode_name": "CJK RADICAL WEST TWO",
+      "NFKC": "⻄",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻅",
+      "codepoint": "U+2EC5",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED SEE",
+      "NFKC": "⻅",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻆",
+      "codepoint": "U+2EC6",
+      "unicode_name": "CJK RADICAL SIMPLIFIED HORN",
+      "NFKC": "⻆",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻇",
+      "codepoint": "U+2EC7",
+      "unicode_name": "CJK RADICAL HORN",
+      "NFKC": "⻇",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻈",
+      "codepoint": "U+2EC8",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED SPEECH",
+      "NFKC": "⻈",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻉",
+      "codepoint": "U+2EC9",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED SHELL",
+      "NFKC": "⻉",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻊",
+      "codepoint": "U+2ECA",
+      "unicode_name": "CJK RADICAL FOOT",
+      "NFKC": "⻊",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻋",
+      "codepoint": "U+2ECB",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED CART",
+      "NFKC": "⻋",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻌",
+      "codepoint": "U+2ECC",
+      "unicode_name": "CJK RADICAL SIMPLIFIED WALK",
+      "NFKC": "⻌",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻍",
+      "codepoint": "U+2ECD",
+      "unicode_name": "CJK RADICAL WALK ONE",
+      "NFKC": "⻍",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻎",
+      "codepoint": "U+2ECE",
+      "unicode_name": "CJK RADICAL WALK TWO",
+      "NFKC": "⻎",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻏",
+      "codepoint": "U+2ECF",
+      "unicode_name": "CJK RADICAL CITY",
+      "NFKC": "⻏",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻐",
+      "codepoint": "U+2ED0",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED GOLD",
+      "NFKC": "⻐",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻑",
+      "codepoint": "U+2ED1",
+      "unicode_name": "CJK RADICAL LONG ONE",
+      "NFKC": "⻑",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻒",
+      "codepoint": "U+2ED2",
+      "unicode_name": "CJK RADICAL LONG TWO",
+      "NFKC": "⻒",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻓",
+      "codepoint": "U+2ED3",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED LONG",
+      "NFKC": "⻓",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻔",
+      "codepoint": "U+2ED4",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED GATE",
+      "NFKC": "⻔",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻕",
+      "codepoint": "U+2ED5",
+      "unicode_name": "CJK RADICAL MOUND ONE",
+      "NFKC": "⻕",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻖",
+      "codepoint": "U+2ED6",
+      "unicode_name": "CJK RADICAL MOUND TWO",
+      "NFKC": "⻖",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻗",
+      "codepoint": "U+2ED7",
+      "unicode_name": "CJK RADICAL RAIN",
+      "NFKC": "⻗",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻘",
+      "codepoint": "U+2ED8",
+      "unicode_name": "CJK RADICAL BLUE",
+      "NFKC": "⻘",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻙",
+      "codepoint": "U+2ED9",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED TANNED LEATHER",
+      "NFKC": "⻙",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻚",
+      "codepoint": "U+2EDA",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED LEAF",
+      "NFKC": "⻚",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻛",
+      "codepoint": "U+2EDB",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED WIND",
+      "NFKC": "⻛",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻜",
+      "codepoint": "U+2EDC",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED FLY",
+      "NFKC": "⻜",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻝",
+      "codepoint": "U+2EDD",
+      "unicode_name": "CJK RADICAL EAT ONE",
+      "NFKC": "⻝",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻞",
+      "codepoint": "U+2EDE",
+      "unicode_name": "CJK RADICAL EAT TWO",
+      "NFKC": "⻞",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻟",
+      "codepoint": "U+2EDF",
+      "unicode_name": "CJK RADICAL EAT THREE",
+      "NFKC": "⻟",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻠",
+      "codepoint": "U+2EE0",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED EAT",
+      "NFKC": "⻠",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻡",
+      "codepoint": "U+2EE1",
+      "unicode_name": "CJK RADICAL HEAD",
+      "NFKC": "⻡",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻢",
+      "codepoint": "U+2EE2",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED HORSE",
+      "NFKC": "⻢",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻣",
+      "codepoint": "U+2EE3",
+      "unicode_name": "CJK RADICAL BONE",
+      "NFKC": "⻣",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻤",
+      "codepoint": "U+2EE4",
+      "unicode_name": "CJK RADICAL GHOST",
+      "NFKC": "⻤",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻥",
+      "codepoint": "U+2EE5",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED FISH",
+      "NFKC": "⻥",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻦",
+      "codepoint": "U+2EE6",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED BIRD",
+      "NFKC": "⻦",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻧",
+      "codepoint": "U+2EE7",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED SALT",
+      "NFKC": "⻧",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻨",
+      "codepoint": "U+2EE8",
+      "unicode_name": "CJK RADICAL SIMPLIFIED WHEAT",
+      "NFKC": "⻨",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻩",
+      "codepoint": "U+2EE9",
+      "unicode_name": "CJK RADICAL SIMPLIFIED YELLOW",
+      "NFKC": "⻩",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻪",
+      "codepoint": "U+2EEA",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED FROG",
+      "NFKC": "⻪",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻫",
+      "codepoint": "U+2EEB",
+      "unicode_name": "CJK RADICAL J-SIMPLIFIED EVEN",
+      "NFKC": "⻫",
+      "regional_category": "Japanese simplified"
+    },
+    {
+      "radical_symbol": "⻬",
+      "codepoint": "U+2EEC",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED EVEN",
+      "NFKC": "⻬",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻭",
+      "codepoint": "U+2EED",
+      "unicode_name": "CJK RADICAL J-SIMPLIFIED TOOTH",
+      "NFKC": "⻭",
+      "regional_category": "Japanese simplified"
+    },
+    {
+      "radical_symbol": "⻮",
+      "codepoint": "U+2EEE",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED TOOTH",
+      "NFKC": "⻮",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻯",
+      "codepoint": "U+2EEF",
+      "unicode_name": "CJK RADICAL J-SIMPLIFIED DRAGON",
+      "NFKC": "⻯",
+      "regional_category": "Japanese simplified"
+    },
+    {
+      "radical_symbol": "⻰",
+      "codepoint": "U+2EF0",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED DRAGON",
+      "NFKC": "⻰",
+      "regional_category": "Chinese simplified"
+    },
+    {
+      "radical_symbol": "⻱",
+      "codepoint": "U+2EF1",
+      "unicode_name": "CJK RADICAL TURTLE",
+      "NFKC": "⻱",
+      "regional_category": "unmarked / common / variant"
+    },
+    {
+      "radical_symbol": "⻲",
+      "codepoint": "U+2EF2",
+      "unicode_name": "CJK RADICAL J-SIMPLIFIED TURTLE",
+      "NFKC": "⻲",
+      "regional_category": "Japanese simplified"
+    },
+    {
+      "radical_symbol": "⻳",
+      "codepoint": "U+2EF3",
+      "unicode_name": "CJK RADICAL C-SIMPLIFIED TURTLE",
+      "NFKC": "龟",
+      "regional_category": "Chinese simplified"
+    }
+  ],
+  "completeness": "complete 115 assigned characters"
+}

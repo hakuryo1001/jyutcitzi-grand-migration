@@ -41,11 +41,11 @@ Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or repla
 
 ## Invariants
 
-1. **One carrier, and it is last.** Exactly one glyph in a composed cluster has advance 1000; it is the last glyph. Toneless: last phonetic. Toned: the tone. Wrapped: the semanophore.
-2. **All ink stays in the cell.** Every glyph draws inside the 1000-unit cell; tone ⊂ TONE box; phonetic ⊂ FIT/inner.
+1. **One carrier.** Exactly one glyph in a composed cluster has advance 1000. Toneless unwrapped: the last phonetic, and it is last. Toned unwrapped: that same phonetic; the tone follows with advance 0 and its outline drawn one em to the left. Wrapped: the semanophore, and it is last.
+2. **The square stays unshrunk; the tone sits outside its ink.** Phonetic and radical keep their toneless boxes and stay inside the cell. The tone sits in the TONE box, outside the square's ink, and inside the line box (`hhea` / `usWin`).
 3. **The engine moves nothing.** GDEF marks all glyphs as base; GPOS has a no-op under `mark`/`mkmk`/`kern` so shapers do not fallback-position Mn tones.
 4. **Geometry is data.** Layout boxes live in `font/rules/<base>/{default,designed}.json`. Per-atom `design_box` and the declared `design_grid` live in `font/rules/<base>/glyphs.json`. Code only nests. See [font/docs/placement.md](font/docs/placement.md).
-5. **Glyph identity is (atom, box).** Variants dedupe by geometry, not by template/slot name. One `design_box` per atom keeps the count flat.
+5. **Glyph identity is (atom, box, source frame).** Variants dedupe by geometry, not by template/slot name. Most specific `design_box` wins: family override, then face-wide, then the design grid. The source frame is part of the key only when a family override differs from face-wide; with no overrides, names and count stay identical.
 6. **Nothing ships without the oracle and the sheet.** Position oracle green + contact sheet regenerated and inspected + budget report.
 
 ## Definition of done

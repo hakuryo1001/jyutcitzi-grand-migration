@@ -4,7 +4,7 @@ This wiki documents the jyutcitzi standard and how this repository realises it w
 
 ## Goals
 
-1. **Compositional text.** Interchange is IDS (Ideographic Description Sequences). Display is either a johab font (SPUA-B letter atoms + ZWJ + OpenType `ccmp`) or an IDS renderer.
+1. **Compositional text.** A character's identity is its phonetic plus its semanophore. Johab text stores that. Each initial has one axis. Each radical has one slot and one thickness at a time, in [`data/semanophores/all.json`](../data/semanophores/all.json). IDS is an export-time rendering of those rules. Display is a johab font (SPUA-B letter atoms + the dedicated joiner + OpenType `ccmp`) or an IDS renderer.
 2. **Finite glyph budget.** Free semanophore pairing cannot mint one PUA seat per `(phonetic × radical × IDC)`. Fonts ship letter atoms, slot variants, and a narrow wrap set — not an unbounded cartesian product.
 3. **Leave goetsu alone.** Old BMP/SPUA-A jyutcitzi seats clash with goetsu-siauzy. Legacy maps live under [`data/legacy-pua/`](../data/legacy-pua/); the live font uses letter seats at `U+10F000+`.
 
@@ -12,8 +12,8 @@ This wiki documents the jyutcitzi standard and how this repository realises it w
 
 | Layer | What it is | What it is for |
 | --- | --- | --- |
-| **Recipe** | IDS (e.g. `⿲⿳厶大禾円⿱夫厶`, optional one wrap) | The real character. Survives without our font. |
-| **Johab text** | SPUA-B letters at `U+10F000+` joined by ZWJ (`U+200D`); optional linear form without joiner | What the IME commits and the font shapes. |
+| **Recipe** | Phonetic + semanophore. IDS (e.g. `⿲⿳厶大禾円⿱夫厶`, optional one wrap) is the frozen rules rendered | The identity. IDS survives without our font. The structure character is that rendering, and import strips it. |
+| **Johab text** | SPUA-B letters at `U+10F000+` joined by the dedicated SPUA joiner (`jcz.J` at `U+10F056`); `U+200D` remains a cmap alias; the semanophore is its frozen display mirror | What the IME commits and the font shapes. |
 | **Picture** | OpenType `ccmp` slot variants in [`font/dist/`](../font/dist/) | Makes the johab sequence look like one CJK square. |
 
 Do not promote a picture or a private seat into the recipe.
@@ -36,14 +36,16 @@ Middle-dot (`·`) “web” orthography is **not** used. The retired precomposed
 
 ## Reading order
 
-1. [architecture.md](architecture.md) — packages, data flow, gates  
-2. [encoding.md](encoding.md) — classical duals, extended `ccc-[vc]-ccc`, IDS, johab text  
-3. [inventory.md](inventory.md) — letter atoms and finals  
-4. [glyph-layout.md](glyph-layout.md) — johab templates and slot variants  
-5. [pua-migration.md](pua-migration.md) — legacy maps only  
-6. [build.md](build.md) — venv, fonts, RIME, transliterate, tests  
-7. [rime.md](rime.md) / [transliterate.md](transliterate.md) — product surfaces  
-8. [later.md](later.md) — deferred work  
+1. [writing.md](writing.md) — the writing system and the input method  
+2. [architecture.md](architecture.md) — how a face is composed, the decisions, and what they cost later  
+3. [forgers.md](forgers.md) — adding, moving, and drawing radicals on the stack as it is  
+4. [encoding.md](encoding.md) — classical duals, extended `ccc-[vc]-ccc`, IDS, johab text  
+5. [inventory.md](inventory.md) — letter atoms and finals  
+6. [glyph-layout.md](glyph-layout.md) — johab templates and slot variants  
+7. [pua-migration.md](pua-migration.md) — legacy maps only  
+8. [build.md](build.md) — venv, fonts, RIME, transliterate, tests  
+9. [rime.md](rime.md) / [transliterate.md](transliterate.md) — product surfaces  
+10. [later.md](later.md) — deferred work  
 
 ## Pipeline
 

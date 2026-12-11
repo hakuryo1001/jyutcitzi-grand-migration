@@ -12,8 +12,6 @@ from typing import Literal
 
 from build.compile_real import PAD, TUCK, apply_tuck
 from build.gen_variants import nest, wrap_box
-from build.tone_fit import nest as nest_box
-
 Box = tuple[float, float, float, float]
 Rect = tuple[float, float, float, float]  # x0,y0,x1,y1
 FitMode = Literal["stretch", "tone"]
@@ -102,6 +100,38 @@ def stretch_ink(
     """Tight ink bounds for a stretch-placed letter (host / SVG atoms)."""
     fracs = letter_fracs(ideo, letter_ink)
     return ink_from_target(target_box(cell, tuck=tuck), fracs)
+
+
+def design_box_for_ink(
+    visual: Box,
+    cell: Box,
+    raw_ink: Rect,
+    *,
+    tuck: bool = True,
+) -> Rect:
+    """Source frame that stretch-places ``raw_ink`` onto ``visual`` in ``cell``.
+
+    Inverse of ``stretch_ink(cell, design_box, raw_ink)``. A larger painted box
+    yields a smaller design_box. Does not clamp to the cell or the unit square.
+    """
+    px, py, pw, ph = target_box(cell, tuck=tuck)
+    ix, iy, iw, ih = visual
+    lx0, ly0, lx1, ly1 = (float(v) for v in raw_ink)
+    pw = max(float(pw), 1e-9)
+    ph = max(float(ph), 1e-9)
+    fl = (float(ix) - px) / pw
+    ft = (float(iy) - py) / ph
+    fw = max(float(iw), 1e-9) / pw
+    fh = max(float(ih), 1e-9) / ph
+    lw = max(lx1 - lx0, 1e-9)
+    lh = max(ly1 - ly0, 1e-9)
+    sw = lw / fw
+    sh = lh / fh
+    sx0 = lx0 - fl * sw
+    sx1 = sx0 + sw
+    sy1 = ly1 + ft * sh
+    sy0 = sy1 - sh
+    return (sx0, sy0, sx1, sy1)
 
 
 def tone_ink(cell: Box, src: Rect) -> Box:
@@ -225,20 +255,16 @@ def local_to_cell(
     """Map phonetic-local / tone / fit / sem into cell coordinates.
 
     Matches gen_variants.add_var + families.local_to_cell:
-    slot → wrap_box(local, WRAP) → optional nest(FIT, …);
-    tone/fit stay cell-level (outermost); toned sem nests into FIT.
+    slot → wrap_box(local, WRAP). Tone sits in the TONE box; the square
+    is not nested into FIT.
     """
     if kind in ("tone", "fit"):
         return local
     if kind in ("sem", "inner"):
-        if toned and fit is not None:
-            return nest_box(fit, local)
         return local
     placed = local
     if wrap_inner is not None:
         placed = wrap_box(placed, wrap_inner)
-    if toned and fit is not None:
-        placed = nest_box(fit, placed)
     return placed
 
 
@@ -262,12 +288,8 @@ def cell_to_local(
     if kind in ("tone", "fit"):
         return cell
     if kind in ("sem", "inner"):
-        if toned and fit is not None:
-            return unnest(fit, cell)
         return cell
     cur = cell
-    if toned and fit is not None:
-        cur = unnest(fit, cur)
     if wrap_inner is not None:
         cur = unnest(wrap_inner, cur)
     return cur

@@ -1,4 +1,4 @@
-"""CLI: write-letters | enumerate-slots | enumerate-wraps."""
+"""CLI: write-letters | enumerate-slots | enumerate-wraps | analytics-semanophores."""
 
 from __future__ import annotations
 
@@ -152,7 +152,7 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
         "inner_classes": ["full"] + [s["slot"] for s in slots],
         "slots": slots,
     }
-    from .wrap_encode import wrapslots_with_vs, all_semanophore_rows
+    from .wrap_encode import all_semanophore_rows, wrapslots_with_vs
 
     out = wrapslots_with_vs(out)
     path = SPEC / "wrapslots.json"
@@ -176,9 +176,8 @@ def cmd_enumerate_wraps(_: argparse.Namespace) -> int:
             for r in rows
         ]
         full["description"] = (
-            f"Full phonetic johab inventory; {len(rows)} radical-slot semanophores "
-            f"({sum(1 for r in rows if r['is_default'])} defaults + "
-            f"{sum(1 for r in rows if not r['is_default'])} VS alternates)"
+            f"Full phonetic johab inventory; {len(rows)} semanophores. "
+            f"Placement is font data, not a variation selector."
         )
         # Match classified slots from all.json (keep "full" first).
         slot_ids = [s["slot"] for s in slots]
@@ -207,7 +206,14 @@ def cmd_check_semanophores(args: argparse.Namespace) -> int:
         print(f"wrote normalized copy -> {out_path}")
     if any("JSON parse error" in p for p in problems):
         return 1
-    # Non-parse issues are warnings for now (Kangxi, duplicates) unless --strict
+    # One placement per radical, an NFKC-unstable identity, or a ladder
+    # reorder is an error. Other notes stay warnings unless --strict.
+    if any(
+        p.startswith(("cross-slot duplicate", "nfkc-unstable", "ladder"))
+        for p in problems
+    ):
+        print(f"check-semanophores: {len(problems)} issue(s)")
+        return 1
     if args.strict and problems:
         return 1
     print(f"check-semanophores: {len(problems)} issue(s)")
@@ -362,6 +368,16 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_analytics_semanophores(_: argparse.Namespace) -> int:
+    from .semanophore_analytics import format_condensed_report, write_analytics
+
+    path = write_analytics()
+    report = json.loads(path.read_text(encoding="utf-8"))
+    print(format_condensed_report(report))
+    print(f"-> {path}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="jczspec")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -375,6 +391,9 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--strict", action="store_true")
     p_check.set_defaults(func=cmd_check_semanophores)
     sub.add_parser("write-geometry").set_defaults(func=cmd_write_geometry)
+    sub.add_parser("analytics-semanophores").set_defaults(
+        func=cmd_analytics_semanophores
+    )
     args = ap.parse_args(argv)
     return args.func(args)
 

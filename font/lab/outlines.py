@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
 
+from fontTools.misc.transform import Transform
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from build.compile_real import (
+    open_babelstone,
     resolve_outline,
     resolve_tone_outline,
 )
@@ -64,18 +68,65 @@ class _PathOnlyPen:
         return " ".join(self.parts)
 
 
-def _glyph_to_svg_d(src_gs, name: str) -> tuple[str, tuple[float, float, float, float] | None]:
+def _glyph_to_svg_d(
+    src_gs, name: str, *, scale: float = 1.0
+) -> tuple[str, tuple[float, float, float, float] | None]:
     pen = SVGPathPen(src_gs)
     bp = BoundsPen(src_gs)
+    draw_pen: object = pen
+    draw_bp: object = bp
+    if scale != 1.0:
+        t = Transform(scale, 0, 0, scale, 0, 0)
+        draw_pen = TransformPen(pen, t)
+        draw_bp = TransformPen(bp, t)
     try:
-        src_gs[name].draw(bp)
-        src_gs[name].draw(pen)
+        src_gs[name].draw(draw_bp)
+        src_gs[name].draw(draw_pen)
     except Exception:
         return "", None
     return pen.getCommands(), bp.bounds
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=1)
+def _open_babelstone() -> dict | None:
+    src = open_babelstone()
+    if src is None:
+        return None
+    font, gs, cmap, upm = src
+    return {"font": font, "gs": gs, "cmap": cmap, "upm": upm}
+
+
+def _single_cp(atom: str) -> int | None:
+    cp = None
+    n = 0
+    for ch in atom or "":
+        n += 1
+        if n > 1:
+            return None
+        cp = ord(ch)
+    return cp
+
+
+def _babelstone_outline(host: dict, atom: str) -> dict | None:
+    """Scale a BabelStone Han glyph into the face em when the host has no outline."""
+    cp = _single_cp(atom)
+    src = _open_babelstone()
+    if cp is None or src is None or cp not in src["cmap"]:
+        return None
+    scale = float(host.get("upm") or 1000) / float(src["upm"] or 1024)
+    d, bounds = _glyph_to_svg_d(src["gs"], src["cmap"][cp], scale=scale)
+    if not d or bounds is None:
+        return None
+    return {
+        "d": d,
+        "ink": list(bounds),
+        "src_box": None,
+        "mode": "stretch",
+        "tag": "babelstone",
+    }
+
+
+@lru_cache(maxsize=8)
 def _open_host(letter_source: str) -> tuple[object, object, dict, int]:
     src = TTFont(letter_source)
     gs = src.getGlyphSet()
@@ -95,6 +146,20 @@ def load_host(base_cfg: dict) -> dict:
     fb_upm = upm
     if fb and fb.exists():
         _fb, fb_gs, fb_cmap, fb_upm = _open_host(str(fb))
+    peer_gs = peer_cmap = None
+    peer_upm = upm
+    peer_ideo = None
+    peer_id = base_cfg.get("peer_base")
+    if peer_id:
+        full_path = REPO / "font" / "engine" / "full.json"
+        bases = {}
+        if full_path.exists():
+            bases = (json.loads(full_path.read_text(encoding="utf-8")).get("bases") or {})
+        peer_rel = (bases.get(peer_id) or {}).get("letter_source")
+        peer_path = REPO / peer_rel if peer_rel else None
+        if peer_path is not None and peer_path.exists():
+            _peer, peer_gs, peer_cmap, peer_upm = _open_host(str(peer_path))
+            peer_ideo = design_grid_for(peer_id)["font"]
     return {
         "gs": gs,
         "cmap": cmap,
@@ -104,6 +169,10 @@ def load_host(base_cfg: dict) -> dict:
         "fb_gs": fb_gs,
         "fb_cmap": fb_cmap,
         "fb_upm": fb_upm,
+        "peer_gs": peer_gs,
+        "peer_cmap": peer_cmap,
+        "peer_upm": peer_upm,
+        "peer_ideo": peer_ideo,
         "letter_source": letter_source,
         "family": base_cfg.get("family") or "",
     }
@@ -160,6 +229,8 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
         host["special_dir"],
         host["fb_cmap"],
         host["fb_gs"],
+        peer_cmap=host.get("peer_cmap"),
+        peer_gs=host.get("peer_gs"),
         prefer_svg_mark=(atom == UNARY_MARK),
     )
     if how == "font":
@@ -169,6 +240,10 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
     if how == "font_fb" and host["fb_gs"] is not None:
         d, bounds = _glyph_to_svg_d(host["fb_gs"], ref)
         ink = bounds or (0.0, 0.0, float(host["fb_upm"]), float(host["fb_upm"]))
+        return {"d": d, "ink": list(ink), "src_box": None, "mode": "stretch", "tag": tag}
+    if how == "font_peer" and host.get("peer_gs") is not None:
+        d, bounds = _glyph_to_svg_d(host["peer_gs"], ref)
+        ink = bounds or (0.0, 0.0, float(host.get("peer_upm") or 1000), float(host.get("peer_upm") or 1000))
         return {"d": d, "ink": list(ink), "src_box": None, "mode": "stretch", "tag": tag}
     if how == "svg" and callable(ref):
         pen = _PathOnlyPen()
@@ -180,6 +255,9 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
             "mode": "stretch",
             "tag": tag,
         }
+    borrowed = _babelstone_outline(host, atom)
+    if borrowed is not None:
+        return borrowed
     return {
         "d": "",
         "ink": [0, 0, 1000, 1000],

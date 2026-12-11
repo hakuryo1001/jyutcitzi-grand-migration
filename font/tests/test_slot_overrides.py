@@ -124,9 +124,9 @@ def test_designed_unary_and_structure_regions() -> None:
     s_left_u = tuple(
         float(x) for x in designed["layout"]["slots"]["s-left"]["inners"]["thin"]["U"]
     )
-    s_cap_u = tuple(
-        float(x) for x in designed["layout"]["slots"]["s-cap"]["inners"]["thin"]["U"]
-    )
+    s_cap_thin = designed["layout"]["slots"]["s-cap"]["inners"]["thin"]
+    assert isinstance(s_cap_thin, list) and len(s_cap_thin) == 4, s_cap_thin
+    s_cap_u = tuple(float(x) for x in s_cap_thin)
     s_left_thin_sem = tuple(
         float(x) for x in designed["layout"]["slots"]["s-left"]["classes"]["thin"]
     )
@@ -189,6 +189,7 @@ def test_designed_unary_and_structure_regions() -> None:
 
     assert _approx(resolve_class_inner("s-left", "thin", "U"), s_left_u)
     assert _approx(resolve_class_inner("s-cap", "thin", "U"), s_cap_u)
+    assert _approx(resolve_class_inner("s-cap", "thin", "CC.o3c1"), s_cap_u)
 
     expect_left = wrap_box(letter, s_left_u)
     lt_left = [
@@ -234,6 +235,75 @@ def test_designed_unary_and_structure_regions() -> None:
     )
 
 
+def test_s_left_thin_sem_abuts_phonetic_inner() -> None:
+    """Thin 亻 box and D-LR inner must share an edge (no leftover 0.49 vs 0.25)."""
+    for base in (
+        "source-han-sans-regular",
+        "source-han-serif-regular",
+        "pmingliu",
+    ):
+        designed = load_designed_doc(base)
+        sl = designed["layout"]["slots"]["s-left"]
+        sem = sl["classes"]["thin"]
+        inner = sl["inners"]["thin"]["D-LR"]
+        assert abs(float(sem[0]) + float(sem[2]) - float(inner[0])) < 1e-6, (
+            base,
+            sem,
+            inner,
+        )
+        assert tuple(float(x) for x in sem) == (0.0, 0.0, 0.25, 1.0), (base, sem)
+        assert tuple(float(x) for x in inner) == (0.25, 0.0, 0.75, 1.0), (
+            base,
+            inner,
+        )
+
+
+def test_wrap_thin_does_not_inherit_family_slots() -> None:
+    """s-left thin D-LR uses equal-split locals, not full-cell ⿰ overlap."""
+    from lab.families import default_local
+
+    designed = load_designed_doc(BASE)
+    family_on = tuple(
+        float(x) for x in designed["templates"]["D-LR"]["slots"]["on"]
+    )
+    equal_on = default_local("D-LR", "on")
+    assert not _approx(family_on, equal_on), (family_on, equal_on)
+
+    full = json.loads((PKG / "engine" / "full.json").read_text(encoding="utf-8"))
+    thin_left = next(
+        s
+        for s in full["semanophores"]
+        if s["wrap"] == "s-left" and thickness_for(s["char"], "s-left") == "thin"
+    )
+    sl = {
+        "consonants": ["并"],
+        "finals": ["乍"],
+        "semanophores": [thin_left],
+        "templates": ["D-LR"],
+        "wrap_classes": ["full", "s-left"],
+        "tones": [],
+    }
+    glyphs = variants_for_inventory(sl, base=BASE)
+    region = resolve_class_inner("s-left", "thin", "D-LR")
+    expect = wrap_box(equal_on, region)
+    leaked = wrap_box(family_on, region)
+    on_wrap = [
+        g
+        for g in glyphs
+        if g.get("template") == "D-LR"
+        and g.get("slot") == "on"
+        and g.get("wrap") == "s-left"
+        and g.get("thickness") == "thin"
+        and not g.get("tone_fit")
+    ]
+    assert on_wrap and _approx(on_wrap[0]["box"], expect), (
+        on_wrap[0]["box"] if on_wrap else None,
+        expect,
+        leaked,
+    )
+    assert not _approx(on_wrap[0]["box"], leaked), (on_wrap[0]["box"], leaked)
+
+
 if __name__ == "__main__":
     test_resolve_slot_box_override()
     test_resolve_u_mark_letter()
@@ -243,4 +313,6 @@ if __name__ == "__main__":
     test_absent_atom_falls_through()
     test_default_json_l0_unary_mark_unchanged()
     test_designed_unary_and_structure_regions()
+    test_s_left_thin_sem_abuts_phonetic_inner()
+    test_wrap_thin_does_not_inherit_family_slots()
     print("ok")

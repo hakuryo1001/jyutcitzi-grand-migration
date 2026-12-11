@@ -19,9 +19,10 @@ Prefer Python 3.12 if 3.14 wheels misbehave.
 python -m jczspec.cli write-letters
 python -m jczspec.cli enumerate-slots
 python -m jczspec.cli enumerate-wraps
+python -m jczspec.cli analytics-semanophores
 ```
 
-Writes [`spec/letters.json`](../spec/letters.json), [`spec/slots.json`](../spec/slots.json), [`spec/wrapslots.json`](../spec/wrapslots.json).
+Writes [`spec/letters.json`](../spec/letters.json), [`spec/slots.json`](../spec/slots.json), [`spec/wrapslots.json`](../spec/wrapslots.json), and refreshes [`data/semanophores/analytics.json`](../data/semanophores/analytics.json) from `all.json` (stroke averages need `data/semanophores/unihan_strokes.json`).
 
 ## Fonts
 
@@ -48,6 +49,24 @@ Quit/reopen TextEdit. Squirrel already lists `Jyutcitzi Johab Sans` in [`rime/sq
 The installer registers the **user** (and persistent) scope so the three families show under Font Book → User, not only as a session-only registration. **Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (or `--uninstall` then install) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
 
 Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer).
+
+An inventory or geometry change should be followed by the [architecture reader](#architecture-reader) below, so [forgers.md](forgers.md) and the forger chapters stay on the stack that was just built. A font rebuild does not run XeTeX.
+
+## Architecture reader
+
+The book is [`latex-experiment/jyutcitzi-architecture.tex`](../latex-experiment/jyutcitzi-architecture.tex). The forger chapters and the marked block in [forgers.md](forgers.md) are filled from `all.json`, the encoder, and each face's `glyphs.json` and `designed.json`. The fork table also reads [`font/samples/contrast.json`](../font/samples/contrast.json), which the old-edition specimen writes. That specimen is not a shipping face and is not registered by the macOS installer.
+
+```bash
+python font/contrast/build.py                     # old edition from the first four menu pages; writes contrast.json
+python latex-experiment/tools/emit_specimens.py   # clusters; also refreshes geometry.tex
+python latex-experiment/tools/emit_geometry.py    # layout-only; emit_specimens calls this too
+python latex-experiment/tools/emit_forgers.py     # census, 言, grids, class regions, specimen pairs
+cd latex-experiment
+xelatex -output-directory=out jyutcitzi-architecture.tex
+xelatex -output-directory=out jyutcitzi-architecture.tex
+```
+
+`emit_forgers.py` writes `latex-experiment/generated/forgers.tex` and replaces the marked block in `wiki/forgers.md`. The font compiler stays a font compiler.
 
 ## RIME dictionaries
 

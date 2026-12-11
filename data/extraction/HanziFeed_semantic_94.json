@@ -1,0 +1,385 @@
+{
+  "source": "HanziFeed_semantic_94",
+  "description": "Components classified as semantic by HanziFeed; not a universal inventory",
+  "source_url": "https://hanzifeed.com/components/",
+  "record_count": 94,
+  "records": [
+    {
+      "index": 1,
+      "glyph": "氵"
+    },
+    {
+      "index": 2,
+      "glyph": "口"
+    },
+    {
+      "index": 3,
+      "glyph": "扌"
+    },
+    {
+      "index": 4,
+      "glyph": "木"
+    },
+    {
+      "index": 5,
+      "glyph": "艹"
+    },
+    {
+      "index": 6,
+      "glyph": "亻"
+    },
+    {
+      "index": 7,
+      "glyph": "土"
+    },
+    {
+      "index": 8,
+      "glyph": "讠"
+    },
+    {
+      "index": 9,
+      "glyph": "⺼"
+    },
+    {
+      "index": 10,
+      "glyph": "纟"
+    },
+    {
+      "index": 11,
+      "glyph": "女"
+    },
+    {
+      "index": 12,
+      "glyph": "辶"
+    },
+    {
+      "index": 13,
+      "glyph": "阝"
+    },
+    {
+      "index": 14,
+      "glyph": "火"
+    },
+    {
+      "index": 15,
+      "glyph": "钅"
+    },
+    {
+      "index": 16,
+      "glyph": "忄"
+    },
+    {
+      "index": 17,
+      "glyph": "贝"
+    },
+    {
+      "index": 18,
+      "glyph": "心"
+    },
+    {
+      "index": 19,
+      "glyph": "王"
+    },
+    {
+      "index": 20,
+      "glyph": "虫"
+    },
+    {
+      "index": 21,
+      "glyph": "目"
+    },
+    {
+      "index": 22,
+      "glyph": "刂"
+    },
+    {
+      "index": 23,
+      "glyph": "禾"
+    },
+    {
+      "index": 24,
+      "glyph": "石"
+    },
+    {
+      "index": 25,
+      "glyph": "⺮"
+    },
+    {
+      "index": 26,
+      "glyph": "山"
+    },
+    {
+      "index": 27,
+      "glyph": "力"
+    },
+    {
+      "index": 28,
+      "glyph": "马"
+    },
+    {
+      "index": 29,
+      "glyph": "米"
+    },
+    {
+      "index": 30,
+      "glyph": "足"
+    },
+    {
+      "index": 31,
+      "glyph": "疒"
+    },
+    {
+      "index": 32,
+      "glyph": "攵"
+    },
+    {
+      "index": 33,
+      "glyph": "车"
+    },
+    {
+      "index": 34,
+      "glyph": "页"
+    },
+    {
+      "index": 35,
+      "glyph": "犭"
+    },
+    {
+      "index": 36,
+      "glyph": "酉"
+    },
+    {
+      "index": 37,
+      "glyph": "饣"
+    },
+    {
+      "index": 38,
+      "glyph": "门"
+    },
+    {
+      "index": 39,
+      "glyph": "穴"
+    },
+    {
+      "index": 40,
+      "glyph": "冫"
+    },
+    {
+      "index": 41,
+      "glyph": "灬"
+    },
+    {
+      "index": 42,
+      "glyph": "欠"
+    },
+    {
+      "index": 43,
+      "glyph": "礻"
+    },
+    {
+      "index": 44,
+      "glyph": "耳"
+    },
+    {
+      "index": 45,
+      "glyph": "雨"
+    },
+    {
+      "index": 46,
+      "glyph": "衤"
+    },
+    {
+      "index": 47,
+      "glyph": "鸟"
+    },
+    {
+      "index": 48,
+      "glyph": "彡"
+    },
+    {
+      "index": 49,
+      "glyph": "走"
+    },
+    {
+      "index": 50,
+      "glyph": "羽"
+    },
+    {
+      "index": 51,
+      "glyph": "手"
+    },
+    {
+      "index": 52,
+      "glyph": "糸"
+    },
+    {
+      "index": 53,
+      "glyph": "矢"
+    },
+    {
+      "index": 54,
+      "glyph": "舟"
+    },
+    {
+      "index": 55,
+      "glyph": "见"
+    },
+    {
+      "index": 56,
+      "glyph": "革"
+    },
+    {
+      "index": 57,
+      "glyph": "鱼"
+    },
+    {
+      "index": 58,
+      "glyph": "鬼"
+    },
+    {
+      "index": 59,
+      "glyph": "歹"
+    },
+    {
+      "index": 60,
+      "glyph": "气"
+    },
+    {
+      "index": 61,
+      "glyph": "言"
+    },
+    {
+      "index": 62,
+      "glyph": "骨"
+    },
+    {
+      "index": 63,
+      "glyph": "行"
+    },
+    {
+      "index": 64,
+      "glyph": "身"
+    },
+    {
+      "index": 65,
+      "glyph": "缶"
+    },
+    {
+      "index": 66,
+      "glyph": "壴"
+    },
+    {
+      "index": 67,
+      "glyph": "父"
+    },
+    {
+      "index": 68,
+      "glyph": "尢"
+    },
+    {
+      "index": 69,
+      "glyph": "耒"
+    },
+    {
+      "index": 70,
+      "glyph": "瓦"
+    },
+    {
+      "index": 71,
+      "glyph": "片"
+    },
+    {
+      "index": 72,
+      "glyph": "釆"
+    },
+    {
+      "index": 73,
+      "glyph": "金"
+    },
+    {
+      "index": 74,
+      "glyph": "髟"
+    },
+    {
+      "index": 75,
+      "glyph": "敕"
+    },
+    {
+      "index": 76,
+      "glyph": "爪"
+    },
+    {
+      "index": 77,
+      "glyph": "首"
+    },
+    {
+      "index": 78,
+      "glyph": "鬲"
+    },
+    {
+      "index": 79,
+      "glyph": "冏"
+    },
+    {
+      "index": 80,
+      "glyph": "灰"
+    },
+    {
+      "index": 81,
+      "glyph": "豸"
+    },
+    {
+      "index": 82,
+      "glyph": "廴"
+    },
+    {
+      "index": 83,
+      "glyph": "攴"
+    },
+    {
+      "index": 84,
+      "glyph": "肉"
+    },
+    {
+      "index": 85,
+      "glyph": "民"
+    },
+    {
+      "index": 86,
+      "glyph": "玨"
+    },
+    {
+      "index": 87,
+      "glyph": "戎"
+    },
+    {
+      "index": 88,
+      "glyph": "死"
+    },
+    {
+      "index": 89,
+      "glyph": "⺗"
+    },
+    {
+      "index": 90,
+      "glyph": "男"
+    },
+    {
+      "index": 91,
+      "glyph": "黍"
+    },
+    {
+      "index": 92,
+      "glyph": "肃"
+    },
+    {
+      "index": 93,
+      "glyph": "血"
+    },
+    {
+      "index": 94,
+      "glyph": "鹿"
+    }
+  ],
+  "completeness": "all 94 from previous extraction"
+}

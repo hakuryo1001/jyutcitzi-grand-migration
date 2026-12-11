@@ -419,6 +419,20 @@ def deploy(
     return "deploy ok"
 
 
+def restart_squirrel(*, dry_run: bool) -> str:
+    """librime-lua keeps one Lua state per Squirrel process; Deploy does not reload it."""
+    cmd = ["killall", "Squirrel"]
+    if dry_run:
+        return f"restart would run: {' '.join(cmd)}"
+    result = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if result.returncode not in (0, 1):
+        return (
+            f"restart Squirrel failed (exit {result.returncode}): "
+            f"{(result.stderr or result.stdout or '').strip()}"
+        )
+    return "restarted Squirrel (killall); it relaunches on the next keystroke"
+
+
 def install(
     src: Path,
     dest: Path,
@@ -450,6 +464,8 @@ def install(
     actions.append(merge_squirrel_custom(dest, dry_run=dry_run))
     if do_deploy:
         actions.append(deploy(dest, dry_run=dry_run, deployer=dep))
+        if dest.resolve() == DEFAULT_DEST.resolve():
+            actions.append(restart_squirrel(dry_run=dry_run))
     else:
         actions.append("skip deploy (--no-deploy)")
     return actions
@@ -511,7 +527,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run:
         print(
             "done — classical jyutcitzi_* untouched; "
-            "quit/reopen Squirrel if the schema list looks stale."
+            "Squirrel was restarted so the new Lua is loaded."
         )
     return 0
 

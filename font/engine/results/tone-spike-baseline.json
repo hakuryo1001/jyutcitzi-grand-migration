@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-24",
+  "source": "PYTHONPATH=font python font/build/budget.py",
+  "numGlyphs": {
+    "source-han-sans-regular": 48109,
+    "source-han-serif-regular": 48109,
+    "pmingliu": 48109
+  },
+  "kinds": {
+    "seats": 9102,
+    "variants": 36416,
+    "semanophores": 1284,
+    "dual_cache": 1140
+  }
+}

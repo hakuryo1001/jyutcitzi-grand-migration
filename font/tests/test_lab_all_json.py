@@ -12,6 +12,7 @@ sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(REPO))
 
 from jczspec.semanophores import (  # noqa: E402
+    ALL_JSON,
     default_slot_for,
     flatten_slot_radicals,
     load_classified_inventory,
@@ -70,6 +71,8 @@ def test_lab_inventory_equals_classified() -> None:
     assert thin["thickness"] == "thin"
     assert medium["thickness"] == "medium"
     assert thick["thickness"] == "thick"
+    assert thin["mirror"] and thin["mirror"] != "亻"
+    assert medium["mirror"] and medium["mirror"] != "木"
 
     assert inv.get("unclassified") == classified["unclassified"]
 
@@ -131,6 +134,45 @@ def test_build_scene_rejects_illegal_pair() -> None:
     assert "illegal semanophore pair" in (bad.get("error") or "")
 
 
+def test_build_scene_experimental_pair_needs_flag() -> None:
+    from lab.scene import build_scene
+    from lab.semanophore_compose import EXPERIMENTAL_JSON
+
+    rules_path = PKG / "rules" / "source-han-sans-regular" / "designed.json"
+    doc = json.loads(rules_path.read_text(encoding="utf-8"))
+    rules = {k: v for k, v in doc.items() if k != "layout"}
+    layout = doc.get("layout") or {}
+    sem = "䏍"
+    watched = [ALL_JSON, EXPERIMENTAL_JSON]
+    before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in watched}
+
+    off = build_scene(
+        "baa1",
+        rules=rules,
+        layout=layout,
+        wrap="s-right",
+        sem=sem,
+        siblings=0,
+    )
+    assert not off.get("ok")
+    assert "all.json classified" in (off.get("error") or "")
+
+    on = build_scene(
+        "baa1",
+        rules=rules,
+        layout=layout,
+        wrap="s-right",
+        sem=sem,
+        siblings=0,
+        include_experimental=True,
+    )
+    assert on.get("ok"), on.get("error")
+    assert on.get("thickness") == "thick"
+
+    after = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in watched}
+    assert before == after
+
+
 def test_class_box_used_for_matching_thickness() -> None:
     """Saved classes.thin box applies to 亻; 鬼 uses thick split 1:1."""
     from lab.scene import build_scene
@@ -189,7 +231,8 @@ def test_explicit_inner_overlaps_sem_without_changing_sem() -> None:
 
     # 灬 is thin on s-bottom — starting split 1:3 (sem height 1/4 at bottom).
     thin_sem, thin_inner = boxes_for_ratio("s-bottom", "1:3")
-    thick_sem, thick_inner = boxes_for_ratio("s-bottom", "1:1")
+    # designed.json stores s-bottom thick as 1:2 (not the unset starting 1:1).
+    thick_sem, thick_inner = boxes_for_ratio("s-bottom", "1:2")
     thin_inner_key = "layout.slots.s-bottom.inners.thin"
     assert get_local(rules, layout, "layout.slots.s-bottom.classes.thin") == thin_sem
     assert get_local(rules, layout, thin_inner_key) == thin_inner
@@ -358,8 +401,10 @@ def test_bottom_left_support_is_two_thicknesses() -> None:
     layout = json.loads(json.dumps(doc.get("layout") or {}))
     inners = layout["slots"]["s-bottom-left-support"]["inners"]
     assert "medium" not in inners
-    # baa is D-TB. Thin is per-shape; thick is still one region for every shape.
-    thin_dtb = list(inners["thin"]["D-TB"])
+    # One hole per thickness (daily unary / majority dual). Scene key still
+    # names the phonetic structure; get_local falls through to the flat box.
+    assert isinstance(inners["thin"], list) and len(inners["thin"]) == 4
+    thin_box = list(inners["thin"])
     thick_region = list(inners["thick"])
 
     thin = build_scene(
@@ -374,7 +419,7 @@ def test_bottom_left_support_is_two_thicknesses() -> None:
     inner_thick = next(c for c in thick["components"] if c["id"] == "inner")
     assert inner_thin["key"] == "layout.slots.s-bottom-left-support.inners.thin.D-TB"
     assert inner_thick["key"] == "layout.slots.s-bottom-left-support.inners.thick.D-TB"
-    assert inner_thin["local"] == thin_dtb
+    assert inner_thin["local"] == thin_box
     assert inner_thick["local"] == thick_region
     assert inner_thin["local"] != inner_thick["local"]
     assert next(c["key"] for c in thin["components"] if c["id"] == "sem").endswith(".classes.thin")
@@ -382,7 +427,7 @@ def test_bottom_left_support_is_two_thicknesses() -> None:
 
     set_key(rules, layout, inner_thick["key"], [0.2, 0.2, 0.5, 0.5])
     assert get_local(rules, layout, inner_thick["key"]) == (0.2, 0.2, 0.5, 0.5)
-    assert list(get_local(rules, layout, inner_thin["key"])) == thin_dtb
+    assert list(get_local(rules, layout, inner_thin["key"])) == thin_box
     other = "layout.slots.s-bottom-left-support.inners.thick.U"
     assert list(get_local(rules, layout, other)) == thick_region
 
@@ -493,6 +538,7 @@ if __name__ == "__main__":
     test_pair_allowed_rejects_wrong_slot()
     test_parse_sample_token_resolves_classified_slot()
     test_build_scene_rejects_illegal_pair()
+    test_build_scene_experimental_pair_needs_flag()
     test_class_box_used_for_matching_thickness()
     test_explicit_inner_overlaps_sem_without_changing_sem()
     test_thin_phonetic_edit_does_not_touch_medium()

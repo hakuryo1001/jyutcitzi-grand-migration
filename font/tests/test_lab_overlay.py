@@ -76,7 +76,7 @@ def test_scene_cells_match_variant_boxes_bare() -> None:
         _assert_close(c["cell"], by[key], f"bare {key}")
 
 
-def test_toned_nests_into_fit() -> None:
+def test_toned_keeps_unscaled_slots() -> None:
     rules, layout = _load()
     sc = build_scene(
         "baa1",
@@ -87,16 +87,14 @@ def test_toned_nests_into_fit() -> None:
         siblings=0,
     )
     assert sc["ok"] and sc["toned"]
-    fit = tuple(sc["fit"])
     for c in sc["components"]:
         if c["kind"] != "slot":
             continue
-        # cell must lie inside FIT
         cx, cy, cw, ch = c["cell"]
-        assert cx + 1e-9 >= fit[0]
-        assert cy + 1e-9 >= fit[1]
-        assert cx + cw <= fit[0] + fit[2] + 1e-9
-        assert cy + ch <= fit[1] + fit[3] + 1e-9
+        assert cx + 1e-9 >= 0.0
+        assert cy + 1e-9 >= 0.0
+        assert cx + cw <= 1.0 + 1e-9
+        assert cy + ch <= 1.0 + 1e-9
 
 
 def test_wrapped_local_to_cell() -> None:
