@@ -324,6 +324,51 @@ class JczMenuTest(unittest.TestCase):
             for item in wrapped:
                 self.assertNotIn(joiner, item["hexes"].split(), msg=row.shape.label + "x")
 
+    def test_smik_negator_packs(self) -> None:
+        """五 and 文 inside a stack both pack. The shape census never used 五."""
+        from jczspec.continuations import pack_open
+        from jczspec.johab import to_johab
+
+        parses = parse_syllable("smik")
+        self.assertEqual(
+            [p.letters for p in parses],
+            ["厶文夕", "厶五夕", "厶文子臼", "厶五子臼"],
+        )
+        joiner = f"{dedicated_joiner_cp():X}"
+        _, _, pair = _first_wrap_payload(1)
+        self.assertTrue(pair)
+        runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="smik\nsmikx\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            menus = _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+        spells = [item for item in menus.get("smik") or [] if item["type"] == "jcz_spell"]
+        wraps = [item for item in menus.get("smikx") or [] if item["type"] == "jcz_wrap"]
+        self.assertTrue(spells)
+        for parse in parses:
+            packed = pack_open(to_johab(parse))
+            self.assertIsNotNone(packed, msg=parse.letters)
+            commit = to_johab_commit(parse)
+            self.assertEqual(commit, packed, msg=parse.letters)
+            self.assertNotIn(joiner, _hexes(commit).split(), msg=parse.letters)
+            self.assertIn(_hexes(commit), [item["hexes"] for item in spells], msg=parse.letters)
+            self.assertIn(
+                _hexes(commit + pair),
+                [item["hexes"] for item in wraps],
+                msg=parse.letters,
+            )
+
     def test_sdwx_commits_selector_pair(self) -> None:
         """sdwx candidate 1 ends in the selector pair for 亻, not the hanzi or the mirror."""
         runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))

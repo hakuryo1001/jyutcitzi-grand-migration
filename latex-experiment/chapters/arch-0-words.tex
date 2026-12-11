@@ -137,23 +137,25 @@ The \textbf{design grid} is the rectangle the outlines were drawn on, frozen so 
 \section*{What is stored, and what draws it}
 \addcontentsline{toc}{section}{What is stored, and what draws it}
 
-A \textbf{seat} is one private-use character that stands for a whole closed syllable, such as \emph{baa}. It is an empty glyph, one em wide. The font's first substitution expands it into the letters. Backspace deletes the seat in one key.
+A \textbf{seat} is one private-use character that stands for a whole closed syllable, such as \emph{baa}. It is an empty glyph, one em wide. The font expands it into the letters. Backspace deletes the seat in one key. Eight shapes have a seat: \emph{c}, \emph{[v]}, \emph{[vc]}, \emph{c[v]}, \emph{c[vc]}, \emph{c[v]c}, \emph{[v]c}, and \emph{[vc]c}.
 
-A \textbf{joiner} is an empty glyph of width 0 between the letters, and again before a radical. It keeps the run in one face. A host Chinese font would otherwise start a new run and the substitution would never see the whole square.
+A \textbf{selector} is an ideographic variation selector. It extends the character it follows, so the square is one character and Backspace deletes it in one key. An unseated syllable, such as \emph{cc} or \emph{ccc[v]ccc}, is the first letter and one selector per later letter. A radical is two more selectors after the phonetic. They name the radical and nothing about its slot. The font's first substitution turns a letter selector back into the joiner plus that letter, and a radical pair back into the joiner plus the radical glyph. After that, the square is the johab sequence the rest of the rules were written for.
 
-A \textbf{mirror} is the private-use name of a radical. The committed text uses the mirror, not 亻 itself. If it used 亻, the next Chinese font in the cascade would paint 亻 at full size and split the square. The \textbf{cmap} is the font's table from characters to glyphs. It sends both 亻 and its mirror to the same full-cell radical glyph.
+A \textbf{joiner} is an empty glyph of width 0 between the letters, and again before a radical. It is what a seat and a selector expand into. It keeps the run in one face. A host Chinese font would otherwise start a new run and the substitution would never see the whole square. Text already written with the joiner still shapes.
 
-The \textbf{shaper} is the part of the operating system that reads the commit text and the font and chooses glyphs. It is allowed to substitute. It is not allowed to move anything. \textbf{Substitution} is the rule that replaces the seat, the letters, and the mirror with the placed glyphs. The same rules are stored three times, under the names applications actually look for, so a square still forms when an application ignores one of the names.
+A \textbf{mirror} is the private-use name of a radical. The \textbf{cmap} is the font's table from characters to glyphs. It sends both 亻 and its mirror to the same full-cell radical glyph, so a document that already contains the mirror still shapes. A new commit does not write the mirror. If the committed radical were 亻 itself, the next Chinese font in the cascade would paint it at full size and split the square.
+
+The \textbf{shaper} is the part of the operating system that reads the commit text and the font and chooses glyphs. It is allowed to substitute. It is not allowed to move anything. \textbf{Substitution} is the rule that replaces the selectors, the seat, and the letters with the placed glyphs. The same rules are stored three times, under the names applications actually look for, so a square still forms when an application ignores one of the names.
 
 \begin{center}
 \begin{tikzpicture}[node distance=3mm]
-  \node[sidestage, text width=27mm, font=\scriptsize] (seat) {seat\\[1pt] one character};
-  \node[sidestage, text width=27mm, font=\scriptsize, right=of seat] (join) {letters\\[1pt] and the joiner};
-  \node[sidestage, text width=27mm, font=\scriptsize, right=of join] (mir) {mirror\\[1pt] via the cmap};
-  \node[sidestage, text width=27mm, font=\scriptsize, right=of mir] (done) {placed glyphs\\[1pt] one carrier};
-  \draw[flow] (seat) -- (join);
-  \draw[flow] (join) -- (mir);
-  \draw[flow] (mir) -- (done);
+  \node[sidestage, text width=27mm, font=\scriptsize] (seat) {seat or\\[1pt] packed letters};
+  \node[sidestage, text width=27mm, font=\scriptsize, right=of seat] (sel) {selectors\\[1pt] one character};
+  \node[sidestage, text width=27mm, font=\scriptsize, right=of sel] (join) {letters\\[1pt] and the joiner};
+  \node[sidestage, text width=27mm, font=\scriptsize, right=of join] (done) {placed glyphs\\[1pt] one carrier};
+  \draw[flow] (seat) -- (sel);
+  \draw[flow] (sel) -- (join);
+  \draw[flow] (join) -- (done);
 \end{tikzpicture}
 \end{center}
-\figcap{Substitution, left to right. The shaper does each replacement. It does not move the ink. The cmap is how the mirror and the radical share an outline before that replacement runs.}
+\figcap{Substitution, left to right. Selectors make the commit one character. The shaper expands them into the joiner spelling, then into the placed glyphs. It does not move the ink.}

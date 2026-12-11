@@ -12,7 +12,7 @@ The census is the inventory this reader was built from.
 \section*{Where 言 sits today}
 \addcontentsline{toc}{section}{Where 言 sits today}
 
-言 is \ForgersPlacement. Its display mirror is \texttt{\ForgersMirror}. The input method commits the phonetic, then that mirror. The square for \emph{baa} is below. The bytes name 言. The slot is a fact about the inventory, read when the font is compiled.
+言 is \ForgersPlacement. Its display mirror is \texttt{\ForgersMirror}. Documents already stored name 言 with that mirror. The input method commits the phonetic and the selector pair. The square for \emph{baa} is below. The bytes name 言. The slot is a fact about the inventory, read when the font is compiled.
 
 \begin{center}
 \faces{\ForgersCommit}
@@ -23,7 +23,7 @@ The census is the inventory this reader was built from.
 
 To add a radical, append it under one slot and one thickness. Its mirror comes from the formula in the encoding, or from the next address in the spill pool. The pool only grows. The check refuses a second slot for the same radical, and it refuses a radical whose compatibility decomposition is a different character. Then the wrap list, the font, and the dictionaries are rebuilt. A radical that joins a class the compiler already knows inherits that class. The lookup shape stays as it is.
 
-To move a radical, change its slot or its thickness in the same file. The mirror stays. Documents already committed keep those bytes, and the next font draws them in the new place. A move from one thickness to another stays under the same operator and changes the class region, and the menu, which runs thin, then medium, then thick. A move from one slot to another changes the operator. Thin, medium, and thick start at \ForgersStartThin, \ForgersStartMedium, and \ForgersStartThick. A face may store a different share for one class on that face alone. Live shares of 言's slot: \ForgersShares.
+To move a radical, change its slot or its thickness in the same file. The mirror stays, and so does the selector pair, because neither records the slot. Documents already committed keep those bytes, and the next font draws them in the new place. A move from one thickness to another stays under the same operator and changes the class region, and the menu, which runs thin, then medium, then thick. A move from one slot to another changes the operator. Thin, medium, and thick start at \ForgersStartThin, \ForgersStartMedium, and \ForgersStartThick. A face may store a different share for one class on that face alone. Live shares of 言's slot: \ForgersShares.
 
 To remove a radical, delete it from the inventory. The next input method stops offering it. The next font stops drawing it. A document that still contains the mirror no longer forms that square. A cull kept for the record goes in \texttt{rejected.json} and stays undrawn. A radical no shipping face can draw stays in \texttt{experimental.json} until one can.
 

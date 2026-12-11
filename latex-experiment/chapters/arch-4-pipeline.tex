@@ -13,7 +13,7 @@ Take \emph{baa1} with the person radical, which is one press of \texttt{x} and t
 \begin{center}
 \begin{tikzpicture}[node distance=5mm]
   \node[sidestage] (keys) {keys\\[2pt]\footnotesize \texttt{baa}, tone 1, one \texttt{x}};
-  \node[sidestage, right=of keys] (text) {commit text\\[2pt]\footnotesize seat, tone, joiner, mirror};
+  \node[sidestage, right=of keys] (text) {commit text\\[2pt]\footnotesize seat, tone, selectors};
   \node[sidestage, below=of keys] (sub) {substitution\\[2pt]\footnotesize the seat becomes letters,\\ the letters become regions};
   \node[sidestage, right=of sub] (sq) {one square\\[2pt]\footnotesize the carrier is one em};
   \draw[flow] (keys) -- (text);
@@ -28,11 +28,22 @@ Take \emph{baa1} with the person radical, which is one press of \texttt{x} and t
   \cellframe
 \end{cellpic}
 \end{center}
-\figcap{The same commit, drawn. The seat was empty. The mirror was a private name for 亻. The square is what the substitution produced.}
+\figcap{The same commit, drawn. The seat was empty. Two selectors named 亻. The square is what the substitution produced.}
 
-A closed syllable with no radical is only the seat, plus the tone if there is one. An open cluster, such as three consonants or \emph{strengths}, has no seat. It is spelled with letters and joiners. A wrap is never a seat: the radical stays a second character, so the first backspace removes the radical and the second removes the syllable.
+A closed syllable with no radical is only the seat, plus the tone if there is one. An unseated syllable, such as three consonants or \emph{strengths}, has no seat. It is the first letter and one selector per later letter, then the tone. A wrap is those same bytes plus two selectors for the radical. The radical is not a second character.
 
-The linear candidate is the other register. It is the letters themselves, with no joiner, no ⺍, and no mirror. Ordinary Chinese characters, when the input method offers them, come last.
+\section*{Why the commit is one character}
+\addcontentsline{toc}{section}{Why the commit is one character}
+
+The joiner spelling already drew one square. It was several characters. Backspace deleted the radical, or one letter, and left a joiner that the next syllable could join. Private-use letters do not form a grapheme, so joining them with an invisible character never made them one keystroke. A mirror is a second character, which is why the radical went first.
+
+A seat already makes each of the eight closed shapes one character. The other twenty-seven shapes do not fit in the seat block. A selector extends the character it follows, and it is not a Chinese character, so the cascade does not paint it at full size. The font then expands it, and the ink is the johab square it always was.
+
+On macOS the whole square is one character. One Backspace deletes it, copy takes all of it, and the next syllable does not fuse into it. That was measured for all twenty-seven unseated shapes, tones 0 through 8, with no radical and with every radical. The ink matches the joiner spelling, because the first substitutions rewrite a letter selector to the joiner plus that letter, and a radical pair to the joiner plus the radical glyph.
+
+Text already stored as a joiner plus a mirror still loses the radical on the first Backspace. An application that deletes one code point per key still splits a selector sequence. A preview that does not run the substitution draws the pieces in a row.
+
+The linear candidate is the other register. It is the letters themselves, with no joiner, no ⺍, and no selectors. Ordinary Chinese characters, when the input method offers them, come last.
 
 \section*{The order of the substitutions}
 \addcontentsline{toc}{section}{The order of the substitutions}
@@ -40,8 +51,9 @@ The linear candidate is the other register. It is the letters themselves, with n
 The rules are stored three times, because applications do not agree on which substitution list they run. Inside each list the order is the order that keeps a short rule from eating a long one.
 
 \begin{enumerate}[leftmargin=1.4em, itemsep=0.45em]
+\item The selectors are rewritten, before anything else. A letter selector becomes the joiner plus that letter. A radical pair becomes the joiner plus the radical glyph. A selector left on its own draws nothing. After this step the commit is the joiner spelling the rest of the rules were written for.
 \item The seat expands. A toneful seat expands first, so the tone is not swallowed, and a toneless seat expands second. After this step a seat and a spelling are the same sequence of letters and joiners.
-\item Long patterns before short ones. A cluster is recognised before a stack, a stack of three before a stack of two, then a remaining-axis square, then a unary, then a wrap. Each letter is replaced in place by the glyph for its region. The mirror is replaced by the radical glyph, which is the carrier.
+\item Long patterns before short ones. A cluster is recognised before a stack, a stack of three before a stack of two, then a remaining-axis square, then a unary, then a wrap. Each letter is replaced in place by the glyph for its region. The radical glyph is replaced by its placed form, which is the carrier.
 \item A letter plus a tone, with no joiner, comes last, and only when a radical does not follow. The joiner is invisible to some shapers, and an earlier rule of this kind used to treat a wrapped square as a bare letter plus a tone.
 \item A bare toneless dual may become one precomposed glyph, the two region-glyphs drawn as a single outline. That is a cache for the pairs people type all day. The cache refuses a tone, a remaining-axis form, and a wrap, so it cannot eat them. Those stay a sequence of overlaid glyphs.
 \end{enumerate}

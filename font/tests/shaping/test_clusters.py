@@ -11,6 +11,7 @@ REPO = PKG.parent
 sys.path.insert(0, str(REPO))
 
 from jczspec import parse_syllable, to_johab
+from jczspec.selectors import pair_for
 from jczspec.syllable_seat import to_johab_commit
 
 try:
@@ -134,6 +135,34 @@ def main() -> int:
             ok = len(cf) == 1
             print(("  PASS" if ok else "  FAIL"), "CFString ranges", cf)
             fails += not ok
+    # Both letters of smik stack. 文 readings and 五 readings, bare and
+    # wrapped, are each one grapheme. 八 and 貝 share 五's selector.
+    print("smik (文 and 五 in the stack)")
+    parses = parse_syllable("smik")
+    got = [p.letters for p in parses]
+    want = ["厶文夕", "厶五夕", "厶文子臼", "厶五子臼"]
+    if got != want:
+        print("  FAIL smik readings", got)
+        fails += 1
+    wraps = [("", None)] + [(pair_for(ch), ch) for ch in ("八", "貝")]
+    for p in parse_syllable("smik"):
+        for pair, radical in wraps:
+            commit = to_johab_commit(p) + (pair or "")
+            c_commit = clusters_py(commit)
+            label = p.letters + ("" if radical is None else " " + radical)
+            ok = len(c_commit) == 1 and "\U0010F056" not in commit
+            print(
+                ("  PASS" if ok else "  FAIL"),
+                label,
+                f"clusters={len(c_commit)}",
+                " ".join(f"U+{ord(ch):04X}" for ch in commit),
+            )
+            fails += not ok
+            cf = clusters_cf(commit)
+            if cf is not None:
+                ok_cf = len(cf) == 1
+                print(("  PASS" if ok_cf else "  FAIL"), "CFString ranges", cf)
+                fails += not ok_cf
     print("failures:", fails)
     return 1 if fails else 0
 

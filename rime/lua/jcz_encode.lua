@@ -43,50 +43,100 @@ local function tokenize_cons(roman)
   return tokens
 end
 
-local function tokens_to_glyphs(tokens)
-  local use_wu = #tokens >= 2
+local function copy_glyphs(src)
   local out = {}
-  for _, t in ipairs(tokens) do
-    if t == "m" and use_wu then
-      out[#out + 1] = D.SYLLABIC_M
-    else
-      out[#out + 1] = D.cons_letters[t]
-    end
+  for i, g in ipairs(src) do
+    out[i] = g
   end
   return out
 end
 
-local function onset_letters(roman)
+-- One atom keeps m as 文. Two or three atoms offer 文 and 五 at every m.
+-- Order: all 文, all 五, then mixed, rightmost m changing first.
+local function stack_readings(tokens)
+  local base = {}
+  for i, t in ipairs(tokens) do
+    base[i] = D.cons_letters[t]
+  end
+  if #tokens < 2 then
+    return { base }
+  end
+  local m_at = {}
+  for i, t in ipairs(tokens) do
+    if t == "m" then
+      m_at[#m_at + 1] = i
+    end
+  end
+  if #m_at == 0 then
+    return { base }
+  end
+  local readings = {}
+  local function walk(pos, row)
+    if pos > #m_at then
+      readings[#readings + 1] = copy_glyphs(row)
+      return
+    end
+    local idx = m_at[pos]
+    row[idx] = D.cons_letters["m"]
+    walk(pos + 1, row)
+    row[idx] = D.SYLLABIC_M
+    walk(pos + 1, row)
+  end
+  walk(1, base)
+  local ordered = { readings[1], readings[#readings] }
+  for i = 2, #readings - 1 do
+    ordered[#ordered + 1] = readings[i]
+  end
+  return ordered
+end
+
+local function tokens_to_glyphs(tokens)
+  return copy_glyphs(stack_readings(tokens)[1])
+end
+
+local function onset_readings(roman)
   if roman == "" then
-    return {}
+    return { {} }
   end
   local exact = D.onsets[roman]
   if exact then
-    local copy = {}
-    for i, g in ipairs(exact) do
-      copy[i] = g
-    end
-    return copy
+    return { copy_glyphs(exact) }
   end
   local tokens = tokenize_cons(roman)
   if not tokens or #tokens < 1 or #tokens > 3 then
     return nil
   end
-  return tokens_to_glyphs(tokens)
+  return stack_readings(tokens)
+end
+
+local function onset_letters(roman)
+  local readings = onset_readings(roman)
+  if not readings then
+    return nil
+  end
+  return copy_glyphs(readings[1])
+end
+
+local function coda_readings(roman)
+  if roman == "" then
+    return { {} }
+  end
+  if D.whole_slot[roman] then
+    return { { D.cons_letters[roman] } }
+  end
+  local tokens = tokenize_cons(roman)
+  if not tokens or #tokens < 1 or #tokens > 3 then
+    return nil
+  end
+  return stack_readings(tokens)
 end
 
 local function coda_letters(roman)
-  if roman == "" then
-    return {}
-  end
-  if D.whole_slot[roman] then
-    return { D.cons_letters[roman] }
-  end
-  local tokens = tokenize_cons(roman)
-  if not tokens or #tokens < 1 or #tokens > 3 then
+  local readings = coda_readings(roman)
+  if not readings then
     return nil
   end
-  return tokens_to_glyphs(tokens)
+  return copy_glyphs(readings[1])
 end
 
 local function split_onset(body)
@@ -113,7 +163,42 @@ local function longest_final(remainder)
   return "", remainder
 end
 
-local function make_parse(onset_r, final_r, coda_r, tone_digit, replace_r)
+local function column_kind(onset, nuc, coda)
+  if #onset == 0 and nuc ~= "" and #coda == 0 then
+    return "standalone"
+  end
+  if #onset == 1 and nuc ~= "" and #coda == 0 then
+    return "classical"
+  end
+  if nuc == "" and #onset == 1 and #coda == 0 then
+    return "standalone"
+  end
+  return "extended"
+end
+
+-- All-文 pair, then all-五 pair, then the remaining combinations.
+local function ordered_pairs(onsets, codas)
+  local pairs = {}
+  local seen = {}
+  local function add(onset, coda)
+    local key = table.concat(onset, "\0") .. "|" .. table.concat(coda, "\0")
+    if seen[key] then
+      return
+    end
+    seen[key] = true
+    pairs[#pairs + 1] = { onset, coda }
+  end
+  add(onsets[1], codas[1])
+  add(onsets[2] or onsets[1], codas[2] or codas[1])
+  for _, onset in ipairs(onsets) do
+    for _, coda in ipairs(codas) do
+      add(onset, coda)
+    end
+  end
+  return pairs
+end
+
+local function make_parses(onset_r, final_r, coda_r, tone_digit, replace_r)
   if replace_r and #onset_r > 1 and onset_r:sub(-1) == "r" then
     onset_r = onset_r:sub(1, -2) .. "w"
   end
@@ -127,54 +212,53 @@ local function make_parse(onset_r, final_r, coda_r, tone_digit, replace_r)
   if is_syllabic then
     local letter = onset_r == "m" and D.SYLLABIC_M or D.SYLLABIC_NG
     return {
-      onset = {},
-      nucleus = letter,
-      coda = {},
-      tone = tone,
-      is_syllabic = true,
-      kind = "syllabic",
+      {
+        onset = {},
+        nucleus = letter,
+        coda = {},
+        tone = tone,
+        is_syllabic = true,
+        kind = "syllabic",
+      },
     }
   end
 
-  local onset = onset_letters(onset_r)
-  if onset == nil then
-    return nil
+  local onsets = onset_readings(onset_r)
+  if onsets == nil then
+    return {}
   end
   local nuc = ""
   if final_r ~= "" then
     nuc = D.finals[final_r]
     if not nuc then
-      return nil
+      return {}
     end
   end
-  local coda = coda_letters(coda_r)
-  if coda == nil then
-    return nil
+  local codas = coda_readings(coda_r)
+  if codas == nil then
+    return {}
   end
-  if #onset > 3 or #coda > 3 then
-    return nil
+  if #onsets[1] > 3 or #codas[1] > 3 then
+    return {}
   end
-  if #onset == 0 and nuc == "" and #coda == 0 then
-    return nil
-  end
-
-  local kind = "extended"
-  if #onset == 0 and nuc ~= "" and #coda == 0 then
-    kind = "standalone"
-  elseif #onset == 1 and nuc ~= "" and #coda == 0 then
-    kind = "classical"
-  elseif nuc == "" and #onset == 1 and #coda == 0 then
-    kind = "standalone"
+  if #onsets[1] == 0 and nuc == "" and #codas[1] == 0 then
+    return {}
   end
 
-  return {
-    onset = onset,
-    nucleus = nuc,
-    coda = coda,
-    tone = tone,
-    is_syllabic = false,
-    kind = kind,
-  }
+  local out = {}
+  for _, pair in ipairs(ordered_pairs(onsets, codas)) do
+    local onset = copy_glyphs(pair[1])
+    local coda = copy_glyphs(pair[2])
+    out[#out + 1] = {
+      onset = onset,
+      nucleus = nuc,
+      coda = coda,
+      tone = tone,
+      is_syllabic = false,
+      kind = column_kind(onset, nuc, coda),
+    }
+  end
+  return out
 end
 
 local function parse_key(p)
@@ -204,8 +288,7 @@ function M.parse_syllable(syllable, dual)
     local tone_digit = nil
     if rest == "" or rest:match("^%d$") then
       tone_digit = rest ~= "" and rest or nil
-      local p = make_parse("h", "ng", "", tone_digit, false)
-      return p and { p } or {}
+      return make_parses("h", "ng", "", tone_digit, false)
     end
   end
 
@@ -217,8 +300,7 @@ function M.parse_syllable(syllable, dual)
   end
 
   if body == "m" or body == "ng" then
-    local p = make_parse(body, "", "", tone_digit, false)
-    return p and { p } or {}
+    return make_parses(body, "", "", tone_digit, false)
   end
 
   local onset_r, rem = split_onset(body)
@@ -238,14 +320,34 @@ function M.parse_syllable(syllable, dual)
     end
   end
 
-  local primary = make_parse(onset_r, final_r, coda_r, tone_digit, true)
-  add(primary)
+  local primary = make_parses(onset_r, final_r, coda_r, tone_digit, true)
+  for _, p in ipairs(primary) do
+    add(p)
+  end
 
   if dual and final_r ~= "" and D.vc_split[final_r] then
     local sp = D.vc_split[final_r]
     if not D.skip_split_v[sp.v] and D.finals[sp.v] then
-      local alt = make_parse(onset_r, sp.v, sp.coda .. coda_r, tone_digit, true)
-      add(alt)
+      local alt = make_parses(onset_r, sp.v, sp.coda .. coda_r, tone_digit, true)
+      local primary_cols = {}
+      for _, p in ipairs(primary) do
+        local col = table.concat(p.onset, ",")
+          .. "|"
+          .. (p.nucleus or "")
+          .. "|"
+          .. table.concat(p.coda, ",")
+        primary_cols[col] = true
+      end
+      for _, p in ipairs(alt) do
+        local col = table.concat(p.onset, ",")
+          .. "|"
+          .. (p.nucleus or "")
+          .. "|"
+          .. table.concat(p.coda, ",")
+        if not primary_cols[col] then
+          add(p)
+        end
+      end
     end
   end
 

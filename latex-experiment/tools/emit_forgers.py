@@ -259,9 +259,9 @@ def main() -> None:
     sys.path.insert(0, str(REPO))
     sys.path.insert(0, str(REPO / "font"))
     from build.splits import starting_ratio
-    from jczspec.encoding import joiner_cp
     from jczspec.ids import import_ids, to_ids
     from jczspec.parse import parse_syllable
+    from jczspec.selectors import pair_for
     from jczspec.semanophores import load_classified_inventory
     from jczspec.syllable_seat import to_johab_commit
     from jczspec.wrap_encode import encode_semanophore
@@ -281,7 +281,10 @@ def main() -> None:
     mirror = encode_semanophore(WORKED)
     mirror_hex = f"U+{ord(mirror):04X}"
     parse = parse_syllable(SYLLABLE)[0]
-    commit = to_johab_commit(parse) + chr(joiner_cp()) + mirror
+    pair = pair_for(WORKED)
+    if not pair:
+        raise SystemExit(f"{WORKED} has no selector pair")
+    commit = to_johab_commit(parse) + pair
     commit_hex = " ".join(f"U+{ord(c):04X}" for c in commit)
     ids = to_ids(parse, wrapped_semanophore=WORKED)
     bare = import_ids(ids)
