@@ -52,7 +52,7 @@ Unary squares (a lone vowel, a lone final, or a lone consonant) are headed by �
 
 ## Semanophores
 
-The shipping list is [`data/semanophores/all.json`](../data/semanophores/all.json). It is the only inventory: add a radical, move its slot or thickness, or remove it by editing that file. A removed radical leaves the input method and the next font. An initial's axis stays the `idc` field of [`spec/letters.json`](../spec/letters.json) and does not move with a font revision. This page is the contract. [encoding.md](encoding.md) restates it for the byte layout.
+The shipping list is [`data/semanophores/all.json`](../data/semanophores/all.json). It is the only inventory: add a radical, move its slot or thickness, or remove it by editing that file. A removed radical leaves the input method and the next font. An initial's axis stays the `idc` field of [`spec/letters.json`](../spec/letters.json) and does not move with a font revision. This page is the contract. [encoding.md](encoding.md) restates it for the byte layout. The forger's walkthrough, with the live census and the live rectangles, is [forgers.md](forgers.md).
 
 The axes that are code, and stay code, are these. Unary is always ⺍ on top. A classical dual uses the initial's own axis: 比 is top–bottom, 并 is left–right, from `INITIAL_MODE` and the `idc` field of [`spec/letters.json`](../spec/letters.json). Nucleus-plus-coda is always side by side. Consonant stacks are always vertical. A remaining-axis coda is always the right column. Those choices select the template (`U`, `D-TB`, `D-LR`, `NC`, `CO`, `RA`, `CC`). They are not numbers in a face's `designed.json`.
 

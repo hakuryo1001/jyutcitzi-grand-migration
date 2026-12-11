@@ -333,9 +333,13 @@ def reachable_thickness_map(
 ) -> tuple[dict[tuple[str, str], list[str]], list[tuple[str, str, str]]]:
     """(wrap, thickness) → radicals that have an outline; plus dropped triples."""
     try:
+        from build.inventory_path import inventory_path
         from jczspec.semanophores import thickness_for as _thickness_for
     except Exception:  # pragma: no cover
-        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+        def _thickness_for(char: str, wrap: str, path=None) -> str | None:  # type: ignore
+            return None
+
+        def inventory_path():  # type: ignore
             return None
 
     present: dict[tuple[str, str], list[str]] = {}
@@ -345,7 +349,7 @@ def reachable_thickness_map(
         ch = s.get("char")
         if not w or not ch:
             continue
-        th = _thickness_for(ch, w)
+        th = _thickness_for(ch, w, inventory_path())
         if not th:
             continue
         if atom_ok is not None and not atom_ok(ch):
@@ -855,14 +859,18 @@ def variants_for_inventory(
             name_map[logical] = phys
 
     try:
+        from build.inventory_path import inventory_path
         from jczspec.semanophores import thickness_for as _thickness_for
     except Exception:  # pragma: no cover
-        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+        def _thickness_for(char: str, wrap: str, path=None) -> str | None:  # type: ignore
+            return None
+
+        def inventory_path():  # type: ignore
             return None
 
     for s in sl["semanophores"]:
         w = s["wrap"]
-        th = _thickness_for(s["char"], w)
+        th = _thickness_for(s["char"], w, inventory_path())
         box = SEM_OVERRIDES.get((s["char"], w))
         if box is None and th:
             box = CLASS_SEM.get((w, th))

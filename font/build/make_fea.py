@@ -86,6 +86,7 @@ def generate_fea(
     *,
     skip_seats: bool = False,
     atom_ok: Callable[[str], bool] | None = None,
+    seat_available: set[str] | None = None,
 ) -> str:
     templates = templates or ["U", "D-LR", "D-TB", "RA", "NC", "CO", "CC"]
     wrap_classes = wrap_classes or ["full", "s-left", "s-top"]
@@ -117,9 +118,13 @@ def generate_fea(
         lines.append(f"@C_LR = [{' '.join(atom_glyph(a) for a in c_lr)}];")
 
     try:
+        from build.inventory_path import inventory_path
         from jczspec.semanophores import thickness_for as _thickness_for
     except Exception:  # pragma: no cover
-        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+        def _thickness_for(char: str, wrap: str, path=None) -> str | None:  # type: ignore
+            return None
+
+        def inventory_path():  # type: ignore
             return None
 
     # @SEM_<wrap> for non-split wraps; @SEM_<wrap>_<thickness> for split wraps.
@@ -129,7 +134,7 @@ def generate_fea(
         w = s["wrap"]
         gname = f"jcz.sem.{s['cp']:04X}.{w}"
         by_wrap.setdefault(w, []).append((gname, s["cp"]))
-        th = _thickness_for(s["char"], w)
+        th = _thickness_for(s["char"], w, inventory_path())
         if th:
             by_wrap_th.setdefault((w, th), []).append((gname, s["cp"]))
     for w, ns in by_wrap.items():
@@ -915,7 +920,7 @@ def generate_fea(
     if not skip_seats:
         from build.seat_fea import generate_seat_fea, seat_fea_feature_prefix
 
-        seat_block = generate_seat_fea()
+        seat_block = generate_seat_fea(available=seat_available)
         lines.append(seat_block)
 
     for feat in ("ccmp", "liga", "rlig"):

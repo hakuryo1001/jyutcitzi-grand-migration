@@ -1455,12 +1455,18 @@ def compile_real(
         if m is not None and m not in cmap:
             cmap[int(m)] = gname
 
-    skip_seats = bool(sl.get("skip_seats") or sl.get("lab_slice"))
+    # seat_only_present: a slice that still wants the closed-set commit for the
+    # letters it drew. Shipping manifests leave the flag unset.
+    seat_only_present = bool(sl.get("seat_only_present"))
+    skip_seats = bool(sl.get("skip_seats") or sl.get("lab_slice")) and not seat_only_present
+    seat_available = set(glyphs) if seat_only_present else None
     seat_n = 0
     if not skip_seats:
         from build.seat_fea import register_seat_glyphs
 
-        seat_n = register_seat_glyphs(glyphs, adv, order, cmap)
+        seat_n = register_seat_glyphs(
+            glyphs, adv, order, cmap, available=seat_available
+        )
 
     if "space" not in glyphs:
         glyphs["space"] = empty_glyph()
@@ -1475,6 +1481,7 @@ def compile_real(
         tones,
         skip_seats=skip_seats,
         atom_ok=_atom_has_outline,
+        seat_available=seat_available,
     )
     fbld = FontBuilder(UPM, isTTF=True)
     fbld.setupGlyphOrder(order)

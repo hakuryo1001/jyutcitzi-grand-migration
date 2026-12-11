@@ -136,7 +136,7 @@ Most of that count is phonetic variants, then the 9,102 empty seats, then one se
 
 **Bare duals are precomposed, everything else is an overlay.** The cache is one glyph per classical pair and makes the common case a single advance with no chain. It cannot represent a tone or a wrap, so those stay overlays, and the liga is wrapped in ignore rules so it does not eat them. Growing the cache to cover wraps was tried and removed. Growing it to cover the extended templates would approach one glyph per square, which is the cartesian product this builder exists to avoid.
 
-**The inventory is `all.json`.** Adding, moving, or removing a radical is an edit to that file, then `enumerate-wraps` and a rebuild. A removed radical leaves the input method and the next font. Old documents that committed its mirror no longer form that square. Glyph count follows the live list.
+**The inventory is `all.json`.** Adding, moving, or removing a radical is an edit to that file, then `enumerate-wraps` and a rebuild. A removed radical leaves the input method and the next font. Old documents that committed its mirror no longer form that square. Glyph count follows the live list. The forger's reading of that edit, of old text under a later inventory, and of the rectangle a foundry draws in, is [forgers.md](forgers.md). The architecture book carries the same three chapters, refilled when the reader is rebuilt.
 
 ## What is done
 
