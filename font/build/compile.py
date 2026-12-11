@@ -127,6 +127,12 @@ def compile_slice(sl: dict, out: Path, family: str = "JCZ Johab Slice") -> Path:
         else:
             add(name, shape, box, 0)
 
+    from jczspec.selectors import selector_codepoints
+
+    for cp, name in selector_codepoints(sl["semanophores"]):
+        if name not in glyphs:
+            add(name, advance=0, cp=cp)
+
     fea = generate_fea(
         sl["consonants"], sl["finals"], sl["semanophores"],
         sl.get("templates"), sl.get("wrap_classes"),

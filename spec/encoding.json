@@ -1,6 +1,12 @@
 {
-  "edition": 1,
-  "note": "Normative private-use allocation for Jyutcitzi, edition 1. BMP private use is unused, so goetsu-siauzy (U+F021–U+F545) is never touched. Formula rows, reserved spans, the spill pool, the letter block, and the x-ladder live here. Code loads this file; it does not hard-code the numbers.",
+  "edition": 2,
+  "note": "Normative private-use allocation for Jyutcitzi, edition 2. BMP private use is unused, so goetsu-siauzy (U+F021–U+F545) is never touched. Formula rows, reserved spans, the spill pool, the letter block, and the x-ladder live here. Edition 2 adds the radical selector pair in radical_selectors.json. Code loads this file; it does not hard-code the numbers.",
+  "selectors": {
+    "start": "0xE0100",
+    "count": 240,
+    "table": "radical_selectors.json",
+    "note": "Ideographic variation selectors. Index i is the ordered pair (i // count, i % count) from this start. One index per radical, independent of slot and thickness. Assignments are append-only. The joiner plus display mirror still shapes."
+  },
   "mirror_blocks": [
     {"name": "unified", "start": "0x4E00", "end": "0x9FFF", "base": "0xF732B"},
     {"name": "ext-a", "start": "0x3400", "end": "0x4DBF", "base": "0xFC52B"},

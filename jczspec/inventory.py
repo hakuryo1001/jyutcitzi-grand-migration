@@ -31,7 +31,7 @@ ONSETS: dict[str, list[str]] = {
 }
 
 # Atomic roman → glyph. Digraph atoms: ng (stack); gw/kw (whole onset/coda only).
-# Default m is 文; multi-atom stacks remap m → 五 in _tokens_to_glyphs.
+# Default m is 文. A stack of 2–3 atoms offers 文 and 五 at each m.
 CONS_LETTERS: dict[str, str] = {
     "b": "比",
     "p": "并",
@@ -307,46 +307,80 @@ def _tokenize(roman: str) -> list[str] | None:
     return tokens
 
 
+def stack_readings(tokens: list[str]) -> list[list[str]]:
+    """Glyph lists for one consonant slot.
+
+    One atom keeps m as 文. Two or three atoms offer 文 and 五 at every m.
+    Order is all 文, then all 五, then the mixed assignments, with the
+    rightmost m changing first.
+    """
+    base = [CONS_LETTERS[t] for t in tokens]
+    if len(tokens) < 2:
+        return [base]
+    m_at = [i for i, t in enumerate(tokens) if t == "m"]
+    if not m_at:
+        return [base]
+    readings: list[list[str]] = []
+
+    def walk(pos: int, row: list[str]) -> None:
+        if pos == len(m_at):
+            readings.append(list(row))
+            return
+        idx = m_at[pos]
+        row[idx] = CONS_LETTERS["m"]
+        walk(pos + 1, row)
+        row[idx] = SYLLABIC_M
+        walk(pos + 1, row)
+
+    walk(0, base)
+    ordered = [readings[0], readings[-1]]
+    ordered.extend(readings[1:-1])
+    return ordered
+
+
 def _tokens_to_glyphs(tokens: list[str]) -> list[str]:
-    """Map tokens to glyphs; m → 五 when the stack has 2+ atoms."""
-    use_wu = len(tokens) >= 2
-    out: list[str] = []
-    for t in tokens:
-        if t == "m" and use_wu:
-            out.append(SYLLABIC_M)
-        else:
-            out.append(CONS_LETTERS[t])
-    return out
+    """First stack reading. Every m is 文."""
+    return list(stack_readings(tokens)[0])
+
+
+def onset_readings(roman: str) -> list[list[str]] | None:
+    """Every legal onset letter list. None if the romanization cannot be a slot."""
+    if roman == "":
+        return [[]]
+    if roman in ONSETS:
+        return [list(ONSETS[roman])]
+    tokens = _tokenize(roman)
+    if tokens is None or not (1 <= len(tokens) <= 3):
+        return None
+    return stack_readings(tokens)
 
 
 def onset_letters(roman: str) -> list[str] | None:
-    """Map onset romanization to letter list (≤3 atoms). Returns None if unparseable."""
+    """First onset reading (≤3 atoms). Returns None if unparseable."""
+    readings = onset_readings(roman)
+    if readings is None:
+        return None
+    return list(readings[0])
+
+
+def coda_readings(roman: str) -> list[list[str]] | None:
+    """Every legal coda letter list. None if the romanization cannot be a slot."""
     if roman == "":
-        return []
-
-    # Exact ONSETS entry (singles, whole-slot gw/kw, wl).
-    if roman in ONSETS:
-        return list(ONSETS[roman])
-
+        return [[]]
+    if roman in _WHOLE_SLOT_CONS:
+        return [[CONS_LETTERS[roman]]]
     tokens = _tokenize(roman)
     if tokens is None or not (1 <= len(tokens) <= 3):
         return None
-    return _tokens_to_glyphs(tokens)
+    return stack_readings(tokens)
 
 
 def coda_letters(roman: str) -> list[str] | None:
-    """Map coda romanization to letter list (≤3 atoms)."""
-    if roman == "":
-        return []
-
-    # Whole-slot digraphs (same as exact ONSETS for onset).
-    if roman in _WHOLE_SLOT_CONS:
-        return [CONS_LETTERS[roman]]
-
-    tokens = _tokenize(roman)
-    if tokens is None or not (1 <= len(tokens) <= 3):
+    """First coda reading (≤3 atoms)."""
+    readings = coda_readings(roman)
+    if readings is None:
         return None
-    return _tokens_to_glyphs(tokens)
+    return list(readings[0])
 
 
 def final_letter(roman: str) -> str | None:

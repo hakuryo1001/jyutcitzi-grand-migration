@@ -11,6 +11,7 @@ REPO = PKG.parent
 sys.path.insert(0, str(PKG))
 
 from jczspec import parse_syllable, to_ids, to_johab
+from jczspec.continuations import pack_open
 from jczspec.inventory import TONE_ATOMS
 from jczspec.johab import JCZ_JOINER_ZWJ, dedicated_joiner_cp, seats
 from jczspec.syllable_seat import (
@@ -23,8 +24,17 @@ from jczspec.syllable_seat import (
 )
 
 CASES = [
-    "kis", "paas", "baa", "baa1", "ei", "aai", "mwui", "m", "sdwenfs", "sm", "zzz",
+    "kis", "paas", "baa", "baa1", "ei", "aai", "mwui", "m", "sdwenfs", "sm", "smik", "mm", "zzz",
 ]
+
+# Stacks offer every m as 文, then as 五, then mixed. Lone m stays 五.
+READING_ORDER = {
+    "m": ["五"],
+    "sm": ["厶文", "厶五"],
+    "mwui": ["文禾会", "五禾会"],
+    "mm": ["文文", "五五", "文五", "五文"],
+    "smik": ["厶文夕", "厶五夕", "厶文子臼", "厶五子臼"],
+}
 
 TONE_SET = set(TONE_ATOMS)
 
@@ -56,7 +66,13 @@ def main() -> int:
     fails = 0
     ded = chr(dedicated_joiner_cp())
     for syl in CASES:
-        for p in parse_syllable(syl):
+        parses = parse_syllable(syl)
+        if syl in READING_ORDER:
+            got = [p.letters for p in parses]
+            ok_order = got == READING_ORDER[syl]
+            fails += not ok_order
+            print(("PASS" if ok_order else "FAIL"), "readings", syl, got)
+        for p in parses:
             j = to_johab(p)
             ids = to_ids(p)
             atoms = split_johab(j)
@@ -106,8 +122,17 @@ def main() -> int:
                     len(commit),
                 )
             else:
-                # extended: commit == spelling
-                ok_ext = to_johab_commit(p) == to_johab(p)
+                # Unseated: first letter, one continuation selector per later
+                # letter, then the tone. Every phonetic letter has a selector,
+                # including 五, so a joiner spelling is not a commit.
+                spelled = to_johab(p)
+                packed = pack_open(spelled)
+                commit = to_johab_commit(p)
+                ok_ext = (
+                    packed is not None
+                    and commit == packed
+                    and ded not in commit
+                )
                 fails += not ok_ext
                 print(("PASS" if ok_ext else "FAIL"), "ext", syl)
 

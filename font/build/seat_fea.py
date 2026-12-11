@@ -63,18 +63,42 @@ def iter_seat_rules(available: set[str] | None = None):
         yield cp, seat_glyph_name(cp), gnames
 
 
-def generate_seat_fea(available: set[str] | None = None) -> str:
-    """Two lookups: expand seat→letters+J; toned context keeps following @T."""
+def generate_seat_fea(
+    available: set[str] | None = None,
+    *,
+    sem_any: bool = True,
+) -> str:
+    """Expand seats, after dropping a wrap joiner whose radical was deleted.
+
+    ``DROP_DANGLING_JOINER`` is defined before ``SEAT_EXPAND`` on purpose.
+    HarfBuzz applies a feature's lookups in lookup-index order, so a joiner
+    rule defined later never sees the seat glyphs.
+    """
     seat_names: list[str] = []
     plain_rules: list[str] = []
     for _cp, sname, gnames in iter_seat_rules(available):
         seat_names.append(sname)
         plain_rules.append(f"  sub {sname} by {' '.join(gnames)};")
 
+    # Ignore a real wrap (joiner + radical). Otherwise delete a joiner that
+    # sits on a seat, or between a finished letter cluster and the next seat.
+    drop = [
+        "lookup DROP_DANGLING_JOINER {",
+    ]
+    if sem_any:
+        drop.append("  ignore sub @SEATS jcz.J' @SEM_ANY;")
+        drop.append("  ignore sub @SEATS @T jcz.J' @SEM_ANY;")
+    drop.extend([
+        "  sub @SEATS jcz.J' by NULL;",
+        "  sub @SEATS @T jcz.J' by NULL;",
+        "  sub jcz.J' @SEATS by NULL;",
+        "} DROP_DANGLING_JOINER;",
+    ])
     out = [
         "",
         "# --- Algebraic closed-set seats ---",
         f"@SEATS = [{' '.join(seat_names)}];",
+        *drop,
         "lookup SEAT_EXPAND {",
     ]
     out.extend(plain_rules)

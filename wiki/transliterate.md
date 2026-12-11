@@ -7,7 +7,7 @@ CLI under [`transliterate/`](../transliterate/) converts Honzi / Latin Cantonese
 | `-m` | Output |
 | --- | --- |
 | `ids` (default) | IDS sequences |
-| `johab` | SPUA-B letters + ZWJ |
+| `johab` | The joiner spelling: SPUA-B letters plus `U+10F056`. This is what the font expands a commit into. It is not what the IME inserts. The IME commit is in [writing.md](writing.md) |
 
 `font` (precomposed seats) and `web` (middle-dot) modes are removed.
 

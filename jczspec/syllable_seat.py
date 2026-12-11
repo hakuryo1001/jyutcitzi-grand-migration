@@ -250,15 +250,22 @@ def to_johab_commit(
     *,
     wrapped_semanophore: str | None = None,
 ) -> str:
-    """IME commit form: seat(+Mn) for closed set; letters+live joiner(+Mn) otherwise.
+    """IME commit form.
 
-    Wraps are never seated.
+    A closed-set phonetic is one seat, plus the tone when there is one.
+    An unseated phonetic is the first letter, one continuation selector per
+    later letter, then the tone. The radical pair, when there is one, is
+    appended by the IME after this phonetic. Wraps are never seated.
     """
     if wrapped_semanophore:
         return to_johab(parse, wrapped_semanophore=wrapped_semanophore)
     seat = compose(parse)
     if seat is None:
-        return to_johab(parse)
+        spelled = to_johab(parse)
+        from .continuations import pack_open
+
+        packed = pack_open(spelled)
+        return spelled if packed is None else packed
     if parse.tone:
         return seat + parse.tone
     return seat

@@ -478,6 +478,7 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
     thin → medium → thick in file order, each with the VS for that slot.
     """
     from jczspec.ids import WRAP_IDC
+    from jczspec.selectors import pair_for
     from jczspec.semanophores import load_classified_inventory
     from jczspec.wrap_encode import mirror_cp
 
@@ -490,7 +491,6 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
         items: list[dict] = []
         for rec in slot_info.get("records") or []:
             char = rec["char"]
-            vs = ""
             m = mirror_cp(ord(char)) if len(char) == 1 else None
             if m is None:
                 from jczspec.wrap_encode import MissingMirror
@@ -498,11 +498,16 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
                 raise MissingMirror(
                     f"no display mirror for {char!r} (U+{ord(char):04X})"
                 )
-            display = chr(m) if m is not None else char
+            pair = pair_for(char) if len(char) == 1 else None
+            if not pair:
+                raise RuntimeError(
+                    f"no selector pair for {char!r} (U+{ord(char):04X})"
+                )
+            display = chr(m)
             item = {
                 "char": char,
                 "display": display,
-                "vs": vs,
+                "vs": pair,
                 "wrap": wrap,
                 "idc": idc,
             }
@@ -514,10 +519,9 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
 
 def _emit_wrap_item_lua(r: dict) -> str:
     vs = r.get("vs") or ""
-    vs_expr = f'"\\u{{{ord(vs):04X}}}"' if vs else '""'
     return (
         f"{{char={_lua_str(r['char'])}, display={_lua_str(r.get('display') or r['char'])}, "
-        f'vs={vs_expr}, wrap="{r["wrap"]}", idc="{r["idc"]}"}}'
+        f"vs={_lua_str(vs)}, wrap={_lua_str(r['wrap'])}, idc={_lua_str(r['idc'])}}}"
     )
 
 
@@ -703,6 +707,19 @@ def write_spell_data_lua() -> None:
     lines.append("M.seat_unary_i = {")
     for i, u in enumerate(idx["unary_letters"]):
         lines.append(f"  [{_lua_str(u)}] = {i},")
+    lines.append("}")
+    lines.append("")
+
+    from jczspec.continuations import mark_for_cp
+
+    lines.append("M.continuation = {")
+    for atom, cp in sorted(seat_map.items(), key=lambda kv: kv[1]):
+        if atom == "__DEDICATED_JOINER__":
+            continue
+        mark = mark_for_cp(cp)
+        if mark is None:
+            continue
+        lines.append(f"  [{cp}] = {mark},")
     lines.append("}")
     lines.append("")
 

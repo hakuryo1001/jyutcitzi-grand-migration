@@ -61,7 +61,7 @@ Letter fit then decides how much of a letter's own drawing counts, which is the 
 \section*{The input method and the shaper share the last step}
 \addcontentsline{toc}{section}{The input method and the shaper share the last step}
 
-The input method does not place ink. It writes the commit text: a seat when the syllable is in the closed set, otherwise the letters and the joiner, then a tone mark if there is one, then the joiner and the mirror if there is a radical. The shaper reads that text against the face and substitutes the placed glyphs. The cursor advances once, because only the carrier has a width.
+The input method does not place ink. It writes the commit text: a seat when the syllable is one of the eight closed shapes, otherwise the first letter and one selector per later letter, then a tone mark if there is one, then two selectors if there is a radical. The shaper reads that text against the face, rewrites the selectors into the joiner spelling, and substitutes the placed glyphs. The cursor advances once, because only the carrier has a width.
 
 Three registers share the letters. Honzi is ordinary Chinese characters. Linear text is the letters in a row, with a tone and with no joiner. Composed text is the commit text above. The same word \emph{nei5 hou2} is 乃丌　亾冇 in the linear register and \sq{\X{exHelloNei}}\ \sq{\X{exHelloHou}} when composed.
 

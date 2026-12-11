@@ -11,18 +11,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from jczspec.encoding import joiner_cp
 from jczspec.parse import parse_syllable
+from jczspec.selectors import pair_for
 from jczspec.semanophores import load_classified_inventory
 from jczspec.syllable_seat import to_johab_commit
-from jczspec.wrap_encode import encode_semanophore
 
 REPO = Path(__file__).resolve().parents[2]
 GEN = REPO / "latex-experiment" / "generated"
 ALL = REPO / "data" / "semanophores" / "all.json"
 EXP = REPO / "data" / "semanophores" / "experimental.json"
-
-J = chr(joiner_cp())
 
 
 def tex_chars(text: str) -> str:
@@ -30,9 +27,11 @@ def tex_chars(text: str) -> str:
 
 
 def ime(syllable: str, wrap: str | None = None, index: int = 0) -> str:
-    """What the input method commits: a seat when one exists, else letters.
+    """What the input method commits.
 
-    A wrap is that text, the dedicated joiner, and the radical's mirror.
+    A closed syllable is a seat. An unseated one is the first letter and one
+    continuation selector per later letter. A wrap appends that radical's
+    selector pair.
     """
     parses = parse_syllable(syllable)
     if index >= len(parses):
@@ -40,7 +39,10 @@ def ime(syllable: str, wrap: str | None = None, index: int = 0) -> str:
     base = to_johab_commit(parses[index])
     if not wrap:
         return base
-    return base + J + encode_semanophore(wrap)
+    pair = pair_for(wrap)
+    if not pair:
+        raise SystemExit(f"{wrap!r} has no selector pair")
+    return base + pair
 
 
 def cmd(name: str, body: str) -> str:

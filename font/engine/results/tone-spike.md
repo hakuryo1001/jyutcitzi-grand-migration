@@ -18,7 +18,7 @@ Arm 2 reading tiles at 14/16 px are under each face's `2-reading.png`. The 0.10 
 
 **Decision.** Arm 3 for every face. PMingLiU keeps the same TONE box; `compile_real` raises `hhea` / typo / `usWin` ascent to cover the mark. Arm 4 was not built.
 
-Shipping TONE box (after the closer-tone pass): `[0.76, -0.13, 0.16, 0.12]`. Right inset is 0.08 em (`x+w = 0.92`). FIT is identity `[0, 0, 1, 1]`. Do not move this box to chase old-code or kana closeness.
+Shipping TONE box: `[0.84, -0.13, 0.16, 0.12]`. The closer-tone pass left it at `[0.76, -0.13, 0.16, 0.12]` (right inset 0.08 em). The right edge is now flush with the cell (`x+w = 1`). FIT is identity `[0, 0, 1, 1]`. Do not move this box down or into the cell to chase old-code or kana closeness.
 
 ## Why not closer, overlay, or a kana pocket
 
