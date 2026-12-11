@@ -1,8 +1,8 @@
 % Jyutcitzi johab — architecture reader
 % Compile from this directory:
 %   python tools/emit_specimens.py     # only after all.json or the encoder changes
-%   xelatex architecture.tex
-%   xelatex architecture.tex           # second pass fills the table of contents
+%   xelatex -output-directory=out jyutcitzi-architecture.tex
+%   xelatex -output-directory=out jyutcitzi-architecture.tex
 %
 % The squares are private-use clusters shaped by the faces in font/dist.
 % XeTeX draws them with the system shaper. The lookups live in ccmp, liga,
@@ -23,6 +23,7 @@
 \usepackage{enumitem}
 \usepackage{amsmath}
 \usepackage{setspace}
+\newlength{\cellpiclen}
 \setstretch{1.12}
 \usepackage[hidelinks]{hyperref}
 
@@ -76,6 +77,8 @@
 \setcounter{tocdepth}{1}
 
 \input{generated/commands.tex}
+\input{generated/geometry.tex}
+\input{styles/diagrams.tex}
 
 \begin{document}
 \sloppy
@@ -91,7 +94,7 @@
 
 \vspace{1.4em}
 {\Large 粵切字}\\[0.4em]
-{\large the johab face, and the file that controls it}
+{\large what controls a square, and what only tunes it}
 
 \vspace{2.2em}
 \begin{tabular}{@{}c@{\hspace{2.2em}}c@{\hspace{2.2em}}c@{}}
@@ -100,8 +103,8 @@
 \end{tabular}
 
 \vspace{2.4em}
-{\normalsize A reading of the writing system, the three faces,\\
-the glyph compiler, and \texttt{data/semanophores/all.json}.}
+{\normalsize A reading of the writing system, the placement,\\
+and the three faces, in the faces' own ink.}
 
 \vfill
 {\footnotesize The squares on this page are the fonts in \texttt{font/dist},\\
@@ -112,14 +115,13 @@ shaped from the commit text the input method would insert.}
 
 \tableofcontents
 
-\input{chapters/arch-1-system.tex}
+\input{chapters/arch-0-words.tex}
+\input{chapters/arch-1-layers.tex}
 \input{chapters/arch-2-square.tex}
-\input{chapters/arch-3-inventory.tex}
-\input{chapters/arch-4-faces.tex}
-\input{chapters/arch-5-glyphs.tex}
-\input{chapters/arch-6-shaper.tex}
-\input{chapters/arch-7-lab.tex}
+\input{chapters/arch-3-placement.tex}
+\input{chapters/arch-4-pipeline.tex}
+\input{chapters/arch-5-knobs.tex}
 \input{chapters/arch-8-gallery.tex}
-\input{chapters/arch-9-changes.tex}
+\input{chapters/arch-9-appendix.tex}
 
 \end{document}

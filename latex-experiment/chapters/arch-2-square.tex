@@ -13,7 +13,7 @@ The name of the writing system, set in the Sans face, is three classical squares
 \showsq{\X{exNameZi}}{\emph{zi6} · 止子 · tone 6}
 \end{center}
 
-央 is a top--bottom initial, so 乙 sits under it. 此 is top--bottom, so 必 sits under it. 止 is left--right, so 子 sits beside it. That axis belongs to the initial. It is the \texttt{idc} field of \texttt{spec/letters.json}. \texttt{all.json} does not move it, and a face does not move it. Changing an existing initial's axis is an edition break. Moving a radical's slot is an inventory edit.
+央 is a top--bottom initial, so 乙 sits under it. 此 is top--bottom, so 必 sits under it. 止 is left--right, so 子 sits beside it. That axis belongs to the initial. The inventory does not move it, and a face does not move it. Changing an existing initial's axis is an edition break. Moving a radical's slot is an inventory edit.
 
 \begin{center}
 \begin{tabular}{@{}clll@{}}
@@ -79,14 +79,14 @@ CC & onset stack, nucleus, coda stack & last piece carries the advance \\
 \end{tabular}
 \end{center}
 
-\emph{kis} and \emph{paas} are the same template. 臼 is top--bottom, so the dual is nested and the coda 厶 is a right column. 并 is left--right, so the three letters are three columns. The family id used for a per-letter design box merges D-TB and D-LR into \texttt{classical}. RA, U, and the structure-keyed stacks (a consonant stack of a given height, a cluster of a given arity) keep their own ids. A tone and a linear letter stay face-wide, so they never pick up a structure override.
+\emph{kis} and \emph{paas} are the same template. 臼 is top--bottom, so the dual is nested and the coda 厶 is a right column. 并 is left--right, so the three letters are three columns. A design box may differ for one family of shapes. Top--bottom and left--right duals share one family, so a letter has one design box for both. A remaining-axis square, a unary square, and each stack height can have their own. A tone and a letter that is not yet placed stay face-wide: they never pick up a structure's design box.
 
 In every unwrapped square, exactly one glyph has advance 1000, and it is the last phonetic. The pieces before it have advance 0 and are already drawn in their slots. The cursor advances once.
 
 \section*{The tone sits outside the ink}
 \addcontentsline{toc}{section}{The tone sits outside the ink}
 
-There are eight tones, digits 1--8, stored as combining marks: \texttt{U+0315}, \texttt{U+0301}, \texttt{U+0300}, \texttt{U+0308}, \texttt{U+030B}, \texttt{U+3099}, \texttt{U+0304}, \texttt{U+030E}. The mark follows the phonetic with no joiner. Tone does not multiply the seat table. The same seat is \emph{baa} with any of the eight marks after it.
+There are eight tones, digits 1--8, each a combining mark. The mark follows the phonetic with no joiner. Tone does not multiply the seat table. The same seat is \emph{baa} with any of the eight marks after it.
 
 \begin{center}
 \showsq{\X{exBaaToneA}}{1}
@@ -101,18 +101,16 @@ There are eight tones, digits 1--8, stored as combining marks: \texttt{U+0315}, 
 \showsq{\X{exBaaToneH}}{8}
 \end{center}
 
-Each face's \texttt{designed.json} holds a tone record. On all three shipping faces the fit rectangle is the full cell, \texttt{[0, 0, 1, 1]}, and the tone box is \texttt{[0.76, −0.13, 0.16, 0.12]} in the unit square whose origin is the top left and whose $y$ grows downward. The negative $y$ puts the mark above the square. The gap is \texttt{0.04}. Letters may be scaled differently in $x$ and in $y$. A tone is scaled uniformly and aligned to the top right of that box.
-
-Because the fit is the full cell, the phonetic and the radical keep the boxes they have when there is no tone. The toneless square and the toned square match, and the tone glyphs can share outlines. The line box (\texttt{hhea}, and \texttt{usWin}) is raised after the glyphs exist if a mark still sticks out, by eight font units. Applications that honour typographic metrics take that raised line.
+On all three faces the phonetic keeps the full cell when a tone is present. The tone has its own box above the cell, drawn in the next chapter. Letters may be scaled differently in $x$ and in $y$. A tone is scaled uniformly, so it does not stretch. Because the phonetic does not shrink, the toneless square and the toned square match, and the tone glyphs can share outlines. If a mark still sticks out of the line, the line is raised so the mark stays inside it.
 
 An unwrapped tone is the one glyph allowed after the carrier. Its advance is 0 and its outline is drawn one em to the left, so after the carrier's advance the ink lands in the tone box. Leaving the mark for the shaper to position would reintroduce the fallback the font is built to prevent.
 
 \section*{One wrap, and the thickness is the radical's}
 \addcontentsline{toc}{section}{One wrap, and the thickness is the radical's}
 
-A finished phonetic takes one radical. The committed text names that radical and nothing else. Which slot it occupies, and whether it is thin, medium, or thick, are the current row of \texttt{all.json}. Encoding a different slot for the same radical is refused.
+A finished phonetic takes one radical. The committed text names that radical and nothing else. Which slot it occupies, and whether it is thin, medium, or thick, are the inventory's decision. Asking for a different slot for the same radical is refused.
 
-The four side wraps start from a ratio of semanophore to phonetic, in \texttt{font/rules/splits.json}: thin \(1{:}3\), medium \(1{:}2\), thick \(1{:}1\). The two regions abut and tile the cell. Below, the same phonetic \emph{baa} takes a thin left radical, a medium left radical, and a thick left radical.
+Thin, medium, and thick start as one share against three, one against two, and half and half. The two regions meet and fill the cell. Below, the same phonetic \emph{baa} takes a thin left radical, a medium left radical, and a thick left radical. The rectangles are drawn in the placement chapter.
 
 \begin{center}
 \showsq{\X{exThin}}{亻 · s-left · thin}
@@ -148,4 +146,4 @@ When the square is wrapped, every phonetic and the tone have advance 0, and the 
 
 The last pair is the README's example of the two squares for ``AI'': a unary 丌 and a unary 介, each with its own left radical. The phonetic is unchanged by the wrap. ⺍ is still there, because each square was unary before the radical arrived.
 
-Sandwich wraps, in the manner of 街, and stacked wraps are refused, so the number of shapes stays finite. A radical whose NFKC form is a different character is refused as well, because search and identifiers would fold it into that other character. ⺟ is the case that came up: NFKC makes it 母. It lives in \texttt{rejected.json}.
+Sandwich wraps, in the manner of 街, and stacked wraps are refused, so the number of shapes stays finite. A radical whose compatibility folding is a different character is refused as well, because search and identifiers would fold it into that other character. ⺟ is the case that came up: folding makes it 母. It is recorded with the other culls and is not drawn.

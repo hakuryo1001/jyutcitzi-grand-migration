@@ -199,6 +199,9 @@ def main() -> None:
     lines.append(f"% gallery cells: {n}")
     _write("gallery.tex", lines)
     print(f"gallery cells: {n}; named clusters: {len(named)}")
+    from emit_geometry import main as emit_geometry
+
+    emit_geometry()
 
 
 if __name__ == "__main__":

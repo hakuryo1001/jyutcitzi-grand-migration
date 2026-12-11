@@ -1,0 +1,59 @@
+\chapter{What a change reaches}
+\addcontentsline{toc}{chapter}{What a change reaches}
+
+Every knob has a reach: one glyph, one class, every square in one face, or every document already written. The expensive mistakes are the ones that look like a local tweak and are not.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{46mm}p{38mm}p{62mm}@{}}
+\toprule
+You want & Who decides & How far it reaches \\
+\midrule
+A radical to exist, to move, or to leave &
+Inventory &
+The next face and the next input method. Old documents keep the mirror and draw the new slot, or stop forming the square if it was removed. \\
+A class to take a different share of the cell &
+Face layout &
+Every radical of that class, on that face. The other faces are untouched. The input method is untouched. \\
+One radical to sit differently from its class &
+Face layout, one rectangle &
+That radical's glyph only. No new phonetic variants. \\
+The phonetic inside one class to use a different inner box &
+Face layout, a subclass &
+Every phonetic variant that uses that inner box. This is the change that spends the glyph budget. \\
+One letter to be larger in its region &
+That letter's design box &
+That letter, in the families that use the box. Neighbours stay. \\
+The rectangle every default atom is drawn on &
+The design grid &
+Every atom that has no design box of its own. Neither editing mode of the lab can do this. \\
+A new template &
+Orthography, then the compiler's rules &
+A new chain of substitutions, inserted before the shorter patterns, or a short pattern steals it. \\
+An initial's axis &
+Orthography &
+An edition break. Every document already written. \\
+A new letter &
+Orthography &
+Appended after the letters that exist. Nothing already assigned is renumbered. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{The lab writes two of these, and not the others}
+\addcontentsline{toc}{section}{The lab writes two of these, and not the others}
+
+The lab is the page where a face is tuned. One mode edits class regions. The ink is only a guide. The other mode edits one letter's design box. The dashed region on screen is a preview and is not saved. Neither mode edits the inventory, the design grid, or the floor the experiments are compared against. A trial build can be looked at next to 漢 before it is kept. Saving writes exactly one of the two stores.
+
+The input method is the other surface. It does not tune rectangles. It commits text. Rebuilding a face does not rebuild the dictionaries: the ink changed, the encoding did not. An inventory edit does both, because the menu and the mirrors changed.
+
+\section*{What stays cheap on purpose}
+\addcontentsline{toc}{section}{What stays cheap on purpose}
+
+The face stores one placed outline per letter per rectangle, one placed outline per radical per slot and thickness, and the rules that choose them. It does not store a glyph per square. That is why a few hundred radicals and the whole phonetic inventory fit in about 29{,}000 glyphs, seats included, with more than half of the 16-bit glyph space still free. Most of the count is phonetic variants, then about nine thousand empty seats, then two glyphs per radical: the full-cell drawing the cmap points at, and the placed carrier.
+
+A new radical in a class that already exists inherits the class and needs no new rule shape. A new inner box multiplies phonetic variants. Seats are cheap in ink and expensive in count. They buy one-key deletion for the closed set.
+
+The square exists where the substitution runs. A document that writes the real radical instead of the mirror is split by the cascade. A family inserted in the middle of the wrap list renumbers the menu. A second width after the carrier splits the cursor. Each of those is a bug the rules were written to make visible, or to make impossible.
+
+What would have to survive a character-set proposal is the letter table, the inventory, and the rule that each initial and each radical has one spatial assignment at a time. The mirrors are a display device a proposal can drop. A block of codes is reserved, and unused, for a radical attached to a whole word and for a radical built from several atoms. That grammar is not specified yet. The square, the three faces, and the inventory are.
