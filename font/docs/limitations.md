@@ -1,28 +1,32 @@
 # Limitations (v1 stand-alone johab font)
 
-## Hanzi from other fonts
+## Hanzi in the same face
 
-This font contains **no ordinary hanzi** beyond the semanophore base glyphs (radicals
-at their Unicode codepoints). Mixed Cantonese text depends on the application's
-font fallback for 漢字.
+`font/build/merge_host.py` copies the `hanzi_source` cmap into the johab TTF
+after the johab glyphs exist. Outlines are flattened, scaled into the 1000-unit
+em, and named `hz.uXXXX`. Code points the johab cmap already owns are not
+overwritten: radical scalars, display mirrors, letters, the joiner, seats,
+tones, and space.
 
-Vertical metrics are copied from the letter host so JCZ and Honzi share one
-ideographic line box. Use a **matched** fallback (same family class as the johab
-face):
+| Johab face | Hanzi donor | Coverage |
+| --- | --- | --- |
+| Jyutcitzi Johab Sans | Source Han Sans HK | HKSCS. Letters still come from the HWHC file |
+| Jyutcitzi Johab Serif | Source Han Serif TW | Traditional Chinese; no HKSCS |
+| Jyutcitzi Johab PMingLiU | PMingLiU | Big5. Proprietary; the built face is not redistributable |
+| BabelStone / Kai | the installed host | merged only when the donor fits under the glyph ceiling |
 
-| Johab face | Matched Honzi fallback |
-| --- | --- |
-| Jyutcitzi Johab Sans | Source Han Sans (HK/TC) |
-| Jyutcitzi Johab Serif | Source Han Serif TC |
-| Jyutcitzi Johab PMingLiU | PMingLiU |
-
-A mismatched stack (e.g. Sans johab + Serif Honzi) still works but can look uneven.
+A character the donor does not contain still uses the application cascade.
+Squirrel keeps a matched fallback list for that remainder. Vertical metrics
+are copied from the letter host, so donor hanzi and johab squares share one
+ideographic line. Host `GSUB` is not copied: vertical forms and `locl` still
+come from the cascade.
 
 ## Semanophore base glyphs
 
-Because the font embeds base glyphs for radical codepoints used as wraps, those
-characters will prefer this font wherever it is selected. That is required so
-letter + joiner + Han radical stay in one shaping run.
+Radical code points stay the johab semanophore glyph, including when the donor
+also has that character. That is required so letter + joiner + radical stay in
+one shaping run. Typed as plain text, those few radicals are the johab base,
+not the donor's original outline.
 
 ## Applications
 

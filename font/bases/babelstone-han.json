@@ -3,6 +3,8 @@
   "family": "BabelStone Han",
   "weight": "Regular",
   "letter_source": "$BABELSTONE",
+  "hanzi_source": "$BABELSTONE",
+  "hanzi_source_note": "Merged only when the installed face fits under the glyf ceiling.",
   "letter_source_note": "Installed BabelStoneHan.ttf, resolved by build.sources.babelstone_path. Not vendored.",
   "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
   "backend": "outline",

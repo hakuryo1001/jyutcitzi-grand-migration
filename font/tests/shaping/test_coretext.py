@@ -55,6 +55,17 @@ def _load_coretext():
     return ct, cf
 
 
+def _cfstring(cf, sref) -> str:
+    """Decode a CFStringRef. ``sref`` is a copied string the caller owns."""
+    if not sref:
+        return ""
+    n = int(cf.CFStringGetLength(sref))
+    buf = ctypes.create_string_buffer(max(n * 4 + 1, 8))
+    if not cf.CFStringGetCString(sref, buf, len(buf), 0x08000100):
+        return ""
+    return buf.value.decode("utf-8", "replace")
+
+
 def _utf16_units(text: str) -> list[int]:
     units: list[int] = []
     for ch in text:
@@ -157,6 +168,21 @@ def shape_coretext_detail(font_path: Path, text: str) -> dict:
         CFRange,
         ctypes.POINTER(CGSize),
     ]
+    ct.CTRunGetAttributes.restype = ctypes.c_void_p
+    ct.CTRunGetAttributes.argtypes = [ctypes.c_void_p]
+    cf.CFDictionaryGetValue.restype = ctypes.c_void_p
+    cf.CFDictionaryGetValue.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    ct.CTFontCopyPostScriptName.restype = ctypes.c_void_p
+    ct.CTFontCopyPostScriptName.argtypes = [ctypes.c_void_p]
+    cf.CFStringGetLength.restype = CFIndex
+    cf.CFStringGetLength.argtypes = [ctypes.c_void_p]
+    cf.CFStringGetCString.restype = ctypes.c_bool
+    cf.CFStringGetCString.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_char_p,
+        CFIndex,
+        ctypes.c_uint32,
+    ]
 
     units = _utf16_units(text)
     buf = (ctypes.c_uint16 * len(units))(*units)
@@ -205,6 +231,7 @@ def shape_coretext_detail(font_path: Path, text: str) -> dict:
     gids: list[int] = []
     advances: list[float] = []
     positions: list[tuple[float, float]] = []
+    run_info: list[dict] = []
     runs = ct.CTLineGetGlyphRuns(line)
     if runs:
         n_runs = int(cf.CFArrayGetCount(runs))
@@ -220,16 +247,32 @@ def shape_coretext_detail(font_path: Path, text: str) -> dict:
             ct.CTRunGetGlyphs(run, rng, glyphs)
             ct.CTRunGetPositions(run, rng, pos)
             ct.CTRunGetAdvances(run, rng, adv)
+            run_gids: list[int] = []
+            run_adv: list[float] = []
             for i in range(n):
-                gids.append(int(glyphs[i]))
-                advances.append(float(adv[i].width))
+                gid = int(glyphs[i])
+                aw = float(adv[i].width)
+                run_gids.append(gid)
+                run_adv.append(aw)
+                gids.append(gid)
+                advances.append(aw)
                 positions.append((float(pos[i].x), float(pos[i].y)))
+            ps = ""
+            attrs = ct.CTRunGetAttributes(run)
+            if attrs:
+                run_font = cf.CFDictionaryGetValue(
+                    attrs, ctypes.cast(kCTFontAttributeName, ctypes.c_void_p).value
+                )
+                if run_font:
+                    ps = _cfstring(cf, ct.CTFontCopyPostScriptName(run_font))
+            run_info.append({"ps": ps, "gids": run_gids, "advances": run_adv})
 
     return {
         "gids": gids,
         "advances": advances,
         "positions": positions,
         "width": width,
+        "runs": run_info,
     }
 
 
@@ -464,6 +507,76 @@ def run_negator_m(font_paths: list[Path]) -> int:
     return fails
 
 
+def _ps_name(font) -> str:
+    name = font["name"].getDebugName(6) or ""
+    return name.strip()
+
+
+def check_hanzi_embed(font_path: Path, *, required: bool) -> int:
+    """漢 is this face's glyph, and 亻 stays the johab semanophore.
+
+    A face whose donor did not fit (BabelStone, a missing Kai) may lack 漢.
+    That is a skip, not a failure, unless the face is one of the three
+    shipping donors that do fit.
+    """
+    from fontTools.ttLib import TTFont
+
+    from build.merge_host import CJK_RANGE_MASK
+
+    if not font_path.is_file():
+        print(("FAIL" if required else "SKIP"), font_path.name, "missing")
+        return 1 if required else 0
+    tt = TTFont(str(font_path))
+    cmap = tt.getBestCmap() or {}
+    radical = cmap.get(0x4EBB, "")
+    if not str(radical).startswith("jcz.sem.4EBB."):
+        print("FAIL", font_path.name, f"U+4EBB glyph {radical!r}")
+        return 1
+    han = cmap.get(0x6F22)
+    if not han or not str(han).startswith("hz."):
+        print(("FAIL" if required else "SKIP"), font_path.name, "no embedded 漢")
+        return 1 if required else 0
+    if tt["OS/2"].ulUnicodeRange2 & CJK_RANGE_MASK != CJK_RANGE_MASK:
+        print("FAIL", font_path.name, "CJK unicode-range bits clear")
+        return 1
+    detail = shape_coretext_detail(font_path, "漢字")
+    order = tt.getGlyphOrder()
+    expect = [order.index(cmap[ord(ch)]) for ch in "漢字"]
+    runs = detail.get("runs") or []
+    ps = _ps_name(tt)
+    ok = (
+        len(runs) == 1
+        and runs[0]["ps"] == ps
+        and detail["gids"] == expect
+    )
+    print(
+        ("PASS" if ok else "FAIL"),
+        font_path.name,
+        f"runs={len(runs)}",
+        f"ps={runs[0]['ps'] if runs else ''} want={ps}",
+        f"gids={detail['gids']} want={expect}",
+    )
+    return 0 if ok else 1
+
+
+def run_hanzi_faces() -> int:
+    required = [
+        FONT,
+        SERIF,
+        PKG / "dist" / "pmingliu" / "JyutcitziJohabPmingliu-Regular.ttf",
+    ]
+    optional = [
+        PKG / "dist" / "babelstone-han" / "JyutcitziJohabBabelstone-Regular.ttf",
+        PKG / "dist" / "tw-kai" / "JyutcitziJohabKai-Regular.ttf",
+    ]
+    fails = 0
+    for path in required:
+        fails += check_hanzi_embed(path, required=True)
+    for path in optional:
+        fails += check_hanzi_embed(path, required=False)
+    return fails
+
+
 def main() -> int:
     if sys.platform != "darwin":
         print("SKIP coretext (not macOS)")
@@ -531,6 +644,7 @@ def main() -> int:
         print(f"FAIL Honzi+johab mix: {e}")
         fails += 1
 
+    fails += run_hanzi_faces()
     fails += run_wrap_sweep(FONT)
     fails += run_negator_m([FONT, SERIF, PKG / "dist" / "pmingliu" / "JyutcitziJohabPmingliu-Regular.ttf"])
 

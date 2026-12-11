@@ -3,6 +3,8 @@
   "family": "TW-Kai",
   "weight": "Regular",
   "letter_source": "$TWKAI",
+  "hanzi_source": "$TWKAI",
+  "hanzi_source_note": "Merged only when the installed face fits under the glyf ceiling.",
   "letter_source_note": "Installed 全字庫正楷體 TW-Kai-98_1.ttf (CNS11643). Not vendored. Download: https://data.cns11643.gov.tw/opendata/Fonts_Kai.zip",
   "fallback_font": "$BABELSTONE",
   "stem_scan": "principal",

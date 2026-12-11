@@ -1,0 +1,259 @@
+"""Copy a hanzi donor's cmap into a compiled johab face.
+
+Outlines are flattened to glyf and scaled into the johab em (1000). Code points
+the johab cmap already owns — radical scalars, mirrors, letters, the joiner,
+seats, tones, space — are left alone. Host GSUB is not copied.
+
+The merge is skipped, and the johab face is left unchanged, when the donor is
+missing or when the new glyphs would pass the 16-bit ceiling minus the reserve.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+from fontTools.misc.transform import Transform
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.roundingPen import RoundingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
+
+PKG = Path(__file__).resolve().parents[1]
+if str(PKG) not in sys.path:
+    sys.path.insert(0, str(PKG))
+
+from build.budget import CAP, RESERVE
+
+TARGET_UPM = 1000
+# Bit 57 = CJK Symbols and Punctuation; bit 59 = CJK Unified Ideographs.
+# ulUnicodeRange2 holds bits 32–63.
+CJK_RANGE_MASK = (1 << (57 - 32)) | (1 << (59 - 32))
+
+
+def _draw_scaled(glyphset, name: str, scale: float):
+    """Flatten one donor glyph to a simple glyf outline in johab units.
+
+    Composites and CFF cubics both come out as quadratic contours. Hints are
+    dropped: TTGlyphPen does not record them.
+    """
+    ttpen = TTGlyphPen(None)
+    pen = TransformPen(
+        Cu2QuPen(RoundingPen(ttpen), max_err=1.0),
+        Transform(scale, 0, 0, scale, 0, 0),
+    )
+    glyphset[name].draw(pen)
+    # TTGlyphPen already installs an empty instruction program. Leaving it
+    # empty drops donor hints; setting it to None breaks glyf compile.
+    return ttpen.glyph()
+
+
+def _ensure_format12(font: TTFont) -> None:
+    """Format 4 cannot hold a full CJK cmap. Donor characters go in format 12.
+
+    A face that only had a format-4 cmap (BMP tests) gets a format-12 table
+    seeded with the mappings it already had, so getBestCmap stays complete.
+    """
+    for table in font["cmap"].tables:
+        if table.format == 12 and (
+            table.platformID == 0 or (table.platformID == 3 and table.platEncID == 10)
+        ):
+            return
+    from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
+
+    sub = CmapSubtable.newSubtable(12)
+    sub.platformID = 3
+    sub.platEncID = 10
+    sub.language = 0
+    sub.cmap = dict(font.getBestCmap() or {})
+    font["cmap"].tables.append(sub)
+
+
+def _unicode_tables(font: TTFont) -> list:
+    tables = []
+    for table in font["cmap"].tables:
+        if table.format < 12:
+            continue
+        is_unicode = table.platformID == 0 or (
+            table.platformID == 3 and table.platEncID in (1, 10)
+        )
+        if is_unicode:
+            tables.append(table)
+    return tables
+
+
+def _map_codepoint(tables: list, cp: int, name: str) -> None:
+    for table in tables:
+        table.cmap[cp] = name
+
+
+def _lsb(glyph) -> int:
+    try:
+        glyph.recalcBounds(None)
+    except Exception:
+        pass
+    return int(getattr(glyph, "xMin", 0) or 0)
+
+
+def merge_host(font: TTFont, donor_path: Path, *, label: str = "") -> dict:
+    """Append donor cmap glyphs to ``font``.
+
+    Returns a report. ``skipped`` means the johab cmap was not changed.
+    ``added`` is the number of new glyph ids. ``mapped`` is the number of
+    code points newly claimed, including aliases onto those glyphs.
+    """
+    who = label or str(donor_path)
+    donor_path = Path(donor_path)
+    if not donor_path.is_file():
+        print(f"SKIP hanzi {who}: missing {donor_path}")
+        return {
+            "added": 0,
+            "mapped": 0,
+            "reserved": 0,
+            "draw_fail": 0,
+            "skipped": True,
+            "reason": "missing",
+            "source": str(donor_path),
+        }
+
+    donor = TTFont(str(donor_path))
+    try:
+        donor_cmap = donor.getBestCmap() or {}
+        owned = set((font.getBestCmap() or {}))
+        scale = TARGET_UPM / float(donor["head"].unitsPerEm)
+        glyphset = donor.getGlyphSet()
+        hmtx = donor["hmtx"].metrics
+        upm = int(donor["head"].unitsPerEm)
+
+        pending: list[tuple[int, str]] = []
+        seen: dict[str, int] = {}
+        reserved = 0
+        for cp, src_name in donor_cmap.items():
+            if cp in owned:
+                reserved += 1
+                continue
+            if not src_name or src_name == ".notdef":
+                continue
+            if src_name in seen:
+                pending.append((cp, src_name))
+                continue
+            seen[src_name] = cp
+            pending.append((cp, src_name))
+
+        n_new = len(seen)
+        current = len(font.getGlyphOrder())
+        if current + n_new + RESERVE > CAP:
+            print(
+                f"SKIP hanzi {who}: {current}+{n_new}+{RESERVE} > {CAP}"
+            )
+            return {
+                "added": 0,
+                "mapped": 0,
+                "reserved": reserved,
+                "draw_fail": 0,
+                "skipped": True,
+                "reason": "budget",
+                "source": str(donor_path),
+            }
+
+        _ensure_format12(font)
+        tables = _unicode_tables(font)
+        if not tables:
+            print(f"SKIP hanzi {who}: no format-12 cmap")
+            return {
+                "added": 0,
+                "mapped": 0,
+                "reserved": reserved,
+                "draw_fail": 0,
+                "skipped": True,
+                "reason": "no format-12 cmap",
+                "source": str(donor_path),
+            }
+        glyf = font["glyf"]
+        metrics = font["hmtx"].metrics
+        order = list(font.getGlyphOrder())
+        taken = set(order)
+        copied: dict[str, str] = {}
+        added = 0
+        mapped = 0
+        draw_fail = 0
+
+        for i, (cp, src_name) in enumerate(pending):
+            new_name = copied.get(src_name)
+            if new_name is None:
+                try:
+                    glyph = _draw_scaled(glyphset, src_name, scale)
+                except Exception as exc:
+                    draw_fail += 1
+                    if draw_fail == 1:
+                        print(
+                            f"hanzi {who}: draw failed for U+{cp:04X} "
+                            f"({src_name}): {exc}"
+                        )
+                    continue
+                new_name = f"hz.u{cp:04X}"
+                if new_name in taken:
+                    n = 2
+                    while f"{new_name}.{n}" in taken:
+                        n += 1
+                    new_name = f"{new_name}.{n}"
+                try:
+                    aw = int(hmtx[src_name][0])
+                except KeyError:
+                    aw = upm
+                glyf[new_name] = glyph
+                metrics[new_name] = (int(round(aw * scale)), _lsb(glyph))
+                order.append(new_name)
+                taken.add(new_name)
+                copied[src_name] = new_name
+                added += 1
+                if added % 4000 == 0:
+                    print(f"hanzi {who}: {added} glyphs")
+            _map_codepoint(tables, cp, new_name)
+            mapped += 1
+
+        font.setGlyphOrder(order)
+        font["maxp"].numGlyphs = len(order)
+        maxp = font["maxp"]
+        if hasattr(maxp, "recalc"):
+            try:
+                maxp.recalc(font)
+            except Exception:
+                pass
+    finally:
+        donor.close()
+
+    print(
+        f"hanzi {who}: added={added} mapped={mapped} reserved={reserved} "
+        f"draw_fail={draw_fail} glyphs={len(font.getGlyphOrder())}"
+    )
+    return {
+        "added": added,
+        "mapped": mapped,
+        "reserved": reserved,
+        "draw_fail": draw_fail,
+        "skipped": False,
+        "reason": None,
+        "source": str(donor_path),
+    }
+
+
+def apply_coverage_bits(os2, font: TTFont, *, embedded: bool) -> None:
+    """Recalc Unicode and code-page bits from the cmap.
+
+    A face that gained ordinary donor characters keeps the CJK range bits so
+    Word and Font Book treat it as a CJK face. A stand-alone johab face still
+    clears them: a handful of radical scalars would otherwise make every
+    family show the same system 字.
+    """
+    os2.version = max(int(getattr(os2, "version", 0) or 0), 4)
+    try:
+        os2.recalcUnicodeRanges(font)
+        os2.recalcCodePageRanges(font)
+    except Exception:
+        pass
+    if embedded:
+        os2.ulUnicodeRange2 |= CJK_RANGE_MASK
+    else:
+        os2.ulUnicodeRange2 &= ~CJK_RANGE_MASK

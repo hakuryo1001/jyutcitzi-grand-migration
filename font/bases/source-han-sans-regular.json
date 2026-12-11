@@ -3,6 +3,8 @@
   "family": "Source Han Sans",
   "weight": "Regular",
   "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
+  "hanzi_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Regular/SourceHanSansHK-Regular.otf",
+  "hanzi_source_note": "Regional HK file, including HKSCS. The HWHC letter source is already at the glyf ceiling and is not the hanzi donor.",
   "backend": "outline",
   "licence": "SIL OFL 1.1",
   "redistributable": true,

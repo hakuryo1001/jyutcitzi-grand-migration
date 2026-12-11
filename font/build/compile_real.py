@@ -1182,6 +1182,7 @@ def compile_real(
     special_dir: Path | None = None,
     fallback_font: Path | None = None,
     base_id: str | None = None,
+    hanzi_source: Path | None = None,
 ) -> tuple[Path, dict]:
     src = TTFont(str(letter_source))
     src_gs = src.getGlyphSet()
@@ -1707,6 +1708,22 @@ def compile_real(
 
     fbld.setupHorizontalMetrics({n: (adv[n], getattr(gt[n], "xMin", 0) or 0) for n in order})
     fbld.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=line_gap)
+    hanzi_report = {
+        "added": 0,
+        "mapped": 0,
+        "reserved": 0,
+        "draw_fail": 0,
+        "skipped": True,
+        "reason": "no donor",
+        "source": None,
+    }
+    if hanzi_source is not None:
+        from build.merge_host import merge_host
+
+        hanzi_report = merge_host(
+            fbld.font, hanzi_source, label=base_id or family
+        )
+    order = list(fbld.font.getGlyphOrder())
     ps = ps_name(family)
     sample = font_sample_text()
     import hashlib
@@ -1730,8 +1747,16 @@ def compile_real(
         "uniqueFontIdentifier": f"3.0;JCZ;{ps}",
         "designer": "Jyutcitzi johab pipeline",
         "description": (
-            "Stand-alone Jyutcitzi johab. Algebraic closed-set seats; ZWJ letter "
-            "overlay; Mn tones as modifier marks. Sample: coe4 sdwak1."
+            (
+                "Jyutcitzi johab with host hanzi outlines. Algebraic closed-set "
+                "seats; ZWJ letter overlay; Mn tones as modifier marks. "
+                "Sample: coe4 sdwak1."
+            )
+            if hanzi_report.get("mapped")
+            else (
+                "Stand-alone Jyutcitzi johab. Algebraic closed-set seats; ZWJ letter "
+                "overlay; Mn tones as modifier marks. Sample: coe4 sdwak1."
+            )
         ),
         "vendorURL": "https://github.com/",
         "typographicFamily": family,
@@ -1752,19 +1777,15 @@ def compile_real(
     os2.achVendID = "JCZ "
     os2.sxHeight = int(getattr(host_os2, "sxHeight", 0) or 500)
     os2.sCapHeight = int(getattr(host_os2, "sCapHeight", 0) or 750)
-    # Derive unicode/code-page bits from our cmap only (do not inherit host CJK
-    # claims — those make Font Book show a system 字 none of our faces contain).
-    try:
-        os2.recalcUnicodeRanges(fbld.font)
-        os2.recalcCodePageRanges(fbld.font)
-    except Exception:
-        pass
-    # We embed a few radical codepoints as semanophore bases; that sets CJK
-    # Ideographs / CJK Symbols bits. Clear them so Font Book does not use the
-    # generic 字 tile (which falls back to a system face and looks identical
-    # on Sans / Serif / PMingLiU). Sample text (name ID 19) carries the specimen.
-    # Bit 57 = CJK Symbols and Punctuation; bit 59 = CJK Unified Ideographs.
-    os2.ulUnicodeRange2 &= ~((1 << (57 - 32)) | (1 << (59 - 32)))
+    # Radical scalars alone set the CJK range bits. Clear them unless the donor
+    # merge claimed ordinary characters, in which case this face really is a
+    # CJK font and Word should bind East Asian text to it. Name ID 19 stays
+    # the johab sample either way.
+    from build.merge_host import apply_coverage_bits
+
+    apply_coverage_bits(
+        os2, fbld.font, embedded=bool(hanzi_report.get("mapped"))
+    )
 
     # Do not force head.flags bit claiming LSB at x=0.
     fbld.setupPost()
@@ -1807,6 +1828,7 @@ def compile_real(
         "family": family,
         "ps_name": ps,
         "glyphs": len(order),
+        "hanzi": hanzi_report,
         "classical_cache_glyphs": pre_count,
         "seat_glyphs": seat_n,
         "missing": sorted(set(missing)),
@@ -1834,7 +1856,8 @@ def compile_real(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
-        f"glyphs={len(order)} pre={pre_count} missing={report['missing_count']} "
+        f"glyphs={len(order)} hanzi={hanzi_report.get('added')} "
+        f"pre={pre_count} missing={report['missing_count']} "
         f"fallbacks={report['fallback_count']} "
         f"stroke={report['stroke'].get('offset')}"
         f"/swap={report['stroke'].get('swap')}"
@@ -1887,12 +1910,17 @@ def main() -> None:
         if src is None or not src.exists():
             print(f"SKIP {bid}: missing {cfg.get('letter_source')}")
             continue
+        hz_spec = cfg.get("hanzi_source")
+        hz = resolve_letter_source(hz_spec) if hz_spec else None
+        if hz_spec and hz is None:
+            print(f"SKIP hanzi {bid}: missing {hz_spec}")
         compile_real(
             sl, src, out, family,
             chars_dir=chars if chars and chars.exists() else None,
             special_dir=special if special and special.exists() else None,
             fallback_font=fb if fb and fb.exists() else None,
             base_id=bid,
+            hanzi_source=hz,
         )
 
 

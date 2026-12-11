@@ -85,6 +85,8 @@ def _measure_face(path: Path) -> dict:
             kinds["semanophores"] += 1
         elif name.startswith("jcz.L."):
             kinds["linear"] += 1
+        elif name.startswith("hz."):
+            kinds["hanzi"] += 1
         else:
             kinds["other"] += 1
     return {
@@ -208,7 +210,8 @@ def main() -> int:
         kinds = face.get("kinds") or {}
         print(
             f"  seats={kinds.get('seats', 0)} variants={kinds.get('variants', 0)} "
-            f"sem={kinds.get('semanophores', 0)} cache={kinds.get('dual_cache', 0)}"
+            f"sem={kinds.get('semanophores', 0)} cache={kinds.get('dual_cache', 0)} "
+            f"hanzi={kinds.get('hanzi', 0)}"
         )
         for row in face.get("variant_table") or []:
             th = row["thickness"] or "—"
