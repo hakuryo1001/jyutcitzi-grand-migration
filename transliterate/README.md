@@ -9,7 +9,7 @@ No middle-dot delimiters.
 | `-m` | Output |
 | --- | --- |
 | `ids` (default) | Ideographic Description Sequences |
-| `johab` | SPUA-B letters + ZWJ for the johab font |
+| `johab` | SPUA-B letters + the dedicated joiner, the spelling the font expands. The IME commit is a seat or packed selectors; see [../wiki/writing.md](../wiki/writing.md) |
 
 ## Setup
 

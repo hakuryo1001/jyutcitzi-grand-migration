@@ -11,6 +11,7 @@ REPO = PKG.parent
 sys.path.insert(0, str(PKG))
 
 from jczspec import parse_syllable, to_ids, to_johab
+from jczspec.continuations import pack_open
 from jczspec.inventory import TONE_ATOMS
 from jczspec.johab import JCZ_JOINER_ZWJ, dedicated_joiner_cp, seats
 from jczspec.syllable_seat import (
@@ -106,8 +107,12 @@ def main() -> int:
                     len(commit),
                 )
             else:
-                # extended: commit == spelling
-                ok_ext = to_johab_commit(p) == to_johab(p)
+                # Unseated: first letter, one continuation selector per later
+                # letter, then the tone. A letter with no selector stays joined.
+                spelled = to_johab(p)
+                packed = pack_open(spelled)
+                expect = spelled if packed is None else packed
+                ok_ext = to_johab_commit(p) == expect
                 fails += not ok_ext
                 print(("PASS" if ok_ext else "FAIL"), "ext", syl)
 

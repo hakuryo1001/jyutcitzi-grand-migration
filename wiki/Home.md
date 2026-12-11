@@ -13,7 +13,7 @@ This wiki documents the jyutcitzi standard and how this repository realises it w
 | Layer | What it is | What it is for |
 | --- | --- | --- |
 | **Recipe** | Phonetic + semanophore. IDS (e.g. `⿲⿳厶大禾円⿱夫厶`, optional one wrap) is the frozen rules rendered | The identity. IDS survives without our font. The structure character is that rendering, and import strips it. |
-| **Johab text** | SPUA-B letters at `U+10F000+` joined by the dedicated SPUA joiner (`jcz.J` at `U+10F056`); `U+200D` remains a cmap alias; the semanophore is its frozen display mirror | What the IME commits and the font shapes. |
+| **Johab text** | A closed-set seat, or a packed unseated phonetic, plus a tone and a radical's selector pair when those are present. Older letters + `U+10F056` + a display mirror still shape | What the IME commits and the font shapes. The commit rules are in [writing.md](writing.md). |
 | **Picture** | OpenType `ccmp` slot variants in [`font/dist/`](../font/dist/) | Makes the johab sequence look like one CJK square. |
 
 Do not promote a picture or a private seat into the recipe.

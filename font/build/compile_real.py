@@ -1474,6 +1474,21 @@ def compile_real(
         order.append("space")
         cmap[0x20] = "space"
 
+    from jczspec.selectors import missing_selectors, selector_codepoints
+
+    absent = missing_selectors(sl["semanophores"])
+    if absent:
+        shown = ", ".join(absent[:8])
+        raise RuntimeError(
+            f"{len(absent)} semanophore(s) have no selector index: {shown}"
+        )
+    for cp, name in selector_codepoints(sl["semanophores"]):
+        if name not in glyphs:
+            glyphs[name] = empty_glyph()
+            adv[name] = 0
+            order.append(name)
+        cmap[cp] = name
+
     fea = generate_fea(
         sl["consonants"], sl["finals"], sl["semanophores"],
         sl.get("templates"), sl.get("wrap_classes"),

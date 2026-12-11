@@ -4,7 +4,7 @@
 Asserts:
   * init does not require Memory (Squirrel / librime 1.7.3)
   * every classical-parse syllable has the classical seat first (or its wrap)
-  * x keys: candidate 1 is classical seat + live joiner + first radical of that family
+  * x keys: candidate 1 is the classical seat plus that family's selector pair
   * bare classical seat still appears before linear
 """
 
@@ -141,16 +141,17 @@ def _classical_seat_toned(stem: str, digit: str) -> str | None:
 
 
 def _first_wrap_payload(family_index: int) -> tuple[str, str, str]:
-    """(wrap_name, radical, vs) for wrap_families[family_index] (1-based)."""
+    """(wrap_name, mirror, selector pair) for wrap_families[family_index] (1-based)."""
+    from jczspec.selectors import pair_for
+
     inv = load_classified_inventory()
     slot = inv["slots"][family_index - 1]
     rec = slot["records"][0]
     wrap = slot["slot"]
     char = rec["char"]
-    vs = ""
     m = mirror_cp(ord(char)) if len(char) == 1 else None
     display = chr(m) if m is not None else char
-    return wrap, display, vs
+    return wrap, display, pair_for(char) or ""
 
 
 def _classical_stems() -> list[str]:
@@ -264,7 +265,7 @@ class JczMenuTest(unittest.TestCase):
                 else:
                     base = seat_t1 if n_v else seat
                     char, vs = (wrap1_char, wrap1_vs) if n_x == 1 else (wrap2_char, wrap2_vs)
-                    expect = _hexes(base + chr(dedicated_joiner_cp()) + char + vs)
+                    expect = _hexes(base + vs if vs else base + chr(dedicated_joiner_cp()) + char)
                     self.assertEqual(first["type"], "jcz_wrap", msg=key)
                     self.assertEqual(first["hexes"], expect, msg=key)
                     # Bare classical seat still before linear.
@@ -276,8 +277,55 @@ class JczMenuTest(unittest.TestCase):
                     bare_hex = _hexes(seat_t1 if n_v else seat)
                     self.assertEqual(bare["hexes"], bare_hex, msg=key)
 
-    def test_sdwx_commits_display_mirror(self) -> None:
-        """sdwx candidate 1 is the open cluster + ZWJ + U+F73E6 (not 亻)."""
+    def test_unseated_composites_pack(self) -> None:
+        """Every unseated composite commits as one character, bare and wrapped."""
+        sys.path.insert(0, str(REPO / "font" / "tests" / "editing"))
+        from corpus import find_exemplars
+        from jczspec.continuations import pack_open
+        from jczspec.johab import to_johab
+        from jczspec.syllable_seat import is_closed_set
+
+        exemplars = [row for row in find_exemplars() if not is_closed_set(row.parse)]
+        self.assertEqual(len(exemplars), 27)
+        joiner = f"{dedicated_joiner_cp():X}"
+        _, _, pair = _first_wrap_payload(1)
+        self.assertTrue(pair)
+        keys = [row.roman for row in exemplars] + [row.roman + "x" for row in exemplars]
+        runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="\n".join(keys) + "\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            menus = _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+        for row in exemplars:
+            spelled = to_johab(row.parse)
+            packed = pack_open(spelled)
+            commit = spelled if packed is None else packed
+            self.assertNotIn(chr(dedicated_joiner_cp()), commit, msg=row.shape.label)
+            bare = menus.get(row.roman) or []
+            spells = [item for item in bare if item["type"] == "jcz_spell"]
+            self.assertTrue(spells, msg=row.shape.label)
+            for item in bare:
+                self.assertNotIn(joiner, item["hexes"].split(), msg=row.shape.label)
+            self.assertIn(_hexes(commit), [item["hexes"] for item in spells], msg=row.shape.label)
+            wrapped = menus.get(row.roman + "x") or []
+            wraps = [item for item in wrapped if item["type"] == "jcz_wrap"]
+            self.assertIn(_hexes(commit + pair), [item["hexes"] for item in wraps], msg=row.shape.label)
+            for item in wrapped:
+                self.assertNotIn(joiner, item["hexes"].split(), msg=row.shape.label + "x")
+
+    def test_sdwx_commits_selector_pair(self) -> None:
+        """sdwx candidate 1 ends in the selector pair for 亻, not the hanzi or the mirror."""
         runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
         with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
             f.write(runner)
@@ -298,11 +346,14 @@ class JczMenuTest(unittest.TestCase):
         self.assertTrue(rows, msg="no menu for sdwx")
         first = rows[0]
         self.assertEqual(first["type"], "jcz_wrap")
+        from jczspec.selectors import pair_for
+
+        pair = pair_for("亻")
+        assert pair is not None
         cps = first["hexes"].split()
-        self.assertIn("F73E6", cps)
         self.assertNotIn("4EBB", cps)
-        self.assertEqual(cps[-1], "F73E6")
-        self.assertEqual(cps[-2], f"{dedicated_joiner_cp():X}")
+        self.assertNotIn("F73E6", cps)
+        self.assertEqual(cps[-2:], [f"{ord(pair[0]):X}", f"{ord(pair[1]):X}"])
 
     def test_zik_plain_order(self) -> None:
         rows = self.menus["zik"]

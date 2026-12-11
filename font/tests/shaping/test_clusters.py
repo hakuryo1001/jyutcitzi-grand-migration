@@ -28,7 +28,8 @@ def clusters_py(s: str) -> list[str]:
     for ch in s:
         cp = ord(ch)
         cat_mn = 0x0300 <= cp <= 0x036F or cp in (0x3099, 0x309A) or cp == 0x0315
-        if ch == "\u200d" or cat_mn:
+        # Ideographic variation selectors extend the first letter.
+        if ch == "\u200d" or cat_mn or 0xE0100 <= cp <= 0xE01EF:
             buf += ch
         else:
             if buf:
@@ -120,13 +121,19 @@ def main() -> int:
                 fails += 1
             else:
                 print("  PASS commit is one cluster")
-            cf = clusters_cf(commit)
-            if cf is not None:
-                ok = len(cf) == 1
-                print(("  PASS" if ok else "  FAIL"), "CFString ranges", cf)
-                fails += not ok
         else:
-            print(f"  RECORD decomposed cluster count={len(c_spell)}")
+            # The joiner spelling stays several characters. The commit is one.
+            if len(c_commit) != 1:
+                print("  FAIL expected 1 commit cluster")
+                fails += 1
+            else:
+                print("  PASS commit is one cluster")
+            print(f"  RECORD joiner cluster count={len(c_spell)}")
+        cf = clusters_cf(commit)
+        if cf is not None:
+            ok = len(cf) == 1
+            print(("  PASS" if ok else "  FAIL"), "CFString ranges", cf)
+            fails += not ok
     print("failures:", fails)
     return 1 if fails else 0
 

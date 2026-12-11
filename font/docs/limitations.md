@@ -36,10 +36,13 @@ letter + joiner + Han radical stay in one shaping run.
 
 ## Editing
 
-- **Closed-set seats** (classical duals, `c[v]c`, unary, nucleus+one coda): the IME commits one SPUA-B seat plus an optional Mn tone mark. That is one grapheme cluster in unmodified apps (TextEdit, Notes, browsers).
-- **Extended and wrapped** squares stay letters + ZWJ (+ Mn). Cursor and backspace still step letter by letter in apps we do not control.
+- **Closed-set seats** (the eight shapes `c`, `[v]`, `[vc]`, `c[v]`, `c[vc]`, `c[v]c`, `[v]c`, `[vc]c`): the IME commits one seat plus an optional Mn tone. AppKit deletes that in one Backspace.
+- **Unseated composites** (the other 27 shapes): the IME commits the first letter, one continuation selector per later letter, the tone, and a radical pair when there is one. AppKit deletes that in one Backspace. The joiner spelling of the same syllable draws one square and deletes one letter at a time.
+- **Text already stored** as letters plus `U+10F056` plus a display mirror still loses the radical on the first Backspace.
+- **One code point per delete** is outside what an IME spelling can fix. Chromium's `execCommand("delete")` does this. Windows and Word were not re-measured after the pack.
 - Our web editor ([`samples/editor.html`](../samples/editor.html)) treats every square as one atomic unit and stores/copies the **decomposed** spelling.
-- Live joiner is ZWJ (`U+200D`). Tone carriers are combining marks (`U+0315` etc.), not ASCII `'` / `"`.
+- The live joiner inside the font, and in old text, is `U+10F056`. `U+200D` is a cmap alias. Tone marks are combining characters (`U+0315` and the rest), not ASCII `'` / `"`.
+- A running app keeps the font it loaded. After a rebuild, install with `swift font/tools/install_macos_fonts.swift font` and quit TextEdit and Squirrel.
 - Selection rectangles can look off on overlay chains (zero-advance glyphs). Accept and document.
 
 ## Size

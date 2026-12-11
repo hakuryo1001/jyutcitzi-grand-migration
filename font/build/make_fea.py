@@ -75,6 +75,76 @@ def wrap_thicknesses(
     return [th for _wkey, th in wrap_targets_for(wrap, present)]
 
 
+def _continuation_lookups(atoms: list[str]) -> list[str]:
+    """A letter selector becomes the joiner plus that letter.
+
+    Runs after the radical pair is consumed, so a selector inside a radical
+    pair is not also read as a letter. The heads U+E0100 and U+E0101 are
+    never letter selectors.
+    """
+    from jczspec.continuations import mark_for
+    from jczspec.selectors import glyph_name
+
+    rows: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for atom in atoms:
+        if atom in seen:
+            continue
+        seen.add(atom)
+        mark = mark_for(atom)
+        if mark is None:
+            continue
+        rows.append((glyph_name(mark), atom_glyph(atom)))
+    if not rows:
+        return []
+    lines = ["lookup VS_CONT useExtension {"]
+    for glyph, letter in rows:
+        lines.append(f"  sub {glyph} by jcz.J {letter};")
+    lines.append("} VS_CONT;")
+    return lines
+
+
+def _selector_lookups(semanophores: list[dict], atoms: list[str] | None = None) -> list[str]:
+    """Rewrite a variation-selector pair into the joiner plus the radical glyph.
+
+    Both replacements are one glyph to one glyph. Replacing the first selector
+    with two glyphs shifts the second selector out of the rule, and a letter
+    continuation then draws that leftover as an extra em. The head becomes
+    ``jcz.J``. The low selector becomes the radical. Neither lookup is listed
+    in the feature, so one selector on its own does not become a radical.
+    ``VS_LONE`` deletes a selector the pair rule did not consume.
+    """
+    from jczspec.selectors import iter_pairs, selector_codepoints
+
+    rows = list(iter_pairs(semanophores))
+    if not rows:
+        return []
+    lines: list[str] = []
+    heads = sorted({row["g1"] for row in rows})
+    lines.append("lookup VS_HEAD useExtension {")
+    for name in heads:
+        lines.append(f"  sub {name} by jcz.J;")
+    lines.append("} VS_HEAD;")
+    for n, row in enumerate(rows):
+        lines.append(f"lookup VS_LOW_{n} useExtension {{")
+        lines.append(f"  sub {row['g2']} by {row['sem']};")
+        lines.append(f"}} VS_LOW_{n};")
+    lines.append("lookup VS_PAIR useExtension {")
+    for n, row in enumerate(rows):
+        lines.append(
+            f"  sub {row['g1']}' lookup VS_HEAD {row['g2']}' lookup VS_LOW_{n};"
+        )
+    lines.append("} VS_PAIR;")
+    lines.extend(_continuation_lookups(atoms or []))
+    names = [name for _cp, name in selector_codepoints(semanophores)]
+    lines.append("lookup VS_LONE useExtension {")
+    for name in names:
+        lines.append(f"  sub {name} by NULL;")
+    lines.append("} VS_LONE;")
+    lines.append("")
+    return lines
+
+
 def generate_fea(
     consonants: list[str],
     finals: list[str],
@@ -161,6 +231,12 @@ def generate_fea(
     if sem_any:
         lines.append(f"@SEM_ANY = [{' '.join(sem_any)}];")
     lines.append("")
+    # Defined first so these lookups sort ahead of seat expansion and wrap.
+    # HarfBuzz runs a feature's lookups by index, not by the order listed below.
+    selector_lines = _selector_lookups(
+        semanophores, list(dict.fromkeys([*consonants, *finals, unary]))
+    )
+    lines.extend(selector_lines)
 
     def sub_class(
         lookup: str,
@@ -920,14 +996,22 @@ def generate_fea(
     if not skip_seats:
         from build.seat_fea import generate_seat_fea, seat_fea_feature_prefix
 
-        seat_block = generate_seat_fea(available=seat_available)
+        seat_block = generate_seat_fea(
+            available=seat_available, sem_any=bool(sem_any)
+        )
         lines.append(seat_block)
 
     for feat in ("ccmp", "liga", "rlig"):
         lines.append(f"feature {feat} {{")
+        if selector_lines:
+            lines.append("  lookup VS_PAIR;")
+            if any(ln.startswith("lookup VS_CONT") for ln in selector_lines):
+                lines.append("  lookup VS_CONT;")
+            lines.append("  lookup VS_LONE;")
         if not skip_seats:
             from build.seat_fea import seat_fea_feature_prefix
 
+            lines.append("  lookup DROP_DANGLING_JOINER;")
             lines.append(seat_fea_feature_prefix().rstrip("\n"))
         if classical_wrap_liga:
             lines.append("  lookup CLASSICAL_WRAP;")

@@ -1,7 +1,7 @@
 """Load the normative private-use map from spec/encoding.json.
 
-Every codepoint decision for edition 1 is in that file. This module only
-reads it and checks that the ranges do not overlap.
+Every codepoint decision is in that file. This module only reads it and
+checks that the ranges do not overlap.
 """
 
 from __future__ import annotations
@@ -81,6 +81,12 @@ def letter_range() -> tuple[int, int]:
 
 def joiner_cp() -> int:
     return _hex(load_encoding()["letters"]["joiner"])
+
+
+def selector_block() -> tuple[int, int]:
+    """(start, count) of the ideographic variation selectors that name radicals."""
+    row = load_encoding()["selectors"]
+    return _hex(row["start"]), int(row["count"])
 
 
 def ladder() -> tuple[str, ...]:

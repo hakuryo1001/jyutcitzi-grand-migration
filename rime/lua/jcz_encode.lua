@@ -377,10 +377,14 @@ function M.to_johab_linear(parse)
   return table.concat(chars)
 end
 
+-- Defined below. An unseated commit calls it, and the function is assigned
+-- before any commit runs.
+local pack_open
+
 function M.to_johab_commit(parse)
   local seat = compose_seat(parse)
   if seat == nil then
-    return M.to_johab_zwj(parse)
+    return pack_open(M.to_johab_zwj(parse))
   end
   local text = u(seat)
   if parse.tone and parse.tone ~= "" then
@@ -470,8 +474,79 @@ function M.to_ids(parse)
   return core
 end
 
+local function last_char(text)
+  if not text or text == "" or not utf8 or not utf8.len then
+    return nil, text
+  end
+  local n = utf8.len(text)
+  if not n or n == 0 then
+    return nil, text
+  end
+  local i = utf8.offset(text, n)
+  return text:sub(i), text:sub(1, i - 1)
+end
+
+local function tone_set()
+  local set = {}
+  for _, mark in pairs(D.tones or {}) do
+    set[mark] = true
+  end
+  return set
+end
+
+-- An open cluster is several private-use letters. Pack every letter after
+-- the first into a variation selector so the square is one grapheme.
+pack_open = function(base)
+  local joiner = D.ZWJ
+  if not base or not base:find(joiner, 1, true) then
+    return base
+  end
+  local tones = tone_set()
+  local peeled = {}
+  local body = base
+  while true do
+    local ch, rest = last_char(body)
+    if ch and tones[ch] then
+      table.insert(peeled, 1, ch)
+      body = rest
+    else
+      break
+    end
+  end
+  local parts = {}
+  local rest = body
+  while true do
+    local at = rest:find(joiner, 1, true)
+    if not at then
+      parts[#parts + 1] = rest
+      break
+    end
+    parts[#parts + 1] = rest:sub(1, at - 1)
+    rest = rest:sub(at + #joiner)
+  end
+  if #parts < 2 then
+    return base
+  end
+  local out = parts[1]
+  for i = 2, #parts do
+    local cp = utf8.codepoint(parts[i])
+    local mark = D.continuation and D.continuation[cp]
+    if not mark then
+      return base
+    end
+    out = out .. utf8.char(mark)
+  end
+  return out .. table.concat(peeled)
+end
+
 function M.wrap_johab(base, radical, vs)
-  return base .. D.ZWJ .. radical .. (vs or "")
+  -- A selector pair extends the phonetic, so one Backspace deletes the
+  -- square. Open clusters pack their later letters into selectors too.
+  -- The font rewrites both into the joiner spelling before the wrap rules.
+  if vs and vs ~= "" then
+    return pack_open(base) .. vs
+  end
+  return base .. D.ZWJ .. (radical or "")
 end
 
 function M.wrap_ids(core, radical, wrap, idc)

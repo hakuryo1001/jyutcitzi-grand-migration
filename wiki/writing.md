@@ -2,7 +2,7 @@
 
 This is the writing system and the input method: what a composed Jyutcitzi square is, and what text the input method commits. How a font turns that text into one square — the composition decisions, the tradeoffs, and what they cost a later fontmaker — is [architecture.md](architecture.md).
 
-The orthography itself, including the spatial cases, lives in the root [README](../README.md) and in [encoding.md](encoding.md). The private-use numbers live in [`spec/encoding.json`](../spec/encoding.json), edition 1.
+The orthography itself, including the spatial cases, lives in the root [README](../README.md) and in [encoding.md](encoding.md). The private-use numbers live in [`spec/encoding.json`](../spec/encoding.json), edition 2.
 
 ## The writing system
 
@@ -23,18 +23,18 @@ The identity of a square is its phonetic plus, at most, one semanophore. The spa
 | Layer | What it is | What it is for |
 | --- | --- | --- |
 | **Recipe** | The phonetic plus the semanophore. An IDS string is how the frozen rules rendered that recipe | The identity. IDS survives in any editor. The structure character (⿰, ⿱, …) is that rendering, and `import_ids` strips it. The rules live in the standard, not in the string |
-| **Johab text** | What the IME commits and the font shapes | Private-use letters, a joiner, a combining tone, and a display mirror of the radical |
+| **Johab text** | What the IME commits and the font shapes | A closed-set seat, or a packed unseated phonetic, a combining tone, and two variation selectors when there is a radical |
 | **Picture** | OpenType `ccmp` glyphs in [`font/dist/`](../font/dist/) | Makes the johab sequence look like one square |
 
 A picture and a private-use seat are not the recipe. Copying text out of the system goes through `to_canonical` (mirrors become the real hanzi) or through IDS.
 
 ## What this design solves
 
-**The cartesian product.** A seat per phonetic, per radical, per position does not fit. Daily syllables are an algebraic table, the same idea as Hangul's precomposed syllables: 9,102 seats at `U+10B000`, computed from the letter indexes in [`spec/seat_indexes.json`](../spec/seat_indexes.json), and decomposed back to letters. Extended clusters, stacks, and every wrap have no seat. They are spelled with letters and a joiner, and `ccmp` draws the square. The font ships letter atoms, slot variants, and one outline per radical per thickness, not one glyph per pair.
+**The cartesian product.** A seat per phonetic, per radical, per position does not fit. Daily syllables are an algebraic table, the same idea as Hangul's precomposed syllables: 9,102 seats at `U+10B000`, computed from the letter indexes in [`spec/seat_indexes.json`](../spec/seat_indexes.json), and decomposed back to letters. The other 27 shapes have no seat. They are packed into continuation selectors so one Backspace deletes them, and `ccmp` draws the square. The font ships letter atoms, slot variants, and one outline per radical per thickness, not one glyph per pair.
 
 **The clash with goetsu-siauzy.** Older Jyutcitzi fonts filled the BMP private-use area and `U+F0000` upward, which is where goetsu-siauzy draws. The live map uses none of the BMP private-use area (`U+E000`–`U+F8FF`). `U+F0000`–`U+F732A` is left empty so a later migrator can still read old documents. Occupancy tables are in [`data/goetsu/`](../data/goetsu/).
 
-**Host fonts stealing the radical.** If the committed radical is the real hanzi, PingFang (or any other CJK face in the cascade) draws it at full size and the cluster splits into two runs, so the johab `ccmp` rules never see it. Committed text therefore names the radical by a display mirror: a private-use codepoint that only the johab face maps. `亻` (`U+4EBB`) commits as `U+F73E6`. `to_canonical` and the linear and IDS exports turn the mirror back into the real character.
+**Host fonts stealing the radical.** If the committed radical is the real hanzi, PingFang (or any other CJK face in the cascade) draws it at full size and the cluster splits into two runs, so the johab `ccmp` rules never see it. The IME therefore does not commit the hanzi. It also does not commit the display mirror for a new square: the mirror is a second character, and Backspace deletes it first. A new wrap is two ideographic variation selectors after the phonetic. They are not a CJK character, so the cascade does not split them off, and they extend the phonetic, so Backspace deletes the square. The mirror (`亻` → `U+F73E6`) remains for text already stored that way, and for the joiner spelling the font expands to inside `ccmp`. `to_canonical` and the linear and IDS exports turn a mirror back into the real character.
 
 ## How a square is committed
 
@@ -42,13 +42,15 @@ A picture and a private-use seat are not the recipe. Copying text out of the sys
 
 | Piece | How it is written | Why |
 | --- | --- | --- |
-| Closed-set phonetic | One seat at `U+10B000+` (`to_johab_commit`) | Classical duals, remaining-axis `c[v]c`, nucleus plus one coda, and unaries. Backspace deletes the syllable in one keypress. The seat expands under `ccmp` to letters plus `U+200D` |
-| Open cluster | SPUA-B letters joined by `U+10F056` | There is no seat. `U+200D` stays a cmap alias of that joiner, because a host font itemizes a new run at ZWJ and the ligature never fires |
-| Tone | A Unicode combining mark appended with no joiner | Eight marks, digits 1–8. Tone does not multiply the seat table. The mark is Mn, so it follows the carrier |
-| Semanophore | The joiner plus the radical's mirror | The commit names the radical. Its slot and thickness are the current rule in [`data/semanophores/all.json`](../data/semanophores/all.json). Encoding a different slot is refused |
+| Closed-set phonetic | One seat at `U+10B000+` (`to_johab_commit`) | Eight shapes: `c`, `[v]`, `[vc]`, `c[v]`, `c[vc]`, `c[v]c`, `[v]c`, `[vc]c`. Backspace deletes the syllable in one keypress. The seat expands under `ccmp` to letters plus the joiner |
+| Unseated phonetic | The first letter, then one continuation selector per later letter (`U+E0102`–`U+E014E`), then the tone | The other 27 shapes, including `cc`, `ccc[v]`, `cc[v]c`, `cc[v]cc`, `ccc[v]ccc`. Letters joined by `U+10F056` draw one square and delete one letter at a time, because a private-use base does not join a grapheme. The selectors extend the first letter. `U+200D` stays a cmap alias of the joiner for text that already contains it |
+| Tone | A Unicode combining mark after the phonetic and before a radical pair | Eight marks, digits 1–8. Tone does not multiply the seat table. The marks sit after the variation selectors, which are combining class 0, so normalization does not pull the tone forward |
+| Semanophore | Two ideographic variation selectors after the phonetic ([`spec/radical_selectors.json`](../spec/radical_selectors.json)) | The pair names the radical. Its slot and thickness stay the rule in [`data/semanophores/all.json`](../data/semanophores/all.json). Encoding a different slot is refused. The font rewrites the pair to the joiner plus the radical glyph |
 | Linear candidate | The hanzi letters, the combining tone, no joiner, no ⺍, no mirror | The mundane register. It is ordinary Unicode |
 
 Unary squares (a lone vowel, a lone final, or a lone consonant) are headed by ⺍ so they are not read as linear text. A dual or a cluster is already a square and does not take ⺍. A wrap does not add ⺍ by itself.
+
+The lesson from shipping the joiner spelling: a font can draw one square while the text is still several characters. Backspace, selection, and the next key follow graphemes, and a private-use letter is its own grapheme. Continuation selectors and the radical pair are what make the unseated shapes and their wraps one character on macOS. The two failures that produced the current spelling — a green test that never committed a bare `ccc[v]`, and a radical pair that also drew a letter — are rows N and O in [font/docs/defects.md](../font/docs/defects.md).
 
 ## Semanophores
 
@@ -177,7 +179,7 @@ jczspec ──► transliterate
 
 ## Johab text, in one example
 
-`baa1` with the person radical commits as the seat for 比+乍, the combining tone, the joiner `U+10F056`, and the mirror `U+F73E6`. The same syllable with no wrap is the seat plus the tone. The linear candidate is 比乍 plus the tone. Digits 7 and 8 select the alternate tone marks.
+`baa1` with the person radical commits as the seat for 比+乍, the combining tone, and the two variation selectors for 亻. The same syllable with no wrap is the seat plus the tone. The linear candidate is 比乍 plus the tone. Digits 7 and 8 select the alternate tone marks.
 
 ## Gates (font)
 
