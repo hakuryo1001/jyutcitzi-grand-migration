@@ -12,5 +12,11 @@
   "redistributable": false,
   "reference": false,
   "outlines_usable": true,
-  "note": "L0 affine from PMingLiU TTF + GlyphWiki/special SVG fallbacks. KAGE path remains pmingliu-kage."
+  "note": "L0 affine from PMingLiU TTF + GlyphWiki/special SVG fallbacks. KAGE path remains pmingliu-kage.",
+  "measured_profile": {
+    "stem_v": 47.84,
+    "stem_h": 28.53,
+    "contrast": 1.677,
+    "note": "stem_v / stem_h from font/build/stems.py (axis scan, n_v=10 n_h=10)"
+  }
 }

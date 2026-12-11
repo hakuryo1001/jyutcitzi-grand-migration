@@ -37,6 +37,8 @@ from build.tone_fit import (
     assert_tone_fit,
     load_tone_config,
 )
+from build import stroke_comp
+from build.sources import babelstone_path, resolve_letter_source
 from jczspec.inventory import (
     INITIAL_MODE,
     LEGACY_TONE_ATOMS,
@@ -184,7 +186,7 @@ def set_tuck(value: float | None) -> None:
 
 
 def set_weight_comp(k: float = 0.0, stem: float = 0.0) -> None:
-    """Publish designed.json weightComp into place_from_draw."""
+    """Publish the legacy linear-in-scale knobs. Stem-target uses stroke_comp."""
     global WEIGHT_K, WEIGHT_STEM
     WEIGHT_K = max(0.0, float(k))
     WEIGHT_STEM = max(0.0, float(stem))
@@ -198,6 +200,15 @@ def load_weight_comp(base: str | None) -> tuple[float, float]:
     except Exception:
         return 0.0, 0.0
     return float(wc.get("k") or 0.0), float(wc.get("stem") or 0.0)
+
+
+def apply_weight_comp(base: str | None) -> None:
+    """Load weightComp for this face. Stem-target reads measured stems from JSON."""
+    stroke_comp.configure(base)
+    if stroke_comp.active():
+        set_weight_comp(0.0, 0.0)
+        return
+    set_weight_comp(*load_weight_comp(base))
 
 
 def apply_tuck(
@@ -316,17 +327,16 @@ def _thicken_x(glyph, d: float):
     return pen.glyph()
 
 
-def place_from_draw(
-    draw_fn,
+def _target_rect(
     box,
-    src_box=None,
-    src_upm: int = UPM,
+    src_box,
+    src_upm: int,
     *,
-    tuck: bool = True,
-    cell_frame: tuple[float, float, float, float] | None = None,
-    clamp_ymax: float | None = None,
-) -> object:
-    """Map source box (default full em) into the unit/font target box."""
+    tuck: bool,
+    cell_frame: tuple[float, float, float, float] | None,
+    clamp_ymax: float | None,
+) -> tuple[float, float, float, float, float, float, float, float]:
+    """Return tx0, ty0, tx1, ty1, sw, sh, sx0, sy0 for one placement."""
     if len(box) == 4 and box[2] <= 1.01:
         frame = cell_frame if cell_frame is not None else (0.0, 0.0, float(UPM), float(UPM))
         tx0, ty0, tx1, ty1 = cell_box_to_font(
@@ -339,23 +349,122 @@ def place_from_draw(
     else:
         sx0, sy0, sx1, sy1 = src_box
     sw, sh = max(sx1 - sx0, 1e-6), max(sy1 - sy0, 1e-6)
+    return tx0, ty0, tx1, ty1, sw, sh, sx0, sy0
+
+
+def place_from_draw(
+    draw_fn,
+    box,
+    src_box=None,
+    src_upm: int = UPM,
+    *,
+    tuck: bool = True,
+    cell_frame: tuple[float, float, float, float] | None = None,
+    clamp_ymax: float | None = None,
+    atom: str | None = None,
+    stem_v: float | None = None,
+    stem_h: float | None = None,
+    gap_v: float | None = None,
+    gap_h: float | None = None,
+    compensate: bool = False,
+) -> object:
+    """Map source box (default full em) into the unit/font target box.
+
+    When ``compensate`` is set and the face uses the stem-target model, the
+    target box is inset and the outline is pushed back out so stroke weight
+    survives the non-uniform scale. Tones do not use this function.
+    """
+    tx0, ty0, tx1, ty1, sw, sh, sx0, sy0 = _target_rect(
+        box, src_box, src_upm, tuck=tuck, cell_frame=cell_frame, clamp_ymax=clamp_ymax
+    )
     tw, th = max(tx1 - tx0, 1e-6), max(ty1 - ty0, 1e-6)
     sx, sy = tw / sw, th / sh
-    d = 0.0
-    if WEIGHT_K > 0 and WEIGHT_STEM > 0 and sy > sx:
+    ax = ay = 0.0
+    if compensate and stroke_comp.active():
+        px, py = stroke_comp.single_stroke_pads(
+            sx, sy, sw, sh, tw, th,
+            atom=atom, stem_v=stem_v, stem_h=stem_h,
+        )
+        if px or py:
+            tx0 += px
+            tx1 -= px
+            ty0 += py
+            ty1 -= py
+            tw, th = max(tx1 - tx0, 1e-6), max(ty1 - ty0, 1e-6)
+            sx, sy = tw / sw, th / sh
+        ax, ay = stroke_comp.offsets(
+            sx, sy, sw, sh, tw, th,
+            atom=atom, stem_v=stem_v, stem_h=stem_h, gap_v=gap_v, gap_h=gap_h,
+        )
+        if ax or ay:
+            nx0, nx1 = tx0 + ax, tx1 - ax
+            ny0, ny1 = ty0 + ay, ty1 - ay
+            if nx1 - nx0 > 8 and ny1 - ny0 > 8:
+                tx0, tx1, ty0, ty1 = nx0, nx1, ny0, ny1
+                tw, th = tx1 - tx0, ty1 - ty0
+                sx, sy = tw / sw, th / sh
+            else:
+                ax = ay = 0.0
+    elif WEIGHT_K > 0 and WEIGHT_STEM > 0 and sy > sx:
         d = WEIGHT_K * WEIGHT_STEM * (sy - sx) / sy
         if d > 0 and tw > 2 * d + 8:
             tx0 += d
             tx1 -= d
             tw = max(tx1 - tx0, 1e-6)
             sx = tw / sw
+            ax = d
     t = Transform(sx, 0, 0, sy, tx0 - sx0 * sx, ty0 - sy0 * sy)
     ttpen = TTGlyphPen(None)
     draw_fn(TransformPen(Cu2QuPen(ttpen, max_err=1.0), t))
     glyph = ttpen.glyph()
-    if d > 0:
-        return _thicken_x(glyph, d)
+    if compensate and stroke_comp.active() and (ax or ay):
+        return stroke_comp.compensate_stems(glyph, ax, ay)
+    if not compensate and ax > 0 and not stroke_comp.active():
+        return _thicken_x(glyph, ax)
     return glyph
+
+
+def place_with_weight(
+    draw_fn,
+    box,
+    src_box,
+    src_upm: int,
+    *,
+    tuck: bool,
+    cell_frame,
+    clamp_ymax,
+    atom: str | None,
+    kind: str,
+    session: stroke_comp.WeightMasters | None,
+    compensate: bool | None = None,
+):
+    """Place one component, optionally from a heavier or lighter master."""
+    do = kind in ("variant", "sem_var") if compensate is None else compensate
+    stem_v = stem_h = gap_v = gap_h = None
+    if do and session is not None and atom and stroke_comp.active():
+        tx0, ty0, tx1, ty1, sw, sh, _sx0, _sy0 = _target_rect(
+            box, src_box, src_upm, tuck=tuck, cell_frame=cell_frame, clamp_ymax=clamp_ymax
+        )
+        tw, th = max(tx1 - tx0, 1e-6), max(ty1 - ty0, 1e-6)
+        sx, sy = tw / sw, th / sh
+        rec = (stroke_comp.state().get("stems") or {}).get(atom) or {}
+        host_v = float(stroke_comp.state().get("host_v") or 0.0)
+        host_h = float(stroke_comp.state().get("host_h") or 0.0)
+        atom_v = float(rec.get("v") or host_v)
+        atom_h = float(rec.get("h") or host_h)
+        gv = float(rec["gap_v"]) if rec.get("gap_v") is not None else None
+        gh = float(rec["gap_h"]) if rec.get("gap_h") is not None else None
+        picked = session.pick(
+            atom, sx, sy, atom_v=atom_v, atom_h=atom_h, gap_v=gv, gap_h=gh,
+        )
+        if picked is not None:
+            draw_fn, stem_v, stem_h, gap_v, gap_h, _weight = picked
+    return place_from_draw(
+        draw_fn, box, src_box=src_box, src_upm=src_upm, tuck=tuck,
+        cell_frame=cell_frame, clamp_ymax=clamp_ymax,
+        atom=atom, stem_v=stem_v, stem_h=stem_h, gap_v=gap_v, gap_h=gap_h,
+        compensate=do,
+    )
 
 
 def place_tone_draw(draw_fn, target, src_box) -> object:
@@ -926,23 +1035,9 @@ def load_svg_glyph(path: Path, em: float = 1000.0):
         return None, None
 
 
-_BABELSTONE_NAMES = ("BabelStoneHan.ttf", "BabelStone Han.ttf")
-
-
 def _babelstone_path() -> Path | None:
     """Installed BabelStone Han. Not a repo subset."""
-    roots = (
-        Path.home() / "Library" / "Fonts",
-        Path("/Library/Fonts"),
-        Path("/System/Library/Fonts"),
-        Path("/System/Library/Fonts/Supplemental"),
-    )
-    for root in roots:
-        for name in _BABELSTONE_NAMES:
-            path = root / name
-            if path.is_file():
-                return path
-    return None
+    return babelstone_path()
 
 
 @lru_cache(maxsize=1)
@@ -1047,6 +1142,36 @@ def resolve_outline(
     return (None, None, None, None, None)
 
 
+def find_slot_override(
+    base_id: str | None,
+    chars_dir: Path | None,
+    special_dir: Path | None,
+    atom: str,
+    template: str,
+    slot: str,
+) -> Path | None:
+    """Hand-drawn component for one atom in one slot.
+
+    A designer drops ``<atom>@<template>.<slot>.svg`` in the face's
+    ``overrides`` directory, or next to the host SVGs. That drawing replaces
+    the computed placement and is not stem-compensated.
+    """
+    if not atom or not template or not slot:
+        return None
+    name = f"{atom}@{template}.{slot}.svg"
+    candidates: list[Path] = []
+    if base_id:
+        candidates.append(PKG / "rules" / base_id / "overrides" / name)
+    if chars_dir is not None:
+        candidates.append(Path(chars_dir) / name)
+    if special_dir is not None:
+        candidates.append(Path(special_dir) / name)
+    for path in candidates:
+        if path.is_file():
+            return path
+    return None
+
+
 def compile_real(
     sl: dict,
     letter_source: Path,
@@ -1078,7 +1203,7 @@ def compile_real(
         peer_id = ((sl.get("bases") or {}).get(base_id) or {}).get("peer_base")
         peer_cfg = (sl.get("bases") or {}).get(peer_id) if peer_id else None
         peer_rel = peer_cfg.get("letter_source") if isinstance(peer_cfg, dict) else None
-        peer_path = REPO / peer_rel if peer_rel else None
+        peer_path = resolve_letter_source(peer_rel) if peer_rel else None
         if peer_path is not None and peer_path.exists():
             peer = TTFont(str(peer_path))
             peer_gs = peer.getGlyphSet()
@@ -1090,7 +1215,14 @@ def compile_real(
     apply_config(tone_cfg)
     assert_tone_fit(fit=tone_cfg["fit"], tone=tone_cfg["box"], gap=tone_cfg["gap"])
     set_tuck(cell_tuck_for(base_id) if base_id else None)
-    set_weight_comp(*load_weight_comp(base_id))
+    apply_weight_comp(base_id)
+    masters = (
+        stroke_comp.WeightMasters(base_id, src_upm)
+        if base_id and stroke_comp.active()
+        else None
+    )
+    if masters is not None and len(masters):
+        print(f"weight masters: {len(masters)} ({base_id})")
     raw_tones = list(sl.get("tones") or TONE_ATOMS)
     tones: list[str] = []
     for t in raw_tones:
@@ -1270,6 +1402,26 @@ def compile_real(
         elif kind == "variant" and g.get("template") == "U" and g.get("slot") == "lt":
             tuck = False
 
+        slot_svg = None
+        if kind in ("variant", "sem_var") and atom and g.get("template") and g.get("slot"):
+            slot_svg = find_slot_override(
+                base_id, chars_dir, special_dir, atom, g["template"], g["slot"]
+            )
+        if slot_svg is not None:
+            ov_draw, ov_ink = load_svg_glyph(slot_svg)
+            if ov_draw is not None:
+                fallbacks.append(f"{atom}:slot-override")
+                glyphs[name] = place_with_weight(
+                    ov_draw, box, ov_ink, 1000,
+                    tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
+                    atom=atom, kind=kind, session=None, compensate=False,
+                )
+                if kind in ("linear", "sem_base"):
+                    adv[name] = 1000
+                else:
+                    adv[name] = int(g.get("advance", 0) or 0)
+                continue
+
         how, ref, upm_o, tag, svg_ink = resolve_outline(
             atom or "?",
             src_cmap, src_gs,
@@ -1307,9 +1459,10 @@ def compile_real(
             draw_composed(ink_pen)
             if atom and ink_pen.bounds is not None:
                 current_ink_for_stale[atom] = tuple(float(x) for x in ink_pen.bounds)
-            glyphs[name] = place_from_draw(
-                draw_composed, box, src_box=src_box, src_upm=src_upm, tuck=tuck,
-                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            glyphs[name] = place_with_weight(
+                draw_composed, box, src_box, src_upm,
+                tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
+                atom=atom, kind=kind, session=masters,
             )
         elif bs is not None:
             fallbacks.append(f"{atom}:babelstone")
@@ -1328,9 +1481,10 @@ def compile_real(
             def _draw_bs(pen, _gs=bs_gs, _name=bs_name, _scale=scale):
                 _gs[_name].draw(TransformPen(pen, Transform(_scale, 0, 0, _scale, 0, 0)))
 
-            glyphs[name] = place_from_draw(
-                _draw_bs, box, src_box=src_box, src_upm=src_upm, tuck=tuck,
-                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            glyphs[name] = place_with_weight(
+                _draw_bs, box, src_box, src_upm,
+                tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
+                atom=atom, kind=kind, session=masters,
             )
         elif how == "font":
             if base_id:
@@ -1342,9 +1496,13 @@ def compile_real(
             ink_now = glyph_bounds(src_gs, ref)
             if atom and ink_now is not None:
                 current_ink_for_stale[atom] = tuple(float(x) for x in ink_now)
-            glyphs[name] = place_glyph(
-                src_gs, ref, box, src_box=src_box, src_upm=src_upm, tuck=tuck,
-                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            def _draw_src(pen, _gs=src_gs, _name=ref):
+                _gs[_name].draw(pen)
+
+            glyphs[name] = place_with_weight(
+                _draw_src, box, src_box, src_upm,
+                tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
+                atom=atom, kind=kind, session=masters,
             )
         elif how == "font_fb":
             if base_id:
@@ -1356,9 +1514,13 @@ def compile_real(
             ink_now = glyph_bounds(fb_gs, ref)
             if atom and ink_now is not None:
                 current_ink_for_stale[atom] = tuple(float(x) for x in ink_now)
-            glyphs[name] = place_glyph(
-                fb_gs, ref, box, src_box=src_box, src_upm=fb_upm, tuck=tuck,
-                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            def _draw_fb(pen, _gs=fb_gs, _name=ref):
+                _gs[_name].draw(pen)
+
+            glyphs[name] = place_with_weight(
+                _draw_fb, box, src_box, fb_upm,
+                tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
+                atom=atom, kind=kind, session=masters,
             )
         elif how == "font_peer":
             if base_id:
@@ -1371,9 +1533,13 @@ def compile_real(
             ink_now = glyph_bounds(peer_gs, ref)
             if atom and ink_now is not None:
                 current_ink_for_stale[atom] = tuple(float(x) for x in ink_now)
-            glyphs[name] = place_glyph(
-                peer_gs, ref, box, src_box=src_box, src_upm=peer_upm, tuck=tuck,
-                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            def _draw_peer(pen, _gs=peer_gs, _name=ref):
+                _gs[_name].draw(pen)
+
+            glyphs[name] = place_with_weight(
+                _draw_peer, box, src_box, peer_upm,
+                tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
+                atom=atom, kind=kind, session=masters,
             )
         else:
             if base_id:
@@ -1388,9 +1554,10 @@ def compile_real(
                 src_box = svg_ink
             if atom and svg_ink is not None:
                 current_ink_for_stale[atom] = tuple(float(x) for x in svg_ink)
-            glyphs[name] = place_from_draw(
-                ref, box, src_box=src_box, src_upm=upm_o or 1000, tuck=tuck,
-                cell_frame=cell_frame, clamp_ymax=tone_clamp,
+            glyphs[name] = place_with_weight(
+                ref, box, src_box, upm_o or 1000,
+                tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
+                atom=atom, kind=kind, session=masters,
             )
 
         if kind in ("linear", "sem_base"):
@@ -1650,6 +1817,7 @@ def compile_real(
         "cell_frame": list(cell_frame),
         "cell_mode": cell_mode,
         "stale_design_boxes": stale,
+        "stroke": stroke_comp.summary(),
         "metrics": {
             "ascent": asc,
             "descent": desc,
@@ -1667,7 +1835,10 @@ def compile_real(
     )
     print(
         f"glyphs={len(order)} pre={pre_count} missing={report['missing_count']} "
-        f"fallbacks={report['fallback_count']} -> {out}"
+        f"fallbacks={report['fallback_count']} "
+        f"stroke={report['stroke'].get('offset')}"
+        f"/swap={report['stroke'].get('swap')}"
+        f"/fail={report['stroke'].get('fail')} -> {out}"
     )
     return out, report
 
@@ -1704,16 +1875,17 @@ def main() -> None:
 
     for bid in ids:
         cfg = bases[bid]
-        src = REPO / cfg["letter_source"]
+        src = resolve_letter_source(cfg.get("letter_source"))
         chars = REPO / cfg["chars_dir"] if cfg.get("chars_dir") else None
         special = REPO / cfg["special_dir"] if cfg.get("special_dir") else None
-        fb = REPO / cfg["fallback_font"] if cfg.get("fallback_font") else None
+        fb_spec = cfg.get("fallback_font")
+        fb = resolve_letter_source(fb_spec) if fb_spec else None
         family = args.family or cfg.get("family") or f"Jyutcitzi Johab {bid}"
         out = args.o if (args.o and len(ids) == 1) else (
             PKG / "dist" / bid / f"{ps_name(family)}.ttf"
         )
-        if not src.exists():
-            print(f"SKIP {bid}: missing {src}")
+        if src is None or not src.exists():
+            print(f"SKIP {bid}: missing {cfg.get('letter_source')}")
             continue
         compile_real(
             sl, src, out, family,

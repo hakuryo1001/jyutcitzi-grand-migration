@@ -6,13 +6,15 @@ The writing system and the codepoint map are [writing.md](writing.md) and [`spec
 
 ## What a later engineer is holding
 
-One compiler, [`font/build/compile_real.py`](../font/build/compile_real.py), builds three faces. Each face is a host outline font plus a rules directory:
+One compiler, [`font/build/compile_real.py`](../font/build/compile_real.py), builds five faces. Each face is a host outline font plus a rules directory:
 
 | Face | Rules directory | Host | Missing radicals |
 | --- | --- | --- | --- |
 | Jyutcitzi Johab Sans | `font/rules/source-han-sans-regular/` | Source Han Sans | none (it is the donor) |
 | Jyutcitzi Johab Serif | `font/rules/source-han-serif-regular/` | Source Han Serif | `fallback_font` is Source Han Sans |
 | Jyutcitzi Johab PMingLiU | `font/rules/pmingliu/` | PMingLiU | same fallback |
+| Jyutcitzi Johab BabelStone | `font/rules/babelstone-han/` | installed BabelStone Han | Source Han Sans |
+| Jyutcitzi Johab Kai | `font/rules/tw-kai/` | installed 全字庫正楷體 | BabelStone Han |
 
 The inventory the compiler walks is [`font/engine/full.json`](../font/engine/full.json): consonants, finals, wrap classes, the semanophore list, the templates. That file is generated from `jczspec` and [`data/semanophores/all.json`](../data/semanophores/all.json). A radical's slot and thickness are the current row in `all.json`. An initial's axis is the `idc` in [`spec/letters.json`](../spec/letters.json). The face's JSON holds the metric boxes inside that slot.
 
@@ -130,7 +132,7 @@ Most of that count is phonetic variants, then the 9,102 empty seats, then one se
 
 **The square is not shrunk for the tone.** Phonetic geometry is independent of tone, so the toneless and toned squares match and the tone variants can share outlines. The cost is line-box headroom: the tone lives outside the square's ink and inside `hhea` / `usWin`, and a face whose host has no headroom must have its metrics lifted at the end of compile. Going back to a shrinking FIT is legal — `assert_tone_fit` already guards it — and it would change every toned box.
 
-**Host outlines, three faces, one compiler.** A new face is a host file, a `fallback_font` for radicals the host lacks, and a rules directory. It is not a new composer. Borrowed outlines make Serif and PMingLiU disagree with their own host on those radicals; that is accepted so a radical can ship before every host has drawn it. 𢛳, 𦰩, 𥫗, 龷, 𠫓, 𡗗, and 龹 use only the compiling face's cmap and, when that cmap misses, BabelStone, rather than an SVG or the Sans fallback. A semanophore still missing after the peer and the Sans fallback is drawn from a declared host composition when this face has the parts, and otherwise from installed BabelStone Han. A radical none of those sources can draw does not ship. Vertical metrics are copied from the letter host so a matched fallback (Sans with Source Han Sans, Serif with Source Han Serif, PMingLiU with PMingLiU) shares one ideographic line. A mismatched fallback still shapes and looks uneven.
+**Host outlines, five faces, one compiler.** A new face is a host file, a `fallback_font` for radicals the host lacks, and a rules directory. It is not a new composer. Borrowed outlines make Serif and PMingLiU disagree with their own host on those radicals; that is accepted so a radical can ship before every host has drawn it. 𢛳, 𦰩, 𥫗, 龷, 𠫓, 𡗗, and 龹 use only the compiling face's cmap and, when that cmap misses, BabelStone, rather than an SVG or the Sans fallback. A semanophore still missing after the peer and the Sans fallback is drawn from a declared host composition when this face has the parts, and otherwise from installed BabelStone Han. A radical none of those sources can draw does not ship. Vertical metrics are copied from the letter host so a matched fallback (Sans with Source Han Sans, Serif with Source Han Serif, PMingLiU with PMingLiU) shares one ideographic line. A mismatched fallback still shapes and looks uneven.
 
 **Mirrors in the cmap, seats as empty expanders.** The font cmap grows by the radicals in use, not by the ~58k addresses the formula reserves. Those addresses are an allocation in `spec/encoding.json`, not glyphs. The cost is that every shipped radical must have a mirror or `MissingMirror` fails the build, and a document that contains the real hanzi instead of the mirror will be torn apart by the cascade. Seats buy one character for the eight closed shapes and cost 9,102 glyph IDs whether or not anyone types them. The other 27 shapes are packed into continuation selectors for the same reason a seat exists: the joiner spelling is one picture and several characters. An app that deletes one code point per keypress still splits a selector sequence. Renumbering a letter, or moving the seat base, invalidates documents. A font rebuild does not rebuild the RIME dictionaries; a seat-base change does.
 
@@ -146,6 +148,6 @@ A face is finished when three things are true, and glyph names alone are not one
 - The contact sheet at `font/dist/<base>/sheet.png` has been looked at.
 - `budget.py` reports every shipping face under the ceiling with the reserve intact.
 
-`hb.repack` may warn `Don't know how to split GSUB lookup type 1` on all three faces. The compile still writes the TTF; that warning is not a failed build.
+`hb.repack` may warn `Don't know how to split GSUB lookup type 1` on every face. The compile still writes the TTF; that warning is not a failed build.
 
 A font-only rebuild is installed with `swift font/tools/install_macos_fonts.swift font` and does not Deploy RIME.

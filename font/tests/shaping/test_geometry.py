@@ -41,6 +41,14 @@ FONTS = [
         "pmingliu",
         PKG / "dist" / "pmingliu" / "JyutcitziJohabPmingliu-Regular.ttf",
     ),
+    (
+        "babelstone-han",
+        PKG / "dist" / "babelstone-han" / "JyutcitziJohabBabelstone-Regular.ttf",
+    ),
+    (
+        "tw-kai",
+        PKG / "dist" / "tw-kai" / "JyutcitziJohabKai-Regular.ttf",
+    ),
 ]
 
 HOST_REF = "漢"  # CJK Unified Ideograph — baseline / ink reference
@@ -486,7 +494,9 @@ def letter_source_for_base(base: str) -> Path | None:
     rel = cfg.get("letter_source")
     if not rel:
         return None
-    return REPO / rel
+    from build.sources import resolve_letter_source
+
+    return resolve_letter_source(rel)
 
 
 def _strip_joiner(names: list[str]) -> list[str]:

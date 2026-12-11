@@ -12,15 +12,60 @@
   "transfer_from": "source-han-sans-regular",
   "transfer_experiment": "E8",
   "outlines_usable": true,
+  "master_region": "tw",
+  "weight_masters": [
+    {
+      "weight": "ExtraLight",
+      "region": "tw",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/ExtraLight/SourceHanSerifTW-ExtraLight.otf",
+      "stem_v": 44.0,
+      "stem_h": 29.99
+    },
+    {
+      "weight": "Light",
+      "region": "tw",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Light/SourceHanSerifTW-Light.otf",
+      "stem_v": 54.36,
+      "stem_h": 29.76
+    },
+    {
+      "weight": "Medium",
+      "region": "tw",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Medium/SourceHanSerifTW-Medium.otf",
+      "stem_v": 83.69,
+      "stem_h": 29.19
+    },
+    {
+      "weight": "SemiBold",
+      "region": "tw",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/SemiBold/SourceHanSerifTW-SemiBold.otf",
+      "stem_v": 100.03,
+      "stem_h": 29.0
+    },
+    {
+      "weight": "Bold",
+      "region": "tw",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Bold/SourceHanSerifTW-Bold.otf",
+      "stem_v": 125.3,
+      "stem_h": 28.49
+    },
+    {
+      "weight": "Heavy",
+      "region": "tw",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Heavy/SourceHanSerifTW-Heavy.otf",
+      "stem_v": 154.74,
+      "stem_h": 28.05
+    }
+  ],
   "sha256": "b2e7e236e46b372a18d697df09ca3c1b73423a1fefb9f4e822ef19405b8836b8",
   "measured_profile": {
-    "stem_h": null,
-    "stem_v": null,
+    "stem_h": 29.62,
+    "stem_v": 67.25,
     "face_ratio": null,
     "centre": null,
     "baseline": null,
-    "contrast": null,
-    "note": "filled by lab after E1"
+    "contrast": 2.27,
+    "note": "stem_v / stem_h from font/build/stems.py (axis scan, n_v=10 n_h=10)"
   },
   "glyph_count": 16328,
   "flavor": "CFF",

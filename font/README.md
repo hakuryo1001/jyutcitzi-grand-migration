@@ -26,7 +26,7 @@ Shared encoder: [`../jczspec/`](../jczspec/). Encoding contract: [`../spec/`](..
 | `build/` | Variant generation, FEA, compile |
 | `dist/<family>/` | TTF (+ report / FEA) |
 | `tests/` | Shaping, roundtrip, render |
-| `docs/` | assumptions, licensing, limitations, later, unicode |
+| `docs/` | assumptions, limitations, later, unicode |
 
 ## Setup
 

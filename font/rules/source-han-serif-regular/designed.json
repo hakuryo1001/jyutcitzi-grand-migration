@@ -558,9 +558,17 @@
     }
   },
   "weightComp": {
-    "model": "linear-in-scale",
-    "k": 0.0,
-    "stem": 100.0
+    "model": "stem-target",
+    "k": 0.36,
+    "clamp": 0.14,
+    "minStrokeRatio": 0.62,
+    "minCounter": 0.22,
+    "consistency": 1.6,
+    "stem": 100.0,
+    "atoms": {
+      "丶": {"keep": true},
+      "亅": {"k_h": 0.85}
+    }
   },
   "atomClassAdjust": {},
   "tone": {

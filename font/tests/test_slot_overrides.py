@@ -241,6 +241,8 @@ def test_s_left_thin_sem_abuts_phonetic_inner() -> None:
         "source-han-sans-regular",
         "source-han-serif-regular",
         "pmingliu",
+        "babelstone-han",
+        "tw-kai",
     ):
         designed = load_designed_doc(base)
         sl = designed["layout"]["slots"]["s-left"]

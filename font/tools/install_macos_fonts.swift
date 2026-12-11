@@ -42,6 +42,16 @@ let faces: [Face] = [
         relPath: "dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf",
         familyHint: "Jyutcitzi Johab PMingLiU"
     ),
+    Face(
+        destName: "JyutcitziJohabBabelstone-Regular.ttf",
+        relPath: "dist/babelstone-han/JyutcitziJohabBabelstone-Regular.ttf",
+        familyHint: "Jyutcitzi Johab BabelStone"
+    ),
+    Face(
+        destName: "JyutcitziJohabKai-Regular.ttf",
+        relPath: "dist/tw-kai/JyutcitziJohabKai-Regular.ttf",
+        familyHint: "Jyutcitzi Johab Kai"
+    ),
 ]
 
 func resolveFontRoot(arg: String?) -> URL {
@@ -270,12 +280,12 @@ for face in faces {
 let johab = johabFamilies()
 print("available Johab:", johab.joined(separator: ", "))
 
-if missingFamily || johab.count < 3 {
+if missingFamily || johab.count < faces.count {
     fputs(
         """
         Fonts are in ~/Library/Fonts but not yet in the menu. Quit TextEdit/Font Book and re-run;
         or open Font Book once so fontd rescans. Install registers the user scope so Font Book’s
-        User library should list the three Johab families.
+        User library should list each Johab family.
         """,
         stderr
     )
