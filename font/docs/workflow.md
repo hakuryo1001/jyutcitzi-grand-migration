@@ -2,7 +2,7 @@
 
 ## Invariants
 
-1. **One chain, one carrier, and it is last.** Overlay GSUB glyphs; exactly one glyph (the last) has advance 1000. Toneless unwrapped → last phonetic. Toned → tone. Wrapped → semanophore.
+1. **One chain, one carrier.** Overlay GSUB glyphs; exactly one glyph has advance 1000. Toneless unwrapped → last phonetic, and it is last. Toned unwrapped → that same phonetic; the tone follows at advance 0 with ink shifted one em left. Wrapped → semanophore, and it is last.
 2. **The square stays unshrunk; the tone sits outside its ink.** Phonetic and radical keep their toneless boxes inside the cell. The tone sits in the TONE box, above the square, inside the line box.
 3. **The engine moves nothing.** GDEF (all glyphs class 1) + no-op GPOS under `mark`/`mkmk`/`kern` so Mn fallback never runs.
 4. **Geometry is data.** Layout boxes live in `font/rules/<base>/{default,designed}.json`. Per-atom `design_box` and the declared `design_grid` live in `font/rules/<base>/glyphs.json`. `default.json` is absolute L0; Lab **Save to repo** writes only `designed.json` (layout mode) or `glyphs.json` (glyph mode). The design grid is typography-only via `font/tools/change_grid.py`. Code only nests. See [placement.md](placement.md) (including **How to edit at glyph level**) and generated `wiki/geometry.md`.
@@ -13,7 +13,7 @@
 
 ### Add a radical
 
-1. Edit `data/semanophores/all.json` (membership only).
+1. Edit `data/semanophores/all.json` (add, move slot or thickness, or remove).
 2. `python -m jczspec.cli check-semanophores` (and `--fix` to a copy if cleaning).
 3. `python -m jczspec.cli enumerate-wraps`
 4. Rebuild the face(s); run `test_geometry.py --expect-green`; regenerate the contact sheet; commit.

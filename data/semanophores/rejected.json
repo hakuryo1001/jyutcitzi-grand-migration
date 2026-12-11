@@ -1,5 +1,5 @@
 {
-  "note": "Radicals culled from the semanophore inventories and not present in the current all.json or experimental.json. from_experimental holds queue drops (including the old unclassified.json rename). classified / flat hold other culls (e.g. one-placement removals from all.json), including glyphs old.json listed that all.json does not admit. Not consumed by enumerate-wraps, the font, or the IME.",
+  "note": "Radicals culled from the semanophore inventories and not present in the current all.json or experimental.json. from_experimental holds queue drops (including the old unclassified.json rename). classified / flat hold other culls (e.g. one-placement removals from all.json), including glyphs old.json listed that all.json does not admit. pre_v1 is an earlier cull kept for the record; those rows are not drawn. nfkc holds radicals whose NFKC form is a different character, so they are not identities. Not consumed by enumerate-wraps, the font, or the IME.",
   "from_experimental": {
     "classified": {
       "⿰": {
@@ -169,7 +169,14 @@
     "⿰": {
       "s-left": {
         "medium": [
-          "⾘"
+          "⾘",
+          "丨",
+          "䖝"
+        ],
+        "thick": [
+          "尗",
+          "旨",
+          "咅"
         ],
         "unspecified": [
           "大",
@@ -186,6 +193,12 @@
         ]
       },
       "s-right": {
+        "medium": [
+          "圭"
+        ],
+        "thick": [
+          "叉"
+        ],
         "unspecified": [
           "𫧇"
         ]
@@ -350,5 +363,56 @@
     "𰀉",
     "𰀡",
     "𲺋"
+  ],
+  "pre_v1": [
+    "⺢",
+    "⼭",
+    "⼱",
+    "⾘",
+    "㕣",
+    "㣇",
+    "几",
+    "勹",
+    "匸",
+    "卬",
+    "厇",
+    "厸",
+    "咢",
+    "夗",
+    "大",
+    "子",
+    "宁",
+    "宫",
+    "寽",
+    "小",
+    "工",
+    "彡",
+    "忩",
+    "思",
+    "戶",
+    "曰",
+    "欠",
+    "牛",
+    "王",
+    "皐",
+    "眉",
+    "眔",
+    "禾",
+    "穴",
+    "臼",
+    "虖",
+    "虘",
+    "行",
+    "豖",
+    "金",
+    "靑",
+    "飞",
+    "麻",
+    "龜",
+    "𦉫",
+    "𩠐"
+  ],
+  "nfkc": [
+    "⺟"
   ]
 }

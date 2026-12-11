@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Jyutcitzi Johab — editions</title>
+<style>
+  @font-face {
+    font-family: "JCZJohabSans";
+    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf?v=20261210i") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabOld";
+    src: url("../dist/contrast/JyutcitziJohabOld-Regular.ttf?v=20261211c") format("truetype");
+    font-display: block;
+  }
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --line: #e2e2e2;
+    --bg: #f6f4ef;
+    --card: #fffef9;
+    --accent: #0b3d2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 10% 0%, #e8efe8 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 10%, #efe8df 0%, transparent 40%),
+      var(--bg);
+    line-height: 1.45;
+  }
+  main { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+  h1 {
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.2rem;
+    color: var(--accent);
+  }
+  h2 { font-size: 0.95rem; margin: 0 0 0.45rem; color: var(--accent); }
+  .lede { color: var(--muted); margin: 0 0 1rem; max-width: 44em; }
+  a { color: var(--accent); }
+  .warn { color: #8a3b12; font-size: 0.9rem; margin: 0 0 0.75rem; }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .col {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.65rem 0.75rem 0.85rem;
+    min-width: 0;
+  }
+  .col h2 { margin-bottom: 0.35rem; }
+  .sheet {
+    min-height: 8rem;
+    font-size: 2.4rem;
+    line-height: 1.45;
+    font-feature-settings: "ccmp" 1, "liga" 1, "rlig" 1;
+    font-variant-ligatures: common-ligatures;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #oldSheet { font-family: "JCZJohabOld", sans-serif; }
+  #sansField {
+    font-family: "JCZJohabSans", sans-serif;
+    outline: none;
+  }
+  #sansField:focus { box-shadow: inset 0 0 0 2px rgba(11, 61, 46, 0.18); }
+  #sansField:empty::before {
+    content: "Type with the johab schema";
+    color: var(--muted);
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1rem;
+    font-feature-settings: normal;
+  }
+  #codes {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin: 0.7rem 0 1.4rem;
+    word-break: break-all;
+  }
+  .ref {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.75rem 0.85rem 0.9rem;
+  }
+  .ref .note { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.65rem; }
+  #edition {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 11rem) 1fr 1fr;
+    gap: 0.35rem 0.75rem;
+    align-items: center;
+  }
+  #edition .head, #edition .meta {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    white-space: pre-line;
+  }
+  #edition .sq {
+    font-size: 2.15rem;
+    line-height: 1.15;
+    font-feature-settings: "ccmp" 1, "liga" 1, "rlig" 1;
+    font-variant-ligatures: common-ligatures;
+    white-space: nowrap;
+    min-height: 1.2em;
+  }
+  #edition .sq.old { font-family: "JCZJohabOld", sans-serif; }
+  #edition .sq.live { font-family: "JCZJohabSans", sans-serif; }
+  @media (max-width: 640px) {
+    .pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Editions</h1>
+  <p class="lede">
+    One commit, two editions. Type on the right. The left column is the same characters
+    in the old specimen, which this page loads by file and does not install.
+    <a href="index.html">Explorer</a>
+  </p>
+  <p class="warn" id="fontWarn" hidden>
+    The old specimen is not built. Run <code>python font/contrast/build.py</code>.
+  </p>
+  <div class="pair">
+    <div class="col">
+      <h2>Old specimen</h2>
+      <div class="sheet" id="oldSheet" aria-label="Old specimen"></div>
+    </div>
+    <div class="col">
+      <h2>Shipping Sans</h2>
+      <div class="sheet" id="sansField" contenteditable="true" spellcheck="false"
+           role="textbox" aria-label="Shipping Sans"></div>
+    </div>
+  </div>
+  <p id="codes"></p>
+  <section class="ref">
+    <h2>The specimen inventory</h2>
+    <p class="note">One radical from each of the first four menu pages. x is unchanged, xx changes thickness, xxx moves to the bottom, and xxxx is missing.</p>
+    <p class="warn" id="refWarn" hidden>
+      The old specimen is not built. Run <code>python font/contrast/build.py</code>.
+    </p>
+    <div id="edition"></div>
+  </section>
+</main>
+<script>
+const oldSheet = document.getElementById("oldSheet");
+const sansField = document.getElementById("sansField");
+const codes = document.getElementById("codes");
+const fontWarn = document.getElementById("fontWarn");
+const refWarn = document.getElementById("refWarn");
+const edition = document.getElementById("edition");
+
+function commitFrom(row) {
+  const cps = row.commit_cps || [];
+  if (cps.length) return String.fromCodePoint(...cps);
+  return row.commit || "";
+}
+
+function hexOf(text) {
+  const cps = [];
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    cps.push("U+" + cp.toString(16).toUpperCase().padStart(4, "0"));
+  }
+  return cps.join(" ");
+}
+
+function mirror() {
+  const text = sansField.textContent || "";
+  oldSheet.textContent = text;
+  codes.textContent = text ? hexOf(text) : "";
+}
+
+sansField.addEventListener("input", mirror);
+sansField.addEventListener("compositionupdate", mirror);
+sansField.addEventListener("compositionend", mirror);
+
+async function loadOldFace() {
+  try {
+    const face = new FontFace(
+      "JCZJohabOld",
+      "url(../dist/contrast/JyutcitziJohabOld-Regular.ttf?v=20261211c)"
+    );
+    await face.load();
+    document.fonts.add(face);
+    return true;
+  } catch (e) {
+    fontWarn.hidden = false;
+    return false;
+  }
+}
+
+function showRefMissing() {
+  refWarn.hidden = false;
+  edition.replaceChildren();
+}
+
+async function loadReference() {
+  let data;
+  try {
+    const res = await fetch("contrast.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("missing contrast.json");
+    data = await res.json();
+  } catch (e) {
+    showRefMissing();
+    return;
+  }
+  const rows = data.rows || [];
+  if (!rows.length) {
+    showRefMissing();
+    return;
+  }
+  edition.replaceChildren();
+  for (const text of ["", "Old specimen", "Shipping Sans"]) {
+    const el = document.createElement("div");
+    el.className = "head";
+    el.textContent = text;
+    edition.appendChild(el);
+  }
+  for (const row of rows) {
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const label = row.label ? row.label + "\n" : "";
+    meta.textContent = row.supported
+      ? `${label}${row.char}\nold ${row.old_placement}\nlater ${row.live_placement}`
+      : `${label}${row.char}\n${row.note || "The old edition has no glyph for this radical."}`;
+    edition.appendChild(meta);
+    const text = commitFrom(row);
+    for (const kind of ["old", "live"]) {
+      const cell = document.createElement("div");
+      cell.className = "sq " + kind;
+      cell.textContent = text;
+      edition.appendChild(cell);
+    }
+  }
+}
+
+loadOldFace();
+loadReference();
+</script>
+</body>
+</html>

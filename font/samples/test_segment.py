@@ -7,6 +7,7 @@ Usage (from repo root):
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -17,6 +18,28 @@ from jczspec import parse_syllable
 from jczspec.johab import JCZ_JOINER_ZWJ, to_johab
 from jczspec.syllable_seat import to_johab_commit
 
+def _span(name: str) -> tuple[int, int]:
+    data = json.loads((REPO / "spec" / "encoding.json").read_text(encoding="utf-8"))
+    row = next(item for item in data["reserved_spans"] if item["name"] == name)
+    return int(row["start"], 16), int(row["end"], 16)
+
+
+def _mirror_spans() -> list[tuple[int, int]]:
+    data = json.loads((REPO / "spec" / "encoding.json").read_text(encoding="utf-8"))
+    spans = []
+    for row in data["mirror_blocks"]:
+        start, end, base = int(row["start"], 16), int(row["end"], 16), int(row["base"], 16)
+        spans.append((base, base + (end - start)))
+    spill = data["spill"]
+    spans.append((int(spill["base"], 16), int(spill["limit"], 16)))
+    return spans
+
+
+SEAT_LO, SEAT_HI = _span("seats")
+LETTER_LO, LETTER_HI = _span("letters")
+MIRROR_SPANS = _mirror_spans()
+_ENC = json.loads((REPO / "spec" / "encoding.json").read_text(encoding="utf-8"))
+JOINER = chr(int(_ENC["letters"]["joiner"], 16))
 ZWJ = JCZ_JOINER_ZWJ
 MN = frozenset(
     ["\u0315", "\u0301", "\u0300", "\u0308", "\u030b", "\u3099", "\u0304", "\u030e"]
@@ -41,16 +64,22 @@ def is_seat(ch: str) -> bool:
     if not ch:
         return False
     cp = ord(ch)
-    return 0x109000 <= cp < 0x10F000
+    return SEAT_LO <= cp <= SEAT_HI
+
+
+def is_joiner(ch: str) -> bool:
+    return ch == ZWJ or ch == JOINER
 
 
 def is_letter_or_radical(ch: str) -> bool:
     if not ch:
         return False
-    if ch == ZWJ or ch in MN or is_whitespace(ch) or is_vs(ch) or is_seat(ch):
+    if is_joiner(ch) or ch in MN or is_whitespace(ch) or is_vs(ch) or is_seat(ch):
         return False
     cp = ord(ch)
-    if 0x10F000 <= cp <= 0x10FFFF:
+    if LETTER_LO <= cp <= LETTER_HI:
+        return True
+    if any(lo <= cp <= hi for lo, hi in MIRROR_SPANS):
         return True
     if cp == 0x3007:
         return True
@@ -74,15 +103,12 @@ def is_letter_or_radical(ch: str) -> bool:
 def _consume_wrap_tail(chars: list[str], i: int, buf: str) -> tuple[int, str]:
     if (
         i < len(chars)
-        and chars[i] == ZWJ
+        and is_joiner(chars[i])
         and i + 1 < len(chars)
         and is_letter_or_radical(chars[i + 1])
     ):
         buf += chars[i] + chars[i + 1]
         i += 2
-        if i < len(chars) and is_vs(chars[i]):
-            buf += chars[i]
-            i += 1
         while i < len(chars) and chars[i] in MN:
             buf += chars[i]
             i += 1
@@ -111,15 +137,12 @@ def segment_squares(text: str) -> list[dict[str, str]]:
             i += 1
             while i < len(chars):
                 if (
-                    chars[i] == ZWJ
+                    is_joiner(chars[i])
                     and i + 1 < len(chars)
                     and is_letter_or_radical(chars[i + 1])
                 ):
                     buf += chars[i] + chars[i + 1]
                     i += 2
-                    if i < len(chars) and is_vs(chars[i]):
-                        buf += chars[i]
-                        i += 1
                     continue
                 if chars[i] in MN:
                     buf += chars[i]
@@ -170,7 +193,7 @@ def test_baa1_seat_mn() -> None:
 
 def test_sdw_cluster() -> None:
     text = _johab("sdw")
-    assert ZWJ in text
+    assert JOINER in text
     squares = _squares(text)
     assert squares == [text], squares
 
@@ -183,16 +206,17 @@ def test_baa_zwj_person() -> None:
 
 def test_shou_zwj_she() -> None:
     text = _johab("shou", wrap="舍")
-    assert "舍" in text and ZWJ in text
+    assert JOINER in text
     squares = _squares(text)
     assert squares == [text], squares
 
 
-def test_vs_wrap() -> None:
+def test_vs_is_not_a_square() -> None:
     text = _commit("baa") + ZWJ + "女" + VS1
     squares = _squares(text)
-    assert squares == [text], squares
-    assert VS1 in squares[0]
+    assert squares == [_commit("baa") + ZWJ + "女"], squares
+    units = segment_squares(text)
+    assert units[-1] == {"type": "other", "text": VS1}
 
 
 def test_extension_radical() -> None:
@@ -212,6 +236,15 @@ def test_two_squares_stay_two() -> None:
     assert squares == [wrapped, b], squares
 
 
+def test_js_ranges_match_spec() -> None:
+    js = (Path(__file__).resolve().parent / "segment.js").read_text(encoding="utf-8")
+    for cp in (SEAT_LO, SEAT_HI, LETTER_LO, LETTER_HI, ord(JOINER)):
+        assert hex(cp) in js.lower(), hex(cp)
+    for lo, hi in MIRROR_SPANS:
+        assert hex(lo) in js.lower(), hex(lo)
+        assert hex(hi) in js.lower(), hex(hi)
+
+
 def main() -> int:
     fails = 0
     for fn in (
@@ -220,9 +253,10 @@ def main() -> int:
         test_sdw_cluster,
         test_baa_zwj_person,
         test_shou_zwj_she,
-        test_vs_wrap,
+        test_vs_is_not_a_square,
         test_extension_radical,
         test_two_squares_stay_two,
+        test_js_ranges_match_spec,
     ):
         try:
             fn()

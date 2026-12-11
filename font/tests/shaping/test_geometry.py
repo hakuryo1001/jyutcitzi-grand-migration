@@ -210,14 +210,21 @@ def ink_in_frame(
 
 
 def check_carrier_last(glyphs: list[ShapedGlyph]) -> list[str]:
+    """Exactly one advance-1000 glyph.
+
+    Toneless unwrapped and every wrap: that glyph is last.
+    Toned unwrapped: it is the last phonetic, and a zero-advance tone follows.
+    """
     fails: list[str] = []
     carriers = [i for i, g in enumerate(glyphs) if abs(g.ax - 1000) < 1.0]
     if len(carriers) != 1:
         fails.append(f"expected exactly 1 carrier (adv 1000), got {len(carriers)} indices={carriers}")
         return fails
-    if carriers[0] != len(glyphs) - 1:
+    tail = glyphs[carriers[0] + 1 :]
+    if tail and not all(is_tone_name(g.name) and abs(g.ax) < 1.0 for g in tail):
         fails.append(
-            f"carrier must be last glyph: carrier_idx={carriers[0]} last={len(glyphs)-1} "
+            f"carrier must be last, or followed only by a zero-advance tone: "
+            f"carrier_idx={carriers[0]} last={len(glyphs)-1} "
             f"names={[g.name for g in glyphs]}"
         )
     return fails
@@ -373,6 +380,32 @@ def check_tone_overlap(
     return fails
 
 
+def check_tone_over_cell(
+    glyphs: list[ShapedGlyph],
+    frame: tuple[float, float, float, float],
+) -> list[str]:
+    """Tone ink must sit over this square.
+
+    ``T.mk.full`` is drawn after an advance of 1000. Without the one-em left
+    shift its ink lands on the next cell and does not overlap this square, so
+    the overlap check alone does not catch it.
+    """
+    fails: list[str] = []
+    fx0, _, fx1, _ = frame
+    for g in glyphs:
+        if not is_tone_name(g.name):
+            continue
+        ink = absolute_ink(g)
+        if ink is None:
+            continue
+        if ink[2] < fx0 - TOL or ink[0] > fx1 + TOL:
+            fails.append(
+                f"{g.name} ink x {ink[0]:.1f}..{ink[2]:.1f} "
+                f"not over cell {fx0:.1f}..{fx1:.1f} (x={g.x:.1f})"
+            )
+    return fails
+
+
 def check_tone_in_line(
     glyphs: list[ShapedGlyph],
     line_top: float,
@@ -454,6 +487,93 @@ def letter_source_for_base(base: str) -> Path | None:
     if not rel:
         return None
     return REPO / rel
+
+
+def _strip_joiner(names: list[str]) -> list[str]:
+    return [n for n in names if n != "jcz.J"]
+
+
+def _hb_names(font_path: Path, text: str) -> tuple[list[str], int, int]:
+    glyphs, _script = shape_run(font_path, text)
+    names = [g.name for g in glyphs]
+    carriers = sum(1 for g in glyphs if abs(g.ax - 1000) < 1.0)
+    return names, carriers, sum(int(g.ax) for g in glyphs)
+
+
+def _coretext_detail():
+    import importlib.util
+
+    path = Path(__file__).with_name("test_coretext.py")
+    spec = importlib.util.spec_from_file_location("jcz_test_coretext", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load {path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.shape_coretext_detail
+
+
+_coretext_detail_fn = None
+
+
+def _ct_names(font_path: Path, text: str) -> tuple[list[str], int, float]:
+    global _coretext_detail_fn
+    if _coretext_detail_fn is None:
+        _coretext_detail_fn = _coretext_detail()
+    detail = _coretext_detail_fn(font_path, text)
+    order = TTFont(str(font_path)).getGlyphOrder()
+    names = [order[g] if g < len(order) else f"gid{g}" for g in detail["gids"]]
+    carriers = sum(1 for a in detail["advances"] if abs(a - 1000) < 1.0)
+    return names, carriers, float(detail["width"])
+
+
+def check_dangling_joiner(font_path: Path) -> list[str]:
+    """A deleted radical must not pull the next syllable into the previous square.
+
+    HarfBuzz and CoreText both have to keep two advance-1000 carriers, and the
+    glyph names (joiners aside) have to be the two syllables shaped alone.
+    An intact wrap stays one carrier.
+    """
+    from jczspec.johab import dedicated_joiner_cp
+    from jczspec.wrap_encode import encode_semanophore
+
+    joiner = chr(dedicated_joiner_cp())
+    fails: list[str] = []
+
+    def syllable(roman: str):
+        return parse_syllable(roman, dual=True)[0]
+
+    pairs = [
+        ("baa1+J+paa", to_johab_commit(syllable("baa1")), to_johab_commit(syllable("paa"))),
+        ("baa+J+paa", to_johab_commit(syllable("baa")), to_johab_commit(syllable("paa"))),
+        ("sm+J+paa", to_johab(syllable("sm")), to_johab_commit(syllable("paa"))),
+        ("kis+J+paa", to_johab_commit(syllable("kis")), to_johab_commit(syllable("paa"))),
+        ("ei+J+paa", to_johab_commit(syllable("ei")), to_johab_commit(syllable("paa"))),
+        ("baa1+J+letters", to_johab_commit(syllable("baa1")), to_johab(syllable("paa"))),
+        ("letters+J+seat", to_johab(syllable("baa")), to_johab_commit(syllable("paa"))),
+    ]
+    for label, left, right in pairs:
+        text = left + joiner + right
+        shaped = {"hb": _hb_names, "ct": _ct_names}
+        for engine, names, carriers, width in (
+            ("hb", *_hb_names(font_path, text)),
+            ("ct", *_ct_names(font_path, text)),
+        ):
+            fn = shaped[engine]
+            alone = _strip_joiner(fn(font_path, left)[0] + fn(font_path, right)[0])
+            got = _strip_joiner(names)
+            if carriers != 2 or abs(width - 2000) > 50 or got != alone:
+                fails.append(
+                    f"dangling {label} {engine}: carriers={carriers} width={width} "
+                    f"got={got[:8]} want={alone[:8]}"
+                )
+    wrap = to_johab_commit(syllable("baa1")) + joiner + encode_semanophore("亻", None)
+    for engine, names, carriers, width in (
+        ("hb", *_hb_names(font_path, wrap)),
+        ("ct", *_ct_names(font_path, wrap)),
+    ):
+        if carriers != 1 or abs(width - 1000) > 50 or not any(n.startswith("jcz.s.") or n.startswith("jcz.sem.") for n in names):
+            fails.append(f"wrap-intact {engine}: carriers={carriers} width={width} names={names[:8]}")
+    return fails
 
 
 def build_corpus() -> list[dict]:
@@ -601,6 +721,13 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
 
     cases = build_corpus()
     fails = 0
+    dangling = check_dangling_joiner(font_path)
+    if dangling:
+        fails += len(dangling)
+        for line in dangling:
+            print("FAIL", line)
+    else:
+        print("PASS dangling-joiner (harfbuzz + coretext)")
     scripts_seen: set[str] = set()
     red_examples: list[str] = []
     gap_rows: list[tuple[str, str, float]] = []
@@ -619,6 +746,7 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
             + check_ink_in_cell(glyphs, frame)
             + check_ascender(glyphs, typo_asc)
             + check_tone_overlap(glyphs, hard_zero=tone_above)
+            + check_tone_over_cell(glyphs, frame)
             + check_tone_in_line(glyphs, line_top)
         )
         if case.get("parity"):

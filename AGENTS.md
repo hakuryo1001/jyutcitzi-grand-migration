@@ -41,7 +41,7 @@ Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or repla
 
 ## Invariants
 
-1. **One carrier, and it is last.** Exactly one glyph in a composed cluster has advance 1000; it is the last glyph. Toneless: last phonetic. Toned: the tone. Wrapped: the semanophore.
+1. **One carrier.** Exactly one glyph in a composed cluster has advance 1000. Toneless unwrapped: the last phonetic, and it is last. Toned unwrapped: that same phonetic; the tone follows with advance 0 and its outline drawn one em to the left. Wrapped: the semanophore, and it is last.
 2. **The square stays unshrunk; the tone sits outside its ink.** Phonetic and radical keep their toneless boxes and stay inside the cell. The tone sits in the TONE box, outside the square's ink, and inside the line box (`hhea` / `usWin`).
 3. **The engine moves nothing.** GDEF marks all glyphs as base; GPOS has a no-op under `mark`/`mkmk`/`kern` so shapers do not fallback-position Mn tones.
 4. **Geometry is data.** Layout boxes live in `font/rules/<base>/{default,designed}.json`. Per-atom `design_box` and the declared `design_grid` live in `font/rules/<base>/glyphs.json`. Code only nests. See [font/docs/placement.md](font/docs/placement.md).
@@ -67,8 +67,8 @@ Does **not** overwrite `jyutcitzi_*`, `installation.yaml`, `user.yaml`, or repla
 - Point install scripts at stale `JyutcitziJohab-Regular.ttf` — dist faces are `*Sans*`, `*Serif*`, `*Pmingliu*`.
 - Treat Font Book “Install” as the only install path; after a rebuild use the swift installer and verify families resolve.
 - Redeploy RIME dicts to pick up a **font** rebuild (encoding unchanged; reinstall the TTF + relaunch apps).
-- Commit letters + ZWJ when a closed-set seat exists. The IME uses **`to_johab_commit`** (seat + Mn tone when closed-set; letters + ZWJ fallback for open clusters). N `x`s pick wrap family N. Menu order: [wiki/rime.md](wiki/rime.md).
+- Commit the joiner spelling when a syllable has no seat. The IME uses **`to_johab_commit`**: a seat plus the tone when the shape is closed-set; otherwise the first letter, one continuation selector per later letter, then the tone. A radical is the selector pair after that. N `x`s pick wrap family N. Menu order: [wiki/rime.md](wiki/rime.md). The failures that produced this are rows N and O in [font/docs/defects.md](font/docs/defects.md).
 
 ## History (two lines)
 
-Tones failed across four sessions because placement was never tested after shaping, and a carrier-advance fix was lost in a refactor. Findings belong in `font/docs/defects.md` and `font/engine/results/`. Font Book ghosts + wrong install paths made “installed” fonts invisible to TextEdit — use `font/tools/install_macos_fonts.swift`.
+Tones failed across four sessions because placement was never tested after shaping, and a carrier-advance fix was lost in a refactor. Unseated squares failed the same way: `ccmp` drew one carrier while Backspace deleted letters, and a wrap-only matrix stayed green. A one-to-two selector substitution also drew a letter the user had not typed, because letter marks and radical selectors share code points. Findings belong in `font/docs/defects.md` and `font/engine/results/`. Font Book ghosts + wrong install paths made “installed” fonts invisible to TextEdit — use `font/tools/install_macos_fonts.swift`, then quit the app that is still drawing the old face.

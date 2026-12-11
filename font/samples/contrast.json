@@ -1,0 +1,74 @@
+{
+  "family": "Jyutcitzi Johab Old Specimen",
+  "syllable": "baa",
+  "inventory": "font/contrast/old_inventory.json",
+  "ttf": "font/dist/contrast/JyutcitziJohabOld-Regular.ttf",
+  "live_ttf": "font/dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf",
+  "build": "python font/contrast/build.py",
+  "rows": [
+    {
+      "char": "亻",
+      "label": "x, first page",
+      "commit": "􋀀􏁖󷏦",
+      "commit_cps": [
+        1093632,
+        1110102,
+        1012710
+      ],
+      "commit_hex": "U+10B000 U+10F056 U+F73E6",
+      "mirror": "U+F73E6",
+      "old_placement": "s-left, thin",
+      "live_placement": "s-left, thin",
+      "supported": true,
+      "note": ""
+    },
+    {
+      "char": "乚",
+      "label": "xx, first page",
+      "commit": "􋀀􏁖󷎅",
+      "commit_cps": [
+        1093632,
+        1110102,
+        1012613
+      ],
+      "commit_hex": "U+10B000 U+10F056 U+F7385",
+      "mirror": "U+F7385",
+      "old_placement": "s-right, thin",
+      "live_placement": "s-right, medium",
+      "supported": true,
+      "note": ""
+    },
+    {
+      "char": "冖",
+      "label": "xxx, first page",
+      "commit": "􋀀􏁖󷛁",
+      "commit_cps": [
+        1093632,
+        1110102,
+        1013441
+      ],
+      "commit_hex": "U+10B000 U+10F056 U+F76C1",
+      "mirror": "U+F76C1",
+      "old_placement": "s-bottom, thin",
+      "live_placement": "s-top, thin",
+      "supported": true,
+      "note": ""
+    },
+    {
+      "char": "一",
+      "label": "xxxx, first page",
+      "commit": "􋀀􏁖󷌫",
+      "commit_cps": [
+        1093632,
+        1110102,
+        1012523
+      ],
+      "commit_hex": "U+10B000 U+10F056 U+F732B",
+      "mirror": "U+F732B",
+      "old_placement": null,
+      "live_placement": "s-bottom, thin",
+      "supported": false,
+      "note": "The old edition has no glyph for this radical."
+    }
+  ]
+}

@@ -36,7 +36,7 @@ from jczspec.inventory import (  # noqa: E402
 from jczspec.johab import dedicated_joiner_cp, seats, to_johab_linear  # noqa: E402
 from jczspec.parse import parse_syllable  # noqa: E402
 from jczspec.syllable_seat import load_indexes, to_johab_commit  # noqa: E402
-from jczspec.wrap_encode import load_wrapslots, mirror_cp, vs_for_wrap  # noqa: E402
+from jczspec.wrap_encode import load_wrapslots, mirror_cp  # noqa: E402
 
 
 def _wrap_families() -> list[dict]:
@@ -48,7 +48,7 @@ def _wrap_families() -> list[dict]:
         for char in slot.get("radicals") or []:
             if len(char) != 1:
                 continue
-            vs = vs_for_wrap(char, wrap, data) or ""
+            vs = ""
             mirrored = mirror_cp(ord(char))
             display = chr(mirrored) if mirrored is not None else char
             items.append({"char": char, "display": display, "vs": vs})

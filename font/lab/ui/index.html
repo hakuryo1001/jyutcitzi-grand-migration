@@ -1589,6 +1589,7 @@
 
     const grid = $("familyGrid");
     grid.innerHTML = "";
+    let focusCard = null;
     for (const row of page.slice) {
       const key = cellKey(row);
       const card = document.createElement("div");
@@ -1602,8 +1603,13 @@
       cap.textContent = row.sem ? `${row.label} · ${row.sem}` : row.label;
       card.appendChild(cap);
       card.onclick = () => loadSceneFromRow(row);
+      if (ex.focusSem && row.sem === ex.focusSem && !focusCard) focusCard = card;
       grid.appendChild(card);
     }
+    if (focusCard && focusCard.scrollIntoView) {
+      focusCard.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    ex.focusSem = null;
     // Prefetch outlines for visible page via hero scene or batch
     prefetchAndPaint(page.slice);
   }

@@ -15,6 +15,8 @@ def used_mirrors() -> list[tuple[str, int, int]]:
         cp = ord(ch)
         m = mirror_cp(cp)
         if m is None:
-            continue
+            from jczspec.wrap_encode import MissingMirror
+
+            raise MissingMirror(f"no display mirror for {ch!r} (U+{cp:04X})")
         seen.setdefault(cp, (ch, cp, m))
     return [seen[k] for k in sorted(seen)]

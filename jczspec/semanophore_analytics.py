@@ -318,3 +318,106 @@ def write_analytics(
         encoding="utf-8",
     )
     return path
+
+
+def inventory_chars(all_path: Path | None = None) -> list[str]:
+    """Radicals in all.json order (slot, then thickness, then list order)."""
+    inv = load_classified_inventory(all_path)
+    out: list[str] = []
+    seen: set[str] = set()
+    for slot_rec in inv["slots"]:
+        for rec in slot_rec["records"]:
+            ch = rec["char"]
+            if ch not in seen:
+                seen.add(ch)
+                out.append(ch)
+    for ch in inv["unclassified"]:
+        if ch not in seen:
+            seen.add(ch)
+            out.append(ch)
+    return out
+
+
+def _fmt_avg(avg: Any) -> str:
+    if avg is None:
+        return "—"
+    return f"{avg:.3f}" if isinstance(avg, float) else str(avg)
+
+
+def format_condensed_report(
+    report: dict[str, Any],
+    *,
+    chars: list[str] | None = None,
+    grid_cols: int = 40,
+) -> str:
+    """Terminal summary: totals, wraps, thickness, then a character grid."""
+    t = report["totals"]
+    cov = t.get("strokes_coverage") or {}
+    lines: list[str] = [
+        "semanophore inventory",
+        f"  unique {t['unique_semanophores']}  "
+        f"placements {t['slot_placements']}  "
+        f"wraps {t['wrap_families']}  "
+        f"unclassified {t['unclassified']}",
+        f"  strokes avg {t['avg_strokes']}  "
+        f"median {t['median_strokes']}  "
+        f"min {t['min_strokes']}  max {t['max_strokes']}  "
+        f"coverage {cov.get('with')}/{t['unique_semanophores']}",
+    ]
+    missing = cov.get("missing_chars") or []
+    if missing:
+        lines.append(f"  missing strokes  {''.join(missing)}")
+    if t.get("multi_slot_chars"):
+        lines.append(f"  multi-slot  {t['multi_slot_chars']}")
+
+    wraps = report.get("by_wrap") or {}
+    th_cols = list(THICKNESS_ORDER) + ["unclassified"]
+    used_th = [
+        name
+        for name in th_cols
+        if any(name in (row.get("by_thickness") or {}) for row in wraps.values())
+    ]
+    wrap_w = max((len(w) for w in wraps), default=4)
+    wrap_w = max(wrap_w, len("wrap"))
+    header = (
+        f"  {'wrap':<{wrap_w}}  idc  {'n':>4}  {'avg':>6}"
+        + "".join(f"  {name:>6}" for name in used_th)
+    )
+    lines.append("by wrap")
+    lines.append(header)
+    for wrap, row in wraps.items():
+        th = row.get("by_thickness") or {}
+        idc = row.get("idc") or "—"
+        cells = "".join(
+            f"  {th[name]['semanophores']:>6}" if name in th else f"  {'—':>6}"
+            for name in used_th
+        )
+        lines.append(
+            f"  {wrap:<{wrap_w}}  {idc:<3}  {row['semanophores']:>4}  "
+            f"{_fmt_avg(row.get('avg_strokes')):>6}{cells}"
+        )
+
+    thick = report.get("by_thickness") or {}
+    name_w = max((len(n) for n in thick), default=4)
+    name_w = max(name_w, len("class"))
+    lines.append("by thickness")
+    lines.append(f"  {'class':<{name_w}}  {'n':>4}  {'avg':>6}")
+    for name, row in thick.items():
+        lines.append(
+            f"  {name:<{name_w}}  {row['semanophores']:>4}  "
+            f"{_fmt_avg(row.get('avg_strokes')):>6}"
+        )
+
+    unicode_blocks = (report.get("unicode") or {}).get("blocks") or {}
+    if unicode_blocks:
+        bits = "  ".join(f"{k} {v}" for k, v in unicode_blocks.items())
+        lines.append(f"unicode  {bits}")
+
+    chars = chars if chars is not None else inventory_chars()
+    strokes = _load_strokes()
+    chars = sorted(chars, key=lambda ch: (strokes.get(ch, 10_000), ord(ch)))
+    lines.append(f"grid  {len(chars)}  (by strokes)")
+    cols = max(1, grid_cols)
+    for i in range(0, len(chars), cols):
+        lines.append("".join(chars[i : i + cols]))
+    return "\n".join(lines)

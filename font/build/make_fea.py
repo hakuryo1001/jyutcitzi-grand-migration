@@ -75,6 +75,76 @@ def wrap_thicknesses(
     return [th for _wkey, th in wrap_targets_for(wrap, present)]
 
 
+def _continuation_lookups(atoms: list[str]) -> list[str]:
+    """A letter selector becomes the joiner plus that letter.
+
+    Runs after the radical pair is consumed, so a selector inside a radical
+    pair is not also read as a letter. The heads U+E0100 and U+E0101 are
+    never letter selectors.
+    """
+    from jczspec.continuations import mark_for
+    from jczspec.selectors import glyph_name
+
+    rows: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for atom in atoms:
+        if atom in seen:
+            continue
+        seen.add(atom)
+        mark = mark_for(atom)
+        if mark is None:
+            continue
+        rows.append((glyph_name(mark), atom_glyph(atom)))
+    if not rows:
+        return []
+    lines = ["lookup VS_CONT useExtension {"]
+    for glyph, letter in rows:
+        lines.append(f"  sub {glyph} by jcz.J {letter};")
+    lines.append("} VS_CONT;")
+    return lines
+
+
+def _selector_lookups(semanophores: list[dict], atoms: list[str] | None = None) -> list[str]:
+    """Rewrite a variation-selector pair into the joiner plus the radical glyph.
+
+    Both replacements are one glyph to one glyph. Replacing the first selector
+    with two glyphs shifts the second selector out of the rule, and a letter
+    continuation then draws that leftover as an extra em. The head becomes
+    ``jcz.J``. The low selector becomes the radical. Neither lookup is listed
+    in the feature, so one selector on its own does not become a radical.
+    ``VS_LONE`` deletes a selector the pair rule did not consume.
+    """
+    from jczspec.selectors import iter_pairs, selector_codepoints
+
+    rows = list(iter_pairs(semanophores))
+    if not rows:
+        return []
+    lines: list[str] = []
+    heads = sorted({row["g1"] for row in rows})
+    lines.append("lookup VS_HEAD useExtension {")
+    for name in heads:
+        lines.append(f"  sub {name} by jcz.J;")
+    lines.append("} VS_HEAD;")
+    for n, row in enumerate(rows):
+        lines.append(f"lookup VS_LOW_{n} useExtension {{")
+        lines.append(f"  sub {row['g2']} by {row['sem']};")
+        lines.append(f"}} VS_LOW_{n};")
+    lines.append("lookup VS_PAIR useExtension {")
+    for n, row in enumerate(rows):
+        lines.append(
+            f"  sub {row['g1']}' lookup VS_HEAD {row['g2']}' lookup VS_LOW_{n};"
+        )
+    lines.append("} VS_PAIR;")
+    lines.extend(_continuation_lookups(atoms or []))
+    names = [name for _cp, name in selector_codepoints(semanophores)]
+    lines.append("lookup VS_LONE useExtension {")
+    for name in names:
+        lines.append(f"  sub {name} by NULL;")
+    lines.append("} VS_LONE;")
+    lines.append("")
+    return lines
+
+
 def generate_fea(
     consonants: list[str],
     finals: list[str],
@@ -86,6 +156,7 @@ def generate_fea(
     *,
     skip_seats: bool = False,
     atom_ok: Callable[[str], bool] | None = None,
+    seat_available: set[str] | None = None,
 ) -> str:
     templates = templates or ["U", "D-LR", "D-TB", "RA", "NC", "CO", "CC"]
     wrap_classes = wrap_classes or ["full", "s-left", "s-top"]
@@ -117,9 +188,13 @@ def generate_fea(
         lines.append(f"@C_LR = [{' '.join(atom_glyph(a) for a in c_lr)}];")
 
     try:
+        from build.inventory_path import inventory_path
         from jczspec.semanophores import thickness_for as _thickness_for
     except Exception:  # pragma: no cover
-        def _thickness_for(char: str, wrap: str) -> str | None:  # type: ignore
+        def _thickness_for(char: str, wrap: str, path=None) -> str | None:  # type: ignore
+            return None
+
+        def inventory_path():  # type: ignore
             return None
 
     # @SEM_<wrap> for non-split wraps; @SEM_<wrap>_<thickness> for split wraps.
@@ -129,7 +204,7 @@ def generate_fea(
         w = s["wrap"]
         gname = f"jcz.sem.{s['cp']:04X}.{w}"
         by_wrap.setdefault(w, []).append((gname, s["cp"]))
-        th = _thickness_for(s["char"], w)
+        th = _thickness_for(s["char"], w, inventory_path())
         if th:
             by_wrap_th.setdefault((w, th), []).append((gname, s["cp"]))
     for w, ns in by_wrap.items():
@@ -156,6 +231,12 @@ def generate_fea(
     if sem_any:
         lines.append(f"@SEM_ANY = [{' '.join(sem_any)}];")
     lines.append("")
+    # Defined first so these lookups sort ahead of seat expansion and wrap.
+    # HarfBuzz runs a feature's lookups by index, not by the order listed below.
+    selector_lines = _selector_lookups(
+        semanophores, list(dict.fromkeys([*consonants, *finals, unary]))
+    )
+    lines.extend(selector_lines)
 
     def sub_class(
         lookup: str,
@@ -175,7 +256,8 @@ def generate_fea(
         lines.append(
             f"lookup {lookup} useExtension {{ sub {src_cls} by @{lookup}; }} {lookup};"
         )
-        # Toneful lookups reuse the unscaled outlines (NAME_MAP *.tf → same glyph).
+        # Toneful lookups alias the same glyphs as toneless (NAME_MAP *.tf).
+        # The letter keeps its advance; T.mk.full follows at advance 0.
         if with_tf:
             tf_names = [
                 var_name(a, template, slot, wrap, tf=True, thickness=thickness)
@@ -196,7 +278,7 @@ def generate_fea(
         *,
         tf: bool = False,
     ) -> None:
-        # Last-slot one-to-one. Tone-fit twins (`.tf`) shrink into FIT; last keeps em.
+        # Last-slot one-to-one. `.tf` names alias the same glyph.
         body = " ".join(
             f"sub {atom_glyph(a)} by {var_name(a, template, slot, w, tf=tf)};"
             for a in atoms
@@ -456,7 +538,8 @@ def generate_fea(
             f"lookup SEMV_{wkey}_tf useExtension {{ {body_tf} }} SEMV_{wkey}_tf;"
         )
 
-    # Tone mark overlays: T.mk.full carries the em when toned; wrapped tones adv 0.
+    # Tone mark overlays: T.mk.full is advance 0 with ink shifted one em left
+    # (it follows the letter carrier). Wrapped tones stay advance 0, unshifted.
     # Map both Mn and legacy SPUA seats → T.mk variants (by draw identity).
     for w in wrap_classes:
         wkey = w.replace("-", "_")
@@ -467,17 +550,15 @@ def generate_fea(
         lines.append(
             f"lookup SUB_T_mk_{wkey} useExtension {{ {' '.join(body_parts)} }} SUB_T_mk_{wkey};"
         )
-    # Linear letter + Mn (no ZWJ): shrink letter into FIT, tone is carrier.
-    lin_tf = [f"jcz.L.{atom_tag(a)}.tf" for a in letters]
-    lines.append(f"@SUB_LIN_fit = [{' '.join(lin_tf)}];")
-    lines.append("lookup SUB_LIN_fit useExtension { sub @L by @SUB_LIN_fit; } SUB_LIN_fit;")
+    # Linear letter + Mn (no ZWJ): the letter keeps advance 1000.
+    # The unary mark still goes to its zero-advance mark-slot glyph.
     lines.append(
         f"lookup SUB_U_lin_fit useExtension {{ sub {atom_glyph(unary)} by jcz.L.{atom_tag(unary)}.tf; }} SUB_U_lin_fit;"
     )
     lines.append("")
 
     def tf_lookup(name: str, wrap: str = "full", *, toneful: bool) -> str:
-        """Toneful chains use *.tf (wrap square then FIT; tone at cell TONE)."""
+        """Toneful chains use *.tf names, which alias the unscaled glyph."""
         del wrap  # wrap no longer gates .tf (kept for call-site clarity)
         if not toneful:
             return name
@@ -778,8 +859,8 @@ def generate_fea(
         if sem_any
         else None,
         "  ignore sub @L' @T' jcz.J @SEM_ANY;" if sem_any else None,
-        "  sub @U' lookup SUB_U_lin_fit @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;",
-        "  sub @L' lookup SUB_LIN_fit @T' lookup SUB_T_mk_full;",
+        "  sub @U' lookup SUB_U_lin_fit @L' @T' lookup SUB_T_mk_full;",
+        "  sub @L' @T' lookup SUB_T_mk_full;",
     ]
     def thickness_ok(w: str, th: str | None) -> bool:
         if th is None:
@@ -915,14 +996,22 @@ def generate_fea(
     if not skip_seats:
         from build.seat_fea import generate_seat_fea, seat_fea_feature_prefix
 
-        seat_block = generate_seat_fea()
+        seat_block = generate_seat_fea(
+            available=seat_available, sem_any=bool(sem_any)
+        )
         lines.append(seat_block)
 
     for feat in ("ccmp", "liga", "rlig"):
         lines.append(f"feature {feat} {{")
+        if selector_lines:
+            lines.append("  lookup VS_PAIR;")
+            if any(ln.startswith("lookup VS_CONT") for ln in selector_lines):
+                lines.append("  lookup VS_CONT;")
+            lines.append("  lookup VS_LONE;")
         if not skip_seats:
             from build.seat_fea import seat_fea_feature_prefix
 
+            lines.append("  lookup DROP_DANGLING_JOINER;")
             lines.append(seat_fea_feature_prefix().rstrip("\n"))
         if classical_wrap_liga:
             lines.append("  lookup CLASSICAL_WRAP;")

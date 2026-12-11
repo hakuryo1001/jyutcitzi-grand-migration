@@ -4,13 +4,13 @@ The glyphs chosen here are not the "philosophical" ideals, but the visual glyphs
 
 | File | Role |
 | --- | --- |
-| `all.json` | Shipping inventory (font, IME, lab default) |
+| `all.json` | Shipping inventory (font, IME, lab default). Slot and thickness are font data. Committed text names the radical only. See [wiki/encoding.md](../../wiki/encoding.md) |
 | `analytics.json` | Generated inventory report (counts, stroke averages by class/wrap, font glyph counts). Regenerate: `python -m jczspec.cli analytics-semanophores` |
 | `unihan_strokes.json` | Cached Unihan `kTotalStrokes` for chars in `all.json` (stroke averages) |
-| `experimental.json` | Lab-optional queue; not shipped (currently empty after fold into `all.json`) |
+| `experimental.json` | Lab-optional queue; not shipped. Holds radicals no shipping face can draw yet |
 | `rejected.json` | Culled from recent git history; not consumed. `from_experimental` is the experimental/unclassified queue drops; the rest are other inventory culls (e.g. one-placement). |
 
-Duplicates across different categories are never ever to be eliminated.
+Duplicates across different categories are never ever to be eliminated. A radical has one slot and one thickness at a time. That placement lives in `all.json` and may be edited there; a face does not invent a second slot. Adding, moving, or deleting is an edit to `all.json`. A deleted radical leaves the font and the input method. Culls kept for the record are in `rejected.json` (including `pre_v1`) and are not drawn. The contract is [wiki/writing.md](../../wiki/writing.md).
 
 ## Some thoughts and decisions
 

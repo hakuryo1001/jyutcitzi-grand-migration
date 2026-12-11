@@ -189,7 +189,7 @@ function updateStatus() {
 }
 
 async function loadSamples() {
-  const res = await fetch("demo-data.json");
+  const res = await fetch("demo-data.json", { cache: "no-store" });
   const data = await res.json();
   const rows = (data.curated || data.rows || data.cases || []).slice(0, 12);
   const text = rows.map((r) => r.johab).filter(Boolean).join("");

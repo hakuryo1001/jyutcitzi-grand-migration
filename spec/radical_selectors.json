@@ -1,0 +1,1987 @@
+{
+  "start": "0xE0100",
+  "count": 240,
+  "note": "Append-only. One index per radical, independent of slot and thickness. Never renumber or reuse an index. Index i is the variation-selector pair (i // count, i % count) from start.",
+  "assignments": [
+    {
+      "char": "⺪",
+      "cp": "0x2EAA",
+      "index": 0
+    },
+    {
+      "char": "⺷",
+      "cp": "0x2EB7",
+      "index": 1
+    },
+    {
+      "char": "⺻",
+      "cp": "0x2EBB",
+      "index": 2
+    },
+    {
+      "char": "⻊",
+      "cp": "0x2ECA",
+      "index": 3
+    },
+    {
+      "char": "々",
+      "cp": "0x3005",
+      "index": 4
+    },
+    {
+      "char": "〇",
+      "cp": "0x3007",
+      "index": 5
+    },
+    {
+      "char": "㐄",
+      "cp": "0x3404",
+      "index": 6
+    },
+    {
+      "char": "㐆",
+      "cp": "0x3406",
+      "index": 7
+    },
+    {
+      "char": "㑒",
+      "cp": "0x3452",
+      "index": 8
+    },
+    {
+      "char": "㒼",
+      "cp": "0x34BC",
+      "index": 9
+    },
+    {
+      "char": "㓁",
+      "cp": "0x34C1",
+      "index": 10
+    },
+    {
+      "char": "㔾",
+      "cp": "0x353E",
+      "index": 11
+    },
+    {
+      "char": "㕦",
+      "cp": "0x3566",
+      "index": 12
+    },
+    {
+      "char": "㘝",
+      "cp": "0x361D",
+      "index": 13
+    },
+    {
+      "char": "㞢",
+      "cp": "0x37A2",
+      "index": 14
+    },
+    {
+      "char": "㡀",
+      "cp": "0x3840",
+      "index": 15
+    },
+    {
+      "char": "㡭",
+      "cp": "0x386D",
+      "index": 16
+    },
+    {
+      "char": "㣺",
+      "cp": "0x38FA",
+      "index": 17
+    },
+    {
+      "char": "㲋",
+      "cp": "0x3C8B",
+      "index": 18
+    },
+    {
+      "char": "䇂",
+      "cp": "0x41C2",
+      "index": 19
+    },
+    {
+      "char": "䏍",
+      "cp": "0x43CD",
+      "index": 20
+    },
+    {
+      "char": "一",
+      "cp": "0x4E00",
+      "index": 21
+    },
+    {
+      "char": "七",
+      "cp": "0x4E03",
+      "index": 22
+    },
+    {
+      "char": "丄",
+      "cp": "0x4E04",
+      "index": 23
+    },
+    {
+      "char": "丅",
+      "cp": "0x4E05",
+      "index": 24
+    },
+    {
+      "char": "三",
+      "cp": "0x4E09",
+      "index": 25
+    },
+    {
+      "char": "不",
+      "cp": "0x4E0D",
+      "index": 26
+    },
+    {
+      "char": "丑",
+      "cp": "0x4E11",
+      "index": 27
+    },
+    {
+      "char": "且",
+      "cp": "0x4E14",
+      "index": 28
+    },
+    {
+      "char": "世",
+      "cp": "0x4E16",
+      "index": 29
+    },
+    {
+      "char": "丘",
+      "cp": "0x4E18",
+      "index": 30
+    },
+    {
+      "char": "业",
+      "cp": "0x4E1A",
+      "index": 31
+    },
+    {
+      "char": "丫",
+      "cp": "0x4E2B",
+      "index": 32
+    },
+    {
+      "char": "中",
+      "cp": "0x4E2D",
+      "index": 33
+    },
+    {
+      "char": "丮",
+      "cp": "0x4E2E",
+      "index": 34
+    },
+    {
+      "char": "丰",
+      "cp": "0x4E30",
+      "index": 35
+    },
+    {
+      "char": "丱",
+      "cp": "0x4E31",
+      "index": 36
+    },
+    {
+      "char": "串",
+      "cp": "0x4E32",
+      "index": 37
+    },
+    {
+      "char": "丵",
+      "cp": "0x4E35",
+      "index": 38
+    },
+    {
+      "char": "丹",
+      "cp": "0x4E39",
+      "index": 39
+    },
+    {
+      "char": "主",
+      "cp": "0x4E3B",
+      "index": 40
+    },
+    {
+      "char": "丽",
+      "cp": "0x4E3D",
+      "index": 41
+    },
+    {
+      "char": "丿",
+      "cp": "0x4E3F",
+      "index": 42
+    },
+    {
+      "char": "义",
+      "cp": "0x4E49",
+      "index": 43
+    },
+    {
+      "char": "乏",
+      "cp": "0x4E4F",
+      "index": 44
+    },
+    {
+      "char": "乐",
+      "cp": "0x4E50",
+      "index": 45
+    },
+    {
+      "char": "乚",
+      "cp": "0x4E5A",
+      "index": 46
+    },
+    {
+      "char": "九",
+      "cp": "0x4E5D",
+      "index": 47
+    },
+    {
+      "char": "也",
+      "cp": "0x4E5F",
+      "index": 48
+    },
+    {
+      "char": "乡",
+      "cp": "0x4E61",
+      "index": 49
+    },
+    {
+      "char": "予",
+      "cp": "0x4E88",
+      "index": 50
+    },
+    {
+      "char": "二",
+      "cp": "0x4E8C",
+      "index": 51
+    },
+    {
+      "char": "亍",
+      "cp": "0x4E8D",
+      "index": 52
+    },
+    {
+      "char": "五",
+      "cp": "0x4E94",
+      "index": 53
+    },
+    {
+      "char": "井",
+      "cp": "0x4E95",
+      "index": 54
+    },
+    {
+      "char": "亞",
+      "cp": "0x4E9E",
+      "index": 55
+    },
+    {
+      "char": "亟",
+      "cp": "0x4E9F",
+      "index": 56
+    },
+    {
+      "char": "亡",
+      "cp": "0x4EA1",
+      "index": 57
+    },
+    {
+      "char": "交",
+      "cp": "0x4EA4",
+      "index": 58
+    },
+    {
+      "char": "京",
+      "cp": "0x4EAC",
+      "index": 59
+    },
+    {
+      "char": "亲",
+      "cp": "0x4EB2",
+      "index": 60
+    },
+    {
+      "char": "人",
+      "cp": "0x4EBA",
+      "index": 61
+    },
+    {
+      "char": "亻",
+      "cp": "0x4EBB",
+      "index": 62
+    },
+    {
+      "char": "亼",
+      "cp": "0x4EBC",
+      "index": 63
+    },
+    {
+      "char": "仌",
+      "cp": "0x4ECC",
+      "index": 64
+    },
+    {
+      "char": "从",
+      "cp": "0x4ECE",
+      "index": 65
+    },
+    {
+      "char": "仐",
+      "cp": "0x4ED0",
+      "index": 66
+    },
+    {
+      "char": "仑",
+      "cp": "0x4ED1",
+      "index": 67
+    },
+    {
+      "char": "令",
+      "cp": "0x4EE4",
+      "index": 68
+    },
+    {
+      "char": "伞",
+      "cp": "0x4F1E",
+      "index": 69
+    },
+    {
+      "char": "來",
+      "cp": "0x4F86",
+      "index": 70
+    },
+    {
+      "char": "倉",
+      "cp": "0x5009",
+      "index": 71
+    },
+    {
+      "char": "傘",
+      "cp": "0x5098",
+      "index": 72
+    },
+    {
+      "char": "僉",
+      "cp": "0x50C9",
+      "index": 73
+    },
+    {
+      "char": "儿",
+      "cp": "0x513F",
+      "index": 74
+    },
+    {
+      "char": "兆",
+      "cp": "0x5146",
+      "index": 75
+    },
+    {
+      "char": "先",
+      "cp": "0x5148",
+      "index": 76
+    },
+    {
+      "char": "光",
+      "cp": "0x5149",
+      "index": 77
+    },
+    {
+      "char": "兔",
+      "cp": "0x5154",
+      "index": 78
+    },
+    {
+      "char": "八",
+      "cp": "0x516B",
+      "index": 79
+    },
+    {
+      "char": "六",
+      "cp": "0x516D",
+      "index": 80
+    },
+    {
+      "char": "共",
+      "cp": "0x5171",
+      "index": 81
+    },
+    {
+      "char": "关",
+      "cp": "0x5173",
+      "index": 82
+    },
+    {
+      "char": "具",
+      "cp": "0x5177",
+      "index": 83
+    },
+    {
+      "char": "冂",
+      "cp": "0x5182",
+      "index": 84
+    },
+    {
+      "char": "冄",
+      "cp": "0x5184",
+      "index": 85
+    },
+    {
+      "char": "冉",
+      "cp": "0x5189",
+      "index": 86
+    },
+    {
+      "char": "冊",
+      "cp": "0x518A",
+      "index": 87
+    },
+    {
+      "char": "冋",
+      "cp": "0x518B",
+      "index": 88
+    },
+    {
+      "char": "再",
+      "cp": "0x518D",
+      "index": 89
+    },
+    {
+      "char": "冓",
+      "cp": "0x5193",
+      "index": 90
+    },
+    {
+      "char": "冖",
+      "cp": "0x5196",
+      "index": 91
+    },
+    {
+      "char": "冫",
+      "cp": "0x51AB",
+      "index": 92
+    },
+    {
+      "char": "凵",
+      "cp": "0x51F5",
+      "index": 93
+    },
+    {
+      "char": "凶",
+      "cp": "0x51F6",
+      "index": 94
+    },
+    {
+      "char": "凸",
+      "cp": "0x51F8",
+      "index": 95
+    },
+    {
+      "char": "凹",
+      "cp": "0x51F9",
+      "index": 96
+    },
+    {
+      "char": "凿",
+      "cp": "0x51FF",
+      "index": 97
+    },
+    {
+      "char": "刀",
+      "cp": "0x5200",
+      "index": 98
+    },
+    {
+      "char": "刁",
+      "cp": "0x5201",
+      "index": 99
+    },
+    {
+      "char": "刂",
+      "cp": "0x5202",
+      "index": 100
+    },
+    {
+      "char": "分",
+      "cp": "0x5206",
+      "index": 101
+    },
+    {
+      "char": "力",
+      "cp": "0x529B",
+      "index": 102
+    },
+    {
+      "char": "勿",
+      "cp": "0x52FF",
+      "index": 103
+    },
+    {
+      "char": "包",
+      "cp": "0x5305",
+      "index": 104
+    },
+    {
+      "char": "北",
+      "cp": "0x5317",
+      "index": 105
+    },
+    {
+      "char": "匚",
+      "cp": "0x531A",
+      "index": 106
+    },
+    {
+      "char": "医",
+      "cp": "0x533B",
+      "index": 107
+    },
+    {
+      "char": "十",
+      "cp": "0x5341",
+      "index": 108
+    },
+    {
+      "char": "卆",
+      "cp": "0x5346",
+      "index": 109
+    },
+    {
+      "char": "午",
+      "cp": "0x5348",
+      "index": 110
+    },
+    {
+      "char": "半",
+      "cp": "0x534A",
+      "index": 111
+    },
+    {
+      "char": "卍",
+      "cp": "0x534D",
+      "index": 112
+    },
+    {
+      "char": "卐",
+      "cp": "0x5350",
+      "index": 113
+    },
+    {
+      "char": "南",
+      "cp": "0x5357",
+      "index": 114
+    },
+    {
+      "char": "卜",
+      "cp": "0x535C",
+      "index": 115
+    },
+    {
+      "char": "占",
+      "cp": "0x5360",
+      "index": 116
+    },
+    {
+      "char": "卡",
+      "cp": "0x5361",
+      "index": 117
+    },
+    {
+      "char": "卩",
+      "cp": "0x5369",
+      "index": 118
+    },
+    {
+      "char": "危",
+      "cp": "0x5371",
+      "index": 119
+    },
+    {
+      "char": "厂",
+      "cp": "0x5382",
+      "index": 120
+    },
+    {
+      "char": "厃",
+      "cp": "0x5383",
+      "index": 121
+    },
+    {
+      "char": "去",
+      "cp": "0x53BB",
+      "index": 122
+    },
+    {
+      "char": "叀",
+      "cp": "0x53C0",
+      "index": 123
+    },
+    {
+      "char": "又",
+      "cp": "0x53C8",
+      "index": 124
+    },
+    {
+      "char": "及",
+      "cp": "0x53CA",
+      "index": 125
+    },
+    {
+      "char": "口",
+      "cp": "0x53E3",
+      "index": 126
+    },
+    {
+      "char": "可",
+      "cp": "0x53EF",
+      "index": 127
+    },
+    {
+      "char": "史",
+      "cp": "0x53F2",
+      "index": 128
+    },
+    {
+      "char": "叵",
+      "cp": "0x53F5",
+      "index": 129
+    },
+    {
+      "char": "号",
+      "cp": "0x53F7",
+      "index": 130
+    },
+    {
+      "char": "司",
+      "cp": "0x53F8",
+      "index": 131
+    },
+    {
+      "char": "后",
+      "cp": "0x540E",
+      "index": 132
+    },
+    {
+      "char": "君",
+      "cp": "0x541B",
+      "index": 133
+    },
+    {
+      "char": "呆",
+      "cp": "0x5446",
+      "index": 134
+    },
+    {
+      "char": "告",
+      "cp": "0x544A",
+      "index": 135
+    },
+    {
+      "char": "商",
+      "cp": "0x5546",
+      "index": 136
+    },
+    {
+      "char": "啚",
+      "cp": "0x555A",
+      "index": 137
+    },
+    {
+      "char": "喜",
+      "cp": "0x559C",
+      "index": 138
+    },
+    {
+      "char": "嘼",
+      "cp": "0x563C",
+      "index": 139
+    },
+    {
+      "char": "囗",
+      "cp": "0x56D7",
+      "index": 140
+    },
+    {
+      "char": "四",
+      "cp": "0x56DB",
+      "index": 141
+    },
+    {
+      "char": "囟",
+      "cp": "0x56DF",
+      "index": 142
+    },
+    {
+      "char": "因",
+      "cp": "0x56E0",
+      "index": 143
+    },
+    {
+      "char": "囧",
+      "cp": "0x56E7",
+      "index": 144
+    },
+    {
+      "char": "囲",
+      "cp": "0x56F2",
+      "index": 145
+    },
+    {
+      "char": "土",
+      "cp": "0x571F",
+      "index": 146
+    },
+    {
+      "char": "堇",
+      "cp": "0x5807",
+      "index": 147
+    },
+    {
+      "char": "士",
+      "cp": "0x58EB",
+      "index": 148
+    },
+    {
+      "char": "壭",
+      "cp": "0x58ED",
+      "index": 149
+    },
+    {
+      "char": "声",
+      "cp": "0x58F0",
+      "index": 150
+    },
+    {
+      "char": "壴",
+      "cp": "0x58F4",
+      "index": 151
+    },
+    {
+      "char": "夂",
+      "cp": "0x5902",
+      "index": 152
+    },
+    {
+      "char": "夬",
+      "cp": "0x592C",
+      "index": 153
+    },
+    {
+      "char": "夶",
+      "cp": "0x5936",
+      "index": 154
+    },
+    {
+      "char": "女",
+      "cp": "0x5973",
+      "index": 155
+    },
+    {
+      "char": "婁",
+      "cp": "0x5A41",
+      "index": 156
+    },
+    {
+      "char": "宀",
+      "cp": "0x5B80",
+      "index": 157
+    },
+    {
+      "char": "宮",
+      "cp": "0x5BAE",
+      "index": 158
+    },
+    {
+      "char": "寸",
+      "cp": "0x5BF8",
+      "index": 159
+    },
+    {
+      "char": "尔",
+      "cp": "0x5C14",
+      "index": 160
+    },
+    {
+      "char": "尢",
+      "cp": "0x5C22",
+      "index": 161
+    },
+    {
+      "char": "尨",
+      "cp": "0x5C28",
+      "index": 162
+    },
+    {
+      "char": "尸",
+      "cp": "0x5C38",
+      "index": 163
+    },
+    {
+      "char": "屮",
+      "cp": "0x5C6E",
+      "index": 164
+    },
+    {
+      "char": "屰",
+      "cp": "0x5C70",
+      "index": 165
+    },
+    {
+      "char": "山",
+      "cp": "0x5C71",
+      "index": 166
+    },
+    {
+      "char": "屵",
+      "cp": "0x5C75",
+      "index": 167
+    },
+    {
+      "char": "巛",
+      "cp": "0x5DDB",
+      "index": 168
+    },
+    {
+      "char": "川",
+      "cp": "0x5DDD",
+      "index": 169
+    },
+    {
+      "char": "巫",
+      "cp": "0x5DEB",
+      "index": 170
+    },
+    {
+      "char": "己",
+      "cp": "0x5DF1",
+      "index": 171
+    },
+    {
+      "char": "巴",
+      "cp": "0x5DF4",
+      "index": 172
+    },
+    {
+      "char": "巾",
+      "cp": "0x5DFE",
+      "index": 173
+    },
+    {
+      "char": "巿",
+      "cp": "0x5DFF",
+      "index": 174
+    },
+    {
+      "char": "币",
+      "cp": "0x5E01",
+      "index": 175
+    },
+    {
+      "char": "帇",
+      "cp": "0x5E07",
+      "index": 176
+    },
+    {
+      "char": "帝",
+      "cp": "0x5E1D",
+      "index": 177
+    },
+    {
+      "char": "平",
+      "cp": "0x5E73",
+      "index": 178
+    },
+    {
+      "char": "幺",
+      "cp": "0x5E7A",
+      "index": 179
+    },
+    {
+      "char": "广",
+      "cp": "0x5E7F",
+      "index": 180
+    },
+    {
+      "char": "廌",
+      "cp": "0x5ECC",
+      "index": 181
+    },
+    {
+      "char": "廴",
+      "cp": "0x5EF4",
+      "index": 182
+    },
+    {
+      "char": "开",
+      "cp": "0x5F00",
+      "index": 183
+    },
+    {
+      "char": "弋",
+      "cp": "0x5F0B",
+      "index": 184
+    },
+    {
+      "char": "弓",
+      "cp": "0x5F13",
+      "index": 185
+    },
+    {
+      "char": "弔",
+      "cp": "0x5F14",
+      "index": 186
+    },
+    {
+      "char": "弟",
+      "cp": "0x5F1F",
+      "index": 187
+    },
+    {
+      "char": "彑",
+      "cp": "0x5F51",
+      "index": 188
+    },
+    {
+      "char": "彳",
+      "cp": "0x5F73",
+      "index": 189
+    },
+    {
+      "char": "心",
+      "cp": "0x5FC3",
+      "index": 190
+    },
+    {
+      "char": "忄",
+      "cp": "0x5FC4",
+      "index": 191
+    },
+    {
+      "char": "戈",
+      "cp": "0x6208",
+      "index": 192
+    },
+    {
+      "char": "成",
+      "cp": "0x6210",
+      "index": 193
+    },
+    {
+      "char": "戶",
+      "cp": "0x6236",
+      "index": 194
+    },
+    {
+      "char": "手",
+      "cp": "0x624B",
+      "index": 195
+    },
+    {
+      "char": "扌",
+      "cp": "0x624C",
+      "index": 196
+    },
+    {
+      "char": "才",
+      "cp": "0x624D",
+      "index": 197
+    },
+    {
+      "char": "支",
+      "cp": "0x652F",
+      "index": 198
+    },
+    {
+      "char": "攴",
+      "cp": "0x6534",
+      "index": 199
+    },
+    {
+      "char": "攵",
+      "cp": "0x6535",
+      "index": 200
+    },
+    {
+      "char": "斗",
+      "cp": "0x6597",
+      "index": 201
+    },
+    {
+      "char": "斤",
+      "cp": "0x65A4",
+      "index": 202
+    },
+    {
+      "char": "方",
+      "cp": "0x65B9",
+      "index": 203
+    },
+    {
+      "char": "无",
+      "cp": "0x65E0",
+      "index": 204
+    },
+    {
+      "char": "日",
+      "cp": "0x65E5",
+      "index": 205
+    },
+    {
+      "char": "曲",
+      "cp": "0x66F2",
+      "index": 206
+    },
+    {
+      "char": "曳",
+      "cp": "0x66F3",
+      "index": 207
+    },
+    {
+      "char": "月",
+      "cp": "0x6708",
+      "index": 208
+    },
+    {
+      "char": "木",
+      "cp": "0x6728",
+      "index": 209
+    },
+    {
+      "char": "未",
+      "cp": "0x672A",
+      "index": 210
+    },
+    {
+      "char": "朱",
+      "cp": "0x6731",
+      "index": 211
+    },
+    {
+      "char": "朿",
+      "cp": "0x673F",
+      "index": 212
+    },
+    {
+      "char": "束",
+      "cp": "0x675F",
+      "index": 213
+    },
+    {
+      "char": "東",
+      "cp": "0x6771",
+      "index": 214
+    },
+    {
+      "char": "果",
+      "cp": "0x679C",
+      "index": 215
+    },
+    {
+      "char": "桼",
+      "cp": "0x687C",
+      "index": 216
+    },
+    {
+      "char": "步",
+      "cp": "0x6B65",
+      "index": 217
+    },
+    {
+      "char": "歹",
+      "cp": "0x6B79",
+      "index": 218
+    },
+    {
+      "char": "歺",
+      "cp": "0x6B7A",
+      "index": 219
+    },
+    {
+      "char": "死",
+      "cp": "0x6B7B",
+      "index": 220
+    },
+    {
+      "char": "殳",
+      "cp": "0x6BB3",
+      "index": 221
+    },
+    {
+      "char": "毛",
+      "cp": "0x6BDB",
+      "index": 222
+    },
+    {
+      "char": "氏",
+      "cp": "0x6C0F",
+      "index": 223
+    },
+    {
+      "char": "民",
+      "cp": "0x6C11",
+      "index": 224
+    },
+    {
+      "char": "气",
+      "cp": "0x6C14",
+      "index": 225
+    },
+    {
+      "char": "水",
+      "cp": "0x6C34",
+      "index": 226
+    },
+    {
+      "char": "氵",
+      "cp": "0x6C35",
+      "index": 227
+    },
+    {
+      "char": "氺",
+      "cp": "0x6C3A",
+      "index": 228
+    },
+    {
+      "char": "火",
+      "cp": "0x706B",
+      "index": 229
+    },
+    {
+      "char": "灬",
+      "cp": "0x706C",
+      "index": 230
+    },
+    {
+      "char": "炏",
+      "cp": "0x708F",
+      "index": 231
+    },
+    {
+      "char": "烏",
+      "cp": "0x70CF",
+      "index": 232
+    },
+    {
+      "char": "爪",
+      "cp": "0x722A",
+      "index": 233
+    },
+    {
+      "char": "爫",
+      "cp": "0x722B",
+      "index": 234
+    },
+    {
+      "char": "父",
+      "cp": "0x7236",
+      "index": 235
+    },
+    {
+      "char": "爻",
+      "cp": "0x723B",
+      "index": 236
+    },
+    {
+      "char": "爿",
+      "cp": "0x723F",
+      "index": 237
+    },
+    {
+      "char": "片",
+      "cp": "0x7247",
+      "index": 238
+    },
+    {
+      "char": "牙",
+      "cp": "0x7259",
+      "index": 239
+    },
+    {
+      "char": "牜",
+      "cp": "0x725C",
+      "index": 240
+    },
+    {
+      "char": "犬",
+      "cp": "0x72AC",
+      "index": 241
+    },
+    {
+      "char": "犭",
+      "cp": "0x72AD",
+      "index": 242
+    },
+    {
+      "char": "玄",
+      "cp": "0x7384",
+      "index": 243
+    },
+    {
+      "char": "瓜",
+      "cp": "0x74DC",
+      "index": 244
+    },
+    {
+      "char": "瓦",
+      "cp": "0x74E6",
+      "index": 245
+    },
+    {
+      "char": "甘",
+      "cp": "0x7518",
+      "index": 246
+    },
+    {
+      "char": "用",
+      "cp": "0x7528",
+      "index": 247
+    },
+    {
+      "char": "甬",
+      "cp": "0x752C",
+      "index": 248
+    },
+    {
+      "char": "田",
+      "cp": "0x7530",
+      "index": 249
+    },
+    {
+      "char": "由",
+      "cp": "0x7531",
+      "index": 250
+    },
+    {
+      "char": "申",
+      "cp": "0x7533",
+      "index": 251
+    },
+    {
+      "char": "电",
+      "cp": "0x7535",
+      "index": 252
+    },
+    {
+      "char": "甶",
+      "cp": "0x7536",
+      "index": 253
+    },
+    {
+      "char": "男",
+      "cp": "0x7537",
+      "index": 254
+    },
+    {
+      "char": "畟",
+      "cp": "0x755F",
+      "index": 255
+    },
+    {
+      "char": "疋",
+      "cp": "0x758B",
+      "index": 256
+    },
+    {
+      "char": "疒",
+      "cp": "0x7592",
+      "index": 257
+    },
+    {
+      "char": "癶",
+      "cp": "0x7676",
+      "index": 258
+    },
+    {
+      "char": "白",
+      "cp": "0x767D",
+      "index": 259
+    },
+    {
+      "char": "皮",
+      "cp": "0x76AE",
+      "index": 260
+    },
+    {
+      "char": "皿",
+      "cp": "0x76BF",
+      "index": 261
+    },
+    {
+      "char": "目",
+      "cp": "0x76EE",
+      "index": 262
+    },
+    {
+      "char": "直",
+      "cp": "0x76F4",
+      "index": 263
+    },
+    {
+      "char": "盾",
+      "cp": "0x76FE",
+      "index": 264
+    },
+    {
+      "char": "県",
+      "cp": "0x770C",
+      "index": 265
+    },
+    {
+      "char": "矛",
+      "cp": "0x77DB",
+      "index": 266
+    },
+    {
+      "char": "矢",
+      "cp": "0x77E2",
+      "index": 267
+    },
+    {
+      "char": "石",
+      "cp": "0x77F3",
+      "index": 268
+    },
+    {
+      "char": "示",
+      "cp": "0x793A",
+      "index": 269
+    },
+    {
+      "char": "礻",
+      "cp": "0x793B",
+      "index": 270
+    },
+    {
+      "char": "立",
+      "cp": "0x7ACB",
+      "index": 271
+    },
+    {
+      "char": "竜",
+      "cp": "0x7ADC",
+      "index": 272
+    },
+    {
+      "char": "章",
+      "cp": "0x7AE0",
+      "index": 273
+    },
+    {
+      "char": "竹",
+      "cp": "0x7AF9",
+      "index": 274
+    },
+    {
+      "char": "米",
+      "cp": "0x7C73",
+      "index": 275
+    },
+    {
+      "char": "类",
+      "cp": "0x7C7B",
+      "index": 276
+    },
+    {
+      "char": "糸",
+      "cp": "0x7CF8",
+      "index": 277
+    },
+    {
+      "char": "糹",
+      "cp": "0x7CF9",
+      "index": 278
+    },
+    {
+      "char": "系",
+      "cp": "0x7CFB",
+      "index": 279
+    },
+    {
+      "char": "缶",
+      "cp": "0x7F36",
+      "index": 280
+    },
+    {
+      "char": "网",
+      "cp": "0x7F51",
+      "index": 281
+    },
+    {
+      "char": "羊",
+      "cp": "0x7F8A",
+      "index": 282
+    },
+    {
+      "char": "羽",
+      "cp": "0x7FBD",
+      "index": 283
+    },
+    {
+      "char": "耂",
+      "cp": "0x8002",
+      "index": 284
+    },
+    {
+      "char": "耒",
+      "cp": "0x8012",
+      "index": 285
+    },
+    {
+      "char": "耳",
+      "cp": "0x8033",
+      "index": 286
+    },
+    {
+      "char": "聿",
+      "cp": "0x807F",
+      "index": 287
+    },
+    {
+      "char": "肀",
+      "cp": "0x8080",
+      "index": 288
+    },
+    {
+      "char": "肉",
+      "cp": "0x8089",
+      "index": 289
+    },
+    {
+      "char": "臣",
+      "cp": "0x81E3",
+      "index": 290
+    },
+    {
+      "char": "自",
+      "cp": "0x81EA",
+      "index": 291
+    },
+    {
+      "char": "臭",
+      "cp": "0x81ED",
+      "index": 292
+    },
+    {
+      "char": "至",
+      "cp": "0x81F3",
+      "index": 293
+    },
+    {
+      "char": "舌",
+      "cp": "0x820C",
+      "index": 294
+    },
+    {
+      "char": "舍",
+      "cp": "0x820D",
+      "index": 295
+    },
+    {
+      "char": "舟",
+      "cp": "0x821F",
+      "index": 296
+    },
+    {
+      "char": "艮",
+      "cp": "0x826E",
+      "index": 297
+    },
+    {
+      "char": "色",
+      "cp": "0x8272",
+      "index": 298
+    },
+    {
+      "char": "艸",
+      "cp": "0x8278",
+      "index": 299
+    },
+    {
+      "char": "艹",
+      "cp": "0x8279",
+      "index": 300
+    },
+    {
+      "char": "菐",
+      "cp": "0x83D0",
+      "index": 301
+    },
+    {
+      "char": "華",
+      "cp": "0x83EF",
+      "index": 302
+    },
+    {
+      "char": "虍",
+      "cp": "0x864D",
+      "index": 303
+    },
+    {
+      "char": "虎",
+      "cp": "0x864E",
+      "index": 304
+    },
+    {
+      "char": "虫",
+      "cp": "0x866B",
+      "index": 305
+    },
+    {
+      "char": "血",
+      "cp": "0x8840",
+      "index": 306
+    },
+    {
+      "char": "衣",
+      "cp": "0x8863",
+      "index": 307
+    },
+    {
+      "char": "衤",
+      "cp": "0x8864",
+      "index": 308
+    },
+    {
+      "char": "表",
+      "cp": "0x8868",
+      "index": 309
+    },
+    {
+      "char": "西",
+      "cp": "0x897F",
+      "index": 310
+    },
+    {
+      "char": "見",
+      "cp": "0x898B",
+      "index": 311
+    },
+    {
+      "char": "角",
+      "cp": "0x89D2",
+      "index": 312
+    },
+    {
+      "char": "言",
+      "cp": "0x8A00",
+      "index": 313
+    },
+    {
+      "char": "谷",
+      "cp": "0x8C37",
+      "index": 314
+    },
+    {
+      "char": "豆",
+      "cp": "0x8C46",
+      "index": 315
+    },
+    {
+      "char": "豕",
+      "cp": "0x8C55",
+      "index": 316
+    },
+    {
+      "char": "象",
+      "cp": "0x8C61",
+      "index": 317
+    },
+    {
+      "char": "豸",
+      "cp": "0x8C78",
+      "index": 318
+    },
+    {
+      "char": "貝",
+      "cp": "0x8C9D",
+      "index": 319
+    },
+    {
+      "char": "走",
+      "cp": "0x8D70",
+      "index": 320
+    },
+    {
+      "char": "足",
+      "cp": "0x8DB3",
+      "index": 321
+    },
+    {
+      "char": "身",
+      "cp": "0x8EAB",
+      "index": 322
+    },
+    {
+      "char": "車",
+      "cp": "0x8ECA",
+      "index": 323
+    },
+    {
+      "char": "軍",
+      "cp": "0x8ECD",
+      "index": 324
+    },
+    {
+      "char": "辛",
+      "cp": "0x8F9B",
+      "index": 325
+    },
+    {
+      "char": "辶",
+      "cp": "0x8FB6",
+      "index": 326
+    },
+    {
+      "char": "邑",
+      "cp": "0x9091",
+      "index": 327
+    },
+    {
+      "char": "酉",
+      "cp": "0x9149",
+      "index": 328
+    },
+    {
+      "char": "酋",
+      "cp": "0x914B",
+      "index": 329
+    },
+    {
+      "char": "釆",
+      "cp": "0x91C6",
+      "index": 330
+    },
+    {
+      "char": "里",
+      "cp": "0x91CC",
+      "index": 331
+    },
+    {
+      "char": "重",
+      "cp": "0x91CD",
+      "index": 332
+    },
+    {
+      "char": "量",
+      "cp": "0x91CF",
+      "index": 333
+    },
+    {
+      "char": "釒",
+      "cp": "0x91D2",
+      "index": 334
+    },
+    {
+      "char": "長",
+      "cp": "0x9577",
+      "index": 335
+    },
+    {
+      "char": "镸",
+      "cp": "0x9578",
+      "index": 336
+    },
+    {
+      "char": "門",
+      "cp": "0x9580",
+      "index": 337
+    },
+    {
+      "char": "阜",
+      "cp": "0x961C",
+      "index": 338
+    },
+    {
+      "char": "阝",
+      "cp": "0x961D",
+      "index": 339
+    },
+    {
+      "char": "隶",
+      "cp": "0x96B6",
+      "index": 340
+    },
+    {
+      "char": "隹",
+      "cp": "0x96B9",
+      "index": 341
+    },
+    {
+      "char": "隺",
+      "cp": "0x96BA",
+      "index": 342
+    },
+    {
+      "char": "集",
+      "cp": "0x96C6",
+      "index": 343
+    },
+    {
+      "char": "雚",
+      "cp": "0x96DA",
+      "index": 344
+    },
+    {
+      "char": "雨",
+      "cp": "0x96E8",
+      "index": 345
+    },
+    {
+      "char": "雲",
+      "cp": "0x96F2",
+      "index": 346
+    },
+    {
+      "char": "青",
+      "cp": "0x9752",
+      "index": 347
+    },
+    {
+      "char": "非",
+      "cp": "0x975E",
+      "index": 348
+    },
+    {
+      "char": "面",
+      "cp": "0x9762",
+      "index": 349
+    },
+    {
+      "char": "革",
+      "cp": "0x9769",
+      "index": 350
+    },
+    {
+      "char": "音",
+      "cp": "0x97F3",
+      "index": 351
+    },
+    {
+      "char": "風",
+      "cp": "0x98A8",
+      "index": 352
+    },
+    {
+      "char": "飛",
+      "cp": "0x98DB",
+      "index": 353
+    },
+    {
+      "char": "飠",
+      "cp": "0x98E0",
+      "index": 354
+    },
+    {
+      "char": "首",
+      "cp": "0x9996",
+      "index": 355
+    },
+    {
+      "char": "香",
+      "cp": "0x9999",
+      "index": 356
+    },
+    {
+      "char": "馬",
+      "cp": "0x99AC",
+      "index": 357
+    },
+    {
+      "char": "骨",
+      "cp": "0x9AA8",
+      "index": 358
+    },
+    {
+      "char": "高",
+      "cp": "0x9AD8",
+      "index": 359
+    },
+    {
+      "char": "髟",
+      "cp": "0x9ADF",
+      "index": 360
+    },
+    {
+      "char": "鬥",
+      "cp": "0x9B25",
+      "index": 361
+    },
+    {
+      "char": "鬼",
+      "cp": "0x9B3C",
+      "index": 362
+    },
+    {
+      "char": "魚",
+      "cp": "0x9B5A",
+      "index": 363
+    },
+    {
+      "char": "鳥",
+      "cp": "0x9CE5",
+      "index": 364
+    },
+    {
+      "char": "鹵",
+      "cp": "0x9E75",
+      "index": 365
+    },
+    {
+      "char": "鹿",
+      "cp": "0x9E7F",
+      "index": 366
+    },
+    {
+      "char": "麥",
+      "cp": "0x9EA5",
+      "index": 367
+    },
+    {
+      "char": "黍",
+      "cp": "0x9ECD",
+      "index": 368
+    },
+    {
+      "char": "黑",
+      "cp": "0x9ED1",
+      "index": 369
+    },
+    {
+      "char": "黹",
+      "cp": "0x9EF9",
+      "index": 370
+    },
+    {
+      "char": "黽",
+      "cp": "0x9EFD",
+      "index": 371
+    },
+    {
+      "char": "鼠",
+      "cp": "0x9F20",
+      "index": 372
+    },
+    {
+      "char": "鼻",
+      "cp": "0x9F3B",
+      "index": 373
+    },
+    {
+      "char": "齒",
+      "cp": "0x9F52",
+      "index": 374
+    },
+    {
+      "char": "龜",
+      "cp": "0x9F9C",
+      "index": 375
+    },
+    {
+      "char": "龟",
+      "cp": "0x9F9F",
+      "index": 376
+    },
+    {
+      "char": "龶",
+      "cp": "0x9FB6",
+      "index": 377
+    },
+    {
+      "char": "龷",
+      "cp": "0x9FB7",
+      "index": 378
+    },
+    {
+      "char": "龹",
+      "cp": "0x9FB9",
+      "index": 379
+    },
+    {
+      "char": "龺",
+      "cp": "0x9FBA",
+      "index": 380
+    },
+    {
+      "char": "𠂔",
+      "cp": "0x20094",
+      "index": 381
+    },
+    {
+      "char": "𠂢",
+      "cp": "0x200A2",
+      "index": 382
+    },
+    {
+      "char": "𠂤",
+      "cp": "0x200A4",
+      "index": 383
+    },
+    {
+      "char": "𠆢",
+      "cp": "0x201A2",
+      "index": 384
+    },
+    {
+      "char": "𠫓",
+      "cp": "0x20AD3",
+      "index": 385
+    },
+    {
+      "char": "𠬝",
+      "cp": "0x20B1D",
+      "index": 386
+    },
+    {
+      "char": "𡗗",
+      "cp": "0x215D7",
+      "index": 387
+    },
+    {
+      "char": "𡵂",
+      "cp": "0x21D42",
+      "index": 388
+    },
+    {
+      "char": "𢛳",
+      "cp": "0x226F3",
+      "index": 389
+    },
+    {
+      "char": "𣥄",
+      "cp": "0x23944",
+      "index": 390
+    },
+    {
+      "char": "𥫗",
+      "cp": "0x25AD7",
+      "index": 391
+    },
+    {
+      "char": "𦚏",
+      "cp": "0x2668F",
+      "index": 392
+    },
+    {
+      "char": "𦰩",
+      "cp": "0x26C29",
+      "index": 393
+    },
+    {
+      "char": "𫧇",
+      "cp": "0x2B9C7",
+      "index": 394
+    },
+    {
+      "char": "𮥶",
+      "cp": "0x2E976",
+      "index": 395
+    }
+  ]
+}

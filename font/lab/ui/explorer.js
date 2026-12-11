@@ -203,10 +203,10 @@
         if (this.wrap === "full") {
           this.product.push({ ...base, wrap: "full", sem: null });
         } else {
-          // One card per selected radical (insertion order) so they sit side by side.
+          // One card per selected radical, in catalog order, so a re-tick returns to the same slot.
           const byChar = {};
           for (const s of this.allSemsForWrap()) byChar[s.char] = s;
-          for (const sem of this.selectedSems) {
+          for (const sem of this.orderedSelectedSems()) {
             if (!byChar[sem]) continue;
             this.product.push({
               ...base,
@@ -340,6 +340,33 @@
     const all = this.allSemsForWrap();
     if (this.thicknessFilter === "all") return all;
     return all.filter((s) => s.thickness === this.thicknessFilter);
+  };
+
+  /** Selected radicals in catalog order, which is the grid order. */
+  LabExplorer.prototype.orderedSelectedSems = function () {
+    const picked = this.selectedSems;
+    return this.allSemsForWrap()
+      .filter((s) => picked.has(s.char))
+      .map((s) => s.char);
+  };
+
+  /** Stay on the page that already shows this radical; otherwise open the page of its first card. */
+  LabExplorer.prototype.revealSem = function (ch) {
+    this.buildProduct();
+    const size = this.pageSize || 200;
+    const start = this.page * size;
+    const end = start + size;
+    let idx = -1;
+    for (let i = 0; i < this.product.length; i++) {
+      if (this.product[i].sem !== ch) continue;
+      if (idx < 0) idx = i;
+      if (i >= start && i < end) {
+        idx = i;
+        break;
+      }
+    }
+    this.focusSem = idx < 0 ? null : ch;
+    if (idx >= 0) this.page = Math.floor(idx / size);
   };
 
   LabExplorer.prototype.wrapHasClasses = function () {
@@ -522,7 +549,7 @@
         const picked = document.createElement("p");
         picked.className = "help sem-selected-line" + (n ? "" : " empty");
         picked.textContent = n
-          ? "On stage: " + [...self.selectedSems].join(" ")
+          ? "On stage: " + self.orderedSelectedSems().join(" ")
           : "None selected";
         head.appendChild(picked);
         host.appendChild(head);
@@ -540,10 +567,13 @@
             (s.is_default ? "" : " (alt)") +
             " · click to toggle";
           btn.onclick = () => {
-            if (self.selectedSems.has(s.char)) self.selectedSems.delete(s.char);
-            else self.selectedSems.add(s.char);
+            const turningOn = !self.selectedSems.has(s.char);
+            if (turningOn) self.selectedSems.add(s.char);
+            else self.selectedSems.delete(s.char);
             renderSems({ focusChar: s.char });
-            onChange();
+            if (turningOn) self.revealSem(s.char);
+            else self.focusSem = null;
+            if (self.opts.onChange) self.opts.onChange(self);
           };
           grid.appendChild(btn);
         }

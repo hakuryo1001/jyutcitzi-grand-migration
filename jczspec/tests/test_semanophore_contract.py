@@ -1,0 +1,132 @@
+"""Semanophore contract.
+
+Committed text names the radical. Slot and thickness live in all.json.
+A radical occupies one slot at a time. Encoding a different slot is refused.
+"""
+
+from __future__ import annotations
+
+import json
+import tempfile
+from pathlib import Path
+
+from jczspec import parse_syllable, to_ids, to_johab, to_johab_linear
+from jczspec.ids import import_ids
+from jczspec.semanophores import check_semanophores, load_classified_inventory
+from jczspec.wrap_encode import (
+    MissingMirror,
+    PUBLISHED_LADDER,
+    decode_mirror,
+    encode_semanophore,
+    to_canonical,
+)
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def _pua(ch: str) -> bool:
+    cp = ord(ch)
+    return (
+        0xE000 <= cp <= 0xF8FF
+        or 0xF0000 <= cp <= 0xFFFFD
+        or 0x100000 <= cp <= 0x10FFFD
+    )
+
+
+def test_ladder_matches_inventory() -> None:
+    slots = tuple(s["slot"] for s in load_classified_inventory()["slots"])
+    assert slots == PUBLISHED_LADDER
+
+
+def test_encode_names_the_radical_only() -> None:
+    bare = encode_semanophore("亻")
+    own = encode_semanophore("亻", "s-left")
+    assert bare == own == "\U000F73E6"
+    try:
+        encode_semanophore("亻", "s-bottom")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a different slot was accepted")
+    # Ext-B formula row. The old seat block no longer covers this address.
+    assert encode_semanophore("𩠐") == "\U00109810"
+    assert to_canonical(bare) == "亻"
+    assert decode_mirror("\U0010B000") is None  # seat, not a mirror
+
+
+def test_moving_a_slot_is_allowed() -> None:
+    data = json.loads((REPO / "data/semanophores/all.json").read_text(encoding="utf-8"))
+    left = data["classified"]["⿰"]["s-left"]["thin"]
+    moved = left.pop(0)
+    data["classified"]["⿱"]["s-bottom"]["thick"].append(moved)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "all.json"
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        problems = check_semanophores(path)
+    assert not any("spatial rule changed" in p for p in problems), problems
+    assert not any(moved in p and "cross-slot" in p for p in problems), problems
+
+
+def test_ids_import_strips_structure() -> None:
+    parse = parse_syllable("baa", dual=True)[0]
+    ids = to_ids(parse, wrapped_semanophore=("亻", "s-left"))
+    assert ids.startswith("⿰")
+    imported = import_ids(ids)
+    assert "⿰" not in imported
+    assert "亻" in imported
+    assert not any(_pua(ch) for ch in imported)
+    linear = to_johab_linear(parse, wrapped_semanophore=("亻", "s-top"))
+    assert "亻" in linear
+    assert not any(_pua(ch) for ch in linear)
+    # Copy-out recovers the hanzi. A variation selector is not a placement pin.
+    committed = to_johab(parse, wrapped_semanophore="亻")
+    plain = to_canonical(committed + "\ufe00")
+    assert "亻" in plain
+    assert "\ufe00" in plain
+    assert "\U000F73E6" not in plain
+
+
+def test_missing_mirror_refused() -> None:
+    try:
+        encode_semanophore("𮥶")
+    except MissingMirror:
+        return
+    raise AssertionError("Extension F radical was committed as raw hanzi")
+
+
+def test_cross_slot_is_an_error() -> None:
+    payload = {
+        "classified": {
+            "⿰": {"s-left": ["亻"]},
+            "⿱": {"s-bottom": ["亻"]},
+        }
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "all.json"
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        problems = check_semanophores(path)
+    assert any(p.startswith("cross-slot duplicate") for p in problems)
+
+
+def main() -> int:
+    fails = 0
+    tests = [
+        test_ladder_matches_inventory,
+        test_encode_names_the_radical_only,
+        test_moving_a_slot_is_allowed,
+        test_ids_import_strips_structure,
+        test_missing_mirror_refused,
+        test_cross_slot_is_an_error,
+    ]
+    for fn in tests:
+        try:
+            fn()
+            print("PASS", fn.__name__)
+        except Exception as e:
+            print("FAIL", fn.__name__, e)
+            fails += 1
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

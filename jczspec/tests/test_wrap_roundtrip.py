@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 from jczspec import parse_syllable, to_ids, to_johab
+from jczspec.ids import import_ids
 from jczspec.wrap_encode import (
     all_semanophore_rows,
     decode_mirror,
-    default_wrap,
     encode_semanophore,
-    mirror_cp,
     to_canonical,
-    vs_for_wrap,
 )
 
 
@@ -18,24 +16,30 @@ def test_default_encode_bare():
     rows = [r for r in all_semanophore_rows() if r["char"] == "亻"]
     assert rows and rows[0]["is_default"]
     enc = encode_semanophore("亻", rows[0]["wrap"])
+    assert enc == encode_semanophore("亻")
     assert enc == "\U000F73E6"
+    try:
+        encode_semanophore("亻", "s-bottom")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a different slot was accepted")
     assert decode_mirror(enc) == "亻"
     assert to_canonical(enc) == "亻"
+    assert to_canonical(enc + "\ufe00") == "亻\ufe00"
     assert decode_mirror("\U000F0000") is None
 
 
-def test_multi_slot_vs():
-    # 女 appears in multiple slots in all.json
-    wraps = {r["wrap"] for r in all_semanophore_rows() if r["char"] == "女"}
-    if len(wraps) < 2:
-        return  # inventory may not include 女 in multiple slots
-    default = default_wrap("女")
-    assert default is not None
-    assert vs_for_wrap("女", default) is None
-    alt = next(w for w in wraps if w != default)
-    vs = vs_for_wrap("女", alt)
-    assert vs is not None
-    assert encode_semanophore("女", alt) == chr(mirror_cp(ord("女"))) + vs
+def test_one_slot_per_radical():
+    left = encode_semanophore("女", "s-left")
+    try:
+        encode_semanophore("女", "s-right")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("女 was given a second slot")
+    assert import_ids(to_ids(parse_syllable("baa", dual=True)[0], wrapped_semanophore=("女", "s-left"))).find("女") != -1
+    assert left
 
 
 def test_johab_wrap_order():
@@ -66,7 +70,7 @@ def main() -> int:
     fails = 0
     for fn in (
         test_default_encode_bare,
-        test_multi_slot_vs,
+        test_one_slot_per_radical,
         test_johab_wrap_order,
         test_ids_wrap,
     ):

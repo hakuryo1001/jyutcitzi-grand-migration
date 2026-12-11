@@ -1,18 +1,18 @@
 # rime — Jyutcitzi IME
 
-RIME schemas for johab (SPUA-B letters + ZWJ) and IDS interchange.
+RIME schemas for johab and IDS interchange.
 
 There are **no** middle-dot delimiters in candidates. The retired precomposed-seat schema (`U+100000+`) is gone.
 
 File stems use the `jcz_` prefix (`jcz_johab`, `jcz_johab_ids`, `jcz_core.lettered`) so they do not overwrite a classical install that already has `jyutcitzi_web`, `jyutcitzi_font`, or `jyutcitzi_core.lettered`.
 
-Monosyllables come from `lua_translator@jcz_spell` (exact parse): composed letters+ZWJ (never an algebraic seat), optional wraps, then linear. Pair with a current **Jyutcitzi Johab** face so the composed pick shows Hangul-like squares. Menu order: [../wiki/rime.md](../wiki/rime.md).
+Monosyllables come from `lua_translator@jcz_spell` (exact parse): a closed-set seat, or a packed unseated phonetic, then wraps as a selector pair, then linear. Pair with a current **Jyutcitzi Johab** face so the composed pick shows one square. Menu order and the commit rules: [../wiki/rime.md](../wiki/rime.md).
 
 ## Schemas
 
 | Schema | `schema_id` | Output |
 | --- | --- | --- |
-| 粵切字 (Johab 組字版) | `jcz_johab` | SPUA-B letters + ZWJ |
+| 粵切字 (Johab 組字版) | `jcz_johab` | Seat, or packed unseated phonetic; a radical is a selector pair |
 | 粵切字 (IDS 互通版) | `jcz_johab_ids` | Ideographic Description Sequences |
 
 Dual orthographic parses (e.g. `sdwenfs`) appear as separate candidates.

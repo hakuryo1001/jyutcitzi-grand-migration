@@ -10,6 +10,9 @@ HTML / PNG / RTF demos for the johab fonts. **Example texts** live under
 | Source Han Sans | `../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf` | Jyutcitzi Johab Sans |
 | Source Han Serif | `../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf` | Jyutcitzi Johab Serif |
 | PMingLiU | `../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf` | Jyutcitzi Johab PMingLiU |
+| Old specimen | `../dist/contrast/JyutcitziJohabOld-Regular.ttf` | Jyutcitzi Johab Old Specimen |
+
+The old specimen is an edition of the inventory, not a fourth foundry. Its radicals are the first menu page of `x` (unchanged), `xx` (other thickness), and `xxx` (moved to the bottom). The `xxxx` page is missing. `python font/contrast/build.py` writes the font and `contrast.json`. [editions.html](editions.html) sets one commit in that file and in shipping Sans, and lists one radical from each of those pages. The macOS installer does not register it.
 
 ## Preview
 
@@ -29,7 +32,8 @@ PYTHONPATH=font python font/samples/build_samples.py
 
 | File | Role |
 | --- | --- |
-| `index.html` | Slot / letter explorer (all combinations) |
+| `index.html` | Lab pick column (slots, letters, wrap, radicals); cells are the dist font |
+| `editions.html` | One IME commit in the old specimen and in shipping Sans |
 | `demo-data.json` | Explorer payload (inventory + curated cases) |
 | `cmp-three-faces.png` | Sans / Serif / PMingLiU strip |
 | `rendition-hbview.png` | HarfBuzz Sans render |

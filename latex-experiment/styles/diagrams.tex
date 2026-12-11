@@ -1,0 +1,66 @@
+% Drawing helpers for the architecture reader.
+% A cell picture uses font units: x to the right, y up, 1000 units = one em.
+% Layout boxes are stored origin-top, y down, and \fontbox flips them.
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\tikzset{
+  stage/.style={
+    draw, rounded corners=2pt, align=center, font=\small,
+    inner sep=5pt, text width=78mm
+  },
+  sidestage/.style={
+    draw, rounded corners=2pt, align=center, font=\small,
+    inner sep=5pt, text width=42mm
+  },
+  flow/.style={-{Stealth[length=2.2mm]}, thick},
+  phonbox/.style={draw, thick},
+  otherbox/.style={draw, thick, densely dotted},
+  sembox/.style={draw, thick, densely dashed},
+  tonebox/.style={draw, thick},
+  celledge/.style={draw, gray},
+  gloss/.style={font=\scriptsize, inner sep=1pt, align=center}
+}
+
+% #1 is the em width in centimetres. One font unit is that length over 1000.
+\newenvironment{cellpic}[1][3.5]{%
+  \setlength{\cellpiclen}{#1cm}%
+  \edef\cellpicem{\the\cellpiclen}%
+  \pgfmathsetmacro{\cellunit}{#1*28.45274/\GeoEm}%
+  \begin{tikzpicture}[x=\cellunit pt, y=\cellunit pt]
+}{%
+  \end{tikzpicture}%
+}
+
+% Optional style, then x y w h in the unit square (origin top, y down).
+\newcommand{\fontbox}[5][]{%
+  \pgfmathsetmacro{\fxa}{\GeoCellX + (#2)*\GeoCellW}%
+  \pgfmathsetmacro{\fyb}{\GeoCellY + (1-(#3)-(#5))*\GeoCellH}%
+  \pgfmathsetmacro{\fxb}{\GeoCellX + ((#2)+(#4))*\GeoCellW}%
+  \pgfmathsetmacro{\fyt}{\GeoCellY + (1-(#3))*\GeoCellH}%
+  \draw[#1] (\fxa,\fyb) rectangle (\fxb,\fyt);%
+}
+
+\newcommand{\cellglyph}[2][Sans]{%
+  \node[inner sep=0pt, outer sep=0pt, anchor={base west}] at (0,0) {%
+    \makexeCJKinactive
+    \useFace{#1}\fontsize{\cellpicem}{\cellpicem}\selectfont
+    #2%
+  };%
+}
+
+\newcommand{\cellframe}{%
+  \draw[celledge] (\GeoCellX,\GeoCellY) rectangle
+    ({\GeoCellX+\GeoCellW},{\GeoCellY+\GeoCellH});%
+}
+
+% Unit square for glossary pictures. Positive y points down.
+\newenvironment{unitsquare}[1][2.5cm]{%
+  \begin{tikzpicture}[x=#1, y=-#1, baseline]
+  \draw (0,0) rectangle (1,1);
+}{%
+  \end{tikzpicture}%
+}
+
+\newcommand{\figcap}[1]{\par\smallskip{\centering\footnotesize #1\par}\medskip}

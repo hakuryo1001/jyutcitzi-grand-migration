@@ -44,10 +44,13 @@ def spelling_glyph_names(spelling: str) -> list[str]:
     return out
 
 
-def generate_seat_fea() -> str:
-    """Two lookups: expand seat→letters+J; toned context keeps following @T."""
-    seat_names: list[str] = []
-    plain_rules: list[str] = []
+def iter_seat_rules(available: set[str] | None = None):
+    """Seats whose spelling glyphs can be named.
+
+    ``available`` is unset for a shipping compile, which keeps every seat.
+    The old-edition specimen passes the glyphs it actually built, so a seat
+    spelled with a letter the slice never drew is left out.
+    """
     for cp in iter_all_seats():
         spelling = decompose_seat(cp)
         if not spelling:
@@ -55,14 +58,47 @@ def generate_seat_fea() -> str:
         gnames = spelling_glyph_names(spelling)
         if not gnames:
             continue
-        sname = seat_glyph_name(cp)
+        if available is not None and any(g not in available for g in gnames):
+            continue
+        yield cp, seat_glyph_name(cp), gnames
+
+
+def generate_seat_fea(
+    available: set[str] | None = None,
+    *,
+    sem_any: bool = True,
+) -> str:
+    """Expand seats, after dropping a wrap joiner whose radical was deleted.
+
+    ``DROP_DANGLING_JOINER`` is defined before ``SEAT_EXPAND`` on purpose.
+    HarfBuzz applies a feature's lookups in lookup-index order, so a joiner
+    rule defined later never sees the seat glyphs.
+    """
+    seat_names: list[str] = []
+    plain_rules: list[str] = []
+    for _cp, sname, gnames in iter_seat_rules(available):
         seat_names.append(sname)
         plain_rules.append(f"  sub {sname} by {' '.join(gnames)};")
 
+    # Ignore a real wrap (joiner + radical). Otherwise delete a joiner that
+    # sits on a seat, or between a finished letter cluster and the next seat.
+    drop = [
+        "lookup DROP_DANGLING_JOINER {",
+    ]
+    if sem_any:
+        drop.append("  ignore sub @SEATS jcz.J' @SEM_ANY;")
+        drop.append("  ignore sub @SEATS @T jcz.J' @SEM_ANY;")
+    drop.extend([
+        "  sub @SEATS jcz.J' by NULL;",
+        "  sub @SEATS @T jcz.J' by NULL;",
+        "  sub jcz.J' @SEATS by NULL;",
+        "} DROP_DANGLING_JOINER;",
+    ])
     out = [
         "",
         "# --- Algebraic closed-set seats ---",
         f"@SEATS = [{' '.join(seat_names)}];",
+        *drop,
         "lookup SEAT_EXPAND {",
     ]
     out.extend(plain_rules)
@@ -84,14 +120,23 @@ def register_seat_glyphs(
     adv: dict,
     order: list[str],
     cmap: dict[int, str],
+    available: set[str] | None = None,
 ) -> int:
-    """Add placeholder seat glyphs (advance 1000) and cmap entries."""
+    """Add placeholder seat glyphs (advance 1000) and cmap entries.
+
+    ``available`` unset registers every seat, as a shipping compile does.
+    A set registers only seats whose letter glyphs are already in the font.
+    """
     from fontTools.pens.ttGlyphPen import TTGlyphPen
 
     n = 0
     load_indexes()
     empty = TTGlyphPen(None).glyph()
-    for cp in iter_all_seats():
+    if available is None:
+        cps = iter_all_seats()
+    else:
+        cps = [cp for cp, _name, _gnames in iter_seat_rules(available)]
+    for cp in cps:
         name = seat_glyph_name(cp)
         if name in glyphs:
             continue

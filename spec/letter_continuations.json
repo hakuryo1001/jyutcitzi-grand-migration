@@ -1,0 +1,399 @@
+{
+  "note": "Append-only. One variation selector per phonetic letter so an open cluster is one grapheme: the first letter, then one selector per further letter, then the tone, then the radical pair. Selectors U+E0100 and U+E0101 are reserved as the heads of radical pairs and are not used here. Never renumber.",
+  "reserved_heads": [
+    "0xE0100",
+    "0xE0101"
+  ],
+  "assignments": [
+    {
+      "char": "比",
+      "cp": "0x10F000",
+      "mark": "0xE0102"
+    },
+    {
+      "char": "并",
+      "cp": "0x10F001",
+      "mark": "0xE0103"
+    },
+    {
+      "char": "文",
+      "cp": "0x10F002",
+      "mark": "0xE0104"
+    },
+    {
+      "char": "夫",
+      "cp": "0x10F003",
+      "mark": "0xE0105"
+    },
+    {
+      "char": "大",
+      "cp": "0x10F004",
+      "mark": "0xE0106"
+    },
+    {
+      "char": "天",
+      "cp": "0x10F005",
+      "mark": "0xE0107"
+    },
+    {
+      "char": "乃",
+      "cp": "0x10F006",
+      "mark": "0xE0108"
+    },
+    {
+      "char": "力",
+      "cp": "0x10F007",
+      "mark": "0xE0109"
+    },
+    {
+      "char": "止",
+      "cp": "0x10F008",
+      "mark": "0xE010A"
+    },
+    {
+      "char": "此",
+      "cp": "0x10F009",
+      "mark": "0xE010B"
+    },
+    {
+      "char": "厶",
+      "cp": "0x10F00A",
+      "mark": "0xE010C"
+    },
+    {
+      "char": "央",
+      "cp": "0x10F00B",
+      "mark": "0xE010D"
+    },
+    {
+      "char": "丩",
+      "cp": "0x10F00C",
+      "mark": "0xE010E"
+    },
+    {
+      "char": "臼",
+      "cp": "0x10F00D",
+      "mark": "0xE010F"
+    },
+    {
+      "char": "亾",
+      "cp": "0x10F00E",
+      "mark": "0xE0110"
+    },
+    {
+      "char": "乂",
+      "cp": "0x10F00F",
+      "mark": "0xE0111"
+    },
+    {
+      "char": "古",
+      "cp": "0x10F010",
+      "mark": "0xE0112"
+    },
+    {
+      "char": "夸",
+      "cp": "0x10F011",
+      "mark": "0xE0113"
+    },
+    {
+      "char": "禾",
+      "cp": "0x10F012",
+      "mark": "0xE0114"
+    },
+    {
+      "char": "乍",
+      "cp": "0x10F014",
+      "mark": "0xE0115"
+    },
+    {
+      "char": "介",
+      "cp": "0x10F015",
+      "mark": "0xE0116"
+    },
+    {
+      "char": "丂",
+      "cp": "0x10F016",
+      "mark": "0xE0117"
+    },
+    {
+      "char": "彡",
+      "cp": "0x10F017",
+      "mark": "0xE0118"
+    },
+    {
+      "char": "万",
+      "cp": "0x10F018",
+      "mark": "0xE0119"
+    },
+    {
+      "char": "生",
+      "cp": "0x10F019",
+      "mark": "0xE011A"
+    },
+    {
+      "char": "甲",
+      "cp": "0x10F01A",
+      "mark": "0xE011B"
+    },
+    {
+      "char": "压",
+      "cp": "0x10F01B",
+      "mark": "0xE011C"
+    },
+    {
+      "char": "百",
+      "cp": "0x10F01C",
+      "mark": "0xE011D"
+    },
+    {
+      "char": "下",
+      "cp": "0x10F01D",
+      "mark": "0xE011E"
+    },
+    {
+      "char": "兮",
+      "cp": "0x10F01E",
+      "mark": "0xE011F"
+    },
+    {
+      "char": "久",
+      "cp": "0x10F01F",
+      "mark": "0xE0120"
+    },
+    {
+      "char": "今",
+      "cp": "0x10F020",
+      "mark": "0xE0121"
+    },
+    {
+      "char": "云",
+      "cp": "0x10F021",
+      "mark": "0xE0122"
+    },
+    {
+      "char": "亙",
+      "cp": "0x10F022",
+      "mark": "0xE0123"
+    },
+    {
+      "char": "十",
+      "cp": "0x10F023",
+      "mark": "0xE0124"
+    },
+    {
+      "char": "乜",
+      "cp": "0x10F024",
+      "mark": "0xE0125"
+    },
+    {
+      "char": "仄",
+      "cp": "0x10F025",
+      "mark": "0xE0126"
+    },
+    {
+      "char": "旡",
+      "cp": "0x10F026",
+      "mark": "0xE0127"
+    },
+    {
+      "char": "丌",
+      "cp": "0x10F027",
+      "mark": "0xE0128"
+    },
+    {
+      "char": "了",
+      "cp": "0x10F028",
+      "mark": "0xE0129"
+    },
+    {
+      "char": "壬",
+      "cp": "0x10F029",
+      "mark": "0xE012A"
+    },
+    {
+      "char": "円",
+      "cp": "0x10F02A",
+      "mark": "0xE012B"
+    },
+    {
+      "char": "正",
+      "cp": "0x10F02B",
+      "mark": "0xE012C"
+    },
+    {
+      "char": "夾",
+      "cp": "0x10F02C",
+      "mark": "0xE012D"
+    },
+    {
+      "char": "叐",
+      "cp": "0x10F02D",
+      "mark": "0xE012E"
+    },
+    {
+      "char": "尺",
+      "cp": "0x10F02E",
+      "mark": "0xE012F"
+    },
+    {
+      "char": "子",
+      "cp": "0x10F02F",
+      "mark": "0xE0130"
+    },
+    {
+      "char": "么",
+      "cp": "0x10F030",
+      "mark": "0xE0131"
+    },
+    {
+      "char": "欠",
+      "cp": "0x10F031",
+      "mark": "0xE0132"
+    },
+    {
+      "char": "千",
+      "cp": "0x10F032",
+      "mark": "0xE0133"
+    },
+    {
+      "char": "丁",
+      "cp": "0x10F033",
+      "mark": "0xE0134"
+    },
+    {
+      "char": "頁",
+      "cp": "0x10F034",
+      "mark": "0xE0135"
+    },
+    {
+      "char": "必",
+      "cp": "0x10F035",
+      "mark": "0xE0136"
+    },
+    {
+      "char": "夕",
+      "cp": "0x10F036",
+      "mark": "0xE0137"
+    },
+    {
+      "char": "个",
+      "cp": "0x10F037",
+      "mark": "0xE0138"
+    },
+    {
+      "char": "丐",
+      "cp": "0x10F038",
+      "mark": "0xE0139"
+    },
+    {
+      "char": "冇",
+      "cp": "0x10F039",
+      "mark": "0xE013A"
+    },
+    {
+      "char": "干",
+      "cp": "0x10F03A",
+      "mark": "0xE013B"
+    },
+    {
+      "char": "王",
+      "cp": "0x10F03B",
+      "mark": "0xE013C"
+    },
+    {
+      "char": "匃",
+      "cp": "0x10F03C",
+      "mark": "0xE013D"
+    },
+    {
+      "char": "乇",
+      "cp": "0x10F03D",
+      "mark": "0xE013E"
+    },
+    {
+      "char": "乎",
+      "cp": "0x10F03E",
+      "mark": "0xE013F"
+    },
+    {
+      "char": "会",
+      "cp": "0x10F03F",
+      "mark": "0xE0140"
+    },
+    {
+      "char": "本",
+      "cp": "0x10F040",
+      "mark": "0xE0141"
+    },
+    {
+      "char": "工",
+      "cp": "0x10F041",
+      "mark": "0xE0142"
+    },
+    {
+      "char": "末",
+      "cp": "0x10F042",
+      "mark": "0xE0143"
+    },
+    {
+      "char": "玉",
+      "cp": "0x10F043",
+      "mark": "0xE0144"
+    },
+    {
+      "char": "居",
+      "cp": "0x10F044",
+      "mark": "0xE0145"
+    },
+    {
+      "char": "丈",
+      "cp": "0x10F045",
+      "mark": "0xE0146"
+    },
+    {
+      "char": "勺",
+      "cp": "0x10F046",
+      "mark": "0xE0147"
+    },
+    {
+      "char": "句",
+      "cp": "0x10F047",
+      "mark": "0xE0148"
+    },
+    {
+      "char": "卂",
+      "cp": "0x10F048",
+      "mark": "0xE0149"
+    },
+    {
+      "char": "朮",
+      "cp": "0x10F049",
+      "mark": "0xE014A"
+    },
+    {
+      "char": "仒",
+      "cp": "0x10F04A",
+      "mark": "0xE014B"
+    },
+    {
+      "char": "元",
+      "cp": "0x10F04B",
+      "mark": "0xE014C"
+    },
+    {
+      "char": "乙",
+      "cp": "0x10F04C",
+      "mark": "0xE014D"
+    },
+    {
+      "char": "⺍",
+      "cp": "0x10F04D",
+      "mark": "0xE014E"
+    },
+    {
+      "char": "五",
+      "cp": "0x10F013",
+      "mark": "0xE014F"
+    }
+  ]
+}

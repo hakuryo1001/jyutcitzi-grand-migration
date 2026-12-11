@@ -11,13 +11,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .encoding import seat_base, seat_limit
 from .families import classify_family
 from .inventory import CONSONANT_ATOMS, FINAL_ATOMS, UNARY_MARK, v_letters
 from .johab import JCZ_JOINER_ZWJ, to_johab
 from .parse import SyllableParse
 
-# Above retired precomposed map (~U+108B52), below letter seats at U+10F000.
-SEAT_BASE = 0x109000
+# Closed-set seats. The whole block is reserved in spec/encoding.json so the
+# Ext-B mirror row (U+100000–U+10A6DF) and this block never meet.
+SEAT_BASE = seat_base()
 
 _REPO = Path(__file__).resolve().parents[1]
 _INDEX_PATH = _REPO / "spec" / "seat_indexes.json"
@@ -71,6 +73,11 @@ def load_indexes(path: Path | None = None) -> dict:
         data = json.loads(p.read_text(encoding="utf-8"))
     else:
         data = _default_indexes()
+    if int(data["base"]) != SEAT_BASE:
+        raise RuntimeError(
+            f"spec/seat_indexes.json base U+{int(data['base']):04X} "
+            f"does not match spec/encoding.json U+{SEAT_BASE:04X}"
+        )
     if path is None:
         _INDEX = data
     return data
@@ -79,6 +86,12 @@ def load_indexes(path: Path | None = None) -> dict:
 def write_indexes(path: Path | None = None) -> Path:
     p = path or _INDEX_PATH
     data = _default_indexes()
+    used = sum(r["count"] for r in data["ranges"].values())
+    if SEAT_BASE + used - 1 > seat_limit():
+        raise RuntimeError(
+            f"closed set needs {used} seats from U+{SEAT_BASE:04X}, "
+            f"past the seat block end U+{seat_limit():04X}"
+        )
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     global _INDEX
@@ -237,15 +250,22 @@ def to_johab_commit(
     *,
     wrapped_semanophore: str | None = None,
 ) -> str:
-    """IME commit form: seat(+Mn) for closed set; letters+live joiner(+Mn) otherwise.
+    """IME commit form.
 
-    Wraps are never seated.
+    A closed-set phonetic is one seat, plus the tone when there is one.
+    An unseated phonetic is the first letter, one continuation selector per
+    later letter, then the tone. The radical pair, when there is one, is
+    appended by the IME after this phonetic. Wraps are never seated.
     """
     if wrapped_semanophore:
         return to_johab(parse, wrapped_semanophore=wrapped_semanophore)
     seat = compose(parse)
     if seat is None:
-        return to_johab(parse)
+        spelled = to_johab(parse)
+        from .continuations import pack_open
+
+        packed = pack_open(spelled)
+        return spelled if packed is None else packed
     if parse.tone:
         return seat + parse.tone
     return seat

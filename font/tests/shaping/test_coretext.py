@@ -288,8 +288,15 @@ def _family_samples() -> list[tuple[str, str, str | None]]:
 
 
 def _carrier_ok(advances: list[float]) -> bool:
+    """One advance-1000 glyph. It is last, or only zero advances follow it.
+
+    A toned unwrapped cluster ends on the zero-advance tone. A wrap still
+    ends on the semanophore.
+    """
     carriers = [i for i, a in enumerate(advances) if abs(a - 1000.0) < 1.0]
-    return len(carriers) == 1 and carriers[0] == len(advances) - 1
+    if len(carriers) != 1:
+        return False
+    return all(abs(a) < 1.0 for a in advances[carriers[0] + 1 :])
 
 
 _GLYPH_ORDER: list[str] | None = None
@@ -383,6 +390,80 @@ def run_wrap_sweep(font_path: Path) -> int:
     return fails
 
 
+def run_negator_m(font_paths: list[Path]) -> int:
+    """五 packs, and 八 / 貝 still draw, even though they share U+E014F."""
+    from fontTools.ttLib import TTFont
+
+    from jczspec.selectors import pair_for
+
+    fails = 0
+    parses = parse_syllable("smik")
+    if [p.letters for p in parses] != ["厶文夕", "厶五夕", "厶文子臼", "厶五子臼"]:
+        print("FAIL smik readings", [p.letters for p in parses])
+        return 1
+    cases: list[tuple[str, str, str | None, str | None]] = []
+    for parse in parses:
+        letter = "4E94" if "五" in parse.letters else "6587"
+        bare = to_johab_commit(parse)
+        cases.append((parse.letters + " bare", bare, letter, None))
+        for radical, needle in (("八", "516B"), ("貝", "8C9D")):
+            cases.append(
+                (parse.letters + " " + radical, bare + (pair_for(radical) or ""), letter, needle)
+            )
+    baa = to_johab_commit(parse_syllable("baa")[0])
+    for radical, needle in (("八", "516B"), ("貝", "8C9D")):
+        cases.append(("baa " + radical, baa + (pair_for(radical) or ""), None, needle))
+
+    for font_path in font_paths:
+        if not font_path.is_file():
+            print("FAIL missing", font_path)
+            fails += 1
+            continue
+        order = TTFont(str(font_path)).getGlyphOrder()
+        for label, text, letter, radical in cases:
+            if "\U0010F056" in text or not text:
+                print("FAIL", font_path.name, label, "commit still joined")
+                fails += 1
+                continue
+            hb = shape_harfbuzz(font_path, text)
+            ct = shape_coretext_detail(font_path, text)
+
+            def ink(gids: list[int], advances: list[float]) -> list[str]:
+                names: list[str] = []
+                for gid, adv in zip(gids, advances):
+                    name = order[gid] if gid < len(order) else ""
+                    if abs(adv) < 1.0 and name in ("jcz.J", "space", ".null", ""):
+                        continue
+                    names.append(name)
+                return names
+
+            hb_ink = ink(hb["gids"], hb["advances"])
+            ct_ink = ink(ct["gids"], ct["advances"])
+            blob = " ".join(hb_ink)
+            ok = (
+                _carrier_ok(hb["advances"])
+                and _carrier_ok(ct["advances"])
+                and abs(hb["width"] - 1000.0) < 1.0
+                and abs(ct["width"] - 1000.0) < 1.0
+                and hb_ink == ct_ink
+            )
+            if letter and letter not in blob:
+                ok = False
+            if radical and radical not in blob:
+                ok = False
+            if radical and letter is None and "4E94" in blob:
+                ok = False
+            print(
+                ("PASS" if ok else "FAIL"),
+                font_path.name,
+                label,
+                f"w={hb['width']:.0f}",
+                blob,
+            )
+            fails += not ok
+    return fails
+
+
 def main() -> int:
     if sys.platform != "darwin":
         print("SKIP coretext (not macOS)")
@@ -451,6 +532,7 @@ def main() -> int:
         fails += 1
 
     fails += run_wrap_sweep(FONT)
+    fails += run_negator_m([FONT, SERIF, PKG / "dist" / "pmingliu" / "JyutcitziJohabPmingliu-Regular.ttf"])
 
     print("failures:", fails)
     return 1 if fails else 0

@@ -5,10 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .encoding import joiner_cp, letter_range
 from .inventory import (
     ALL_ATOMS,
-    CONSONANT_ATOMS,
-    FINAL_ATOMS,
     LEGACY_TONE_ATOMS,
     ROLE,
     TONE_ATOMS,
@@ -18,34 +17,89 @@ from .inventory import (
 )
 from .parse import SyllableParse
 
-# Live joiner for RIME / transliterate / samples (invisible in linear fallback).
+# U+200D stays a cmap alias. The live joiner is the dedicated seat in spec/letters.json.
 JCZ_JOINER_ZWJ = "\u200d"
 JCZ_JOINER_ZWJ_CP = 0x200D
-JCZ_JOINER = JCZ_JOINER_ZWJ
-JCZ_JOINER_CP = JCZ_JOINER_ZWJ_CP
-# Back-compat alias.
+# Back-compat name for the ZWJ alias.
 JCZ_JOINER_PROTOTYPE = JCZ_JOINER_ZWJ
 
-LETTER_BASE = 0x10F000
-# Layout: consonants, finals, unary, legacy tones, reserved dedicated joiner seat.
-DEDICATED_JOINER_OFFSET = len(ALL_ATOMS)  # one past last letter/legacy-tone
+LETTER_BASE = letter_range()[0]
+LETTERS_PATH = Path(__file__).resolve().parents[1] / "spec" / "letters.json"
+
+
+def _read_letters(path: Path | None = None) -> dict:
+    path = path or LETTERS_PATH
+    if not path.is_file():
+        return {"letters": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _rows_to_table(data: dict) -> dict[str, int]:
+    """atom → codepoint, plus ``__DEDICATED_JOINER__``, in file order."""
+    table: dict[str, int] = {}
+    for row in data.get("letters") or []:
+        if row.get("role") == "J":
+            table["__DEDICATED_JOINER__"] = int(row["cp"])
+            continue
+        atom = row.get("atom")
+        if isinstance(atom, str):
+            table[atom] = int(row["cp"])
+    if "__DEDICATED_JOINER__" not in table:
+        raise RuntimeError("spec/letters.json has no joiner row")
+    return table
+
+
+def _validate_table(table: dict[str, int]) -> None:
+    missing = [atom for atom in ALL_ATOMS if atom not in table]
+    if missing:
+        raise RuntimeError(
+            "spec/letters.json is missing "
+            + " ".join(missing)
+            + "; run write-letters to append them"
+        )
+    lo, hi = letter_range()
+    joiner = table["__DEDICATED_JOINER__"]
+    if joiner != joiner_cp():
+        raise RuntimeError(
+            f"joiner U+{joiner:04X} does not match spec/encoding.json U+{joiner_cp():04X}"
+        )
+    seen: dict[int, str] = {}
+    for atom, cp in table.items():
+        if not lo <= cp <= hi:
+            raise RuntimeError(f"{atom} U+{cp:04X} is outside the letter block")
+        prev = seen.get(cp)
+        if prev is not None:
+            raise RuntimeError(f"U+{cp:04X} is both {prev} and {atom}")
+        seen[cp] = atom
+
+
+def _table_with_appends(data: dict) -> dict[str, int]:
+    """File rows, plus any inventory atom not yet assigned.
+
+    New letters take the next free codepoint after the joiner, inside the
+    letter block. Existing codepoints are never changed.
+    """
+    table = _rows_to_table(data)
+    _lo, hi = letter_range()
+    used = set(table.values())
+    nxt = max(used) + 1
+    for atom in ALL_ATOMS:
+        if atom in table:
+            continue
+        while nxt in used:
+            nxt += 1
+        if nxt > hi:
+            raise RuntimeError("letter block is full; spec/encoding.json has no room")
+        table[atom] = nxt
+        used.add(nxt)
+        nxt += 1
+    _validate_table(table)
+    return table
 
 
 def _seat_table() -> dict[str, int]:
-    table: dict[str, int] = {}
-    cp = LETTER_BASE
-    for a in CONSONANT_ATOMS:
-        table[a] = cp
-        cp += 1
-    for a in FINAL_ATOMS:
-        table[a] = cp
-        cp += 1
-    table[UNARY_MARK] = cp
-    cp += 1
-    for a in LEGACY_TONE_ATOMS:
-        table[a] = cp
-        cp += 1
-    table["__DEDICATED_JOINER__"] = LETTER_BASE + DEDICATED_JOINER_OFFSET
+    table = _rows_to_table(_read_letters())
+    _validate_table(table)
     return table
 
 
@@ -75,6 +129,11 @@ def letter_char(atom: str) -> str:
 
 def dedicated_joiner_cp() -> int:
     return seats()["__DEDICATED_JOINER__"]
+
+
+# Live joiner. U+200D remains JCZ_JOINER_ZWJ, a cmap alias.
+JCZ_JOINER_CP = dedicated_joiner_cp()
+JCZ_JOINER = chr(JCZ_JOINER_CP)
 
 
 def _normalize_wrap_arg(
@@ -156,8 +215,9 @@ def to_johab(
     Live default joiner is the dedicated SPUA seat (cmap alias of ``jcz.J``).
     ``U+200D`` still maps to the same glyph; it splits into multiple johab
     CTRuns under Playfair / PingFang default cascade. Tone is a combining
-    mark appended with no joiner. ``wrapped_semanophore`` is a radical char,
-    or ``(char, wrap_slot)`` for a non-default slot (emits char + VS).
+    mark appended with no joiner.     ``wrapped_semanophore`` is a radical char,
+    or ``(char, wrap_slot)``. The slot, when given, must be that radical's
+    dictated slot. Committed text is the frozen display mirror only.
     Pass use_dedicated_joiner=False to emit ZWJ (old documents / alias tests).
     """
     j = chr(dedicated_joiner_cp()) if use_dedicated_joiner else JCZ_JOINER_ZWJ
@@ -204,10 +264,8 @@ def to_johab_linear(
         else:
             chars.append(a)
     if ch:
-        from .wrap_encode import vs_for_wrap
-
-        selector = vs_for_wrap(ch, wrap) if wrap else None
-        chars.append(ch if selector is None else ch + selector)
+        # Linear copy-out is the real hanzi. The spatial rule is not stored.
+        chars.append(ch)
     return "".join(chars)
 
 
@@ -225,9 +283,11 @@ def to_johab_spelling(
     )
 
 
-def letters_json_payload() -> dict:
+def _payload_from_table(table: dict[str, int]) -> dict:
+    from .inventory import INITIAL_MODE
+
     rows = []
-    for atom, cp in seats().items():
+    for atom, cp in table.items():
         if atom == "__DEDICATED_JOINER__":
             rows.append(
                 {
@@ -236,7 +296,7 @@ def letters_json_payload() -> dict:
                     "cp": cp,
                     "cp_hex": hex(cp),
                     "name": "jcz.J.dedicated",
-                    "note": "reserved dedicated joiner seat; live text uses ZWJ",
+                    "note": "live dedicated joiner seat; U+200D remains a cmap alias",
                 }
             )
             continue
@@ -247,14 +307,9 @@ def letters_json_payload() -> dict:
                 "cp": cp,
                 "cp_hex": hex(cp),
                 "name": f"jcz.L.{atom}",
-                "idc": None,
+                "idc": INITIAL_MODE.get(atom),
             }
         )
-    from .inventory import INITIAL_MODE
-
-    for r in rows:
-        if r["atom"] in INITIAL_MODE:
-            r["idc"] = INITIAL_MODE[r["atom"]]
     tone_rows = [
         {
             "atom": mn,
@@ -267,21 +322,34 @@ def letters_json_payload() -> dict:
         }
         for mn in TONE_ATOMS
     ]
+    joiner = table["__DEDICATED_JOINER__"]
     return {
         "letter_base": LETTER_BASE,
-        "joiner_live": hex(dedicated_joiner_cp()),
+        "joiner_live": hex(joiner),
         "joiner_prototype": hex(JCZ_JOINER_ZWJ_CP),
-        "joiner_dedicated": hex(dedicated_joiner_cp()),
+        "joiner_dedicated": hex(joiner),
         "tones_live": [hex(ord(m)) for m in TONE_ATOMS],
         "letters": rows,
         "tone_marks": tone_rows,
     }
 
 
+def letters_json_payload() -> dict:
+    return _payload_from_table(seats())
+
+
 def write_letters_json(path: Path) -> Path:
+    """Rewrite letters.json without renumbering.
+
+    An inventory atom with no row is appended after the joiner. A codepoint
+    already in the file stays on that atom.
+    """
+    global _SEATS
+    table = _table_with_appends(_read_letters(path))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        json.dumps(letters_json_payload(), ensure_ascii=False, indent=2) + "\n",
+        json.dumps(_payload_from_table(table), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    _SEATS = None
     return path
