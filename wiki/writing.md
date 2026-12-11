@@ -136,7 +136,7 @@ A build is done when the geometry oracle is green on HarfBuzz and on CoreText wi
 
 ## Left open
 
-- **Old documents.** `tools/migrate-jcz` is not written. It has to follow `glyph_id` to johab or IDS. See [later.md](later.md) and [pua-migration.md](pua-migration.md).
+- **Old documents.** `python -m jczspec.cli migrate` rewrites a legacy private-use character through its `glyph_id` to the live johab commit, or to IDS with `--ids`. A code point with more than one `glyph_id`, and a letter the inventory no longer has, stay in the text and are named in the report. The retired `new_cp` seat is never written. See [pua-migration.md](pua-migration.md).
 - **Compound and word-scope semanophores.** The control block is reserved. The grammar, the names of the semantic letters, and attaching one radical to a whole word are not specified.
 - **A Unicode encoding.** Private-use text means nothing outside these fonts. The portable forms are IDS and `to_canonical`. The mirrors are a display device a proposal can drop. The letter table, `all.json`, and the rule that each initial and each radical has one spatial rule at a time are what would have to survive.
 

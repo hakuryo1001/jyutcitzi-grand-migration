@@ -24,7 +24,7 @@ Starting shares, before a face stores its own chip: thin 1:3, medium 1:2, thick 
 
 ### 言
 
-言 is s-left, medium, under ⿰. Mirror `U+FAF2B`. The commit for `baa` is `U+10B000 U+E0101 U+E0149`.
+言 is s-left, medium, under ⿰. Mirror `U+FAF2B`. The commit for `baa` is `U+10B000 U+E0101 U+E0149`. The reader draws `U+10F000 U+10F056 U+10F014 U+10F056 U+FAF2B`, the joiner spelling, because XeTeX consumes the variation selectors before the pair rule runs.
 
 IDS export: `⿰言⿱比乍`. Import strips the structure characters and leaves `言比乍`.
 

@@ -46,6 +46,7 @@
   \node[inner sep=0pt, outer sep=0pt, anchor={base west}] at (0,0) {%
     \makexeCJKinactive
     \useFace{#1}\fontsize{\cellpicem}{\cellpicem}\selectfont
+    \XeTeXinterchartokenstate=0
     #2%
   };%
 }

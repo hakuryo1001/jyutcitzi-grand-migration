@@ -260,6 +260,7 @@ def main() -> None:
     sys.path.insert(0, str(REPO / "font"))
     from build.splits import starting_ratio
     from jczspec.ids import import_ids, to_ids
+    from jczspec.johab import to_johab
     from jczspec.parse import parse_syllable
     from jczspec.selectors import pair_for
     from jczspec.semanophores import load_classified_inventory
@@ -284,7 +285,12 @@ def main() -> None:
     pair = pair_for(WORKED)
     if not pair:
         raise SystemExit(f"{WORKED} has no selector pair")
-    commit = to_johab_commit(parse) + pair
+    ime = to_johab_commit(parse) + pair
+    ime_hex = " ".join(f"U+{ord(c):04X}" for c in ime)
+    # The reader draws the joiner plus the display mirror. XeTeX consumes
+    # U+E0100–U+E01EF before the pair rule can run, and the leftover
+    # selector is then drawn as the letter that shares it.
+    commit = to_johab(parse, wrapped_semanophore=WORKED)
     commit_hex = " ".join(f"U+{ord(c):04X}" for c in commit)
     ids = to_ids(parse, wrapped_semanophore=WORKED)
     bare = import_ids(ids)
@@ -518,7 +524,8 @@ def main() -> None:
         starts=starts,
         placement=placement,
         mirror_hex=mirror_hex,
-        commit_hex=commit_hex,
+        commit_hex=ime_hex,
+        drawn_hex=commit_hex,
         ids=ids,
         bare=bare,
         faces=faces,
@@ -540,6 +547,7 @@ def _markdown(
     placement: str,
     mirror_hex: str,
     commit_hex: str,
+    drawn_hex: str,
     ids: str,
     bare: str,
     faces: list[dict],
@@ -596,7 +604,9 @@ def _markdown(
         f"### {WORKED}",
         "",
         f"{WORKED} is {placement}. Mirror `{mirror_hex}`. "
-        f"The commit for `{SYLLABLE}` is `{commit_hex}`.",
+        f"The commit for `{SYLLABLE}` is `{commit_hex}`. "
+        f"The reader draws `{drawn_hex}`, the joiner spelling, because XeTeX "
+        f"consumes the variation selectors before the pair rule runs.",
         "",
         f"IDS export: `{ids}`. Import strips the structure characters and leaves `{bare}`.",
         "",

@@ -91,6 +91,8 @@ The design box decides, and it decides for one atom at a time. The class gives e
 \end{center}
 \figcap{One linear map takes the design box onto the region. Scale may differ in $x$ and in $y$, so a letter may stretch. A tone may not: it keeps its proportions.}
 
+When that scale squeezes a component on one axis, the outline is thickened so the stem does not become a hairline. The amount lives in the face layout, under \texttt{weightComp}. A tone is not thickened. It keeps the uniform scale of the paragraph above.
+
 The last step, and only the last step, applies tuck and pad. Tuck on these faces is \GeoTuck, an overlap, so a shared edge is pulled outward and the two inks meet. Pad is \GeoPad\ of the target rectangle, a hairline inside the edge. The magnified edge below is the overlap, drawn much larger than \GeoTuck\ so it can be seen.
 
 \begin{center}
@@ -126,6 +128,15 @@ The outline source decides. The compiler looks in this order, and stops at the f
 A few atoms skip the borrowed hosts and, if this face has not drawn them, go straight to the last resort. That keeps a borrowed gothic outline from appearing inside a Ming square when the atom is one of those. Serif and PMingLiU still borrow the Sans host for radicals their own hosts lack. The square shapes. Those radicals simply do not match their neighbours' contrast. That is accepted, so a radical can ship before every host has drawn it.
 
 The three faces are three hosts and one compiler. A new look is a new host and a new set of rectangles. It is not a new way of nesting.
+
+\section*{Where ordinary hanzi come from}
+\addcontentsline{toc}{section}{Where ordinary hanzi come from}
+
+The johab glyphs are not the whole file. Once they exist, the compiler copies the hanzi donor's characters into the same face, scaled into the johab em. Sans takes them from Source Han Sans HK, so Hong Kong characters are present; the letters themselves still come from the larger gothic file. Serif takes them from Source Han Serif TW, which has no Hong Kong supplement. PMingLiU takes them from PMingLiU. A character the donor contains is drawn by this face. A character it lacks still falls through.
+
+BabelStone and Kai are the same compiler. Their donors do not fit under the glyph ceiling, so those two faces stay johab-only and ordinary 漢字 still fall through. The copy is outlines and code points only. Vertical forms and locale lookups stay in the donor and are not brought across.
+
+A radical's own character is not replaced by the donor. It stays the johab glyph the wrap rules were written for. Typed as plain text, those few radicals are that glyph.
 
 \section*{Where does the tone go?}
 \addcontentsline{toc}{section}{Where does the tone go?}

@@ -11,6 +11,8 @@
 % The squares are private-use clusters shaped by the faces in font/dist.
 % XeTeX draws them with the system shaper. The lookups live in ccmp, liga,
 % and rlig, so a square still forms where Renderer=HarfBuzz is ignored.
+% Specimens use the joiner and the display mirror. XeTeX consumes the
+% variation selectors U+E0100–U+E01EF before those lookups run.
 % Once this PDF exists, the drawn squares are embedded in it.
 
 \documentclass[a4paper, 11pt, openany]{book}
