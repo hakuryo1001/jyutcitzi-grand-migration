@@ -30,7 +30,7 @@ python rime/tools/install_macos_rime.py --dry-run    # print plan only
 python rime/tools/install_macos_rime.py --no-deploy  # copy/merge; Deploy yourself
 ```
 
-The installer overwrites every `jcz_*.yaml` plus `lua/jcz_wrap_*.lua`, ensures `rime.lua` exports `jcz_wrap_filter`, merges `jcz_johab` / `jcz_johab_ids` into an existing `default.custom.yaml`, and prepends `Jyutcitzi Johab Sans` on the Squirrel face keys. It never touches classical `jyutcitzi_*`, `installation.yaml`, `user.yaml`, `build/`, or `sync/`. Johab dicts import `jyut6ping3` / `jyut6ping3.phrase`; if those YAML sources are missing from the user folder, the installer copies them from Squirrel SharedSupport (`…/Squirrel.app/Contents/SharedSupport/`). Then it runs Squirrel’s `rime_deployer --build` unless `--no-deploy`. A failed Deploy exits non-zero (files may still be in place).
+The installer overwrites every `jcz_*.yaml` plus the johab Lua modules under `lua/`, ensures `rime.lua` exports `jcz_spell`, `jcz_wrap_filter`, and `jcz_linear_span`, merges `jcz_johab` / `jcz_johab_ids` into an existing `default.custom.yaml`, and prepends `Jyutcitzi Johab Sans` on the Squirrel face keys. It never touches classical `jyutcitzi_*`, `installation.yaml`, `user.yaml`, `build/`, or `sync/`. Johab dicts import `jyut6ping3` / `jyut6ping3.phrase`; if those YAML sources are missing from the user folder, the installer copies them from Squirrel SharedSupport (`…/Squirrel.app/Contents/SharedSupport/`). Then it runs Squirrel’s `rime_deployer --build` unless `--no-deploy`. A failed Deploy exits non-zero (files may still be in place).
 
 The sample [`default.custom.yaml`](default.custom.yaml) / [`squirrel.custom.yaml`](squirrel.custom.yaml) in this directory are johab-only references. Do **not** copy them over a live classical-plus-johab folder — use the installer.
 
@@ -54,7 +54,7 @@ The menu is the **exact** syllable typed (no 1-/2-letter abbrev, no prefix compl
 | --- | --- |
 | `sdw` | toneless composed `sdw` |
 | `sdwv` / `sdwvv` | composed tones 1–8 / 2–8 |
-| `sdwx` | toneless composed, then every semanophore wrap |
+| `sdwx` | s-left wraps, then composed, then linear with each s-left radical as a full glyph in front |
 | `sdwxv` / `sdwvx` | composed tones 1–8, then those wraps with those tones |
 
-`v` is the only tone key: **N** `v`s means tones **N–8**. `x` is the semanophore selector only (no tone). Linear jyutcitzi is always last among jyutcitzi; imported hanzi from `jyut6ping3` stay after that. Dual parses (e.g. `sdwenfs`) stay inside the composed tier. Requires the current johab face (cmap14 for alternate wrap slots).
+`v` is the only tone key: **N** `v`s means tones **N–8**. `x` is the semanophore selector only (no tone). Linear jyutcitzi is always last among jyutcitzi; a selected family adds each radical as one full glyph before or after the letters, then the bare linear row. `ei'ai'i'samx` is that linear span for the whole apostrophe-joined string. Imported hanzi from `jyut6ping3` stay after that. Dual parses (e.g. `sdwenfs`) stay inside the composed tier. Requires the current johab face (cmap14 for alternate wrap slots).

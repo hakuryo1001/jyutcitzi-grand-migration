@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Embedded hanzi stay on the johab face (Core Text), and 亻 stays johab."""
+"""Embedded hanzi stay on the johab face (Core Text), including 亻."""
 
 from __future__ import annotations
 

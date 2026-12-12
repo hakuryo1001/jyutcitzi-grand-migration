@@ -24,7 +24,11 @@ sys.path.insert(0, str(REPO))
 
 from jczspec.families import classify_family  # noqa: E402
 from jczspec.inventory import FINALS, ONSETS  # noqa: E402
-from jczspec.johab import dedicated_joiner_cp  # noqa: E402
+from jczspec.johab import (  # noqa: E402
+    dedicated_joiner_cp,
+    to_johab_linear,
+    to_johab_linear_span,
+)
 from jczspec.parse import parse_syllable  # noqa: E402
 from jczspec.semanophores import load_classified_inventory  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
@@ -400,6 +404,67 @@ class JczMenuTest(unittest.TestCase):
         self.assertNotIn("F73E6", cps)
         self.assertEqual(cps[-2:], [f"{ord(pair[0]):X}", f"{ord(pair[1]):X}"])
 
+    def _menu(self, keys: str) -> dict[str, list[dict]]:
+        runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input=keys if keys.endswith("\n") else keys + "\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            return _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_linear_semanophore_full_glyph(self) -> None:
+        """x attaches the family's real radicals to linear text, front or end."""
+        def classical_body(stem: str) -> str:
+            parses = sorted(
+                parse_syllable(stem, dual=True),
+                key=lambda p: 0 if classify_family(p) == "classical" else 1,
+            )
+            return to_johab_linear(parses[0])
+
+        menus = self._menu("sdwx\nsdwxx\nei'samx\nei'ai'i'samx\n")
+        sdw = classical_body("sdw")
+        left = [r for r in menus["sdwx"] if r["type"] == "jcz_linear"]
+        self.assertEqual(menus["sdwx"][0]["type"], "jcz_wrap")
+        self.assertTrue(left)
+        self.assertEqual(left[0]["comment"], "linear")
+        left_hexes = [r["hexes"] for r in left]
+        self.assertEqual(left_hexes[0], _hexes("亻" + sdw))
+        self.assertIn(_hexes(sdw), left_hexes)
+        self.assertLess(left_hexes.index(_hexes("亻" + sdw)), left_hexes.index(_hexes(sdw)))
+
+        right = [r for r in menus["sdwxx"] if r["type"] == "jcz_linear"]
+        self.assertTrue(right)
+        self.assertEqual(right[0]["hexes"], _hexes(sdw + "刂"))
+
+        span_parses = []
+        for stem in ("ei", "ai", "i", "sam"):
+            parses = sorted(
+                parse_syllable(stem, dual=True),
+                key=lambda p: 0 if classify_family(p) == "classical" else 1,
+            )
+            span_parses.append(parses[0])
+        body = to_johab_linear_span(span_parses)
+        rows = menus["ei'ai'i'samx"]
+        self.assertTrue(rows)
+        self.assertTrue(all(r["type"] == "jcz_linear" for r in rows))
+        self.assertEqual(rows[0]["hexes"], _hexes("亻" + body))
+        self.assertEqual(rows[-1]["hexes"], _hexes(body))
+        self.assertEqual(rows[0]["hexes"], _hexes(to_johab_linear_span(span_parses, wrapped_semanophore="亻")))
+
+        ei_sam = [span_parses[0], span_parses[-1]]
+        short_body = to_johab_linear_span(ei_sam)
+        self.assertEqual(menus["ei'samx"][0]["hexes"], _hexes("亻" + short_body))
+
     def test_zik_plain_order(self) -> None:
         rows = self.menus["zik"]
         self.assertEqual(rows[0]["type"], "jcz_spell")
@@ -428,6 +493,40 @@ class JczMenuTest(unittest.TestCase):
             self.assertNotIn("dict", proc.stdout)
         finally:
             path.unlink(missing_ok=True)
+
+    def test_ids_menu_drops_idc_and_uses_the_radical_character(self) -> None:
+        """IDS commits the letters and the real radical, never U+2FF0–U+2FFB."""
+        runner = RUNNER.replace(
+            'schema_id = "jcz_johab"',
+            'schema_id = "jcz_johab_ids"',
+        ).replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="sdw\nsdwx\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        menus = _parse_menus(proc.stdout)
+        for key, rows in menus.items():
+            self.assertTrue(rows, msg=key)
+            for row in rows:
+                for cp in row["hexes"].split():
+                    self.assertFalse(0x2FF0 <= int(cp, 16) <= 0x2FFB, msg=row["hexes"])
+        wraps = [r for r in menus["sdwx"] if r["type"] == "jcz_wrap"]
+        self.assertTrue(wraps)
+        self.assertTrue(wraps[0]["hexes"].startswith("4EBB "))
+        self.assertNotIn("F73E6", wraps[0]["hexes"])
+        bare = menus["sdw"][0]["hexes"].split()
+        self.assertNotIn("4EBB", bare)
+        self.assertNotIn("F73E6", bare)
 
 
 if __name__ == "__main__":

@@ -513,11 +513,12 @@ def _ps_name(font) -> str:
 
 
 def check_hanzi_embed(font_path: Path, *, required: bool) -> int:
-    """漢 is this face's glyph, and 亻 stays the johab semanophore.
+    """漢 and 亻 are this face's donor glyphs.
 
     A face whose donor did not fit (BabelStone, a missing Kai) may lack 漢.
     That is a skip, not a failure, unless the face is one of the three
-    shipping donors that do fit.
+    shipping donors that do fit. 亻 is the same donor outline: linear text
+    types the radical, and the fitted semanophore stays on the mirror.
     """
     from fontTools.ttLib import TTFont
 
@@ -529,9 +530,9 @@ def check_hanzi_embed(font_path: Path, *, required: bool) -> int:
     tt = TTFont(str(font_path))
     cmap = tt.getBestCmap() or {}
     radical = cmap.get(0x4EBB, "")
-    if not str(radical).startswith("jcz.sem.4EBB."):
-        print("FAIL", font_path.name, f"U+4EBB glyph {radical!r}")
-        return 1
+    if not str(radical).startswith("hz."):
+        print(("FAIL" if required else "SKIP"), font_path.name, f"U+4EBB glyph {radical!r}")
+        return 1 if required else 0
     han = cmap.get(0x6F22)
     if not han or not str(han).startswith("hz."):
         print(("FAIL" if required else "SKIP"), font_path.name, "no embedded 漢")
@@ -557,6 +558,69 @@ def check_hanzi_embed(font_path: Path, *, required: bool) -> int:
         f"gids={detail['gids']} want={expect}",
     )
     return 0 if ok else 1
+
+
+def check_linear_semanophore(font_path: Path) -> int:
+    """A linear radical is the donor kanji, full advance, before or after the letters."""
+    from fontTools.ttLib import TTFont
+
+    from jczspec.johab import to_johab_linear
+
+    if not font_path.is_file():
+        print("FAIL", font_path.name, "missing")
+        return 1
+    parse = parse_syllable("baa", dual=True)[0]
+    samples = (
+        ("front", to_johab_linear(parse, wrapped_semanophore="亻"), "亻"),
+        ("end", to_johab_linear(parse, wrapped_semanophore="刂"), "刂"),
+    )
+    tt = TTFont(str(font_path))
+    cmap = tt.getBestCmap() or {}
+    order = tt.getGlyphOrder()
+    fails = 0
+    for label, text, radical in samples:
+        n = len(text)
+        expect: list[int] = []
+        missing = False
+        for ch in text:
+            name = cmap.get(ord(ch))
+            if not name or not str(name).startswith("hz."):
+                print(
+                    "FAIL",
+                    font_path.name,
+                    label,
+                    f"U+{ord(ch):04X} glyph {name!r}",
+                )
+                fails += 1
+                missing = True
+                break
+            expect.append(order.index(name))
+        if missing:
+            continue
+        hb = shape_harfbuzz(font_path, text)
+        ct = shape_coretext_detail(font_path, text)
+
+        def full(detail: dict) -> bool:
+            return (
+                detail["gids"] == expect
+                and len(detail["advances"]) == n
+                and abs(detail["width"] - 1000.0 * n) < 1.0
+                and all(abs(a - 1000.0) < 1.0 for a in detail["advances"])
+            )
+
+        placed = text.startswith(radical) if label == "front" else text.endswith(radical)
+        ok = placed and full(hb) and full(ct)
+        print(
+            ("PASS" if ok else "FAIL"),
+            font_path.name,
+            "linear",
+            label,
+            f"n={n}",
+            f"hb={hb['width']:.0f}",
+            f"ct={ct['width']:.0f}",
+        )
+        fails += not ok
+    return fails
 
 
 def run_hanzi_faces() -> int:
@@ -644,6 +708,7 @@ def main() -> int:
         print(f"FAIL Honzi+johab mix: {e}")
         fails += 1
 
+    fails += check_linear_semanophore(FONT)
     fails += run_hanzi_faces()
     fails += run_wrap_sweep(FONT)
     fails += run_negator_m([FONT, SERIF, PKG / "dist" / "pmingliu" / "JyutcitziJohabPmingliu-Regular.ttf"])

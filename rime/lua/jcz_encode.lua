@@ -465,7 +465,35 @@ function M.to_johab_zwj(parse)
   return text
 end
 
-function M.to_johab_linear(parse)
+local function linear_side_of(char)
+  for _, fam in ipairs(D.wrap_families or {}) do
+    for _, item in ipairs(fam.items or {}) do
+      if item.char == char then
+        if fam.side == "front" or fam.side == "end" then
+          return fam.side
+        end
+        return nil
+      end
+    end
+  end
+  return nil
+end
+
+function M.place_linear_radical(body, radical)
+  if not radical or radical == "" then
+    return body
+  end
+  local side = linear_side_of(radical)
+  if side == "front" then
+    return radical .. body
+  end
+  if side == "end" then
+    return body .. radical
+  end
+  error("no linear side for radical")
+end
+
+function M.to_johab_linear(parse, radical)
   local atoms = phonetic_atoms(parse)
   local chars = {}
   for _, a in ipairs(atoms) do
@@ -476,7 +504,26 @@ function M.to_johab_linear(parse)
   if parse.tone and parse.tone ~= "" then
     chars[#chars + 1] = parse.tone
   end
-  return table.concat(chars)
+  local text = table.concat(chars)
+  if radical and radical ~= "" then
+    return M.place_linear_radical(text, radical)
+  end
+  return text
+end
+
+function M.to_johab_linear_span(parses, radical)
+  local parts = {}
+  for _, p in ipairs(parses) do
+    parts[#parts + 1] = M.to_johab_linear({
+      onset = p.onset,
+      nucleus = p.nucleus,
+      coda = p.coda,
+      tone = "",
+      is_syllabic = p.is_syllabic,
+      kind = p.kind,
+    })
+  end
+  return M.place_linear_radical(table.concat(parts), radical)
 end
 
 -- Defined below. An unseated commit calls it, and the function is assigned

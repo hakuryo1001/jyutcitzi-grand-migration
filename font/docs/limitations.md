@@ -5,8 +5,9 @@
 `font/build/merge_host.py` copies the `hanzi_source` cmap into the johab TTF
 after the johab glyphs exist. Outlines are flattened, scaled into the 1000-unit
 em, and named `hz.uXXXX`. Code points the johab cmap already owns are not
-overwritten: radical scalars, display mirrors, letters, the joiner, seats,
-tones, and space.
+overwritten: display mirrors, the joiner, private letter seats, tones, and
+space. The Unicode scalars of phonetic letters and of radicals are left free
+for this donor outline, which is what linear text draws.
 
 | Johab face | Hanzi donor | Coverage |
 | --- | --- | --- |
@@ -23,10 +24,11 @@ come from the cascade.
 
 ## Semanophore base glyphs
 
-Radical code points stay the johab semanophore glyph, including when the donor
-also has that character. That is required so letter + joiner + radical stay in
-one shaping run. Typed as plain text, those few radicals are the johab base,
-not the donor's original outline.
+A radical typed as plain text, and a phonetic letter typed as plain text, is
+the donor kanji (`hz.uXXXX`). The fitted semanophore stays on the display
+mirror, and the fitted letter stays on its private seat. Composed squares
+reach those glyphs through the mirror and the seats. A character the donor
+does not contain stays unmapped, and the application cascade draws it.
 
 ## Applications
 

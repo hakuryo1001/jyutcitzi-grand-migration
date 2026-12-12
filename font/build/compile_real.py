@@ -119,10 +119,12 @@ def _map_semanophore(
     is_default: bool,
     glyph: str,
 ) -> None:
-    """Map the radical and its frozen mirror to one glyph.
+    """Map the radical's frozen mirror to the fitted semanophore glyph.
 
-    A variation selector is not mapped. ``vs_cp`` and ``is_default`` are
-    accepted so older manifests still load.
+    The radical's own Unicode scalar stays unmapped so the donor kanji can
+    occupy it. Linear text types that scalar. Composed squares reach this
+    glyph through the mirror. A variation selector is not mapped. ``vs_cp``
+    and ``is_default`` are accepted so older manifests still load.
     """
     del vs_cp, is_default, uvs_entries
     if seat_cp is None:
@@ -132,8 +134,6 @@ def _map_semanophore(
     m = mirror_cp(int(seat_cp))
     if m is None:
         raise MissingMirror(f"no display mirror for U+{int(seat_cp):04X}")
-    if seat_cp not in cmap:
-        cmap[int(seat_cp)] = glyph
     cmap[int(m)] = glyph
 
 
@@ -1387,10 +1387,9 @@ def compile_real(
                 float(g.get("shift_x") or 0),
             )
             adv[name] = int(g.get("advance", 0) or 0)
+            # seat_cp for a tone is the Mn scalar, so the mark stays on this glyph.
             if seat_cp is not None and kind == "linear":
                 cmap[seat_cp] = name
-                if atom:
-                    cmap[ord(atom)] = name
             continue
 
         # Unary mark/letter boxes come from designed.json (templates.U); do not
@@ -1567,10 +1566,9 @@ def compile_real(
             adv[name] = int(g.get("advance", 0) or 0)
         if seat_cp is not None and kind == "linear":
             cmap[seat_cp] = name
-        if kind == "linear" and atom:
-            cmap[ord(atom)] = name
-        # Semanophore bases: default wrap → cmap[cp] + mirror; alternate → UVS
-        # on both the CJK radical and the mirror.
+        # The hanzi scalar of a linear letter stays free for the donor outline.
+        # Semanophore bases map the display mirror only. The radical's own
+        # scalar stays free for the same donor kanji.
         if kind == "sem_base":
             _map_semanophore(
                 cmap,

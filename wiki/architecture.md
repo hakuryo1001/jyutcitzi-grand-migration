@@ -110,7 +110,7 @@ Inside each feature the order is the sequence of bugs the rules were written to 
 
 `install_gdef_gpos` runs after feaLib, because feaLib drops GDEF and GPOS that were installed earlier. Every glyph except `.notdef` is GDEF class 1, a base. `mark`, `mkmk`, and `kern` each contain one zero-advance single positioning of `space`. That no-op is the point: engines that fallback-position an Mn mark only when no `mark` feature exists will now leave the pre-placed tone where the compiler put it. The generated FEA is forbidden to contain `lookupflag`. IgnoreMarks would skip the tone the moment every glyph is a base, and the chain would not see it.
 
-The cmap maps each radical's real Unicode scalar and its display mirror onto the same full-cell semanophore glyph. It does not map a variation selector. The mirror is what keeps the run together: if the committed radical were the real hanzi, the next CJK face in the cascade would draw it at full size and the cluster would split before these rules ran.
+The cmap maps each radical's display mirror onto the fitted semanophore glyph, and each phonetic letter's private seat onto the fitted letter. It does not map a variation selector. The radical's Unicode scalar and the letters' Unicode scalars carry the donor kanji, which is what linear text draws. A composed square reaches the fitted glyphs through the mirror and the seats, so the cluster stays in this face.
 
 OS/2 Unicode-range bits for CJK Symbols and CJK Unified Ideographs are cleared after `recalcUnicodeRanges`. The face does contain a few radical scalars, and leaving those bits set makes Font Book paint a system 字 that looks identical on all three families. The specimen string is name ID 19, a real johab sample.
 

@@ -142,12 +142,14 @@ class InstallMacosRimeTest(unittest.TestCase):
         self.assertIn('other_filter = require("other_filter")', lua)
         self.assertIn(inst.SPELL_REQUIRE, lua)
         self.assertIn(inst.WRAP_REQUIRE, lua)
+        self.assertIn(inst.SPAN_REQUIRE, lua)
 
         self.assertTrue((self.user / "lua" / "jcz_spell.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_encode.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_spell_data.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_wrap_filter.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_wrap_data.lua").is_file())
+        self.assertTrue((self.user / "lua" / "jcz_linear_span.lua").is_file())
         self.assertTrue((self.user / "jcz_johab.schema.yaml").is_file())
         self.assertTrue((self.user / "jcz_core.lettered.dict.yaml").is_file())
         self.assertTrue(

@@ -11,7 +11,7 @@ Jyutcitzi has one letter inventory and three registers that share it.
 | Register | What a reader sees | What is stored |
 | --- | --- | --- |
 | Honzi | Ordinary Chinese characters | Those characters |
-| Linear | The letters in a row, like kana | The hanzi letters themselves, plus a combining tone when there is one |
+| Linear | The letters in a row, like kana. One full radical may sit before the whole string or after it | The hanzi letters themselves, that radical's real character when there is one, plus a combining tone when there is one |
 | Composed | Letters fused into a CJK square, optionally with one semantic radical (a semanophore) | Johab text, described below |
 
 A composed square is a generator, not an entry in a list. Classical Cantonese is a closed dual, one initial plus one final, on the order of a thousand syllables. Extended Jyutcitzi adds consonant clusters up to `ccc-[vc]-ccc`, and any finished phonetic may take one semanophore. Enumerating every drawable square as its own character cannot fit in a font, a dictionary, or a Unicode proposal.
@@ -46,7 +46,7 @@ A picture and a private-use seat are not the recipe. Copying text out of the sys
 | Unseated phonetic | The first letter, then one continuation selector per later letter (`U+E0102`–`U+E014F`), then the tone | The other 27 shapes, including `cc`, `ccc[v]`, `cc[v]c`, `cc[v]cc`, `ccc[v]ccc`. Letters joined by `U+10F056` draw one square and delete one letter at a time, because a private-use base does not join a grapheme. The selectors extend the first letter. `U+200D` stays a cmap alias of the joiner for text that already contains it |
 | Tone | A Unicode combining mark after the phonetic and before a radical pair | Eight marks, digits 1–8. Tone does not multiply the seat table. The marks sit after the variation selectors, which are combining class 0, so normalization does not pull the tone forward |
 | Semanophore | Two ideographic variation selectors after the phonetic ([`spec/radical_selectors.json`](../spec/radical_selectors.json)) | The pair names the radical. Its slot and thickness stay the rule in [`data/semanophores/all.json`](../data/semanophores/all.json). Encoding a different slot is refused. The font rewrites the pair to the joiner plus the radical glyph |
-| Linear candidate | The hanzi letters, the combining tone, no joiner, no ⺍, no mirror | The mundane register. It is ordinary Unicode |
+| Linear candidate | The hanzi letters and a combining tone, with no joiner, no ⺍, and no mirror. One radical, the real character, at the front or the end of the whole string | The mundane register. It is ordinary Unicode. The side is character order, from the radical's slot |
 
 Unary squares (a lone vowel, a lone final, or a lone consonant) are headed by ⺍ so they are not read as linear text. A dual or a cluster is already a square and does not take ⺍. A wrap does not add ⺍ by itself.
 
@@ -137,7 +137,7 @@ A build is done when the geometry oracle is green on HarfBuzz and on CoreText wi
 ## Left open
 
 - **Old documents.** `python -m jczspec.cli migrate` rewrites a legacy private-use character through its `glyph_id` to the live johab commit, or to IDS with `--ids`. A code point with more than one `glyph_id`, and a letter the inventory no longer has, stay in the text and are named in the report. The retired `new_cp` seat is never written. See [pua-migration.md](pua-migration.md).
-- **Compound and word-scope semanophores.** The control block is reserved. The grammar, the names of the semantic letters, and attaching one radical to a whole word are not specified.
+- **Compound and word-scope semanophores.** The control block `U+10F100`–`U+10F1FF` stays unused. Linear text places one full radical before or after a whole string; that side is the character's position, recorded as `linear_side` in [`spec/encoding.json`](../spec/encoding.json). A semanophore built from several atoms is not specified.
 - **A Unicode encoding.** Private-use text means nothing outside these fonts. The portable forms are IDS and `to_canonical`. The mirrors are a display device a proposal can drop. The letter table, `all.json`, and the rule that each initial and each radical has one spatial rule at a time are what would have to survive.
 
 ## Packages
@@ -179,7 +179,7 @@ jczspec ──► transliterate
 
 ## Johab text, in one example
 
-`baa1` with the person radical commits as the seat for 比+乍, the combining tone, and the two variation selectors for 亻. The same syllable with no wrap is the seat plus the tone. The linear candidate is 比乍 plus the tone. Digits 7 and 8 select the alternate tone marks.
+`baa1` with the person radical commits as the seat for 比+乍, the combining tone, and the two variation selectors for 亻. The same syllable with no wrap is the seat plus the tone. The bare linear candidate is 比乍 plus the tone. With `x`, the toneless linear rows place that family's radicals as full glyphs: 亻 before 比乍, 刂 after it. Digits 7 and 8 select the alternate tone marks.
 
 ## Gates (font)
 

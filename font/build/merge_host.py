@@ -1,8 +1,9 @@
 """Copy a hanzi donor's cmap into a compiled johab face.
 
 Outlines are flattened to glyf and scaled into the johab em (1000). Code points
-the johab cmap already owns — radical scalars, mirrors, letters, the joiner,
-seats, tones, space — are left alone. Host GSUB is not copied.
+the johab cmap already owns — display mirrors, the joiner, private letter seats,
+tones, space — are left alone. Phonetic-letter and radical scalars are free, so
+the donor outline is what linear text draws. Host GSUB is not copied.
 
 The merge is skipped, and the johab face is left unchanged, when the donor is
 missing or when the new glyphs would pass the 16-bit ceiling minus the reserve.

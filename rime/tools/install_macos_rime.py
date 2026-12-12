@@ -7,7 +7,7 @@ jyutcitzi_* files, installation.yaml, user.yaml, build/, or sync/.
 
 Merges (does not replace) default.custom.yaml and squirrel.custom.yaml so
 existing schema lists, font point sizes, and classical faces survive.
-Ensures rime.lua exports jcz_spell and jcz_wrap_filter without wiping other requires.
+Ensures rime.lua exports jcz_spell, jcz_wrap_filter, and jcz_linear_span without wiping other requires.
 
 Does not run build_dicts.py — copy whatever is already under rime/.
 
@@ -49,13 +49,15 @@ FONT_KEYS = (
 )
 SPELL_REQUIRE = 'jcz_spell = require("jcz_spell")'
 WRAP_REQUIRE = 'jcz_wrap_filter = require("jcz_wrap_filter")'
-LUA_REQUIRES = (SPELL_REQUIRE, WRAP_REQUIRE)
+SPAN_REQUIRE = 'jcz_linear_span = require("jcz_linear_span")'
+LUA_REQUIRES = (SPELL_REQUIRE, WRAP_REQUIRE, SPAN_REQUIRE)
 OWNED_LUA = (
     "jcz_spell.lua",
     "jcz_encode.lua",
     "jcz_spell_data.lua",
     "jcz_wrap_filter.lua",
     "jcz_wrap_data.lua",
+    "jcz_linear_span.lua",
 )
 # Required for Deploy of jcz_* / classical dicts that import Cantonese tables.
 JYUT6PING3_REQUIRED = (

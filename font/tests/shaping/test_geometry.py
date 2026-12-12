@@ -646,7 +646,10 @@ def build_corpus() -> list[dict]:
         }
     )
     p1 = parse_syllable("baa1", dual=True)[0]
-    radical = "\u4ebb"  # 亻
+    from jczspec.wrap_encode import encode_semanophore
+
+    # The hanzi scalar is the donor outline. Composition uses the mirror.
+    radical = encode_semanophore("亻", None)
     cases.append(
         {
             "label": "baa1+ZWJ+radical-reorder",
@@ -660,7 +663,6 @@ def build_corpus() -> list[dict]:
     # Wrap sweep: one radical per family×thickness on representative shapes.
     # Toneless classical dual (baa) is the regression that the FEA order fix covers.
     from jczspec.semanophores import load_classified_inventory
-    from jczspec.wrap_encode import encode_semanophore
 
     inv = load_classified_inventory()
     wrap_samples: list[tuple[str, str]] = []

@@ -90,21 +90,56 @@ local function is_jcz_type(typ)
   return typ == "jcz_spell" or typ == "jcz_wrap" or typ == "jcz_linear"
 end
 
+-- U+2FF0–U+2FFB are not in the johab face, so they draw as a dotted box.
+local function strip_idc(text)
+  if not text or text == "" or not utf8 or not utf8.codes then
+    return text
+  end
+  local parts = {}
+  local dropped = false
+  for _, cp in utf8.codes(text) do
+    if cp >= 0x2FF0 and cp <= 0x2FFB then
+      dropped = true
+    else
+      parts[#parts + 1] = utf8.char(cp)
+    end
+  end
+  if not dropped then
+    return text
+  end
+  return table.concat(parts)
+end
+
+local function retarget(cand, text)
+  if text == cand.text then
+    return cand
+  end
+  return Candidate(
+    cand.type or "",
+    cand.start or 0,
+    cand._end or 0,
+    text,
+    cand.comment or ""
+  )
+end
+
 local function filter(input, env)
   local chosen = {}
   local order = {}
 
-  for cand in input:iter() do
-    local text = cand.text
-    if text then
+  for original in input:iter() do
+    local raw = original.text
+    local text = strip_idc(raw)
+    local cand = retarget(original, text)
+    if raw then
       local typ = cand.type or ""
       local is_jcz = is_jcz_type(typ)
       local prev = chosen[text]
       if not prev then
-        chosen[text] = { cand = cand, is_jcz = is_jcz }
+        chosen[text] = { cand = cand, is_jcz = is_jcz, raw = raw }
         order[#order + 1] = text
       elseif is_jcz and not prev.is_jcz then
-        chosen[text] = { cand = cand, is_jcz = true }
+        chosen[text] = { cand = cand, is_jcz = true, raw = raw }
       end
     end
   end
@@ -118,8 +153,10 @@ local function filter(input, env)
   local spell_active = false
 
   for _, text in ipairs(order) do
-    local cand = chosen[text].cand
+    local entry = chosen[text]
+    local cand = entry.cand
     local typ = cand.type or ""
+    local raw = entry.raw or text
     if typ == "jcz_linear" then
       linear[#linear + 1] = cand
     elseif typ == "jcz_wrap" then
@@ -131,7 +168,7 @@ local function filter(input, env)
     elseif typ == "jcz_spell" then
       spell_active = true
       composed[#composed + 1] = cand
-    elseif is_jyutcitzi(text) then
+    elseif is_jyutcitzi(raw) then
       dict_jcz[#dict_jcz + 1] = cand
     else
       other[#other + 1] = cand
