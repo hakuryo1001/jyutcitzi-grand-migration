@@ -7,7 +7,22 @@
 <style>
   @font-face {
     font-family: "JCZJohabSans";
-    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf") format("truetype");
+    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf?v=20261214c") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabSerif";
+    src: url("../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf?v=20261214c") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabPMing";
+    src: url("../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf?v=20261214c") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabBabelstone";
+    src: url("../dist/babelstone-han/JyutcitziJohabBabelstone-Regular.ttf?v=20261214c") format("truetype");
     font-display: block;
   }
   body {
@@ -73,6 +88,7 @@
       <option value="JCZJohabSans">Sans</option>
       <option value="JCZJohabSerif">Serif</option>
       <option value="JCZJohabPMing">PMingLiU</option>
+      <option value="JCZJohabBabelstone">BabelStone</option>
     </select>
   </div>
   <div id="editor" contenteditable="true" spellcheck="false" role="textbox" aria-label="Jyutcitzi editor"></div>

@@ -39,12 +39,6 @@
       "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
       "tuck": 0.015,
       "source": "font/rules/source-han-serif-regular/designed.json#cell"
-    },
-    "tw-kai": {
-      "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
-      "tuck": 0.015,
-      "source": "font/rules/tw-kai/designed.json#cell"
     }
   },
   "tones": {
@@ -251,57 +245,6 @@
       },
       "note": "Horizontal squish. Seeded from SourceHanSerifTC/Regular.",
       "source": "font/rules/source-han-serif-regular/designed.json#tone"
-    },
-    "tw-kai": {
-      "fit": [
-        0.0,
-        0.0,
-        1.0,
-        1.0
-      ],
-      "box": [
-        0.82,
-        -0.17,
-        0.18,
-        0.16
-      ],
-      "gap": 0.04,
-      "marks": {
-        "'": {
-          "x_nudge": 0.0,
-          "y_nudge": -0.02
-        },
-        "´": {
-          "x_nudge": 0.0,
-          "y_nudge": 0.02
-        },
-        "`": {
-          "x_nudge": 0.0,
-          "y_nudge": -0.02
-        },
-        "\"": {
-          "x_nudge": 0.0,
-          "y_nudge": -0.02
-        },
-        "¯": {
-          "x_nudge": 0.0,
-          "y_nudge": 0.0
-        },
-        "⁼": {
-          "x_nudge": 0.0,
-          "y_nudge": 0.0
-        },
-        "˝": {
-          "x_nudge": 0.0,
-          "y_nudge": 0.02
-        },
-        "ﾞ": {
-          "x_nudge": 0.0,
-          "y_nudge": 0.0
-        }
-      },
-      "note": "Horizontal squish. Seeded from PMingLiU/Regular.",
-      "source": "font/rules/tw-kai/designed.json#tone"
     }
   },
   "shapes": [

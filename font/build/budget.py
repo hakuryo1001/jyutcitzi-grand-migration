@@ -22,7 +22,6 @@ SHIPPING = (
     "source-han-serif-regular",
     "pmingliu",
     "babelstone-han",
-    "tw-kai",
 )
 
 # Enclosure wraps ship one inner box per thickness. A structure-keyed dict

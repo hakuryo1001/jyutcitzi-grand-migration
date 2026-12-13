@@ -512,6 +512,13 @@ class WeightMasters:
             return None
         if abs(sx - 1.0) < 0.06 and abs(sy - 1.0) < 0.06:
             return None
+        # A heavier master is drawn for a full em. Squashing it on only one
+        # axis closes the counters: 必, 介, 彡, 生 in a half-width slot spill
+        # and look too thick. Stem offset on this face's own outline is the
+        # tool for that; a master swap is for scales that stay near-uniform.
+        lo, hi = (sx, sy) if sx <= sy else (sy, sx)
+        if hi > 1e-6 and lo / hi < 0.72:
+            return None
         k = float(_STATE.get("k") or 0.0)
         host_v = float(_STATE["host_v"])
         host_h = float(_STATE["host_h"])

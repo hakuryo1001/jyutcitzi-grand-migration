@@ -42,10 +42,6 @@ FONTS = [
         "babelstone-han",
         PKG / "dist" / "babelstone-han" / "JyutcitziJohabBabelstone-Regular.ttf",
     ),
-    (
-        "tw-kai",
-        PKG / "dist" / "tw-kai" / "JyutcitziJohabKai-Regular.ttf",
-    ),
 ]
 
 HONZI = "漢"  # neighbour for baseline comparison (fallback if missing from face)

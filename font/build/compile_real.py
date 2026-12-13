@@ -462,6 +462,40 @@ def place_with_weight(
     )
 
 
+def tone_mark_scale(marks: dict | None, atom: str) -> float:
+    """Extra uniform scale for one tone mark. 1 leaves the fitted mark as-is.
+
+    Applied about the tone box's top-right, so the mark grows left and down
+    and its stroke thickens by the same factor. Read from ``tone.marks``.
+    """
+    if not marks:
+        return 1.0
+    draw_id = tone_draw_atom(atom)
+    entry = marks.get(draw_id) or marks.get(atom) or {}
+    if not isinstance(entry, dict):
+        return 1.0
+    try:
+        scale = float(entry.get("scale") or 1.0)
+    except (TypeError, ValueError):
+        return 1.0
+    return scale if scale > 0 else 1.0
+
+
+def _scale_glyph_about(glyph, scale: float, ax: float, ay: float):
+    """Scale outline about (ax, ay). Advance is unchanged (caller sets hmtx)."""
+    if glyph is None or abs(scale - 1.0) < 1e-6:
+        return glyph
+    pen = TTGlyphPen(None)
+    scaled = TransformPen(
+        pen, Transform(scale, 0, 0, scale, ax * (1.0 - scale), ay * (1.0 - scale))
+    )
+    try:
+        glyph.draw(scaled, None)
+    except TypeError:
+        glyph.draw(scaled)
+    return pen.glyph()
+
+
 def place_tone_draw(draw_fn, target, src_box) -> object:
     """Fit tone ink into target with uniform scale, top-right aligned."""
     tx0, ty0, tx1, ty1 = target
@@ -562,10 +596,12 @@ def tone_mark_glyph(cp: int) -> object:
         pen.lineTo((920, y0))
         pen.closePath()
         if ch == "⁼":
-            pen.moveTo((550, 720))
-            pen.lineTo((550, 760))
-            pen.lineTo((920, 760))
+            # Gap equals 1.5 stroke widths. A 20-unit gap (half a stroke)
+            # reads as one bar once the pair is fitted into the tone box.
+            pen.moveTo((550, 680))
+            pen.lineTo((550, 720))
             pen.lineTo((920, 720))
+            pen.lineTo((920, 680))
             pen.closePath()
         if ch == '"':
             pen.moveTo((550, 700))
@@ -630,13 +666,47 @@ def _geom_tone_src_box(tg) -> tuple[float, float, float, float]:
     return (float(x0), float(y0), float(x1), float(y1))
 
 
-def _prebuilt_tone6(chars_dir: Path):
-    """One glyph: two `.svg` graves side by side. Cached per chars dir."""
-    key = (str(chars_dir), DOUBLE_TONE_DX_FRAC)
+# BabelStone has no tone drawing of its own. It serves the Serif strokes.
+SERIF_TONE_CHARS = (
+    REPO / "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/chars"
+)
+TONE_FROM_SERIF = frozenset({"babelstone-han"})
+
+
+def tone_svg_path(
+    fname: str,
+    chars_dir: Path | None,
+    base_id: str | None = None,
+) -> Path | None:
+    """Family stroke SVG. ``rules/<base>/tones/`` wins over the host chars dir.
+
+    BabelStone borrows the Source Han Serif stroke of the same name.
+    """
+    if base_id:
+        override = PKG / "rules" / base_id / "tones" / fname
+        if override.is_file():
+            return override
+    if base_id in TONE_FROM_SERIF:
+        borrowed = SERIF_TONE_CHARS / fname
+        if borrowed.is_file():
+            return borrowed
+    if chars_dir is not None:
+        host = Path(chars_dir) / fname
+        if host.is_file():
+            return host
+    return None
+
+
+def _prebuilt_tone6(chars_dir: Path | None, base_id: str | None = None):
+    """One glyph: two `.svg` graves side by side. Cached per source file."""
+    grave = tone_svg_path("`.svg", chars_dir, base_id)
+    if grave is None:
+        return None
+    key = (str(grave), DOUBLE_TONE_DX_FRAC)
     hit = _TONE6_CACHE.get(key)
     if hit is not None:
         return hit
-    draw, ink = load_svg_glyph(chars_dir / "`.svg")
+    draw, ink = load_svg_glyph(grave)
     if draw is None or ink is None:
         return None
     x0, _y0, x1, _y1 = ink
@@ -681,31 +751,45 @@ def resolve_tone_outline(
     chars_dir: Path | None,
     src_gs=None,
     src_cmap=None,
+    base_id: str | None = None,
 ):
     """Return (draw_fn, src_box, tag).
 
     Preference: prebuilt tone 6 (two graves), dedicated family SVG, stacked
     stroke SVG for ˝, then geometric placeholder. Never the host dakuten.
-    ``src_gs`` / ``src_cmap`` are unused; kept so Lab and compile share a signature.
+    A file in ``rules/<base>/tones/`` replaces the host SVG of the same name,
+    for the single mark and for the stacked double. ``src_gs`` / ``src_cmap``
+    are unused; kept so Lab and compile share a signature.
     """
     del src_gs, src_cmap
     draw_id = tone_draw_atom(atom)
-    if draw_id == TONE6_ATOM and chars_dir:
-        prebuilt = _prebuilt_tone6(chars_dir)
+    if draw_id == TONE6_ATOM and (chars_dir or base_id):
+        prebuilt = _prebuilt_tone6(chars_dir, base_id)
         if prebuilt is not None:
             return prebuilt
-    if chars_dir:
+    if chars_dir or base_id:
         for fname in TONE_SVG_FILES.get(draw_id, []):
-            draw, ink = load_svg_glyph(chars_dir / fname)
+            path = tone_svg_path(fname, chars_dir, base_id)
+            if path is None:
+                continue
+            draw, ink = load_svg_glyph(path)
             if draw is not None and ink is not None:
-                return draw, ink, f"svg:{fname}"
+                tag = f"svg:tones/{fname}" if path.parent.name == "tones" else f"svg:{fname}"
+                return draw, ink, tag
 
     stack_name = DOUBLE_TONE_SVG.get(draw_id)
-    if chars_dir and stack_name:
-        draw, ink = load_svg_glyph(chars_dir / stack_name)
-        if draw is not None and ink is not None:
-            stacked, stacked_ink = _stack_tone_svg(draw, ink)
-            return stacked, stacked_ink, f"svg2:{stack_name}"
+    if (chars_dir or base_id) and stack_name:
+        path = tone_svg_path(stack_name, chars_dir, base_id)
+        if path is not None:
+            draw, ink = load_svg_glyph(path)
+            if draw is not None and ink is not None:
+                stacked, stacked_ink = _stack_tone_svg(draw, ink)
+                tag = (
+                    f"svg2:tones/{stack_name}"
+                    if path.parent.name == "tones"
+                    else f"svg2:{stack_name}"
+                )
+                return stacked, stacked_ink, tag
 
     tg = tone_mark_glyph(ord(draw_id))
 
@@ -1362,7 +1446,7 @@ def compile_real(
         if is_tone and kind in ("linear", "variant"):
             draw_atom = g.get("draw_atom") or atom
             draw_tone, tone_src, tone_tag = resolve_tone_outline(
-                draw_atom, chars_dir, src_gs, src_cmap
+                draw_atom, chars_dir, src_gs, src_cmap, base_id=base_id
             )
             if tone_tag != "geom":
                 fallbacks.append(f"{draw_atom}:{tone_tag}")
@@ -1370,8 +1454,12 @@ def compile_real(
             target = cell_box_to_font(
                 unit, cell_frame, tuck=False, clamp_ymax=tone_clamp
             )
+            placed = place_tone_draw(draw_tone, target, tone_src)
+            mark_scale = tone_mark_scale(tone_cfg.get("marks"), draw_atom)
+            if abs(mark_scale - 1.0) > 1e-6:
+                placed = _scale_glyph_about(placed, mark_scale, target[2], target[3])
             glyphs[name] = _shift_glyph_x(
-                place_tone_draw(draw_tone, target, tone_src),
+                placed,
                 float(g.get("shift_x") or 0),
             )
             adv[name] = int(g.get("advance", 0) or 0)

@@ -8,14 +8,6 @@ PKG = Path(__file__).resolve().parents[1]
 REPO = PKG.parent
 
 BABELSTONE_NAMES = ("BabelStoneHan.ttf", "BabelStone Han.ttf")
-TWKAI_NAMES = (
-    "TW-Kai-98_1.ttf",
-    "TW-Kai-98.ttf",
-    "TW-Kai.ttf",
-    "Kai-Regular.ttf",
-    "全字庫正楷體.ttf",
-    "全字庫正楷體-98_1.ttf",
-)
 
 _FONT_ROOTS = (
     Path.home() / "Library" / "Fonts",
@@ -39,24 +31,17 @@ def babelstone_path() -> Path | None:
     return _find_installed(BABELSTONE_NAMES)
 
 
-def twkai_path() -> Path | None:
-    """Installed 全字庫正楷體 (TW-Kai). Not vendored."""
-    return _find_installed(TWKAI_NAMES)
-
-
 def resolve_letter_source(spec: str | None) -> Path | None:
     """Map a manifest letter_source to a file.
 
-    Relative paths are repo-rooted. ``$BABELSTONE`` and ``$TWKAI`` resolve to
-    the installed face. Absolute paths and ``~`` are used as given.
+    Relative paths are repo-rooted. ``$BABELSTONE`` resolves to the installed
+    face. Absolute paths and ``~`` are used as given.
     """
     if not spec:
         return None
     token = spec.strip()
     if token == "$BABELSTONE":
         return babelstone_path()
-    if token == "$TWKAI":
-        return twkai_path()
     path = Path(token).expanduser()
     if path.is_absolute():
         return path if path.is_file() else None

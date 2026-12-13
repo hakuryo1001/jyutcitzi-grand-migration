@@ -29,16 +29,16 @@ Writes [`spec/letters.json`](../spec/letters.json), [`spec/slots.json`](../spec/
 ```bash
 PYTHONPATH=font python font/build/audit_bases.py
 PYTHONPATH=font python font/build/budget.py
-PYTHONPATH=font python font/build/compile_real.py          # Sans, Serif, PMingLiU, BabelStone, TW-Kai
+PYTHONPATH=font python font/build/compile_real.py          # Sans, Serif, PMingLiU, BabelStone
 PYTHONPATH=font python font/build/stems.py --write      # remeasure stroke stems after a host change
 PYTHONPATH=font python font/samples/build_samples.py   # → examples/johab* + samples/demo-data.json
 PYTHONPATH=font python font/tests/shaping/test_full.py
 PYTHONPATH=font python font/tests/roundtrip/test_johab_roundtrip.py
 ```
 
-Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored). Dist names are `JyutcitziJohabSans-Regular.ttf`, `JyutcitziJohabSerif-Regular.ttf`, `JyutcitziJohabPmingliu-Regular.ttf`, `JyutcitziJohabBabelstone-Regular.ttf`, and `JyutcitziJohabKai-Regular.ttf`.
+Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored). Dist names are `JyutcitziJohabSans-Regular.ttf`, `JyutcitziJohabSerif-Regular.ttf`, `JyutcitziJohabPmingliu-Regular.ttf`, and `JyutcitziJohabBabelstone-Regular.ttf`.
 
-BabelStone Han is not in the repo. Install `BabelStoneHan.ttf` in `~/Library/Fonts` (the compiler resolves `$BABELSTONE`). 全字庫正楷體 is not vendored either. Download [Fonts_Kai.zip](https://data.cns11643.gov.tw/opendata/Fonts_Kai.zip) and install `TW-Kai.ttf` (older packs name it `TW-Kai-98_1.ttf`) in `~/Library/Fonts` (resolved as `$TWKAI`). The licence is the Taiwan Open Government Data License, version 1, or SIL OFL 1.1 — pick one. A missing file is skipped, not invented.
+BabelStone Han is not in the repo. Install `BabelStoneHan.ttf` in `~/Library/Fonts` (the compiler resolves `$BABELSTONE`). A missing file is skipped, not invented.
 
 ### Install on macOS (TextEdit / Squirrel)
 
@@ -49,7 +49,7 @@ swift font/tools/install_macos_fonts.swift font --uninstall   # unregister + del
 
 Quit/reopen TextEdit. Squirrel already lists `Jyutcitzi Johab Sans` in [`rime/squirrel.custom.yaml`](../rime/squirrel.custom.yaml) — a **font-only** change does **not** need `python rime/tools/build_dicts.py` or Deploy.
 
-The installer registers the **user** (and persistent) scope so the five families show under Font Book → User, not only as a session-only registration. **Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (or `--uninstall` then install) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
+The installer registers the **user** (and persistent) scope so the four families show under Font Book → User, not only as a session-only registration. **Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (or `--uninstall` then install) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
 
 Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer).
 

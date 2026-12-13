@@ -608,11 +608,13 @@
       },
       "˝": {
         "x_nudge": 0.0,
-        "y_nudge": 0.02
+        "y_nudge": 0.02,
+        "scale": 1.25
       },
       "ﾞ": {
         "x_nudge": 0.0,
-        "y_nudge": 0.0
+        "y_nudge": 0.0,
+        "scale": 1.25
       }
     },
     "note": "Horizontal squish. Seeded from PMingLiU/Regular."
