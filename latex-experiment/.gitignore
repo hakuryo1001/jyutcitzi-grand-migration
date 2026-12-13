@@ -1,4 +1,6 @@
-out/
+# Build output. The directory itself stays visible so one PDF can be re-included.
+out/*
+!out/jyutcitzi-architecture.pdf
 *.aux
 *.log
 *.toc
@@ -10,3 +12,4 @@ out/
 *.ilg
 *.synctex.gz
 *.pdf
+!out/jyutcitzi-architecture.pdf
