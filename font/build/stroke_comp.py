@@ -204,6 +204,11 @@ def _axis_offset(
             ax = max(-limit, min(limit, ax))
     if abs(ax) * 2.0 > slot * 0.46:
         ax = (slot * 0.23) if ax > 0 else -(slot * 0.23)
+    # A push larger than the stroke splits it. 夫's bar under an s-top
+    # radical was being offset by several times its own thickness.
+    stroke = stem * min(scale, 1.0)
+    if stroke > 0 and abs(ax) > stroke * 0.5:
+        ax = (stroke * 0.5) if ax > 0 else -(stroke * 0.5)
     if abs(ax) < MIN_DELTA:
         return 0.0
     return float(ax)
@@ -396,6 +401,11 @@ def compensate_stems(glyph, ax: float, ay: float):
             pen.closePath()
             drawn += 1
         if drawn == 0:
+            _COUNTS["fail"] += 1
+            return glyph
+        # A thicken keeps the contour count. A jump means a stroke was
+        # cut into pieces; keep the placed outline instead.
+        if drawn > len(paths) + 1 and drawn > len(paths) * 1.25:
             _COUNTS["fail"] += 1
             return glyph
         _COUNTS["offset"] += 1

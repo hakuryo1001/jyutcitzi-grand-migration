@@ -81,17 +81,12 @@ TONE_SVG_FILES: dict[str, list[str]] = {
 DOUBLE_TONE_SVG: dict[str, str] = {
     "˝": "´.svg",
 }
-# Second copy sits this fraction of ink height below the first (font y-up).
-DOUBLE_TONE_DY_FRAC = 0.55
-# Old tone_settings grave pair (add_tone num 6). Gap in `.svg` units:
-# viewBox height * y_fac / shrink. Never the host U+FF9E dakuten.
+# Second copy sits just past one stroke width to the right, so tones 5 and 6
+# read as a side-by-side pair (tone 4's arrangement, slanted). Font y-up.
+DOUBLE_TONE_DX_FRAC = 1.08
+# Tone 6 is two graves from `.svg`, shifted by the same fraction.
+# Never the host U+FF9E dakuten.
 TONE6_ATOM = "ﾞ"
-TONE6_SVG_EM = 1000.0
-TONE6_GRAVE: tuple[tuple[str, float, float], ...] = (
-    ("SourceHanSansHWHC", 0.8, 0.15),
-    ("SourceHanSerifTC", 0.8, 0.13),
-    ("PMingLiU", 0.8, 0.11),
-)
 _TONE6_CACHE: dict[tuple, tuple] = {}
 
 
@@ -635,27 +630,20 @@ def _geom_tone_src_box(tg) -> tuple[float, float, float, float]:
     return (float(x0), float(y0), float(x1), float(y1))
 
 
-def _tone6_delta(chars_dir: Path) -> float:
-    text = str(chars_dir)
-    for key, shrink, y_fac in TONE6_GRAVE:
-        if key in text:
-            return TONE6_SVG_EM * y_fac / shrink
-    return TONE6_SVG_EM * 0.15 / 0.8
-
-
 def _prebuilt_tone6(chars_dir: Path):
-    """One glyph: two `.svg` graves, old add_tone gap. Cached per chars dir."""
-    delta = _tone6_delta(chars_dir)
-    key = (str(chars_dir), round(delta, 6))
+    """One glyph: two `.svg` graves side by side. Cached per chars dir."""
+    key = (str(chars_dir), DOUBLE_TONE_DX_FRAC)
     hit = _TONE6_CACHE.get(key)
     if hit is not None:
         return hit
     draw, ink = load_svg_glyph(chars_dir / "`.svg")
     if draw is None or ink is None:
         return None
+    x0, _y0, x1, _y1 = ink
+    delta = max(x1 - x0, 1e-6) * DOUBLE_TONE_DX_FRAC
     pen = TTGlyphPen(None)
     draw(pen)
-    draw(TransformPen(pen, Transform(1, 0, 0, 1, 0, -delta)))
+    draw(TransformPen(pen, Transform(1, 0, 0, 1, delta, 0)))
     glyph = pen.glyph()
     bp = BoundsPen(None)
     try:
@@ -676,16 +664,16 @@ def _prebuilt_tone6(chars_dir: Path):
     return packed
 
 
-def _stack_tone_svg(draw, ink, dy_frac: float = DOUBLE_TONE_DY_FRAC):
-    """Two copies of one stroke SVG, second shifted down (old double tone)."""
+def _stack_tone_svg(draw, ink, dx_frac: float = DOUBLE_TONE_DX_FRAC):
+    """Two copies of one stroke SVG, second shifted right (tone 5 beside tone 4)."""
     x0, y0, x1, y1 = ink
-    dy = max(y1 - y0, 1e-6) * dy_frac
+    dx = max(x1 - x0, 1e-6) * dx_frac
 
-    def draw_both(pen, _draw=draw, _dy=dy):
+    def draw_both(pen, _draw=draw, _dx=dx):
         _draw(pen)
-        _draw(TransformPen(pen, Transform(1, 0, 0, 1, 0, -_dy)))
+        _draw(TransformPen(pen, Transform(1, 0, 0, 1, _dx, 0)))
 
-    return draw_both, (float(x0), float(y0) - dy, float(x1), float(y1))
+    return draw_both, (float(x0), float(y0), float(x1) + dx, float(y1))
 
 
 def resolve_tone_outline(
