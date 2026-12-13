@@ -1066,7 +1066,7 @@ def babelstone_glyph(atom: str):
 
 # This face's cmap only. A miss skips SVG, the peer, and the Sans fallback
 # so compile_real draws BabelStone Han instead of another face's ink.
-_HOST_ELSE_BABELSTONE = frozenset("𢛳𦰩𥫗龷𠫓𡗗龹")
+_HOST_ELSE_BABELSTONE = frozenset("𢛳𦰩𥫗𠫓𡗗龹")
 
 
 def resolve_outline(
@@ -1640,7 +1640,8 @@ def compile_real(
         order.append("space")
         cmap[0x20] = "space"
 
-    from jczspec.selectors import missing_selectors, selector_codepoints
+    from jczspec.continuations import mark_for
+    from jczspec.selectors import glyph_name, missing_selectors, selector_codepoints
 
     absent = missing_selectors(sl["semanophores"])
     if absent:
@@ -1654,6 +1655,20 @@ def compile_real(
             adv[name] = 0
             order.append(name)
         cmap[cp] = name
+    # Letter continuations share this block with radical selectors. A specimen
+    # that ships only a page of radicals still names every letter mark in the
+    # feature file, so each of those marks needs a glyph.
+    unary = sl.get("unary_mark") or ""
+    for atom in dict.fromkeys([*sl["consonants"], *sl["finals"], unary]):
+        mark = mark_for(atom)
+        if mark is None:
+            continue
+        name = glyph_name(mark)
+        if name not in glyphs:
+            glyphs[name] = empty_glyph()
+            adv[name] = 0
+            order.append(name)
+        cmap[mark] = name
 
     fea = generate_fea(
         sl["consonants"], sl["finals"], sl["semanophores"],

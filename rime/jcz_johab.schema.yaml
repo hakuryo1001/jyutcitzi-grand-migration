@@ -18,6 +18,7 @@ engine:
     - express_editor
   segmentors:
     - ascii_segmentor
+    - lua_segmentor@jcz_favourite_span
     - lua_segmentor@jcz_linear_span
     - abc_segmentor
     - punct_segmentor

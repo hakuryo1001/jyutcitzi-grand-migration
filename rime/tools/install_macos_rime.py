@@ -51,7 +51,16 @@ FAV_REQUIRE = 'jcz_favourites = require("jcz_favourites")'
 SPELL_REQUIRE = 'jcz_spell = require("jcz_spell")'
 WRAP_REQUIRE = 'jcz_wrap_filter = require("jcz_wrap_filter")'
 SPAN_REQUIRE = 'jcz_linear_span = require("jcz_linear_span")'
+FAV_SPAN_MARKER = "jcz_favourite_span"
+FAV_SPAN_BLOCK = (
+    "jcz_favourite_span = {\n"
+    "  init = jcz_favourites.init,\n"
+    "  func = jcz_favourites.segment,\n"
+    "  fini = jcz_favourites.fini,\n"
+    "}\n"
+)
 LUA_REQUIRES = (FAV_REQUIRE, SPELL_REQUIRE, WRAP_REQUIRE, SPAN_REQUIRE)
+BABEL_FACE = "BabelStone Han"
 OWNED_LUA = (
     "jcz_favourites.lua",
     "jcz_spell.lua",
@@ -70,6 +79,13 @@ JYUT6PING3_OPTIONAL = (
     "jyut6ping3.lettered.dict.yaml",
     "jyut6ping3.maps.dict.yaml",
     "jyut6ping3.schema.yaml",
+)
+# Without these, import_preset: default fails and jcz_*.schema never rebuilds —
+# Squirrel keeps a stale build/ without jcz_favourites.
+RIME_PRESET_YAML = (
+    "default.yaml",
+    "punctuation.yaml",
+    "key_bindings.yaml",
 )
 
 # Minimal Rime custom.yaml shapes we accept. Reject anything else so we never
@@ -129,14 +145,22 @@ def ensure_rime_lua(src: Path, dest: Path, *, dry_run: bool) -> str:
 
     text = target.read_text(encoding="utf-8")
     missing = [line for line in LUA_REQUIRES if line not in text]
-    if not missing:
+    need_span = FAV_SPAN_MARKER not in text
+    if not missing and not need_span:
         return f"skip rime.lua (already has jcz requires) -> {target}"
 
     msg = f"append jcz requires to rime.lua -> {target}"
     if not dry_run:
         suffix = "" if text.endswith("\n") else "\n"
-        block = "\n".join(missing) + "\n"
-        target.write_text(f"{text}{suffix}\n{block}", encoding="utf-8")
+        parts: list[str] = []
+        if missing:
+            parts.append("\n".join(missing) + "\n")
+        if need_span:
+            # Span must follow the favourites require so init/segment exist.
+            if FAV_REQUIRE not in text and FAV_REQUIRE not in "\n".join(missing):
+                parts.insert(0, FAV_REQUIRE + "\n")
+            parts.append(FAV_SPAN_BLOCK)
+        target.write_text(f"{text}{suffix}\n{''.join(parts)}", encoding="utf-8")
     return msg
 
 
@@ -253,11 +277,22 @@ def _quote_faces(faces: list[str]) -> str:
 
 
 def prepend_johab_face(value: str) -> str | None:
-    """Return a new quoted face list, or None if JOHAB_FACE is already present."""
+    """Return a new quoted face list, or None if Johab + BabelStone are set."""
     faces = _face_list(value)
-    if JOHAB_FACE in faces:
+    changed = False
+    if JOHAB_FACE not in faces:
+        faces = [JOHAB_FACE, *faces]
+        changed = True
+    if BABEL_FACE not in faces:
+        try:
+            at = faces.index(JOHAB_FACE) + 1
+        except ValueError:
+            at = 0
+        faces = faces[:at] + [BABEL_FACE] + faces[at:]
+        changed = True
+    if not changed:
         return None
-    return _quote_faces([JOHAB_FACE, *faces])
+    return _quote_faces(faces)
 
 
 def merge_squirrel_custom(dest: Path, *, dry_run: bool) -> str:
@@ -265,7 +300,7 @@ def merge_squirrel_custom(dest: Path, *, dry_run: bool) -> str:
     if not path.exists():
         lines = ["patch:"]
         for key in FONT_KEYS:
-            lines.append(f"  {key}: {_quote_faces([JOHAB_FACE])}")
+            lines.append(f"  {key}: {_quote_faces([JOHAB_FACE, BABEL_FACE])}")
         text = "\n".join(lines) + "\n"
         msg = f"write squirrel.custom.yaml (new) -> {path}"
         if not dry_run:
@@ -319,7 +354,9 @@ def merge_squirrel_custom(dest: Path, *, dry_run: bool) -> str:
             if lines[i].strip():
                 insert_at = i + 1
                 break
-        additions = [f"  {key}: {_quote_faces([JOHAB_FACE])}\n" for key in missing]
+        additions = [
+            f"  {key}: {_quote_faces([JOHAB_FACE, BABEL_FACE])}\n" for key in missing
+        ]
         if insert_at > 0 and not lines[insert_at - 1].endswith("\n"):
             lines[insert_at - 1] = lines[insert_at - 1] + "\n"
         lines[insert_at:insert_at] = additions
@@ -331,6 +368,42 @@ def merge_squirrel_custom(dest: Path, *, dry_run: bool) -> str:
     if missing:
         bits.append(f"added {missing}")
     return f"merge squirrel.custom.yaml ({'; '.join(bits)}) -> {path}"
+
+
+def ensure_rime_presets(
+    dest: Path,
+    *,
+    shared_support: Path,
+    dry_run: bool,
+) -> list[str]:
+    """Copy SharedSupport presets so schema Deploy can resolve import_preset."""
+    actions: list[str] = []
+    if not shared_support.is_dir():
+        missing = [n for n in RIME_PRESET_YAML if not (dest / n).is_file()]
+        if missing:
+            raise InstallError(
+                f"missing {', '.join(missing)} under {dest}, and SharedSupport "
+                f"not found at {shared_support}. Copy default.yaml from the "
+                "Squirrel app bundle, then re-run."
+            )
+        return [f"skip presets (SharedSupport missing; files already in {dest})"]
+    for name in RIME_PRESET_YAML:
+        src = shared_support / name
+        target = dest / name
+        if target.is_file():
+            continue
+        if not src.is_file():
+            raise InstallError(
+                f"missing {name} under {dest} and not in SharedSupport "
+                f"({shared_support})."
+            )
+        actions.append(f"copy SharedSupport/{name} -> {target}")
+        if not dry_run:
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target)
+    if not actions:
+        actions.append(f"skip presets (already in {dest})")
+    return actions
 
 
 def ensure_jyut6ping3(
@@ -417,9 +490,18 @@ def deploy(
         raise InstallError(
             f"rime_deployer exited {result.returncode} for {dest}. "
             "Johab files are in place but schemas did not compile — fix the "
-            "errors above (often missing jyut6ping3*.yaml), then re-run or "
-            "Deploy with Control-Option-`."
+            "errors above (often missing jyut6ping3*.yaml / default.yaml), "
+            "then re-run or Deploy with Control-Option-`."
         )
+    built = dest / "build" / "jcz_johab.schema.yaml"
+    if built.is_file():
+        text = built.read_text(encoding="utf-8")
+        if "jcz_favourites" not in text or "jcz_favourite_span" not in text:
+            raise InstallError(
+                f"{built} rebuilt without jcz_favourites / jcz_favourite_span. "
+                "Deploy looked successful but the live schema is stale — check "
+                "default.yaml / punctuator presets, then re-run."
+            )
     return "deploy ok"
 
 
@@ -460,6 +542,9 @@ def install(
 
     actions: list[str] = []
     actions.extend(copy_owned(src, dest, dry_run=dry_run))
+    actions.extend(
+        ensure_rime_presets(dest, shared_support=ss, dry_run=dry_run)
+    )
     actions.extend(
         ensure_jyut6ping3(dest, shared_support=ss, dry_run=dry_run)
     )

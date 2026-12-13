@@ -6,13 +6,23 @@
 #
 # One row per candidate. Columns are separated by a tab:
 #   word<TAB>code
-# The code is the exact keys of one segment (sdw, sdwx, maa). No spaces.
-# A # line is a comment. An optional third column is ignored.
+# The code is the exact keys of one segment. It may be one syllable (sdw, maa)
+# or several syllables written together (gigat). The code column has no
+# spaces. Typing a space or apostrophe between those syllables (gi gat,
+# gi'gat) is the same code. Each row is one spelling of that code. File
+# order is menu order: for gigat, bare seats, then the 言 semanophore, then
+# the linear spelling. A # line is a comment. An optional third column is ignored.
 
 ---
 name: jcz_johab.favourites
 version: "1"
 sort: original
 ...
-
-# 例	sdw
+􋋇􋊼	gigat
+􋋇󠄁󠅉􋊼󠄁󠅉	gigat
+言丩子言丩乜	gigat
+􋐬󠄁󠅄􋐔󠄁󠅄	wuwe
+􋈴󠄁󠄑	ceoi
+􋆚󠄀󠄽􋀋󠄀󠄽	laubau
+􋆑󠄁󠄼􋆝󠄁󠄼	laalang
+􋆑󠄁󠄼􋊱󠄁󠄼	laagaang

@@ -176,6 +176,68 @@ for n, c in ipairs(yielded) do
 end
 """
 
+GIGAT_MENU_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+
+local fav = require("jcz_favourites")
+local spell = require("jcz_spell")
+local filt = require("jcz_wrap_filter")
+local env = {engine = {schema = {schema_id = "jcz_johab"}}}
+fav.init(env)
+spell.init(env)
+
+local function hexes(text)
+  local bits = {}
+  for _, cp in utf8.codes(text) do
+    bits[#bits + 1] = string.format("%X", cp)
+  end
+  return table.concat(bits, " ")
+end
+
+local function run_menu(input)
+  yielded = {}
+  fav.func(input, {start = 0, _end = #input}, env)
+  spell.func(input, {start = 0, _end = #input}, env)
+  local raw = yielded
+  local i = 0
+  local src = {
+    iter = function()
+      return function()
+        i = i + 1
+        return raw[i]
+      end
+    end,
+  }
+  yielded = {}
+  filt(src, env)
+  return yielded
+end
+
+for line in io.lines() do
+  if line ~= "" then
+    local ok, cands_or_err = pcall(run_menu, line)
+    if not ok then
+      io.write("ERR\t" .. line .. "\t" .. tostring(cands_or_err) .. "\n")
+    else
+      io.write("IN\t" .. line .. "\n")
+      for n, c in ipairs(cands_or_err) do
+        io.write(
+          string.format("C\t%d\t%s\t%s\t%s\n", n, c.type, hexes(c.text), c.comment)
+        )
+      end
+      io.write("END\n")
+    end
+  end
+end
+"""
+
 
 def _hexes(text: str) -> str:
     return " ".join(f"{ord(ch):X}" for ch in text)
@@ -616,6 +678,150 @@ class JczMenuTest(unittest.TestCase):
         finally:
             path.unlink(missing_ok=True)
             fav_dict.unlink(missing_ok=True)
+
+    def test_gigat_spellings_lead(self) -> None:
+        """Continuous gigat leads with the three stored spellings, in file order."""
+        gi = chr(0x10B2C7)
+        gat = chr(0x10B2BC)
+        vs = chr(0xE0101) + chr(0xE0149)
+        expected = [
+            _hexes(gi + gat),
+            _hexes(gi + vs + gat + vs),
+            _hexes("言丩子言丩乜"),
+        ]
+        runner = GIGAT_MENU_RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="gigat\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            menus = _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+        rows = menus.get("gigat") or []
+        self.assertGreaterEqual(len(rows), 3)
+        for row, hexes in zip(rows, expected):
+            self.assertEqual(row["type"], "jcz_favourite")
+            self.assertEqual(row["hexes"], hexes)
+
+    def test_spaced_gigat_is_the_same_menu(self) -> None:
+        """gi gat is one favourite segment. The 言 wrap stays candidate 2."""
+        gi = chr(0x10B2C7)
+        gat = chr(0x10B2BC)
+        vs = chr(0xE0101) + chr(0xE0149)
+        expected = [
+            _hexes(gi + gat),
+            _hexes(gi + vs + gat + vs),
+            _hexes("言丩子言丩乜"),
+        ]
+        runner = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or "", start = s, finish = e}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+function Segment(s, e)
+  return {start = s, _end = e, tags = nil}
+end
+Set = function(t) return t end
+local fav = require("jcz_favourites")
+local env = {engine = {schema = {schema_id = "jcz_johab"}}}
+fav.init(env)
+local claimed = {false}
+local segmentation = {
+  input = "gi gat",
+  get_current_start_position = function() return 0 end,
+  add_segment = function(_, seg)
+    claimed[1] = true
+    claimed.start = seg.start
+    claimed.finish = seg._end
+    return true
+  end,
+}
+local cont = fav.segment(segmentation, env)
+assert(cont == false, "span should claim and stop")
+assert(claimed[1] and claimed.start == 0 and claimed.finish == 6)
+-- Translator sees the whole spaced spelling as one segment.
+fav.func("gi gat", {start = 0, _end = 6}, env)
+local function hexes(text)
+  local bits = {}
+  for _, cp in utf8.codes(text) do
+    bits[#bits + 1] = string.format("%X", cp)
+  end
+  return table.concat(bits, " ")
+end
+for n, c in ipairs(yielded) do
+  io.write(string.format("%d\t%s\t%s\t%d\t%d\n", n, c.type, hexes(c.text), c.start, c.finish))
+end
+""".replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
+        lines = [ln for ln in proc.stdout.splitlines() if ln]
+        self.assertGreaterEqual(len(lines), 3)
+        for line, hexes in zip(lines, expected):
+            _n, typ, got, start, finish = line.split("\t")
+            self.assertEqual(typ, "jcz_favourite")
+            self.assertEqual(got, hexes)
+            self.assertEqual(start, "0")
+            self.assertEqual(finish, "6")
+        self.assertTrue(lines[1].split("\t")[2].startswith("10B2C7 E0101 E0149"))
+
+    def test_favourites_dict_path_falls_back_to_home_rime(self) -> None:
+        """Relative debug.getinfo still finds ~/Library/Rime favourites."""
+        runner = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+-- Pretend Squirrel loaded us with a relative source by calling dict_path
+-- after requiring; the real module's dict_path tries HOME.
+local fav = require("jcz_favourites")
+local path = fav.dict_path()
+io.write(tostring(path) .. "\n")
+local env = {}
+fav.init(env)
+local n = 0
+for _ in pairs(env.by_code or {}) do n = n + 1 end
+io.write(tostring(n) .. "\n")
+local rows = env.by_code and env.by_code["gigat"]
+io.write(tostring(rows and #rows or 0) .. "\n")
+""".replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        lines = [ln for ln in proc.stdout.splitlines() if ln]
+        self.assertGreaterEqual(len(lines), 3)
+        self.assertTrue(lines[0].endswith("jcz_johab.favourites.dict.yaml"))
+        self.assertGreaterEqual(int(lines[1]), 1)
+        self.assertEqual(lines[2], "3")
 
     def test_ids_menu_drops_idc_and_uses_the_radical_character(self) -> None:
         """IDS commits the letters and the real radical, never U+2FF0–U+2FFB."""

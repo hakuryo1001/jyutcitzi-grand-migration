@@ -1,5 +1,5 @@
 {
-  "description": "Full phonetic johab inventory; 396 semanophores. Placement is font data, not a variation selector.",
+  "description": "Full phonetic johab inventory; 394 semanophores. Placement is font data, not a variation selector.",
   "consonants": [
     "比",
     "并",
@@ -93,13 +93,6 @@
     {
       "char": "⺷",
       "cp": 11959,
-      "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "⺻",
-      "cp": 11963,
       "wrap": "s-top",
       "vs_cp": null,
       "is_default": true
@@ -2725,13 +2718,6 @@
     {
       "char": "龶",
       "cp": 40886,
-      "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "龷",
-      "cp": 40887,
       "wrap": "s-top",
       "vs_cp": null,
       "is_default": true

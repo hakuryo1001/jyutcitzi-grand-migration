@@ -37,7 +37,7 @@ Live IME joiner is the dedicated SPUA seat (`jcz.J`). `U+200D` stays a cmap alia
 
 `v` is the only tone key. **N** `v`s means tones **N–8** (tone N first). No `v` means no tone marks. **N** `x`s pick wrap family **N** in `data/semanophores/all.json` order. `q` is not a tone. What is on top is exactly the syllable typed (`sdw` is the `sdw` block, not a longer word that starts with those letters). No prefix completion, no 1- or 2-letter abbreviation.
 
-Rows in [`rime/jcz_johab.favourites.dict.yaml`](../rime/jcz_johab.favourites.dict.yaml) whose code is those exact keys sit in front of the tiers below. The table ships empty. File order is menu order. Both schemas use it.
+Rows in [`rime/jcz_johab.favourites.dict.yaml`](../rime/jcz_johab.favourites.dict.yaml) whose code is those exact keys sit in front of the tiers below. A code may be several syllables written together, and each row is one spelling of that code. `gigat` is the first: the bare seats for `gi` and `gat`, those seats with 言, then the linear spelling 言丩子言丩乜. File order is menu order. Both schemas use it.
 
 | Keys | Order |
 | --- | --- |

@@ -13,13 +13,21 @@ then regenerate. Every number below is annotated with its source.
 
 ## Cell frame (per face)
 
+- **babelstone-han** frame=`ideo` — source `font/rules/babelstone-han/designed.json#cell`
 - **pmingliu** frame=`ideo` — source `font/rules/pmingliu/designed.json#cell`
 - **pmingliu-kage** frame=`ideo` — source `font/rules/pmingliu-kage/designed.json#cell`
 - **source-han-sans-bold** frame=`ideo` — source `font/rules/source-han-sans-bold/designed.json#cell`
 - **source-han-sans-regular** frame=`ideo` — source `font/rules/source-han-sans-regular/designed.json#cell`
 - **source-han-serif-regular** frame=`ideo` — source `font/rules/source-han-serif-regular/designed.json#cell`
+- **tw-kai** frame=`ideo` — source `font/rules/tw-kai/designed.json#cell`
 
 ## Tone (per face)
+
+### babelstone-han
+
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/babelstone-han/designed.json#tone`
+- TONE `[0.84, -0.13, 0.16, 0.12]` — same
+- gap `0.04`
 
 ### pmingliu
 
@@ -36,6 +44,12 @@ then regenerate. Every number below is annotated with its source.
 ### source-han-serif-regular
 
 - FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/source-han-serif-regular/designed.json#tone`
+- TONE `[0.84, -0.13, 0.16, 0.12]` — same
+- gap `0.04`
+
+### tw-kai
+
+- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/tw-kai/designed.json#tone`
 - TONE `[0.84, -0.13, 0.16, 0.12]` — same
 - gap `0.04`
 
@@ -239,7 +253,7 @@ then regenerate. Every number below is annotated with its source.
 
 - **s-left** (`⿰`) sem=`[0.0, 0.0, 0.33, 1.0]` inner=`[0.35, 0.0, 0.65, 1.0]` tone_mode=`nest` count=183
 - **s-right** (`⿰`) sem=`[0.67, 0.0, 0.33, 1.0]` inner=`[0.0, 0.0, 0.65, 1.0]` tone_mode=`nest` count=84
-- **s-top** (`⿱`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`nest` count=33
+- **s-top** (`⿱`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.0, 0.35, 1.0, 0.65]` tone_mode=`nest` count=31
 - **s-bottom** (`⿱`) sem=`[0.0, 0.67, 1.0, 0.33]` inner=`[0.0, 0.0, 1.0, 0.65]` tone_mode=`nest` count=86
 - **s-surrounding** (`⿴`) sem=`[0.0, 0.0, 1.0, 1.0]` inner=`[0.2, 0.2, 0.6, 0.6]` tone_mode=`nest` count=1
 - **s-cap** (`⿵`) sem=`[0.0, 0.0, 1.0, 0.33]` inner=`[0.06, 0.35, 0.88, 0.65]` tone_mode=`nest` count=3
