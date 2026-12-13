@@ -1,0 +1,18 @@
+# Rime dictionary
+# encoding: utf-8
+# Shared favourite words for jcz_johab and jcz_johab_ids.
+# Shipped with the keyboard. Add a row, then Deploy (or re-run
+# python rime/tools/install_macos_rime.py). File order is menu order.
+#
+# One row per candidate. Columns are separated by a tab:
+#   word<TAB>code
+# The code is the exact keys of one segment (sdw, sdwx, maa). No spaces.
+# A # line is a comment. An optional third column is ignored.
+
+---
+name: jcz_johab.favourites
+version: "1"
+sort: original
+...
+
+# 例	sdw

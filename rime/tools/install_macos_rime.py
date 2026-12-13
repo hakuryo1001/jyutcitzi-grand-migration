@@ -7,7 +7,7 @@ jyutcitzi_* files, installation.yaml, user.yaml, build/, or sync/.
 
 Merges (does not replace) default.custom.yaml and squirrel.custom.yaml so
 existing schema lists, font point sizes, and classical faces survive.
-Ensures rime.lua exports jcz_spell, jcz_wrap_filter, and jcz_linear_span without wiping other requires.
+Ensures rime.lua exports jcz_favourites, jcz_spell, jcz_wrap_filter, and jcz_linear_span without wiping other requires.
 
 Does not run build_dicts.py — copy whatever is already under rime/.
 
@@ -47,11 +47,13 @@ FONT_KEYS = (
     "style/label_font_face",
     "style/comment_font_face",
 )
+FAV_REQUIRE = 'jcz_favourites = require("jcz_favourites")'
 SPELL_REQUIRE = 'jcz_spell = require("jcz_spell")'
 WRAP_REQUIRE = 'jcz_wrap_filter = require("jcz_wrap_filter")'
 SPAN_REQUIRE = 'jcz_linear_span = require("jcz_linear_span")'
-LUA_REQUIRES = (SPELL_REQUIRE, WRAP_REQUIRE, SPAN_REQUIRE)
+LUA_REQUIRES = (FAV_REQUIRE, SPELL_REQUIRE, WRAP_REQUIRE, SPAN_REQUIRE)
 OWNED_LUA = (
+    "jcz_favourites.lua",
     "jcz_spell.lua",
     "jcz_encode.lua",
     "jcz_spell_data.lua",

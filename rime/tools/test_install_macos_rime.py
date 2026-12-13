@@ -140,10 +140,12 @@ class InstallMacosRimeTest(unittest.TestCase):
 
         lua = (self.user / "rime.lua").read_text(encoding="utf-8")
         self.assertIn('other_filter = require("other_filter")', lua)
+        self.assertIn(inst.FAV_REQUIRE, lua)
         self.assertIn(inst.SPELL_REQUIRE, lua)
         self.assertIn(inst.WRAP_REQUIRE, lua)
         self.assertIn(inst.SPAN_REQUIRE, lua)
 
+        self.assertTrue((self.user / "lua" / "jcz_favourites.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_spell.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_encode.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_spell_data.lua").is_file())
@@ -151,6 +153,7 @@ class InstallMacosRimeTest(unittest.TestCase):
         self.assertTrue((self.user / "lua" / "jcz_wrap_data.lua").is_file())
         self.assertTrue((self.user / "lua" / "jcz_linear_span.lua").is_file())
         self.assertTrue((self.user / "jcz_johab.schema.yaml").is_file())
+        self.assertTrue((self.user / "jcz_johab.favourites.dict.yaml").is_file())
         self.assertTrue((self.user / "jcz_core.lettered.dict.yaml").is_file())
         self.assertTrue(
             any("SharedSupport/jyut6ping3.dict.yaml" in a for a in actions)

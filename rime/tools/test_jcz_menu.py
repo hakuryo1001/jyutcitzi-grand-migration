@@ -125,6 +125,57 @@ for n, c in ipairs(yielded) do
 end
 """
 
+FAV_FILTER_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+local filt = require("jcz_wrap_filter")
+local raw = {
+  Candidate("jcz_favourite", 0, 3, "第二", ""),
+  Candidate("jcz_favourite", 0, 3, "第一", ""),
+  Candidate("jcz_spell", 0, 3, "第一", ""),
+  Candidate("jcz_wrap", 0, 3, "WRAP", "s-left"),
+  Candidate("jcz_linear", 0, 3, "LIN", "linear"),
+}
+local i = 0
+local src = {
+  iter = function()
+    return function()
+      i = i + 1
+      return raw[i]
+    end
+  end,
+}
+filt(src, {})
+for n, c in ipairs(yielded) do
+  io.write(string.format("%d\t%s\t%s\n", n, c.type, c.text))
+end
+"""
+
+FAV_LOAD_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+local fav = require("jcz_favourites")
+local env = {favourites_path = [[DICT_PATH]]}
+fav.init(env)
+fav.func("sdw", {start = 0, _end = 3}, env)
+fav.func("other", {start = 0, _end = 5}, env)
+for n, c in ipairs(yielded) do
+  io.write(string.format("%d\t%s\t%s\n", n, c.type, c.text))
+end
+"""
+
 
 def _hexes(text: str) -> str:
     return " ".join(f"{ord(ch):X}" for ch in text)
@@ -493,6 +544,78 @@ class JczMenuTest(unittest.TestCase):
             self.assertNotIn("dict", proc.stdout)
         finally:
             path.unlink(missing_ok=True)
+
+    def test_favourites_lead_and_win_dedupe(self) -> None:
+        runner = FAV_FILTER_RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            lines = [ln for ln in proc.stdout.splitlines() if ln]
+            self.assertEqual(
+                lines,
+                [
+                    "1\tjcz_favourite\t第二",
+                    "2\tjcz_favourite\t第一",
+                    "3\tjcz_wrap\tWRAP",
+                    "4\tjcz_linear\tLIN",
+                ],
+            )
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_favourites_table_matches_exact_code(self) -> None:
+        dict_path = REPO / "rime" / "jcz_johab.favourites.dict.yaml"
+        self.assertTrue(dict_path.is_file())
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".dict.yaml", delete=False, encoding="utf-8"
+        ) as handle:
+            handle.write(
+                "---\n"
+                "name: jcz_johab.favourites\n"
+                'version: "1"\n'
+                "sort: original\n"
+                "...\n"
+                "# 例\tsdw\n"
+                "第二\tsdw\n"
+                "第一\tsdw\textra\n"
+                "別處\tother\n"
+            )
+            fav_dict = Path(handle.name)
+        runner = (
+            FAV_LOAD_RUNNER.replace("LUA_DIR", str(LUA_DIR)).replace(
+                "DICT_PATH", str(fav_dict)
+            )
+        )
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            self.assertEqual(
+                [ln for ln in proc.stdout.splitlines() if ln],
+                [
+                    "1\tjcz_favourite\t第二",
+                    "2\tjcz_favourite\t第一",
+                    "3\tjcz_favourite\t別處",
+                ],
+            )
+        finally:
+            path.unlink(missing_ok=True)
+            fav_dict.unlink(missing_ok=True)
 
     def test_ids_menu_drops_idc_and_uses_the_radical_character(self) -> None:
         """IDS commits the letters and the real radical, never U+2FF0–U+2FFB."""

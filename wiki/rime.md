@@ -37,6 +37,8 @@ Live IME joiner is the dedicated SPUA seat (`jcz.J`). `U+200D` stays a cmap alia
 
 `v` is the only tone key. **N** `v`s means tones **N–8** (tone N first). No `v` means no tone marks. **N** `x`s pick wrap family **N** in `data/semanophores/all.json` order. `q` is not a tone. What is on top is exactly the syllable typed (`sdw` is the `sdw` block, not a longer word that starts with those letters). No prefix completion, no 1- or 2-letter abbreviation.
 
+Rows in [`rime/jcz_johab.favourites.dict.yaml`](../rime/jcz_johab.favourites.dict.yaml) whose code is those exact keys sit in front of the tiers below. The table ships empty. File order is menu order. Both schemas use it.
+
 | Keys | Order |
 | --- | --- |
 | `sdw` | toneless composed (classical dual first), then linear, then honzi |
@@ -75,12 +77,13 @@ Linear placement of that same family (`linear_side`):
 
 Tiers, when the keys call for them:
 
-1. Composed jyutcitzi with semanophore (only when `1 ≤ n_x ≤ #families`). Classical-dual wraps first.
-2. Composed jyutcitzi (toneless, or tones N–8 once `v` is typed). Classical dual first.
-3. Linear jyutcitzi — always, toneless, after the composed tiers. When `1 ≤ n_x ≤ #families`, each radical of that family is a full glyph on the family's side, then the bare linear row. More `x`s than families leaves the bare linear row only.
-4. Honzi — always last.
+1. Favourites whose code is the exact keys (`jcz_favourites`).
+2. Composed jyutcitzi with semanophore (only when `1 ≤ n_x ≤ #families`). Classical-dual wraps first.
+3. Composed jyutcitzi (toneless, or tones N–8 once `v` is typed). Classical dual first.
+4. Linear jyutcitzi — always, toneless, after the composed tiers. When `1 ≤ n_x ≤ #families`, each radical of that family is a full glyph on the family's side, then the bare linear row. More `x`s than families leaves the bare linear row only.
+5. Honzi — always last.
 
-Without `x`, tier 1 is skipped and the classical dual is still candidate 1.
+Without `x`, the wrap tier is skipped. With no favourites row for those keys, the classical dual is candidate 1.
 
 Phrases and lettered tables stay composed-only (seats). The IDS schema uses the same key rules. Its candidates are the letters, with the real radical character before or after them when `x` selects a family. It does not commit an ideographic description character.
 

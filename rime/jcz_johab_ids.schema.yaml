@@ -7,7 +7,7 @@
 schema:
   schema_id: jcz_johab_ids
   name: 粵切字 (IDS 互通版)
-  version: "4"
+  version: "5"
 
 engine:
   processors:
@@ -23,6 +23,7 @@ engine:
     - punct_segmentor
   translators:
     - punct_translator
+    - lua_translator@jcz_favourites
     - lua_translator@jcz_spell
     - script_translator
   filters:
