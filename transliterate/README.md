@@ -8,8 +8,9 @@ No middle-dot delimiters.
 
 | `-m` | Output |
 | --- | --- |
-| `ids` (default) | Ideographic Description Sequences |
-| `johab` | SPUA-B letters + the dedicated joiner, the spelling the font expands. The IME commit is a seat or packed selectors; see [../wiki/writing.md](../wiki/writing.md) |
+| `ids` (default) | Ideographic Description Sequences, the interchange recipe |
+| `johab` | The composed commit: a seat, or the packed spelling (first letter, one continuation per later letter, then the tone) |
+| `johab_linear` | The letters as Chinese characters |
 
 ## Setup
 
@@ -26,6 +27,7 @@ Encoding is done by [`../jczspec/`](../jczspec/).
 ```bash
 echo "喂，你好。" | python transliterate/transliterate.py -m ids
 echo "baa1" | python transliterate/transliterate.py -m johab
+echo "baa1" | python transliterate/transliterate.py -m johab_linear
 python transliterate/transliterate.py -m ids < ../examples/transliterate.txt
 python transliterate/tests/test_smoke.py
 ```

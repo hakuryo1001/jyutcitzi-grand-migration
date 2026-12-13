@@ -100,6 +100,20 @@ def is_letter_or_radical(ch: str) -> bool:
     return False
 
 
+def is_ivs(ch: str) -> bool:
+    if not ch:
+        return False
+    cp = ord(ch)
+    return 0xE0100 <= cp <= 0xE01EF
+
+
+def _consume_ivs(chars: list[str], i: int, buf: str) -> tuple[int, str]:
+    while i < len(chars) and is_ivs(chars[i]):
+        buf += chars[i]
+        i += 1
+    return i, buf
+
+
 def _consume_wrap_tail(chars: list[str], i: int, buf: str) -> tuple[int, str]:
     if (
         i < len(chars)
@@ -144,11 +158,12 @@ def segment_squares(text: str) -> list[dict[str, str]]:
                     buf += chars[i] + chars[i + 1]
                     i += 2
                     continue
-                if chars[i] in MN:
+                if chars[i] in MN or is_ivs(chars[i]):
                     buf += chars[i]
                     i += 1
                     continue
                 break
+            i, buf = _consume_ivs(chars, i, buf)
             i, buf = _consume_wrap_tail(chars, i, buf)
             units.append({"type": "square", "text": buf})
             continue
@@ -156,6 +171,7 @@ def segment_squares(text: str) -> list[dict[str, str]]:
             buf = ch
             i += 1
             i, buf = _consume_mn(chars, i, buf)
+            i, buf = _consume_ivs(chars, i, buf)
             i, buf = _consume_wrap_tail(chars, i, buf)
             i, buf = _consume_mn(chars, i, buf)
             units.append({"type": "square", "text": buf})
@@ -236,9 +252,25 @@ def test_two_squares_stay_two() -> None:
     assert squares == [wrapped, b], squares
 
 
+def test_packed_unseated_is_one_square() -> None:
+    text = _commit("sdw")
+    assert JOINER not in text
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
+def test_seat_plus_selector_pair_is_one_square() -> None:
+    from jczspec.selectors import pair_for
+
+    text = _commit("baa") + (pair_for("亻") or "")
+    assert JOINER not in text
+    squares = _squares(text)
+    assert squares == [text], squares
+
+
 def test_js_ranges_match_spec() -> None:
     js = (Path(__file__).resolve().parent / "segment.js").read_text(encoding="utf-8")
-    for cp in (SEAT_LO, SEAT_HI, LETTER_LO, LETTER_HI, ord(JOINER)):
+    for cp in (SEAT_LO, SEAT_HI, LETTER_LO, LETTER_HI, ord(JOINER), 0xE0100, 0xE01EF):
         assert hex(cp) in js.lower(), hex(cp)
     for lo, hi in MIRROR_SPANS:
         assert hex(lo) in js.lower(), hex(lo)
@@ -256,6 +288,8 @@ def main() -> int:
         test_vs_is_not_a_square,
         test_extension_radical,
         test_two_squares_stay_two,
+        test_packed_unseated_is_one_square,
+        test_seat_plus_selector_pair_is_one_square,
         test_js_ranges_match_spec,
     ):
         try:

@@ -113,7 +113,7 @@ A \textbf{region} is the rectangle that class owns inside the cell.
 
 The \textbf{design grid} is the rectangle the outlines were drawn on, frozen so that adding a letter cannot move the others. A \textbf{design box} is the part of that grid which counts as one atom. Enlarging a letter's design box makes that letter larger inside its region. It does not move its neighbours.
 
-\textbf{Tuck} pulls a shared edge. The live tuck is \GeoTuck: a negative number, so the two regions overlap slightly and the letters meet. \textbf{Pad} is a hairline margin, \GeoPad\ of the region, added when the rectangle is turned into a glyph. Tuck and pad live only in that last step. Putting them into the design box would apply them twice.
+\textbf{Tuck} insets a shared edge. The live tuck is \GeoTuck: a positive number, so the two regions stop short of each other and neighbouring letters do not draw through one another. \textbf{Pad} is a hairline margin, \GeoPad\ of the region, added when the rectangle is turned into a glyph. Tuck and pad live only in that last step. Putting them into the design box would apply them twice.
 
 \begin{center}
 \begin{unitsquare}[1.7cm]
@@ -128,13 +128,13 @@ The \textbf{design grid} is the rectangle the outlines were drawn on, frozen so 
 \end{unitsquare}
 \hspace{0.9em}
 \begin{tikzpicture}[x=1.7cm, y=-1.7cm, baseline]
-  \draw[phonbox] (0,0) rectangle (0.54,1);
-  \draw[otherbox] (0.46,0) rectangle (1,1);
+  \draw[phonbox] (0,0) rectangle (0.46,1);
+  \draw[otherbox] (0.54,0) rectangle (1,1);
   \draw[gray, thin] (0.5,0) -- (0.5,1);
   \node[gloss] at (0.5,1.16) {tuck};
 \end{tikzpicture}
 \end{center}
-\figcap{The design box is mapped onto the region, and only then does tuck pull the shared edge across the grey line. Pad is the hairline inside that edge, too small to draw here.}
+\figcap{The design box is mapped onto the region, and only then does tuck pull the shared edge back from the grey line. Pad is the hairline inside that edge, too small to draw here.}
 
 \section*{What is stored, and what draws it}
 \addcontentsline{toc}{section}{What is stored, and what draws it}

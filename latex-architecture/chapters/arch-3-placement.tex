@@ -44,7 +44,7 @@ Every radical in ``left and thin'' receives the dashed rectangle. 亻 is not giv
 \section*{Where does each letter land?}
 \addcontentsline{toc}{section}{Where does each letter land?}
 
-The face layout decides, from the template. A top--bottom dual splits the cell into an onset band and a final band. The bands overlap by a little, so the letters meet. The numbers are the onset \([\GeoTbOnX, \GeoTbOnY, \GeoTbOnW, \GeoTbOnH]\) and the final \([\GeoTbNuX, \GeoTbNuY, \GeoTbNuW, \GeoTbNuH]\).
+The face layout decides, from the template. A top--bottom dual splits the cell into an onset band and a final band. The bands meet at a shared edge. The numbers are the onset \([\GeoTbOnX, \GeoTbOnY, \GeoTbOnW, \GeoTbOnH]\) and the final \([\GeoTbNuX, \GeoTbNuY, \GeoTbNuW, \GeoTbNuH]\).
 
 \begin{center}
 \begin{cellpic}[3.6]
@@ -93,17 +93,17 @@ The design box decides, and it decides for one atom at a time. The class gives e
 
 When that scale squeezes a component on one axis, the outline is thickened so the stem does not become a hairline. The amount lives in the face layout, under \texttt{weightComp}. A tone is not thickened. It keeps the uniform scale of the paragraph above.
 
-The last step, and only the last step, applies tuck and pad. Tuck on these faces is \GeoTuck, an overlap, so a shared edge is pulled outward and the two inks meet. Pad is \GeoPad\ of the target rectangle, a hairline inside the edge. The magnified edge below is the overlap, drawn much larger than \GeoTuck\ so it can be seen.
+The last step, and only the last step, applies tuck and pad. Tuck on these faces is \GeoTuck, an inset, so a shared edge is pulled inward and the two inks do not cross. Pad is \GeoPad\ of the target rectangle, a hairline inside the edge. The magnified edge below is that inset, drawn much larger than \GeoTuck\ so it can be seen.
 
 \begin{center}
 \begin{tikzpicture}[x=3.2cm, y=-3.2cm, baseline]
-  \draw[phonbox] (0,0) rectangle (0.52,1);
-  \draw[otherbox] (0.48,0) rectangle (1,1);
+  \draw[phonbox] (0,0) rectangle (0.46,1);
+  \draw[otherbox] (0.54,0) rectangle (1,1);
   \draw[gray, thin] (0.5,0) -- (0.5,1);
   \node[gloss, anchor=south] at (0.5,-0.02) {shared edge};
 \end{tikzpicture}
 \end{center}
-\figcap{Tuck. The grey line is where the two regions would have met. Each region crosses it, so the letters touch instead of leaving a gap.}
+\figcap{Tuck. The grey line is where the two regions would have met. Each region stops short of it, so neighbouring letters do not draw through each other.}
 
 \section*{Whose drawing is used?}
 \addcontentsline{toc}{section}{Whose drawing is used?}

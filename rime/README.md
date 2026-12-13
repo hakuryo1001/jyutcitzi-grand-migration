@@ -1,8 +1,8 @@
 # rime — Jyutcitzi IME
 
-RIME schemas for johab and IDS interchange.
+RIME schemas for the johab commit and for linear text.
 
-There are **no** middle-dot delimiters in candidates. The retired precomposed-seat schema (`U+100000+`) is gone.
+There are **no** middle-dot delimiters in candidates. The retired precomposed-seat schema (`U+100000+`) is gone. Composed Jyutcitzi is the packed johab commit. Linear text is the letters as Chinese characters.
 
 File stems use the `jcz_` prefix (`jcz_johab`, `jcz_johab_ids`, `jcz_core.lettered`) so they do not overwrite a classical install that already has `jyutcitzi_web`, `jyutcitzi_font`, or `jyutcitzi_core.lettered`.
 
@@ -13,7 +13,7 @@ Monosyllables come from `lua_translator@jcz_spell` (exact parse): a closed-set s
 | Schema | `schema_id` | Output |
 | --- | --- | --- |
 | 粵切字 (Johab 組字版) | `jcz_johab` | Seat, or packed unseated phonetic; a radical is a selector pair |
-| 粵切字 (IDS 互通版) | `jcz_johab_ids` | Ideographic Description Sequences |
+| 粵切字 (線性) | `jcz_johab_ids` | The letters as Chinese characters, plus the real radical. No ideographic description character |
 
 Dual orthographic parses (e.g. `sdwenfs`) appear as separate candidates.
 

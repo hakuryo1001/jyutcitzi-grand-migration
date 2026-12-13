@@ -54,7 +54,9 @@ A legacy private-use character is rewritten through its \texttt{glyph\_id} to th
 The faces on disk are Jyutcitzi Johab Sans, Jyutcitzi Johab Serif, and Jyutcitzi Johab PMingLiU, under \texttt{font/dist/}. BabelStone and Kai are the same compiler; their donors do not fit, so those faces do not carry ordinary hanzi. The squares in this book were produced by the same encoder the input method uses. Regenerating them after an inventory or layout edit is
 
 \begin{center}
-\texttt{python latex-experiment/tools/emit\_specimens.py}
+\texttt{python latex-architecture/tools/emit\_specimens.py}
 \end{center}
 
 \noindent which also refreshes the rectangles the diagrams draw, and then two passes of Xe\LaTeX\ on \texttt{jyutcitzi-architecture.tex}. The PDF is a build product. A face is finished when the geometry check is green on shaped positions, the contact sheet has been looked at, and the glyph budget is under the ceiling with its reserve intact. Glyph names alone are not that test.
+
+The stable stack is a Mac application that shapes OpenType: composed Jyutcitzi is the packed johab commit, and linear text is Chinese characters. An application that skips shaping shows the spelling, not the square. Sans and Serif still place the unary mark high on tall single letters. Those limits are recorded with the release notes. They are not a second encoding.

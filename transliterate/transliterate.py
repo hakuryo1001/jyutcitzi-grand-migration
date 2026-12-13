@@ -230,7 +230,7 @@ def transliterate(
     algorithm: str = "PyCantonese",
     sep_eng_words: bool = True,
 ):
-    assert mode in {"ids", "johab"}
+    assert mode in {"ids", "johab", "johab_linear"}
     assert orthography in {"jcz_only", "honzi_jcz"}
     assert initial_r_block in {"r", "wl", "w"}
     assert v_block in {"v", "f"}
@@ -303,13 +303,20 @@ from argparse import ArgumentParser
 
 if __name__ == "__main__":
     parser = ArgumentParser(
-        description="Transliterate into jyutcitzi (IDS or johab). No · delimiters."
+        description=(
+            "Transliterate into jyutcitzi. "
+            "Composed output is the johab commit; linear output is Chinese characters."
+        )
     )
     parser.add_argument(
         "-m",
         "--mode",
         dest="mode",
-        help="ids (IDC sequences, default) or johab (SPUA-B letters + ZWJ)",
+        help=(
+            "ids (description sequences, default), "
+            "johab (packed commit: seat or continuations), "
+            "or johab_linear (the letters as Chinese characters)"
+        ),
         metavar="MODE",
         default="ids",
     )
@@ -382,7 +389,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.mode in {"web", "font"}:
         sys.stderr.write(
-            "error: mode %r is removed; use -m ids or -m johab\n" % (args.mode,)
+            "error: mode %r is removed; use -m ids, -m johab, or -m johab_linear\n"
+            % (args.mode,)
         )
         sys.exit(2)
 
@@ -394,7 +402,10 @@ if __name__ == "__main__":
         print(len(title) * "-")
         print(title)
         print(len(title) * "-")
-        print("Modes: ids (default) | johab. No · delimiters.\n")
+        print(
+            "Modes: ids (default) | johab (packed commit) | "
+            "johab_linear (Chinese characters). No · delimiters.\n"
+        )
         while True:
             try:
                 line = input(

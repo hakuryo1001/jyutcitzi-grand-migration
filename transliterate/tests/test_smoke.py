@@ -16,11 +16,17 @@ from jczspec.johab import JCZ_JOINER
 def test_jyutping_units():
     ids = jyutping_to_jcz("baa1", mode="ids")
     assert "\u00b7" not in ids
-    assert ids == "\u2ff1\u6bd4\u4e4d\u00af"
+    assert ids == "\u2ff1\u6bd4\u4e4d\u0315"
     johab = jyutping_to_jcz("baa1", mode="johab")
-    assert JCZ_JOINER in johab or len(johab) >= 2
-    for ch in johab:
-        assert ord(ch) >= 0x10F000 or ch in "\u00af\u00b4`\u207c\u02dd\uff9e" or ch == JCZ_JOINER
+    assert JCZ_JOINER not in johab
+    assert 0x10B000 <= ord(johab[0]) <= 0x10DFFF
+    assert any(c in "\u00af\u00b4`\u207c\u02dd\uff9e\u0304\u0301\u0300\u0308\u030b\u0315\u3099" for c in johab)
+    linear = jyutping_to_jcz("baa1", mode="johab_linear")
+    assert JCZ_JOINER not in linear
+    assert "\u6bd4" in linear and "\u4e4d" in linear
+    packed = jyutping_to_jcz("sdw", mode="johab")
+    assert JCZ_JOINER not in packed
+    assert 0x10B000 > ord(packed[0]) or ord(packed[0]) > 0x10DFFF
     dual = jyutping_to_jcz("sdwenfs", mode="ids")
     assert dual == "\u2ff2\u2ff3\u53b6\u5927\u79be\u5186\u2ff1\u592b\u53b6"
     assert "\u00b7" not in dual

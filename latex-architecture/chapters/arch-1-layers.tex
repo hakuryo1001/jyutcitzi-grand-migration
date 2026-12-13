@@ -61,8 +61,10 @@ Letter fit then decides how much of a letter's own drawing counts, which is the 
 \section*{The input method and the shaper share the last step}
 \addcontentsline{toc}{section}{The input method and the shaper share the last step}
 
-The input method does not place ink. It writes the commit text: a seat when the syllable is one of the eight closed shapes, otherwise the first letter and one selector per later letter, then a tone mark if there is one, then two selectors if there is a radical. The shaper reads that text against the face, rewrites the selectors into the joiner spelling, and substitutes the placed glyphs. The cursor advances once, because only the carrier has a width.
+The input method does not place ink. It writes the johab commit: a seat when the syllable is one of the eight closed shapes, otherwise the first letter and one selector per later letter, then a tone mark if there is one, then two selectors if there is a radical. The shaper reads that text against the face, rewrites the selectors into the joiner spelling, and substitutes the placed glyphs. The cursor advances once, because only the carrier has a width.
 
-Three registers share the letters. Honzi is ordinary Chinese characters. Linear text is the letters in a row, with a tone and with no joiner. Composed text is the commit text above. The same word \emph{nei5 hou2} is 乃丌　亾冇 in the linear register and \sq{\X{exHelloNei}}\ \sq{\X{exHelloHou}} when composed.
+Linear text is the Chinese characters of the letters themselves, in a row, with a tone and with no selectors. Composed Jyutcitzi is the johab commit above. Ordinary Chinese words, when the input method offers them, come last. The same word \emph{nei5 hou2} is 乃丌　亾冇 in the linear register and \sq{\X{exHelloNei}}\ \sq{\X{exHelloHou}} when composed.
+
+This book draws some wraps as the joiner plus the display mirror. XeTeX consumes the variation selectors before the pair rule runs. That is how these pictures are set. It is not the spelling a commit stores. The unary mark ⺍ still sits high on tall single letters in Sans and Serif; 丩 and 亾 are the worst, and every composed unary is that mark over one letter. On Kai the 廴 stroke can cut the phonetic. Those are known limits of the faces, not of the commit.
 
 Copying a square out of an application may yield the private-use text, which means something only while one of these faces is selected. The portable forms are the description sequence, which any editor can store, and the canonical spelling, in which a mirror is written as the real radical again.

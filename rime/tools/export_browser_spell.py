@@ -37,8 +37,9 @@ from jczspec.encoding import linear_side  # noqa: E402
 from jczspec.families import classify_family  # noqa: E402
 from jczspec.johab import dedicated_joiner_cp, seats, to_johab_linear  # noqa: E402
 from jczspec.parse import parse_syllable  # noqa: E402
+from jczspec.selectors import pair_for  # noqa: E402
 from jczspec.syllable_seat import load_indexes, to_johab_commit  # noqa: E402
-from jczspec.wrap_encode import load_wrapslots, mirror_cp  # noqa: E402
+from jczspec.wrap_encode import load_wrapslots  # noqa: E402
 
 
 def _wrap_families() -> list[dict]:
@@ -50,10 +51,8 @@ def _wrap_families() -> list[dict]:
         for char in slot.get("radicals") or []:
             if len(char) != 1:
                 continue
-            vs = ""
-            mirrored = mirror_cp(ord(char))
-            display = chr(mirrored) if mirrored is not None else char
-            items.append({"char": char, "display": display, "vs": vs})
+            pair = pair_for(char) or ""
+            items.append({"char": char, "display": char, "vs": pair})
         families.append(
             {
                 "wrap": wrap,
@@ -174,7 +173,6 @@ def menu_texts(raw: str, payload: dict) -> list[str]:
     if not parses:
         return []
 
-    joiner = payload["joiner"]
     seen: set[str] = set()
     composed: list[str] = []
     bases: list[str] = []
@@ -202,7 +200,10 @@ def menu_texts(raw: str, payload: dict) -> list[str]:
     if family:
         for base in bases:
             for item in family["items"]:
-                text = base + joiner + item["display"] + (item.get("vs") or "")
+                pair = item.get("vs") or ""
+                if not pair:
+                    continue
+                text = base + pair
                 if text not in seen:
                     seen.add(text)
                     wraps.append(text)

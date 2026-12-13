@@ -53,16 +53,20 @@ def encode_syllable(
     mode: str = "ids",
     dual: bool = True,
     vertical_tones: bool = False,
-    commit: bool = False,
+    commit: bool = True,
 ) -> list[str]:
     """mode: 'ids' | 'johab' | 'johab_linear'.
 
-    johab with commit=False is the decomposed interchange form (transliterate).
-    RIME dicts pass commit=True for closed-set seats.
+    johab is the composed commit: a seat, or the packed spelling
+    (first letter, one continuation per later letter, then the tone).
+    johab_linear is the Chinese characters of the letters themselves.
+    ids is the description sequence. The joiner spelling is what the
+    font expands a commit into; new text does not emit it.
     """
+    del commit  # johab is always the commit. Joiner text stays on to_johab.
     if mode == "johab":
         return encode_syllable_johab(
-            syllable, dual=dual, vertical_tones=vertical_tones, commit=commit
+            syllable, dual=dual, vertical_tones=vertical_tones, commit=True
         )
     if mode == "johab_linear":
         return encode_syllable_johab_linear(

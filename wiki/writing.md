@@ -104,14 +104,14 @@ Two RIME schemas, built by [`rime/tools/build_dicts.py`](../rime/tools/build_dic
 
 | Schema | Commits |
 | --- | --- |
-| `jcz_johab` | A seat when one exists, otherwise letters plus `U+10F056`, then the mirror when the user asked for a wrap. A linear candidate follows |
-| `jcz_johab_ids` | The same keystrokes, emitted as IDS |
+| `jcz_johab` | A seat when one exists, otherwise the packed spelling (first letter, one continuation per later letter, then the tone). A wrap is the radical's selector pair after that. A linear candidate is the letters as Chinese characters |
+| `jcz_johab_ids` | The same keystrokes as linear text: the letters themselves, plus the real radical on that family's side. No ideographic description character |
 
 `v` selects tones: N presses of `v` offers tones N through 8. `x` selects a wrap family: N presses picks family N of the ladder in [`spec/encoding.json`](../spec/encoding.json). Within a family, radicals run thin, then medium, then thick, in file order. The menu comment is the family name. It is not an IDS recipe, because the johab face has no codepoint for ⿰ and that used to draw as a missing-glyph box. Menu order and the key rules are in [rime.md](rime.md).
 
 The typed syllable is the syllable. There is no prefix completion. Phrases and the lettered tables commit seats only.
 
-[`transliterate/`](../transliterate/) is the batch surface: honzi or Latin in, IDS or johab out, through the same encoder.
+[`transliterate/`](../transliterate/) is the batch surface: Honzi or Latin in. `-m johab` writes the composed commit, `-m johab_linear` writes the letters as Chinese characters, and `-m ids` writes the description sequence. All three go through the same encoder.
 
 ## Rendition
 
