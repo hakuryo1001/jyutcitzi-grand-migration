@@ -29,7 +29,7 @@ The map is [`spec/encoding.json`](../spec/encoding.json), edition 2. Nothing is 
 
 `U+100000`–`U+108B52` used to be the retired precomposed-syllable seats. That range is dead: Ext-B mirrors now occupy it. A migrator rewrites old documents through `glyph_id` to johab or IDS. It must not target the `new_cp` column of `old-to-new.tsv`.
 
-## Frozen maps (for a future migrator)
+## Frozen maps
 
 Rescued under [`data/legacy-pua/`](../data/legacy-pua/):
 
@@ -38,10 +38,12 @@ Rescued under [`data/legacy-pua/`](../data/legacy-pua/):
 | `old-to-new.tsv` | `old_cp → new_cp → glyph_id` where `new_cp` is the **retired** precomposed `U+100000+` seat |
 | `conflicts.json` | Known old-map bugs / ambiguous pile-ups |
 
-`glyph_id` is the long-term syllable identity (e.g. letter string + tone). A future `migrate-jcz` tool should rewrite old documents via `glyph_id` to johab or IDS. The `new_cp` column is a retired seat in the dead `U+100000`–`U+108B52` range and is not a font codepoint.
+`glyph_id` is the long-term syllable identity (letter string, a backtick on a unary or syllabic form, then the tone mark). `python -m jczspec.cli migrate` rewrites a legacy code point through that identity to the johab commit, or to IDS with `--ids`. The `new_cp` column is a retired seat in the dead `U+100000`–`U+108B52` range and is not a font codepoint, so the rewriter never emits it.
+
+A code point listed under more than one `glyph_id` in `conflicts.json` is left unchanged. So is a `glyph_id` whose letters are no longer in the inventory (ㄖ, 圭, 亇, ㄦ, and the rest). Both are named in the report. 爻 and 𠄡 are the two aliases that do rewrite, to 乂 and 五.
 
 Goetsu occupancy tables for clash analysis: [`data/goetsu/`](../data/goetsu/).
 
 ## Document migration status
 
-Still deferred — see [later.md](later.md).
+The rewriter is `python -m jczspec.cli migrate`. External corpora and a choice among ambiguous code points are still open — see [later.md](later.md).

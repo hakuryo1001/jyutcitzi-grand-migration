@@ -240,17 +240,8 @@ def to_johab(
     return text
 
 
-def to_johab_linear(
-    parse: SyllableParse,
-    *,
-    wrapped_semanophore: str | tuple[str, str] | None = None,
-) -> str:
-    """Hanzi letters (+ Mn tone) with no joiner and no unary mark.
-
-    Linear orthography is the letters themselves (禾, 円, 乍, …), not SPUA
-    seats and not ⺍. Composed commits stay on to_johab / to_johab_commit.
-    """
-    ch, wrap = _normalize_wrap_arg(wrapped_semanophore)
+def _linear_letters(parse: SyllableParse) -> str:
+    """Hanzi letters and an Mn tone, with the unary mark omitted."""
     chars: list[str] = []
     for a in _block_atoms(parse, wrapped_semanophore=None):
         if a == UNARY_MARK:
@@ -263,10 +254,66 @@ def to_johab_linear(
             chars.append(TONE_MN_FROM_LEGACY.get(a, a))
         else:
             chars.append(a)
-    if ch:
-        # Linear copy-out is the real hanzi. The spatial rule is not stored.
-        chars.append(ch)
     return "".join(chars)
+
+
+def _attach_linear_radical(
+    body: str,
+    wrapped_semanophore: str | tuple[str, str] | None,
+) -> str:
+    """Place one real radical glyph before or after ``body``.
+
+    The side is the radical's dictated slot in ``linear_side``. A caller-supplied
+    slot that is not that slot is refused. The radical is the real character.
+    """
+    ch, wrap = _normalize_wrap_arg(wrapped_semanophore)
+    if not ch:
+        return body
+    from .encoding import linear_side
+    from .wrap_encode import dictated_slot
+
+    slot = dictated_slot(ch)
+    if wrap is not None and wrap != slot:
+        raise ValueError(f"spatial rule for {ch!r} is {slot}, not {wrap}")
+    if slot is None:
+        raise ValueError(f"no spatial rule for {ch!r}")
+    try:
+        side = linear_side(slot)
+    except KeyError as exc:
+        raise ValueError(f"no linear side for slot {slot}") from exc
+    if side == "front":
+        return ch + body
+    return body + ch
+
+
+def to_johab_linear(
+    parse: SyllableParse,
+    *,
+    wrapped_semanophore: str | tuple[str, str] | None = None,
+) -> str:
+    """Hanzi letters (+ Mn tone) with no joiner and no unary mark.
+
+    Linear orthography is the letters themselves (禾, 円, 乍, …), not SPUA
+    seats and not ⺍. A semanophore is the real radical, one full glyph, before
+    the letters or after them. Composed commits stay on to_johab / to_johab_commit.
+    """
+    return _attach_linear_radical(_linear_letters(parse), wrapped_semanophore)
+
+
+def to_johab_linear_span(
+    parses: list[SyllableParse],
+    *,
+    wrapped_semanophore: str | tuple[str, str] | None = None,
+) -> str:
+    """Toneless linear letters of each syllable, then one radical on its side.
+
+    The caller picks one parse per syllable (classical when that parse exists).
+    Tones on the parses are dropped. The radical is placed once for the span.
+    """
+    from dataclasses import replace
+
+    body = "".join(to_johab_linear(replace(parse, tone="")) for parse in parses)
+    return _attach_linear_radical(body, wrapped_semanophore)
 
 
 def to_johab_spelling(

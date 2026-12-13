@@ -26,7 +26,7 @@ Do not promote a picture or a private seat into the recipe.
 | Shared syllable encoder (Jyutping → IDS / johab) | [`jczspec/`](../jczspec/) |
 | Encoding contract (letters, slots, wrapslots) | [`spec/`](../spec/) |
 | Johab font builder (Sans / Serif / PMingLiU) | [`font/`](../font/) |
-| RIME IME (johab + IDS schemas) | [`rime/`](../rime/) |
+| RIME IME (composed johab, and linear characters) | [`rime/`](../rime/) |
 | Transliterate CLI | [`transliterate/`](../transliterate/) |
 | Example texts (johab / transliterate / shape matrix) | [`examples/`](../examples/) |
 | Semanophore radical lists | [`data/semanophores/`](../data/semanophores/) |
@@ -45,7 +45,8 @@ Middle-dot (`·`) “web” orthography is **not** used. The retired precomposed
 7. [pua-migration.md](pua-migration.md) — legacy maps only  
 8. [build.md](build.md) — venv, fonts, RIME, transliterate, tests  
 9. [rime.md](rime.md) / [transliterate.md](transliterate.md) — product surfaces  
-10. [later.md](later.md) — deferred work  
+10. [release.md](release.md) — encoding, font, and RIME version axes  
+11. [later.md](later.md) — deferred work  
 
 ## Pipeline
 

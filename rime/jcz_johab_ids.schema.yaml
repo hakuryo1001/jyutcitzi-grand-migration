@@ -1,12 +1,13 @@
 # Rime schema
 # encoding: utf-8
-# New jyutcitzi IDS schema — candidates are Ideographic Description Sequences.
-# Replaces the old "web" schema. No middle-dot (·) delimiters.
+# IDS schema. The menu and the commit are the letters themselves, plus the
+# real radical character when x selects a family. No ideographic description
+# characters. Replaces the old "web" schema. No middle-dot (·) delimiters.
 
 schema:
   schema_id: jcz_johab_ids
   name: 粵切字 (IDS 互通版)
-  version: "4"
+  version: "5"
 
 engine:
   processors:
@@ -18,10 +19,12 @@ engine:
     - express_editor
   segmentors:
     - ascii_segmentor
+    - lua_segmentor@jcz_favourite_span
     - abc_segmentor
     - punct_segmentor
   translators:
     - punct_translator
+    - lua_translator@jcz_favourites
     - lua_translator@jcz_spell
     - script_translator
   filters:

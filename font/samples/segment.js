@@ -1,9 +1,12 @@
 /**
- * Segment johab decomposed text into atomic squares.
+ * Segment johab text into atomic squares.
  *
- * One square is a closed seat, an open letter+joiner cluster, or either of
- * those plus a wrap tail (joiner + radical + trailing Mn).
- * A variation selector is not part of the square.
+ * One square is a closed seat, a packed spelling (first letter plus
+ * continuation selectors), an older letter+joiner cluster, or any of
+ * those plus a radical pair or a joiner wrap tail.
+ * A Unicode variation selector (U+FE00–U+FE0F) is not part of the square.
+ * Ideographic variation selectors (U+E0100–U+E01EF) are: letter
+ * continuations and the radical pair.
  * The live joiner is U+10F056. U+200D remains an alias.
  * Twin of font/samples/test_segment.py — keep the rules in lockstep.
  */
@@ -72,6 +75,20 @@
     return false;
   }
 
+  function isIvs(ch) {
+    if (!ch) return false;
+    const cp = ch.codePointAt(0);
+    return cp >= 0xe0100 && cp <= 0xe01ef;
+  }
+
+  function consumeIvs(chars, i, buf) {
+    while (i < chars.length && isIvs(chars[i])) {
+      buf += chars[i];
+      i += 1;
+    }
+    return { i, buf };
+  }
+
   function consumeWrapTail(chars, i, buf) {
     if (
       i < chars.length &&
@@ -121,13 +138,14 @@
             i += 2;
             continue;
           }
-          if (MN.has(chars[i])) {
+          if (isIvs(chars[i]) || MN.has(chars[i])) {
             buf += chars[i];
             i += 1;
             continue;
           }
           break;
         }
+        ({ i, buf } = consumeIvs(chars, i, buf));
         ({ i, buf } = consumeWrapTail(chars, i, buf));
         units.push({ type: "square", text: buf });
         continue;
@@ -136,6 +154,7 @@
         let buf = ch;
         i += 1;
         ({ i, buf } = consumeMn(chars, i, buf));
+        ({ i, buf } = consumeIvs(chars, i, buf));
         ({ i, buf } = consumeWrapTail(chars, i, buf));
         ({ i, buf } = consumeMn(chars, i, buf));
         units.push({ type: "square", text: buf });

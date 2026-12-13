@@ -5,7 +5,7 @@ Schemas under [`rime/`](../rime/):
 | Schema | `schema_id` | Output |
 | --- | --- | --- |
 | 粵切字 (Johab 組字版) | `jcz_johab` | Algebraic seat when one exists, otherwise a packed unseated phonetic; a radical is a selector pair; plus linear candidates |
-| 粵切字 (IDS 互通版) | `jcz_johab_ids` | Ideographic Description Sequences |
+| 粵切字 (IDS 互通版) | `jcz_johab_ids` | The same letters as linear johab, and the real radical character when `x` selects a family. No ideographic description characters |
 
 Dual orthographic parses (e.g. `sdwenfs`) stay inside the composed tier. No middle-dot delimiters.
 
@@ -17,7 +17,7 @@ Monosyllables come from `lua_translator@jcz_spell` for the **exact** code typed.
 
 A composed johab candidate is an **algebraic seat** (`U+10B000+`, `to_johab_commit`) whenever the parse is closed-set (classical dual, remaining-axis, nucleus-coda, unary). Tone is an Mn mark appended with no joiner. An unseated syllable (`cc`, `ccc[v]`, `cc[v]ccc`, and the other composites with no seat) is the first letter, one continuation selector per later letter, then the tone, then the radical pair when there is one. The joiner spelling (`U+10F056`) still shapes when it is already in the text. `U+200D` remains a cmap alias. The ranges are [`spec/encoding.json`](../spec/encoding.json).
 
-A wrap is that commit text plus two ideographic variation selectors. The pair names the radical (`亻` is the first pair in [`spec/radical_selectors.json`](../spec/radical_selectors.json)). The font rewrites the pair into the joiner and the radical glyph. Text that still has the joiner and the display mirror (`亻` → `U+F73E6`) keeps shaping. Linear is the hanzi letters themselves (`禾`, `円`, `乍`, …) with no joiner, no `⺍`, never wrapped, and never mirrored. A tone, when present, stays the Mn mark. Export / search uses `to_canonical`.
+A wrap is that commit text plus two ideographic variation selectors. The pair names the radical (`亻` is the first pair in [`spec/radical_selectors.json`](../spec/radical_selectors.json)). The font rewrites the pair into the joiner and the radical glyph. Text that still has the joiner and the display mirror (`亻` → `U+F73E6`) keeps shaping. Linear is the hanzi letters themselves (`禾`, `円`, `乍`, …) with no joiner and no `⺍`. A linear semanophore is the radical's real character, one full glyph, once for the whole string: before the letters or after them. The side is `linear_side` in [`spec/encoding.json`](../spec/encoding.json), taken from that radical's slot. The commit is that character, in that order. A tone on a bare linear row, when present, stays the Mn mark. Export / search uses `to_canonical`.
 
 Seats expand under `ccmp`/`liga`/`rlig` into letters + ZWJ, then the same wrap chains apply. CoreText and HarfBuzz must both shape seat and seat+wrap runs to width 1000 with the carrier last — asserted by `font/tests/shaping/test_coretext.py`.
 
@@ -36,6 +36,8 @@ Live IME joiner is the dedicated SPUA seat (`jcz.J`). `U+200D` stays a cmap alia
 ## Menu order
 
 `v` is the only tone key. **N** `v`s means tones **N–8** (tone N first). No `v` means no tone marks. **N** `x`s pick wrap family **N** in `data/semanophores/all.json` order. `q` is not a tone. What is on top is exactly the syllable typed (`sdw` is the `sdw` block, not a longer word that starts with those letters). No prefix completion, no 1- or 2-letter abbreviation.
+
+Rows in [`rime/jcz_johab.favourites.dict.yaml`](../rime/jcz_johab.favourites.dict.yaml) whose code is those exact keys sit in front of the tiers below. A code may be several syllables written together, and each row is one spelling of that code. `gigat` is the first: the bare seats for `gi` and `gat`, those seats with 言, then the linear spelling 言丩子言丩乜. File order is menu order. Both schemas use it.
 
 | Keys | Order |
 | --- | --- |
@@ -64,16 +66,26 @@ Live IME joiner is the dedicated SPUA seat (`jcz.J`). `U+200D` stays a cmap alia
 
 Within a family, radicals run thin → medium → thick in file order.
 
+Linear placement of that same family (`linear_side`):
+
+| Side | Families |
+| --- | --- |
+| Front, before the letters | s-left, s-top, s-top-left-cover, s-bottom-left-support, s-surrounding, s-cap |
+| End, after the letters | s-right, s-bottom, s-top-right-cover |
+
+`ei'ai'i'samx` is one linear string. The apostrophe joins the syllables, and the trailing `x`s pick one family for the whole string. 亻 (`s-left`) sits at the front. 人 is an `s-bottom` radical, so that character sits at the end. The phrase stays a row of full glyphs. The IDS schema does the same for one syllable and does not join an apostrophe span.
+
 Tiers, when the keys call for them:
 
-1. Composed jyutcitzi with semanophore (only when `1 ≤ n_x ≤ #families`). Classical-dual wraps first.
-2. Composed jyutcitzi (toneless, or tones N–8 once `v` is typed). Classical dual first.
-3. Linear jyutcitzi — always, toneless, never wrapped, after the composed tiers.
-4. Honzi — always last.
+1. Favourites whose code is the exact keys (`jcz_favourites`).
+2. Composed jyutcitzi with semanophore (only when `1 ≤ n_x ≤ #families`). Classical-dual wraps first.
+3. Composed jyutcitzi (toneless, or tones N–8 once `v` is typed). Classical dual first.
+4. Linear jyutcitzi — always, toneless, after the composed tiers. When `1 ≤ n_x ≤ #families`, each radical of that family is a full glyph on the family's side, then the bare linear row. More `x`s than families leaves the bare linear row only.
+5. Honzi — always last.
 
-Without `x`, tier 1 is skipped and the classical dual is still candidate 1.
+Without `x`, the wrap tier is skipped. With no favourites row for those keys, the classical dual is candidate 1.
 
-Phrases and lettered tables stay composed-only (seats). The IDS schema uses the same key rules and emits IDS instead of the johab commit.
+Phrases and lettered tables stay composed-only (seats). The IDS schema uses the same key rules. Its candidates are the letters, with the real radical character before or after them when `x` selects a family. It does not commit an ideographic description character.
 
 ## Install
 
@@ -85,7 +97,7 @@ Phrases and lettered tables stay composed-only (seats). The IDS schema uses the 
 python rime/tools/install_macos_rime.py
 ```
 
-That copies every `jcz_*.yaml` and `lua/jcz_wrap_*.lua`, merges schema ids / Squirrel faces into existing custom files (never replaces classical `jyutcitzi_*` or overwrites the sample customs blindly), and runs `rime_deployer --build`. See [`rime/README.md`](../rime/README.md).
+That copies every `jcz_*.yaml` and the johab Lua modules under `rime/lua/`, merges schema ids / Squirrel faces into existing custom files (never replaces classical `jyutcitzi_*` or overwrites the sample customs blindly), and runs `rime_deployer --build`. See [`rime/README.md`](../rime/README.md).
 
 The sample [`default.custom.yaml`](../rime/default.custom.yaml) lists johab, IDS, then `jyut6ping3` for a johab-only install. Live classical-plus-johab folders must use the installer merge, not a copy of that sample.
 

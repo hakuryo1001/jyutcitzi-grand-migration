@@ -1,4 +1,4 @@
-"""CLI: write-letters | enumerate-slots | enumerate-wraps | analytics-semanophores."""
+"""CLI: write-letters | enumerate-slots | enumerate-wraps | migrate | analytics-semanophores."""
 
 from __future__ import annotations
 
@@ -368,6 +368,23 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_migrate(args: argparse.Namespace) -> int:
+    from .migrate import format_report, migrate
+
+    if args.path:
+        data = Path(args.path).read_text(encoding="utf-8")
+    else:
+        data = sys.stdin.read()
+    out, items = migrate(data, ids=args.ids)
+    sys.stdout.write(out)
+    report = format_report(items)
+    if args.report:
+        Path(args.report).write_text(report, encoding="utf-8")
+    elif report:
+        sys.stderr.write(report)
+    return 0
+
+
 def cmd_analytics_semanophores(_: argparse.Namespace) -> int:
     from .semanophore_analytics import format_condensed_report, write_analytics
 
@@ -394,6 +411,14 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("analytics-semanophores").set_defaults(
         func=cmd_analytics_semanophores
     )
+    p_mig = sub.add_parser(
+        "migrate",
+        help="rewrite legacy private-use Jyutcitzi to the live commit",
+    )
+    p_mig.add_argument("path", nargs="?", default=None, help="UTF-8 file; default stdin")
+    p_mig.add_argument("--ids", action="store_true", help="emit IDS instead of johab")
+    p_mig.add_argument("--report", default=None, help="write unconverted rows here")
+    p_mig.set_defaults(func=cmd_migrate)
     args = ap.parse_args(argv)
     return args.func(args)
 

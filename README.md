@@ -232,8 +232,8 @@ The writing system and the input method are **[wiki/writing.md](wiki/writing.md)
 | [`jczspec/`](jczspec/) | Shared Jyutping → IDS / johab encoder |
 | [`spec/`](spec/) | Edition-1 codepoint map, letters, seats, slots, wrapslots |
 | [`font/`](font/) | Johab OpenType fonts (Sans / Serif / PMingLiU) |
-| [`rime/`](rime/) | IME schemas (johab + IDS) |
-| [`transliterate/`](transliterate/) | Honzi/Latin → jyutcitzi CLI |
+| [`rime/`](rime/) | IME schemas (composed johab commit, and linear Chinese characters) |
+| [`transliterate/`](transliterate/) | Honzi/Latin → johab commit, linear characters, or IDS |
 | [`examples/`](examples/) | Human-facing sample texts (johab, transliterate, shape matrix) |
 | [`data/semanophores/`](data/semanophores/) | Combining radical lists |
 | [`data/legacy-pua/`](data/legacy-pua/) | Old→retired-seat map for a future migrator |

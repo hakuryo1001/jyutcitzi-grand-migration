@@ -2,7 +2,7 @@
 -- Semanophore wrap_families for jcz_spell (N x's → family N).
 local M = {}
 M.wrap_families = {
-  {wrap="s-left", idc="⿰", items={
+  {wrap="s-left", idc="⿰", side="front", items={
     {char="\u{4EBB}", display="\u{F73E6}", vs="\u{E0100}\u{E013E}", wrap="s-left", idc="\u{2FF0}"},
     {char="\u{51AB}", display="\u{F76D6}", vs="\u{E0100}\u{E015C}", wrap="s-left", idc="\u{2FF0}"},
     {char="\u{5FC4}", display="\u{F84EF}", vs="\u{E0100}\u{E01BF}", wrap="s-left", idc="\u{2FF0}"},
@@ -187,7 +187,7 @@ M.wrap_families = {
     {char="\u{9F52}", display="\u{FC47D}", vs="\u{E0101}\u{E0186}", wrap="s-left", idc="\u{2FF0}"},
     {char="\u{9F9C}", display="\u{FC4C7}", vs="\u{E0101}\u{E0187}", wrap="s-left", idc="\u{2FF0}"},
   }},
-  {wrap="s-right", idc="⿰", items={
+  {wrap="s-right", idc="⿰", side="end", items={
     {char="\u{5202}", display="\u{F772D}", vs="\u{E0100}\u{E0164}", wrap="s-right", idc="\u{2FF0}"},
     {char="\u{5369}", display="\u{F7894}", vs="\u{E0100}\u{E0176}", wrap="s-right", idc="\u{2FF0}"},
     {char="\u{4E5A}", display="\u{F7385}", vs="\u{E0100}\u{E012E}", wrap="s-right", idc="\u{2FF0}"},
@@ -273,13 +273,12 @@ M.wrap_families = {
     {char="\u{96DA}", display="\u{FBC05}", vs="\u{E0101}\u{E0168}", wrap="s-right", idc="\u{2FF0}"},
     {char="\u{51FF}", display="\u{F772A}", vs="\u{E0100}\u{E0161}", wrap="s-right", idc="\u{2FF0}"},
   }},
-  {wrap="s-top", idc="⿱", items={
+  {wrap="s-top", idc="⿱", side="front", items={
     {char="\u{5196}", display="\u{F76C1}", vs="\u{E0100}\u{E015B}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{5B80}", display="\u{F80AB}", vs="\u{E0100}\u{E019D}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{34C1}", display="\u{FC5EC}", vs="\u{E0100}\u{E010A}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{722B}", display="\u{F9756}", vs="\u{E0100}\u{E01EA}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{8279}", display="\u{FA7A4}", vs="\u{E0101}\u{E013C}", wrap="s-top", idc="\u{2FF1}"},
-    {char="\u{9FB7}", display="\u{FC4E2}", vs="\u{E0101}\u{E018A}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{25AD7}", display="\u{105AD7}", vs="\u{E0101}\u{E0197}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{201A2}", display="\u{1001A2}", vs="\u{E0101}\u{E0190}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{4EBC}", display="\u{F73E7}", vs="\u{E0100}\u{E013F}", wrap="s-top", idc="\u{2FF1}"},
@@ -290,7 +289,6 @@ M.wrap_families = {
     {char="\u{9FB6}", display="\u{FC4E1}", vs="\u{E0101}\u{E0189}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{7676}", display="\u{F9BA1}", vs="\u{E0101}\u{E0112}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{2EB7}", display="\u{FDF22}", vs="\u{E0100}\u{E0101}", wrap="s-top", idc="\u{2FF1}"},
-    {char="\u{2EBB}", display="\u{FDF26}", vs="\u{E0100}\u{E0102}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{20AD3}", display="\u{100AD3}", vs="\u{E0101}\u{E0191}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{4E04}", display="\u{F732F}", vs="\u{E0100}\u{E0117}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{58EB}", display="\u{F7E16}", vs="\u{E0100}\u{E0194}", wrap="s-top", idc="\u{2FF1}"},
@@ -308,7 +306,7 @@ M.wrap_families = {
     {char="\u{975E}", display="\u{FBC89}", vs="\u{E0101}\u{E016C}", wrap="s-top", idc="\u{2FF1}"},
     {char="\u{9ADF}", display="\u{FC00A}", vs="\u{E0101}\u{E0178}", wrap="s-top", idc="\u{2FF1}"},
   }},
-  {wrap="s-bottom", idc="⿱", items={
+  {wrap="s-bottom", idc="⿱", side="end", items={
     {char="\u{4E00}", display="\u{F732B}", vs="\u{E0100}\u{E0115}", wrap="s-bottom", idc="\u{2FF1}"},
     {char="\u{4E03}", display="\u{F732E}", vs="\u{E0100}\u{E0116}", wrap="s-bottom", idc="\u{2FF1}"},
     {char="\u{4E5D}", display="\u{F7388}", vs="\u{E0100}\u{E012F}", wrap="s-bottom", idc="\u{2FF1}"},
@@ -396,23 +394,23 @@ M.wrap_families = {
     {char="\u{4E9E}", display="\u{F73C9}", vs="\u{E0100}\u{E0137}", wrap="s-bottom", idc="\u{2FF1}"},
     {char="\u{3005}", display="\u{FE250}", vs="\u{E0100}\u{E0104}", wrap="s-bottom", idc="\u{2FF1}"},
   }},
-  {wrap="s-surrounding", idc="⿴", items={
+  {wrap="s-surrounding", idc="⿴", side="front", items={
     {char="\u{56D7}", display="\u{F7C02}", vs="\u{E0100}\u{E018C}", wrap="s-surrounding", idc="\u{2FF4}"},
   }},
-  {wrap="s-cap", idc="⿵", items={
+  {wrap="s-cap", idc="⿵", side="front", items={
     {char="\u{5182}", display="\u{F76AD}", vs="\u{E0100}\u{E0154}", wrap="s-cap", idc="\u{2FF5}"},
     {char="\u{9580}", display="\u{FBAAB}", vs="\u{E0101}\u{E0161}", wrap="s-cap", idc="\u{2FF5}"},
     {char="\u{9B25}", display="\u{FC050}", vs="\u{E0101}\u{E0179}", wrap="s-cap", idc="\u{2FF5}"},
   }},
-  {wrap="s-top-left-cover", idc="⿸", items={
+  {wrap="s-top-left-cover", idc="⿸", side="front", items={
     {char="\u{5382}", display="\u{F78AD}", vs="\u{E0100}\u{E0178}", wrap="s-top-left-cover", idc="\u{2FF8}"},
     {char="\u{5E7F}", display="\u{F83AA}", vs="\u{E0100}\u{E01B4}", wrap="s-top-left-cover", idc="\u{2FF8}"},
     {char="\u{7592}", display="\u{F9ABD}", vs="\u{E0101}\u{E0111}", wrap="s-top-left-cover", idc="\u{2FF8}"},
   }},
-  {wrap="s-top-right-cover", idc="⿹", items={
+  {wrap="s-top-right-cover", idc="⿹", side="end", items={
     {char="\u{6C14}", display="\u{F913F}", vs="\u{E0100}\u{E01E1}", wrap="s-top-right-cover", idc="\u{2FF9}"},
   }},
-  {wrap="s-bottom-left-support", idc="⿺", items={
+  {wrap="s-bottom-left-support", idc="⿺", side="front", items={
     {char="\u{8FB6}", display="\u{FB4E1}", vs="\u{E0101}\u{E0156}", wrap="s-bottom-left-support", idc="\u{2FFA}"},
     {char="\u{5EF4}", display="\u{F841F}", vs="\u{E0100}\u{E01B6}", wrap="s-bottom-left-support", idc="\u{2FFA}"},
   }},
@@ -690,7 +688,6 @@ M.wraps = {
   {char="\u{34C1}", display="\u{FC5EC}", vs="\u{E0100}\u{E010A}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{722B}", display="\u{F9756}", vs="\u{E0100}\u{E01EA}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{8279}", display="\u{FA7A4}", vs="\u{E0101}\u{E013C}", wrap="s-top", idc="\u{2FF1}"},
-  {char="\u{9FB7}", display="\u{FC4E2}", vs="\u{E0101}\u{E018A}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{25AD7}", display="\u{105AD7}", vs="\u{E0101}\u{E0197}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{201A2}", display="\u{1001A2}", vs="\u{E0101}\u{E0190}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{4EBC}", display="\u{F73E7}", vs="\u{E0100}\u{E013F}", wrap="s-top", idc="\u{2FF1}"},
@@ -701,7 +698,6 @@ M.wraps = {
   {char="\u{9FB6}", display="\u{FC4E1}", vs="\u{E0101}\u{E0189}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{7676}", display="\u{F9BA1}", vs="\u{E0101}\u{E0112}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{2EB7}", display="\u{FDF22}", vs="\u{E0100}\u{E0101}", wrap="s-top", idc="\u{2FF1}"},
-  {char="\u{2EBB}", display="\u{FDF26}", vs="\u{E0100}\u{E0102}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{20AD3}", display="\u{100AD3}", vs="\u{E0101}\u{E0191}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{4E04}", display="\u{F732F}", vs="\u{E0100}\u{E0117}", wrap="s-top", idc="\u{2FF1}"},
   {char="\u{58EB}", display="\u{F7E16}", vs="\u{E0100}\u{E0194}", wrap="s-top", idc="\u{2FF1}"},

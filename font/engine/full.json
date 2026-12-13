@@ -1,5 +1,5 @@
 {
-  "description": "Full phonetic johab inventory; 396 semanophores. Placement is font data, not a variation selector.",
+  "description": "Full phonetic johab inventory; 394 semanophores. Placement is font data, not a variation selector.",
   "consonants": [
     "比",
     "并",
@@ -93,13 +93,6 @@
     {
       "char": "⺷",
       "cp": 11959,
-      "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
-      "char": "⺻",
-      "cp": 11963,
       "wrap": "s-top",
       "vs_cp": null,
       "is_default": true
@@ -2730,13 +2723,6 @@
       "is_default": true
     },
     {
-      "char": "龷",
-      "cp": 40887,
-      "wrap": "s-top",
-      "vs_cp": null,
-      "is_default": true
-    },
-    {
       "char": "龹",
       "cp": 40889,
       "wrap": "s-top",
@@ -2882,12 +2868,14 @@
     "source-han-sans-regular": {
       "family": "Jyutcitzi Johab Sans",
       "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
+      "hanzi_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Regular/SourceHanSansHK-Regular.otf",
       "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/chars",
       "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/special"
     },
     "source-han-serif-regular": {
       "family": "Jyutcitzi Johab Serif",
       "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/SourceHanSerifTW-Regular.otf",
+      "hanzi_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/SourceHanSerifTW-Regular.otf",
       "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/chars",
       "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/special",
       "peer_base": "pmingliu",
@@ -2896,10 +2884,27 @@
     "pmingliu": {
       "family": "Jyutcitzi Johab PMingLiU",
       "letter_source": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/PMingLiU-Regular.ttf",
+      "hanzi_source": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/PMingLiU-Regular.ttf",
       "chars_dir": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/chars",
       "special_dir": "old-code/jyutcitzi-code/font/fonts/PMingLiU/Regular/special",
       "peer_base": "source-han-serif-regular",
       "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf"
+    },
+    "babelstone-han": {
+      "family": "Jyutcitzi Johab BabelStone",
+      "letter_source": "$BABELSTONE",
+      "hanzi_source": "$BABELSTONE",
+      "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/chars",
+      "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/special",
+      "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf"
+    },
+    "tw-kai": {
+      "family": "Jyutcitzi Johab Kai",
+      "letter_source": "$TWKAI",
+      "hanzi_source": "$TWKAI",
+      "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/chars",
+      "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/special",
+      "fallback_font": "$BABELSTONE"
     }
   }
 }

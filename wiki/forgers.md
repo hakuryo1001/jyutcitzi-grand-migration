@@ -6,7 +6,7 @@ How a later foundry adds, moves, or drops a radical, what that does to text alre
 
 Refilled from `data/semanophores/all.json`, the encoder, and each face's `glyphs.json` and `designed.json`.
 
-**396** radicals, **396** placements, **9** slots. The experimental queue holds **19** more, and they are not drawn.
+**394** radicals, **394** placements, **9** slots. The experimental queue holds **19** more, and they are not drawn.
 
 Starting shares, before a face stores its own chip: thin 1:3, medium 1:2, thick 1:1.
 
@@ -14,7 +14,7 @@ Starting shares, before a face stores its own chip: thin 1:3, medium 1:2, thick 
 | --- | --- | ---: | ---: | ---: |
 | s-left | ⿰ | 16 | 82 | 85 |
 | s-right | ⿰ | 2 | 19 | 63 |
-| s-top | ⿱ | 7 | 11 | 15 |
+| s-top | ⿱ | 6 | 10 | 15 |
 | s-bottom | ⿱ | 11 | 1 | 74 |
 | s-surrounding | ⿴ | 1 (one list) |  |  |
 | s-cap | ⿵ | 1 | 0 | 2 |
@@ -24,7 +24,7 @@ Starting shares, before a face stores its own chip: thin 1:3, medium 1:2, thick 
 
 ### 言
 
-言 is s-left, medium, under ⿰. Mirror `U+FAF2B`. The commit for `baa` is `U+10B000 U+E0101 U+E0149`.
+言 is s-left, medium, under ⿰. Mirror `U+FAF2B`. The commit for `baa` is `U+10B000 U+E0101 U+E0149`. The reader draws `U+10F000 U+10F056 U+10F014 U+10F056 U+FAF2B`, the joiner spelling, because XeTeX consumes the variation selectors before the pair rule runs.
 
 IDS export: `⿰言⿱比乍`. Import strips the structure characters and leaves `言比乍`.
 

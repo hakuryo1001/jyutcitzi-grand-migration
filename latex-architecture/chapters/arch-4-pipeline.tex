@@ -1,0 +1,102 @@
+\chapter{From a keystroke to a square}
+\addcontentsline{toc}{chapter}{From a keystroke to a square}
+
+The shaper substitutes. It does not place. Everything in the previous chapter has already been cut into glyphs. This chapter is the order in which those glyphs are chosen, for one syllable.
+
+\section*{What gets committed}
+\addcontentsline{toc}{section}{What gets committed}
+
+The typed syllable is the syllable. There is no prefix completion. \texttt{v} chooses tones: \(N\) presses offers tones \(N\) through 8. \texttt{x} chooses a wrap family: one press is the left slot, and further presses walk the families in a fixed order that only grows at the end. Inside a family the radicals run thin, then medium, then thick.
+
+Take \emph{baa1} with the person radical, which is one press of \texttt{x} and the thin class.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[sidestage] (keys) {keys\\[2pt]\footnotesize \texttt{baa}, tone 1, one \texttt{x}};
+  \node[sidestage, right=of keys] (text) {commit text\\[2pt]\footnotesize seat, tone, selectors};
+  \node[sidestage, below=of keys] (sub) {substitution\\[2pt]\footnotesize the seat becomes letters,\\ the letters become regions};
+  \node[sidestage, right=of sub] (sq) {one square\\[2pt]\footnotesize the carrier is one em};
+  \draw[flow] (keys) -- (text);
+  \draw[flow] (text) -- (sq);
+  \draw[flow] (keys) -- (sub);
+  \draw[flow] (sub) -- (sq);
+\end{tikzpicture}
+
+\vspace{0.8em}
+\begin{cellpic}[3.2]
+  \cellglyph{\X{exToneWrap}}
+  \cellframe
+\end{cellpic}
+\end{center}
+\figcap{The same commit, drawn. The seat was empty. Two selectors named 亻. The square is what the substitution produced.}
+
+A closed syllable with no radical is only the seat, plus the tone if there is one. An unseated syllable, such as three consonants or \emph{strengths}, has no seat. It is the first letter and one selector per later letter, then the tone. A wrap is those same bytes plus two selectors for the radical. The radical is not a second character.
+
+\section*{Why the commit is one character}
+\addcontentsline{toc}{section}{Why the commit is one character}
+
+The joiner spelling already drew one square. It was several characters. Backspace deleted the radical, or one letter, and left a joiner that the next syllable could join. Private-use letters do not form a grapheme, so joining them with an invisible character never made them one keystroke. A mirror is a second character, which is why the radical went first.
+
+A seat already makes each of the eight closed shapes one character. The other twenty-seven shapes do not fit in the seat block. A selector extends the character it follows, and it is not a Chinese character, so the cascade does not paint it at full size. The font then expands it, and the ink is the johab square it always was.
+
+On macOS the whole square is one character. One Backspace deletes it, copy takes all of it, and the next syllable does not fuse into it. That was measured for all twenty-seven unseated shapes, tones 0 through 8, with no radical and with every radical. The ink matches the joiner spelling, because the first substitutions rewrite a letter selector to the joiner plus that letter, and a radical pair to the joiner plus the radical glyph.
+
+Text already stored as a joiner plus a mirror still loses the radical on the first Backspace. An application that deletes one code point per key still splits a selector sequence. A preview that does not run the substitution draws the pieces in a row.
+
+The linear candidate is the other register. It is the Chinese characters of the letters themselves, with no joiner, no ⺍, and no selectors. Composed Jyutcitzi is the johab commit. Ordinary Chinese words, when the input method offers them, come last.
+
+\section*{The order of the substitutions}
+\addcontentsline{toc}{section}{The order of the substitutions}
+
+The rules are stored three times, because applications do not agree on which substitution list they run. Inside each list the order is the order that keeps a short rule from eating a long one.
+
+\begin{enumerate}[leftmargin=1.4em, itemsep=0.45em]
+\item The selectors are rewritten, before anything else. A letter selector becomes the joiner plus that letter. A radical pair becomes the joiner plus the radical glyph. A selector left on its own draws nothing. After this step the commit is the joiner spelling the rest of the rules were written for.
+\item The seat expands. A toneful seat expands first, so the tone is not swallowed, and a toneless seat expands second. After this step a seat and a spelling are the same sequence of letters and joiners.
+\item Long patterns before short ones. A cluster is recognised before a stack, a stack of three before a stack of two, then a remaining-axis square, then a unary, then a wrap. Each letter is replaced in place by the glyph for its region. The radical glyph is replaced by its placed form, which is the carrier.
+\item A letter plus a tone, with no joiner, comes last, and only when a radical does not follow. The joiner is invisible to some shapers, and an earlier rule of this kind used to treat a wrapped square as a bare letter plus a tone.
+\item A bare toneless dual may become one precomposed glyph, the two region-glyphs drawn as a single outline. That is a cache for the pairs people type all day. The cache refuses a tone, a remaining-axis form, and a wrap, so it cannot eat them. Those stay a sequence of overlaid glyphs.
+\end{enumerate}
+
+The joiner is in the sequence and has no width. Both the dedicated joiner and the older zero-width joiner point at that same empty glyph, so text written the old way still shapes.
+
+\section*{Who carries the em}
+\addcontentsline{toc}{section}{Who carries the em}
+
+The pictures below are the pen, not a second placement. A filled block is a glyph with advance 1000. An open block is a glyph with advance 0. The cursor ends at the right of the filled block, which is one em from where the square started.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm, y=0.55cm, every node/.style={font=\scriptsize}]
+  % unwrapped
+  \node[anchor=east] at (-0.15,2) {unwrapped};
+  \draw (0,1.7) rectangle (1,2.3);
+  \node at (0.5,2) {比};
+  \draw[fill=black!12] (1,1.7) rectangle (2,2.3);
+  \node at (1.5,2) {乍};
+  \node[anchor=west] at (2.15,2) {carrier};
+  % toned
+  \node[anchor=east] at (-0.15,1) {toned};
+  \draw (0,0.7) rectangle (1,1.3);
+  \node at (0.5,1) {比};
+  \draw[fill=black!12] (1,0.7) rectangle (2,1.3);
+  \node at (1.5,1) {乍};
+  \draw (2,0.7) rectangle (2.7,1.3);
+  \node at (2.35,1) {tone};
+  \node[anchor=west] at (2.85,1) {width 0, ink shifted};
+  % wrapped
+  \node[anchor=east] at (-0.15,0) {wrapped};
+  \draw (0,-0.3) rectangle (0.7,0.3);
+  \node at (0.35,0) {tone};
+  \draw (0.7,-0.3) rectangle (1.4,0.3);
+  \node at (1.05,0) {比};
+  \draw (1.4,-0.3) rectangle (2.1,0.3);
+  \node at (1.75,0) {乍};
+  \draw[fill=black!12] (2.1,-0.3) rectangle (3.1,0.3);
+  \node at (2.6,0) {亻};
+\end{tikzpicture}
+\end{center}
+\figcap{The filled block is the only glyph with a width. Unwrapped, it is the last letter, and a tone may follow it at width 0. Wrapped, every letter and the tone have width 0, and the radical is the carrier.}
+
+Anything else after the carrier would add a second width, and the cursor would split the square. Mark positioning and kerning are turned off, on purpose, by giving the font an empty positioning rule. Engines that invent a position for a combining mark do so only when no such rule exists. The empty rule is what keeps the tone where the compiler put it.
+
+A terminal, a document editor that does not run the substitution, or a TeX engine without it, draws the atoms in a row. The square exists where the substitution runs. A PDF such as this one is the other kind of artifact: the export embeds the glyphs that were chosen, and copying a square back out may not rebuild the commit text.

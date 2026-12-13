@@ -3,20 +3,74 @@
   "family": "Source Han Sans",
   "weight": "Regular",
   "letter_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
+  "hanzi_source": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Regular/SourceHanSansHK-Regular.otf",
+  "hanzi_source_note": "Regional HK file, including HKSCS. The HWHC letter source is already at the glyf ceiling and is not the hanzi donor.",
   "backend": "outline",
   "licence": "SIL OFL 1.1",
   "redistributable": true,
   "reference": true,
   "outlines_usable": true,
+  "master_region": "hwhc",
+  "weight_masters": [
+    {
+      "weight": "ExtraLight",
+      "region": "hk",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/ExtraLight/SourceHanSansHK-ExtraLight.otf",
+      "stem_v": 29.0,
+      "stem_h": 29.0
+    },
+    {
+      "weight": "Light",
+      "region": "hk",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Light/SourceHanSansHK-Light.otf",
+      "stem_v": 49.0,
+      "stem_h": 48.0
+    },
+    {
+      "weight": "Normal",
+      "region": "hk",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Normal/SourceHanSansHK-Normal.otf",
+      "stem_v": 69.0,
+      "stem_h": 67.0
+    },
+    {
+      "weight": "Medium",
+      "region": "hk",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Medium/SourceHanSansHK-Medium.otf",
+      "stem_v": 97.5,
+      "stem_h": 94.5
+    },
+    {
+      "weight": "Bold",
+      "region": "hk",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Bold/SourceHanSansHK-Bold.otf",
+      "stem_v": 125.38,
+      "stem_h": 121.5
+    },
+    {
+      "weight": "Heavy",
+      "region": "hk",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHC/Heavy/SourceHanSansHK-Heavy.otf",
+      "stem_v": 153.81,
+      "stem_h": 147.83
+    },
+    {
+      "weight": "Bold",
+      "region": "hwhc",
+      "path": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Bold/SourceHanSansHWHC-Bold.otf",
+      "stem_v": 125.38,
+      "stem_h": 121.5
+    }
+  ],
   "sha256": "c95f5e723c73151be45f9ae240415fba102568280ba4c753f491617ed3851ec3",
   "measured_profile": {
-    "stem_h": null,
-    "stem_v": null,
+    "stem_h": 74.59,
+    "stem_v": 76.75,
     "face_ratio": null,
     "centre": null,
     "baseline": null,
-    "contrast": null,
-    "note": "filled by lab after E1"
+    "contrast": 1.029,
+    "note": "stem_v / stem_h from font/build/stems.py (axis scan, n_v=10 n_h=10)"
   },
   "glyph_count": 65535,
   "flavor": "CFF",

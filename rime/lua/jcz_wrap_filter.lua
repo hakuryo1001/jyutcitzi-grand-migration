@@ -1,6 +1,8 @@
--- Reorder syllable-menu candidates from jcz_spell + script_translator.
--- With wraps: wraps → composed → linear → honzi.
--- Without wraps: composed → linear → honzi.
+-- Reorder syllable-menu candidates from jcz_favourites + jcz_spell + script_translator.
+-- Favourites (exact code in jcz_johab.favourites.dict.yaml) come first.
+-- With wraps: favourites → wraps → composed → linear → honzi.
+-- Without wraps: favourites → composed → linear → honzi.
+-- A favourites row wins dedupe over a later copy of the same text.
 -- A jcz_spell / jcz_wrap / jcz_linear candidate wins dedupe over a dictionary
 -- row with the same text. Drops dictionary jyutcitzi when jcz_spell ran.
 -- Wired as: lua_filter@jcz_wrap_filter in jcz_johab / jcz_johab_ids schemas.
@@ -90,37 +92,85 @@ local function is_jcz_type(typ)
   return typ == "jcz_spell" or typ == "jcz_wrap" or typ == "jcz_linear"
 end
 
+-- U+2FF0–U+2FFB are not in the johab face, so they draw as a dotted box.
+local function strip_idc(text)
+  if not text or text == "" or not utf8 or not utf8.codes then
+    return text
+  end
+  local parts = {}
+  local dropped = false
+  for _, cp in utf8.codes(text) do
+    if cp >= 0x2FF0 and cp <= 0x2FFB then
+      dropped = true
+    else
+      parts[#parts + 1] = utf8.char(cp)
+    end
+  end
+  if not dropped then
+    return text
+  end
+  return table.concat(parts)
+end
+
+local function retarget(cand, text)
+  if text == cand.text then
+    return cand
+  end
+  return Candidate(
+    cand.type or "",
+    cand.start or 0,
+    cand._end or 0,
+    text,
+    cand.comment or ""
+  )
+end
+
 local function filter(input, env)
   local chosen = {}
   local order = {}
+  local spell_active = false
 
-  for cand in input:iter() do
-    local text = cand.text
-    if text then
+  for original in input:iter() do
+    local raw = original.text
+    local text = strip_idc(raw)
+    local cand = retarget(original, text)
+    if raw then
       local typ = cand.type or ""
       local is_jcz = is_jcz_type(typ)
+      local pinned = typ == "jcz_favourite"
+      if typ == "jcz_spell" then
+        spell_active = true
+      end
       local prev = chosen[text]
       if not prev then
-        chosen[text] = { cand = cand, is_jcz = is_jcz }
+        chosen[text] = { cand = cand, is_jcz = is_jcz, raw = raw, pinned = pinned }
         order[#order + 1] = text
+      elseif prev.pinned then
+        -- The favourites table stays ahead of a later copy of the same text.
+      elseif pinned then
+        chosen[text] = { cand = cand, is_jcz = false, raw = raw, pinned = true }
       elseif is_jcz and not prev.is_jcz then
-        chosen[text] = { cand = cand, is_jcz = true }
+        chosen[text] = { cand = cand, is_jcz = true, raw = raw, pinned = false }
       end
     end
   end
 
+  local favourites = {}
   local composed = {}
   local wraps_plain = {}
   local wraps_toned = {}
   local linear = {}
   local dict_jcz = {}
   local other = {}
-  local spell_active = false
 
   for _, text in ipairs(order) do
-    local cand = chosen[text].cand
+    local entry = chosen[text]
+    local cand = entry.cand
     local typ = cand.type or ""
-    if typ == "jcz_linear" then
+    local raw = entry.raw or text
+    if typ == "jcz_favourite" then
+      favourites[#favourites + 1] = cand
+    elseif typ == "jcz_linear" then
       linear[#linear + 1] = cand
     elseif typ == "jcz_wrap" then
       if has_tone_mark(text) then
@@ -131,13 +181,16 @@ local function filter(input, env)
     elseif typ == "jcz_spell" then
       spell_active = true
       composed[#composed + 1] = cand
-    elseif is_jyutcitzi(text) then
+    elseif is_jyutcitzi(raw) then
       dict_jcz[#dict_jcz + 1] = cand
     else
       other[#other + 1] = cand
     end
   end
 
+  for _, c in ipairs(favourites) do
+    yield(c)
+  end
   -- x present: wraps first (classical-dual wraps already lead in translator).
   if #wraps_plain > 0 or #wraps_toned > 0 then
     for _, c in ipairs(wraps_plain) do

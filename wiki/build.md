@@ -29,13 +29,16 @@ Writes [`spec/letters.json`](../spec/letters.json), [`spec/slots.json`](../spec/
 ```bash
 PYTHONPATH=font python font/build/audit_bases.py
 PYTHONPATH=font python font/build/budget.py
-PYTHONPATH=font python font/build/compile_real.py          # Sans + Serif + PMingLiU
+PYTHONPATH=font python font/build/compile_real.py          # Sans, Serif, PMingLiU, BabelStone, TW-Kai
+PYTHONPATH=font python font/build/stems.py --write      # remeasure stroke stems after a host change
 PYTHONPATH=font python font/samples/build_samples.py   # → examples/johab* + samples/demo-data.json
 PYTHONPATH=font python font/tests/shaping/test_full.py
 PYTHONPATH=font python font/tests/roundtrip/test_johab_roundtrip.py
 ```
 
-Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored). Dist names are `JyutcitziJohabSans-Regular.ttf`, `JyutcitziJohabSerif-Regular.ttf`, `JyutcitziJohabPmingliu-Regular.ttf` (not a shared `JyutcitziJohab-Regular.ttf`).
+Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored). Dist names are `JyutcitziJohabSans-Regular.ttf`, `JyutcitziJohabSerif-Regular.ttf`, `JyutcitziJohabPmingliu-Regular.ttf`, `JyutcitziJohabBabelstone-Regular.ttf`, and `JyutcitziJohabKai-Regular.ttf`.
+
+BabelStone Han is not in the repo. Install `BabelStoneHan.ttf` in `~/Library/Fonts` (the compiler resolves `$BABELSTONE`). 全字庫正楷體 is not vendored either. Download [Fonts_Kai.zip](https://data.cns11643.gov.tw/opendata/Fonts_Kai.zip) and install `TW-Kai.ttf` (older packs name it `TW-Kai-98_1.ttf`) in `~/Library/Fonts` (resolved as `$TWKAI`). The licence is the Taiwan Open Government Data License, version 1, or SIL OFL 1.1 — pick one. A missing file is skipped, not invented.
 
 ### Install on macOS (TextEdit / Squirrel)
 
@@ -46,27 +49,27 @@ swift font/tools/install_macos_fonts.swift font --uninstall   # unregister + del
 
 Quit/reopen TextEdit. Squirrel already lists `Jyutcitzi Johab Sans` in [`rime/squirrel.custom.yaml`](../rime/squirrel.custom.yaml) — a **font-only** change does **not** need `python rime/tools/build_dicts.py` or Deploy.
 
-The installer registers the **user** (and persistent) scope so the three families show under Font Book → User, not only as a session-only registration. **Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (or `--uninstall` then install) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
+The installer registers the **user** (and persistent) scope so the five families show under Font Book → User, not only as a session-only registration. **Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (or `--uninstall` then install) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
 
 Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer).
 
-An inventory or geometry change should be followed by the [architecture reader](#architecture-reader) below, so [forgers.md](forgers.md) and the forger chapters stay on the stack that was just built. A font rebuild does not run XeTeX.
+An inventory or geometry change should be followed by the [architecture reader](#architecture-reader) below, so [forgers.md](forgers.md) and the forger chapters stay on the stack that was just built. A font rebuild does not run XeTeX. Version axes for a later tag are in [release.md](release.md).
 
 ## Architecture reader
 
-The book is [`latex-experiment/jyutcitzi-architecture.tex`](../latex-experiment/jyutcitzi-architecture.tex). The forger chapters and the marked block in [forgers.md](forgers.md) are filled from `all.json`, the encoder, and each face's `glyphs.json` and `designed.json`. The fork table also reads [`font/samples/contrast.json`](../font/samples/contrast.json), which the old-edition specimen writes. That specimen is not a shipping face and is not registered by the macOS installer.
+The book is [`latex-architecture/jyutcitzi-architecture.tex`](../latex-architecture/jyutcitzi-architecture.tex). The forger chapters and the marked block in [forgers.md](forgers.md) are filled from `all.json`, the encoder, and each face's `glyphs.json` and `designed.json`. The fork table also reads [`font/samples/contrast.json`](../font/samples/contrast.json), which the old-edition specimen writes. That specimen is not a shipping face and is not registered by the macOS installer.
 
 ```bash
 python font/contrast/build.py                     # old edition from the first four menu pages; writes contrast.json
-python latex-experiment/tools/emit_specimens.py   # clusters; also refreshes geometry.tex
-python latex-experiment/tools/emit_geometry.py    # layout-only; emit_specimens calls this too
-python latex-experiment/tools/emit_forgers.py     # census, 言, grids, class regions, specimen pairs
-cd latex-experiment
+python latex-architecture/tools/emit_specimens.py   # clusters; also refreshes geometry.tex
+python latex-architecture/tools/emit_geometry.py    # layout-only; emit_specimens calls this too
+python latex-architecture/tools/emit_forgers.py     # census, 言, grids, class regions, specimen pairs
+cd latex-architecture
 xelatex -output-directory=out jyutcitzi-architecture.tex
 xelatex -output-directory=out jyutcitzi-architecture.tex
 ```
 
-`emit_forgers.py` writes `latex-experiment/generated/forgers.tex` and replaces the marked block in `wiki/forgers.md`. The font compiler stays a font compiler.
+`emit_forgers.py` writes `latex-architecture/generated/forgers.tex` and replaces the marked block in `wiki/forgers.md`. The font compiler stays a font compiler.
 
 ## RIME dictionaries
 

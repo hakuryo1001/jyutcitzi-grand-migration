@@ -1,0 +1,70 @@
+\chapter{What each layer decides}
+\addcontentsline{toc}{chapter}{What each layer decides}
+
+A square is not stored. It is decided, in order, by six authorities. Earlier authorities bind later ones. A face may change a rectangle. It may not change which side a radical is on, and it may not change whether 比 stacks or sits beside its final.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4.5mm]
+  \node[stage] (orth) {Orthography\\[2pt]\footnotesize the skeleton: templates, and each initial's axis};
+  \node[stage, below=of orth] (inv) {Inventory\\[2pt]\footnotesize which side a radical takes, and how thick that side is};
+  \node[stage, below=of inv] (layout) {Face layout\\[2pt]\footnotesize the regions, the gaps, the tone box};
+  \path (layout.south) ++(-2.35,-0.42) node[sidestage, anchor=north] (fit)
+    {Letter fit\\[2pt]\footnotesize how big one letter is inside its region};
+  \path (layout.south) ++(2.35,-0.42) node[sidestage, anchor=north] (src)
+    {Outline source\\[2pt]\footnotesize whose drawing of the letter is used};
+  \path (fit.south -| layout.south) ++(0,-0.45)
+    node[stage, anchor=north] (comp)
+    {Compiler\\[2pt]\footnotesize cuts the placed glyphs and the substitution rules};
+  \node[stage, below=of comp] (file) {The face};
+  \path (file.south) ++(-2.35,-0.42) node[sidestage, anchor=north] (ime)
+    {Input method\\[2pt]\footnotesize the commit text};
+  \path (file.south) ++(2.35,-0.42) node[sidestage, anchor=north] (shape)
+    {Shaper\\[2pt]\footnotesize substitutes glyphs, moves nothing};
+  \path (ime.south -| file.south) ++(0,-0.45)
+    node[stage, anchor=north] (out) {The drawn square};
+  \draw[flow] (orth) -- (inv);
+  \draw[flow] (inv) -- (layout);
+  \draw[flow] (layout) -- (fit);
+  \draw[flow] (layout) -- (src);
+  \draw[flow] (fit) -- (comp);
+  \draw[flow] (src) -- (comp);
+  \draw[flow] (comp) -- (file);
+  \draw[flow] (file) -- (ime);
+  \draw[flow] (file) -- (shape);
+  \draw[flow] (ime) -- (out);
+  \draw[flow] (shape) -- (out);
+\end{tikzpicture}
+\end{center}
+\figcap{Decisions that build the face run downward. The input method and the shaper meet at the bottom, once per square.}
+
+\section*{Orthography decides the skeleton}
+\addcontentsline{toc}{section}{Orthography decides the skeleton}
+
+The orthography reads a syllable as an onset, one nucleus, and a coda, and picks one of seven templates. An initial carries its own axis. 比 is top--bottom. 并 is left--right. That axis is part of the letter, the way a Hangul jamo has a fixed slot. Thirty-five shapes collapse onto those templates. A wrap is not an eighth template. It places the same template again, inside the phonetic's region, beside the radical.
+
+Unary squares put ⺍ on top, so a lone vowel is read as a square. A dual is already a square and takes no ⺍.
+
+\section*{The inventory decides the radical}
+\addcontentsline{toc}{section}{The inventory decides the radical}
+
+The inventory is the list of radicals that ship. Each radical has one slot and one thickness. 亻 is left and thin. 口 is left and medium. 馬 is left and thick. 心 is on the bottom. 囗 surrounds. The same radical is not given two slots: the side carries no meaning, so a second side would be a second spelling of the same word.
+
+Adding a radical, moving it, or removing it is an inventory edit. Documents already written keep the same mirror. If the radical moved, they draw in the new slot. If it was removed, they no longer form that square. The next chapter shows the squares. The placement chapter shows why thin, medium, and thick come out different widths.
+
+\section*{The face decides rectangles and ink}
+\addcontentsline{toc}{section}{The face decides rectangles and ink}
+
+Given a template and a thickness, the face layout names the rectangles: where the onset goes, where the final goes, where the radical goes, where the tone goes. Those rectangles are the same on all three faces today. They do not have to be. Each face may tune its own.
+
+Letter fit then decides how much of a letter's own drawing counts, which is the design box. The outline source decides which host the curves come from. The compiler is the only thing that turns those decisions into glyphs. It does not invent a new kind of placement. If a square looks wrong, the fix is one of the decisions above.
+
+\section*{The input method and the shaper share the last step}
+\addcontentsline{toc}{section}{The input method and the shaper share the last step}
+
+The input method does not place ink. It writes the johab commit: a seat when the syllable is one of the eight closed shapes, otherwise the first letter and one selector per later letter, then a tone mark if there is one, then two selectors if there is a radical. The shaper reads that text against the face, rewrites the selectors into the joiner spelling, and substitutes the placed glyphs. The cursor advances once, because only the carrier has a width.
+
+Linear text is the Chinese characters of the letters themselves, in a row, with a tone and with no selectors. Composed Jyutcitzi is the johab commit above. Ordinary Chinese words, when the input method offers them, come last. The same word \emph{nei5 hou2} is 乃丌　亾冇 in the linear register and \sq{\X{exHelloNei}}\ \sq{\X{exHelloHou}} when composed.
+
+This book draws some wraps as the joiner plus the display mirror. XeTeX consumes the variation selectors before the pair rule runs. That is how these pictures are set. It is not the spelling a commit stores. The unary mark ⺍ still sits high on tall single letters in Sans and Serif; 丩 and 亾 are the worst, and every composed unary is that mark over one letter. On Kai the 廴 stroke can cut the phonetic. Those are known limits of the faces, not of the commit.
+
+Copying a square out of an application may yield the private-use text, which means something only while one of these faces is selected. The portable forms are the description sequence, which any editor can store, and the canonical spelling, in which a mirror is written as the real radical again.

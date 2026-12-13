@@ -1,0 +1,22 @@
+{
+  "id": "babelstone-han",
+  "family": "BabelStone Han",
+  "weight": "Regular",
+  "letter_source": "$BABELSTONE",
+  "hanzi_source": "$BABELSTONE",
+  "hanzi_source_note": "Merged only when the installed face fits under the glyf ceiling.",
+  "letter_source_note": "Installed BabelStoneHan.ttf, resolved by build.sources.babelstone_path. Not vendored.",
+  "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf",
+  "backend": "outline",
+  "licence": "BabelStone Han free licence; some outlines derive from Arphic. Confirm before redistribution.",
+  "redistributable": false,
+  "reference": false,
+  "outlines_usable": true,
+  "note": "Full johab face drawn from installed BabelStone Han. Radicals the file lacks fall back to Source Han Sans.",
+  "measured_profile": {
+    "stem_v": 48.09,
+    "stem_h": 31.04,
+    "contrast": 1.549,
+    "note": "stem_v / stem_h from font/build/stems.py (axis scan, n_v=10 n_h=10)"
+  }
+}

@@ -1,0 +1,20 @@
+\chapter{The inventory, drawn}
+\label{ch:gallery}
+\addcontentsline{toc}{chapter}{The inventory, drawn}
+
+Every radical the inventory ships, wrapped on the phonetic \emph{baa}. The same squares are drawn in Sans, then Serif, then PMingLiU. The caption is the radical itself, from the text font.
+
+The phonetic is fixed on purpose. 比 over 乍 is top--bottom, and holding it still makes the slot and the thickness the only things changing. Thin is a narrow band. Medium is wider. Thick meets the phonetic halfway. The order inside a class is the order of the input-method menu. The classes follow the wrap list: left, right, top, bottom, then the wraps that go around the phonetic.
+
+\medskip
+\raggedright
+\newcommand{\GalleryFace}{Sans}
+\newcommand{\galleryblock}[2]{%
+  \par\bigskip
+  \section*{#1}
+  \renewcommand{\GalleryFace}{#2}%
+  \input{generated/gallery.tex}%
+}
+\galleryblock{Sans}{Sans}
+\galleryblock{Serif}{Serif}
+\galleryblock{PMingLiU}{Ming}

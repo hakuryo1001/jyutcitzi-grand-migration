@@ -1,6 +1,8 @@
 -- Exact-syllable translator. Classical dual first. With x: wraps of that
 -- dual, then other wraps, then bare composed, then linear. v narrows tones.
 -- N x's pick wrap_families[N]. Composed johab commits a seat when one exists.
+-- Linear semanophores are the real radical, one full glyph, before or after
+-- the letters (family.side). An apostrophe-joined key plus x is one span.
 -- Wired as: lua_translator@jcz_spell ahead of script_translator.
 
 local enc = require("jcz_encode")
@@ -10,6 +12,40 @@ local function comment_wrap(wrap, _radical, _idc)
   -- Family name only. The candidate text is the composed wrap; do not append
   -- IDC + radical (U+2FF0 is missing from the johab face → dotted box + jumble).
   return wrap or ""
+end
+
+local function toneless_linear(parse)
+  return enc.to_johab_linear({
+    onset = parse.onset,
+    nucleus = parse.nucleus,
+    coda = parse.coda,
+    tone = "",
+    is_syllabic = parse.is_syllabic,
+    kind = parse.kind,
+  })
+end
+
+local function yield_linear_with_family(body, family, start_pos, end_pos, seen)
+  if not body or body == "" then
+    return
+  end
+  if family then
+    local side = family.side
+    if side ~= "front" and side ~= "end" then
+      error("wrap family " .. (family.wrap or "?") .. " has no linear side")
+    end
+    for _, w in ipairs(family.items or {}) do
+      local text = side == "front" and (w.char .. body) or (body .. w.char)
+      if not seen[text] then
+        seen[text] = true
+        yield(Candidate("jcz_linear", start_pos, end_pos, text, "linear"))
+      end
+    end
+  end
+  if not seen[body] then
+    seen[body] = true
+    yield(Candidate("jcz_linear", start_pos, end_pos, body, "linear"))
+  end
 end
 
 local function is_spua_or_ids(text)
@@ -91,8 +127,8 @@ local function translate(input, seg, env)
   if not input or input == "" then
     return
   end
-  -- Only handle a single syllable segment (no spaces).
-  if input:find("[%s']") then
+  -- A space confirms. An apostrophe joins syllables into one linear span.
+  if input:find("%s") then
     return
   end
 
@@ -101,13 +137,43 @@ local function translate(input, seg, env)
     return
   end
 
+  local start_pos, end_pos = seg.start, seg._end
+  local ids_mode = env.ids_mode
+  local families = D.wrap_families or {}
+  local family = (n_x >= 1 and n_x <= #families) and families[n_x] or nil
+
+  if stem:find("'", 1, true) then
+    -- One radical for the whole string. IDS stays composed-only.
+    if ids_mode or n_x < 1 then
+      return
+    end
+    if stem:find("''", 1, true) or stem:sub(1, 1) == "'" or stem:sub(-1) == "'" then
+      return
+    end
+    local chosen = {}
+    for piece in stem:gmatch("[^']+") do
+      local piece_parses = prefer_classical(enc.parse_syllable(piece, true))
+      if #piece_parses == 0 then
+        return
+      end
+      chosen[#chosen + 1] = piece_parses[1]
+    end
+    if #chosen < 2 then
+      return
+    end
+    local parts = {}
+    for _, p in ipairs(chosen) do
+      parts[#parts + 1] = toneless_linear(p)
+    end
+    yield_linear_with_family(table.concat(parts), family, start_pos, end_pos, {})
+    return
+  end
+
   local parses = prefer_classical(enc.parse_syllable(stem, true))
   if #parses == 0 then
     return
   end
 
-  local start_pos, end_pos = seg.start, seg._end
-  local ids_mode = env.ids_mode
   local seen = {}
 
   local tone_lo, tone_hi = nil, nil
@@ -128,7 +194,8 @@ local function translate(input, seg, env)
     local text
     local wrap_base
     if ids_mode then
-      text = enc.to_ids(parse)
+      -- Letters and, when a tone was asked for, the Mn mark. No IDC.
+      text = enc.to_johab_linear(parse)
       wrap_base = text
     else
       text = enc.to_johab_commit(parse)
@@ -160,25 +227,23 @@ local function translate(input, seg, env)
   end
 
   -- Semanophore wraps. n_x picks wrap_families[n_x] (1 = first family).
-  local families = D.wrap_families or {}
-  local family = (n_x >= 1 and n_x <= #families) and families[n_x] or nil
   local wrap_cands = {}
   if family then
     local wraps = family.items or {}
     local wrap_name = family.wrap or ""
-    local wrap_idc = family.idc or "⿰"
     for _, item in ipairs(composed_bases) do
       local base = item.base
       for _, w in ipairs(wraps) do
         local text
         if ids_mode then
-          text = enc.wrap_ids(base, w.char, wrap_name, wrap_idc)
+          -- The real radical character, before or after the letters.
+          text = enc.place_linear_radical(base, w.char)
         else
           text = enc.wrap_johab(base, w.display or w.char, w.vs)
         end
         if not seen[text] then
           seen[text] = true
-          local cmt = comment_wrap(wrap_name, w.char, wrap_idc)
+          local cmt = comment_wrap(wrap_name, w.char, nil)
           wrap_cands[#wrap_cands + 1] = Candidate(
             "jcz_wrap", start_pos, end_pos, text, cmt
           )
@@ -194,21 +259,11 @@ local function translate(input, seg, env)
     yield(c)
   end
 
-  -- Linear (toneless always), johab only.
+  -- Linear (toneless always), johab only. Radicals of the selected family
+  -- are full glyphs before the bare row.
   if not ids_mode then
     for _, p in ipairs(parses) do
-      local lin = enc.to_johab_linear({
-        onset = p.onset,
-        nucleus = p.nucleus,
-        coda = p.coda,
-        tone = "",
-        is_syllabic = p.is_syllabic,
-        kind = p.kind,
-      })
-      if lin and not seen[lin] then
-        seen[lin] = true
-        yield(Candidate("jcz_linear", start_pos, end_pos, lin, "linear"))
-      end
+      yield_linear_with_family(toneless_linear(p), family, start_pos, end_pos, seen)
     end
   end
 

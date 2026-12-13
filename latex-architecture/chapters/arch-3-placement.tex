@@ -1,0 +1,164 @@
+\chapter{Who controls the placement}
+\addcontentsline{toc}{chapter}{Who controls the placement}
+
+Each section is one question. The answer names who decides, and the picture is the live square with that decision drawn on top of it. A solid line is the first letter's region. A dotted line is the second letter. A dashed line is the radical, or the tone.
+
+\section*{Which side does the radical take?}
+\addcontentsline{toc}{section}{Which side does the radical take?}
+
+The inventory decides, and only the inventory. 亻 is left. 刂 is right. 艹 is on top. 心 is on the bottom. 囗 surrounds. 冂 caps. 厂 covers from the top left. 气 covers from the top right. 辶 supports from the bottom left. A face that drew 言 on top while the inventory still said left would be a different writing system.
+
+The squares themselves are in the previous chapter. What changes from one to the next, below, is only the region.
+
+\section*{How much of the cell does that side get?}
+\addcontentsline{toc}{section}{How much of the cell does that side get?}
+
+The inventory picks the thickness. The face layout turns that word into two rectangles that fill the cell. On the left, the live shares are \GeoLeftThinRatio, \GeoLeftMediumRatio, and \GeoLeftThickRatio.
+
+\begin{center}
+\begin{cellpic}[2.8]
+  \cellglyph{\X{exThin}}
+  \cellframe
+  \fontbox[sembox]{\GeoLeftThinSemX}{\GeoLeftThinSemY}{\GeoLeftThinSemW}{\GeoLeftThinSemH}
+  \fontbox[phonbox]{\GeoLeftThinInnerX}{\GeoLeftThinInnerY}{\GeoLeftThinInnerW}{\GeoLeftThinInnerH}
+\end{cellpic}
+\hfill
+\begin{cellpic}[2.8]
+  \cellglyph{\X{exMedium}}
+  \cellframe
+  \fontbox[sembox]{\GeoLeftMediumSemX}{\GeoLeftMediumSemY}{\GeoLeftMediumSemW}{\GeoLeftMediumSemH}
+  \fontbox[phonbox]{\GeoLeftMediumInnerX}{\GeoLeftMediumInnerY}{\GeoLeftMediumInnerW}{\GeoLeftMediumInnerH}
+\end{cellpic}
+\hfill
+\begin{cellpic}[2.8]
+  \cellglyph{\X{exThick}}
+  \cellframe
+  \fontbox[sembox]{\GeoLeftThickSemX}{\GeoLeftThickSemY}{\GeoLeftThickSemW}{\GeoLeftThickSemH}
+  \fontbox[phonbox]{\GeoLeftThickInnerX}{\GeoLeftThickInnerY}{\GeoLeftThickInnerW}{\GeoLeftThickInnerH}
+\end{cellpic}
+\end{center}
+\figcap{Left slot, three thicknesses, on \emph{baa}. Dashed is the radical. Solid is the phonetic. Thin is \GeoLeftThinRatio, medium \GeoLeftMediumRatio, thick \GeoLeftThickRatio.}
+
+Every radical in ``left and thin'' receives the dashed rectangle. 亻 is not given a private width. To make one radical wider than its class, the layout can name a rectangle for that radical alone. That costs one glyph. To make the phonetic inside that class use a different inner box, the layout names a subclass, and every phonetic variant that uses the inner box is cut again. That is the expensive way, and it is rare on purpose.
+
+\section*{Where does each letter land?}
+\addcontentsline{toc}{section}{Where does each letter land?}
+
+The face layout decides, from the template. A top--bottom dual splits the cell into an onset band and a final band. The bands meet at a shared edge. The numbers are the onset \([\GeoTbOnX, \GeoTbOnY, \GeoTbOnW, \GeoTbOnH]\) and the final \([\GeoTbNuX, \GeoTbNuY, \GeoTbNuW, \GeoTbNuH]\).
+
+\begin{center}
+\begin{cellpic}[3.6]
+  \cellglyph{\X{exBaa}}
+  \cellframe
+  \fontbox[phonbox]{\GeoTbOnX}{\GeoTbOnY}{\GeoTbOnW}{\GeoTbOnH}
+  \fontbox[otherbox]{\GeoTbNuX}{\GeoTbNuY}{\GeoTbNuW}{\GeoTbNuH}
+\end{cellpic}
+\hspace{2.2em}
+\begin{cellpic}[3.6]
+  \cellglyph{\X{exPaa}}
+  \cellframe
+  \fontbox[phonbox]{\GeoLrOnX}{\GeoLrOnY}{\GeoLrOnW}{\GeoLrOnH}
+  \fontbox[otherbox]{\GeoLrNuX}{\GeoLrNuY}{\GeoLrNuW}{\GeoLrNuH}
+\end{cellpic}
+\end{center}
+\figcap{Left, \emph{baa}: 比 takes the solid band, 乍 the dotted band. Right, \emph{paa}: 并 takes the solid column, 乍 the dotted column. The axis came from the initial. The rectangles came from the face.}
+
+Nesting is the same operation at every level. A region \((ix, iy, iw, ih)\) placed inside an outer region \((ox, oy, ow, oh)\) lands at
+\[
+(ox + ix\cdot ow,\ \ oy + iy\cdot oh,\ \ iw\cdot ow,\ \ ih\cdot oh).
+\]
+The phonetic inside a wrap is that: the dual, nested inside the solid inner box, which is itself inside the cell. A consonant stack is the same function applied vertically. Nothing else places a letter. If a future look is not a nest of rectangles, it is a new mechanism, and it has to earn that.
+
+\section*{How big is one letter inside its region?}
+\addcontentsline{toc}{section}{How big is one letter inside its region?}
+
+The design box decides, and it decides for one atom at a time. The class gives every member the same scale and the same anchor. A letter gets bigger only by claiming more of its own drawing as the part that must fill the region. Redrawing 比 does not move 乍. Adding a letter does not move the cell, because the design grid is frozen.
+
+\begin{center}
+\begin{unitsquare}[2.8cm]
+  \node[gloss, anchor=south] at (0.5, -0.02) {drawing};
+  \draw[gray] (0.15,0.1) rectangle (0.85,0.9);
+  \node[gloss] at (0.5,0.5) {design box};
+\end{unitsquare}
+\hspace{0.4em}
+{\Large $\rightarrow$}
+\hspace{0.4em}
+\begin{unitsquare}[2.8cm]
+  \node[gloss, anchor=south] at (0.5, -0.02) {region};
+  \draw[phonbox] (0.15,0.1) rectangle (0.85,0.9);
+  \node[gloss] at (0.5,0.5) {same ink,\\ scaled};
+\end{unitsquare}
+\end{center}
+\figcap{One linear map takes the design box onto the region. Scale may differ in $x$ and in $y$, so a letter may stretch. A tone may not: it keeps its proportions.}
+
+When that scale squeezes a component on one axis, the outline is thickened so the stem does not become a hairline. The amount lives in the face layout, under \texttt{weightComp}. A tone is not thickened. It keeps the uniform scale of the paragraph above.
+
+The last step, and only the last step, applies tuck and pad. Tuck on these faces is \GeoTuck, an inset, so a shared edge is pulled inward and the two inks do not cross. Pad is \GeoPad\ of the target rectangle, a hairline inside the edge. The magnified edge below is that inset, drawn much larger than \GeoTuck\ so it can be seen.
+
+\begin{center}
+\begin{tikzpicture}[x=3.2cm, y=-3.2cm, baseline]
+  \draw[phonbox] (0,0) rectangle (0.46,1);
+  \draw[otherbox] (0.54,0) rectangle (1,1);
+  \draw[gray, thin] (0.5,0) -- (0.5,1);
+  \node[gloss, anchor=south] at (0.5,-0.02) {shared edge};
+\end{tikzpicture}
+\end{center}
+\figcap{Tuck. The grey line is where the two regions would have met. Each region stops short of it, so neighbouring letters do not draw through each other.}
+
+\section*{Whose drawing is used?}
+\addcontentsline{toc}{section}{Whose drawing is used?}
+
+The outline source decides. The compiler looks in this order, and stops at the first drawing it finds.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4.5mm]
+  \node[sidestage] (host) {the face's own host};
+  \node[sidestage, below=of host] (svg) {a drawing made for this atom};
+  \node[sidestage, below=of svg] (peer) {the other johab face};
+  \node[sidestage, below=of peer] (fb) {the fallback host};
+  \node[sidestage, below=of fb] (babel) {a last-resort Chinese face};
+  \draw[flow] (host) -- (svg);
+  \draw[flow] (svg) -- (peer);
+  \draw[flow] (peer) -- (fb);
+  \draw[flow] (fb) -- (babel);
+\end{tikzpicture}
+\end{center}
+\figcap{The first source that has the atom wins. Placement is unchanged. A radical nobody can draw does not ship.}
+
+A few atoms skip the borrowed hosts and, if this face has not drawn them, go straight to the last resort. That keeps a borrowed gothic outline from appearing inside a Ming square when the atom is one of those. Serif and PMingLiU still borrow the Sans host for radicals their own hosts lack. The square shapes. Those radicals simply do not match their neighbours' contrast. That is accepted, so a radical can ship before every host has drawn it.
+
+The three faces are three hosts and one compiler. A new look is a new host and a new set of rectangles. It is not a new way of nesting.
+
+\section*{Where ordinary hanzi come from}
+\addcontentsline{toc}{section}{Where ordinary hanzi come from}
+
+The johab glyphs are not the whole file. Once they exist, the compiler copies the hanzi donor's characters into the same face, scaled into the johab em. Sans takes them from Source Han Sans HK, so Hong Kong characters are present; the letters themselves still come from the larger gothic file. Serif takes them from Source Han Serif TW, which has no Hong Kong supplement. PMingLiU takes them from PMingLiU. A character the donor contains is drawn by this face. A character it lacks still falls through.
+
+BabelStone and Kai are the same compiler. Their donors do not fit under the glyph ceiling, so those two faces stay johab-only and ordinary 漢字 still fall through. The copy is outlines and code points only. Vertical forms and locale lookups stay in the donor and are not brought across.
+
+A radical's own character is not replaced by the donor. It stays the johab glyph the wrap rules were written for. Typed as plain text, those few radicals are that glyph.
+
+\section*{Where does the tone go?}
+\addcontentsline{toc}{section}{Where does the tone go?}
+
+The face layout decides. The tone box is \([\GeoToneX, \GeoToneY, \GeoToneW, \GeoToneH]\). Its $y$ is negative, which is above the cell, because $y$ grows downward. The phonetic is not shrunk to make room.
+
+\begin{center}
+\begin{cellpic}[3.8]
+  \cellglyph{\X{exBaaToneA}}
+  \cellframe
+  \fontbox[tonebox]{\GeoToneX}{\GeoToneY}{\GeoToneW}{\GeoToneH}
+  \fontbox[phonbox]{\GeoTbOnX}{\GeoTbOnY}{\GeoTbOnW}{\GeoTbOnH}
+  \fontbox[otherbox]{\GeoTbNuX}{\GeoTbNuY}{\GeoTbNuW}{\GeoTbNuH}
+\end{cellpic}
+\end{center}
+\figcap{Tone 1 on \emph{baa}. The tone box sits above the cell. The letter bands are the same bands as the toneless square.}
+
+When the square is wrapped, the tone is drawn at the origin of the cluster, before the radical, and it is not shifted. Wrapped tones share one glyph per tone, because the box and the width are the same for every wrap.
+
+\section*{When two uses become one glyph}
+\addcontentsline{toc}{section}{When two uses become one glyph}
+
+A glyph's identity is the atom, the rectangle it landed on, and, only when a family has its own design box, the frame it was fitted from. Two uses of 比 that land on the same rectangle are one glyph. The compiler rounds the rectangle to a thousandth of the cell before it compares.
+
+Width is part of the identity even when the ink matches. The carrier is one em wide. The same ink used inside a wrap has width 0, because the radical carries the em. Sharing one glyph for both made the wider width win, and the wrapped square came out two ems wide. So the carrier and the zero-width copy are two glyphs. A toned square does not need a third copy of the letters: the tone does not change their rectangles, and the tone glyph itself carries no width.

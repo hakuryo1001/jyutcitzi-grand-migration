@@ -24,7 +24,11 @@ sys.path.insert(0, str(REPO))
 
 from jczspec.families import classify_family  # noqa: E402
 from jczspec.inventory import FINALS, ONSETS  # noqa: E402
-from jczspec.johab import dedicated_joiner_cp  # noqa: E402
+from jczspec.johab import (  # noqa: E402
+    dedicated_joiner_cp,
+    to_johab_linear,
+    to_johab_linear_span,
+)
 from jczspec.parse import parse_syllable  # noqa: E402
 from jczspec.semanophores import load_classified_inventory  # noqa: E402
 from jczspec.syllable_seat import to_johab_commit  # noqa: E402
@@ -118,6 +122,119 @@ local src = {
 filt(src, {})
 for n, c in ipairs(yielded) do
   io.write(string.format("%d\t%s\t%s\n", n, c.type, c.comment))
+end
+"""
+
+FAV_FILTER_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+local filt = require("jcz_wrap_filter")
+local raw = {
+  Candidate("jcz_favourite", 0, 3, "第二", ""),
+  Candidate("jcz_favourite", 0, 3, "第一", ""),
+  Candidate("jcz_spell", 0, 3, "第一", ""),
+  Candidate("jcz_wrap", 0, 3, "WRAP", "s-left"),
+  Candidate("jcz_linear", 0, 3, "LIN", "linear"),
+}
+local i = 0
+local src = {
+  iter = function()
+    return function()
+      i = i + 1
+      return raw[i]
+    end
+  end,
+}
+filt(src, {})
+for n, c in ipairs(yielded) do
+  io.write(string.format("%d\t%s\t%s\n", n, c.type, c.text))
+end
+"""
+
+FAV_LOAD_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+local fav = require("jcz_favourites")
+local env = {favourites_path = [[DICT_PATH]]}
+fav.init(env)
+fav.func("sdw", {start = 0, _end = 3}, env)
+fav.func("other", {start = 0, _end = 5}, env)
+for n, c in ipairs(yielded) do
+  io.write(string.format("%d\t%s\t%s\n", n, c.type, c.text))
+end
+"""
+
+GIGAT_MENU_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+
+local fav = require("jcz_favourites")
+local spell = require("jcz_spell")
+local filt = require("jcz_wrap_filter")
+local env = {engine = {schema = {schema_id = "jcz_johab"}}}
+fav.init(env)
+spell.init(env)
+
+local function hexes(text)
+  local bits = {}
+  for _, cp in utf8.codes(text) do
+    bits[#bits + 1] = string.format("%X", cp)
+  end
+  return table.concat(bits, " ")
+end
+
+local function run_menu(input)
+  yielded = {}
+  fav.func(input, {start = 0, _end = #input}, env)
+  spell.func(input, {start = 0, _end = #input}, env)
+  local raw = yielded
+  local i = 0
+  local src = {
+    iter = function()
+      return function()
+        i = i + 1
+        return raw[i]
+      end
+    end,
+  }
+  yielded = {}
+  filt(src, env)
+  return yielded
+end
+
+for line in io.lines() do
+  if line ~= "" then
+    local ok, cands_or_err = pcall(run_menu, line)
+    if not ok then
+      io.write("ERR\t" .. line .. "\t" .. tostring(cands_or_err) .. "\n")
+    else
+      io.write("IN\t" .. line .. "\n")
+      for n, c in ipairs(cands_or_err) do
+        io.write(
+          string.format("C\t%d\t%s\t%s\t%s\n", n, c.type, hexes(c.text), c.comment)
+        )
+      end
+      io.write("END\n")
+    end
+  end
 end
 """
 
@@ -400,6 +517,67 @@ class JczMenuTest(unittest.TestCase):
         self.assertNotIn("F73E6", cps)
         self.assertEqual(cps[-2:], [f"{ord(pair[0]):X}", f"{ord(pair[1]):X}"])
 
+    def _menu(self, keys: str) -> dict[str, list[dict]]:
+        runner = RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input=keys if keys.endswith("\n") else keys + "\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            return _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_linear_semanophore_full_glyph(self) -> None:
+        """x attaches the family's real radicals to linear text, front or end."""
+        def classical_body(stem: str) -> str:
+            parses = sorted(
+                parse_syllable(stem, dual=True),
+                key=lambda p: 0 if classify_family(p) == "classical" else 1,
+            )
+            return to_johab_linear(parses[0])
+
+        menus = self._menu("sdwx\nsdwxx\nei'samx\nei'ai'i'samx\n")
+        sdw = classical_body("sdw")
+        left = [r for r in menus["sdwx"] if r["type"] == "jcz_linear"]
+        self.assertEqual(menus["sdwx"][0]["type"], "jcz_wrap")
+        self.assertTrue(left)
+        self.assertEqual(left[0]["comment"], "linear")
+        left_hexes = [r["hexes"] for r in left]
+        self.assertEqual(left_hexes[0], _hexes("亻" + sdw))
+        self.assertIn(_hexes(sdw), left_hexes)
+        self.assertLess(left_hexes.index(_hexes("亻" + sdw)), left_hexes.index(_hexes(sdw)))
+
+        right = [r for r in menus["sdwxx"] if r["type"] == "jcz_linear"]
+        self.assertTrue(right)
+        self.assertEqual(right[0]["hexes"], _hexes(sdw + "刂"))
+
+        span_parses = []
+        for stem in ("ei", "ai", "i", "sam"):
+            parses = sorted(
+                parse_syllable(stem, dual=True),
+                key=lambda p: 0 if classify_family(p) == "classical" else 1,
+            )
+            span_parses.append(parses[0])
+        body = to_johab_linear_span(span_parses)
+        rows = menus["ei'ai'i'samx"]
+        self.assertTrue(rows)
+        self.assertTrue(all(r["type"] == "jcz_linear" for r in rows))
+        self.assertEqual(rows[0]["hexes"], _hexes("亻" + body))
+        self.assertEqual(rows[-1]["hexes"], _hexes(body))
+        self.assertEqual(rows[0]["hexes"], _hexes(to_johab_linear_span(span_parses, wrapped_semanophore="亻")))
+
+        ei_sam = [span_parses[0], span_parses[-1]]
+        short_body = to_johab_linear_span(ei_sam)
+        self.assertEqual(menus["ei'samx"][0]["hexes"], _hexes("亻" + short_body))
+
     def test_zik_plain_order(self) -> None:
         rows = self.menus["zik"]
         self.assertEqual(rows[0]["type"], "jcz_spell")
@@ -428,6 +606,256 @@ class JczMenuTest(unittest.TestCase):
             self.assertNotIn("dict", proc.stdout)
         finally:
             path.unlink(missing_ok=True)
+
+    def test_favourites_lead_and_win_dedupe(self) -> None:
+        runner = FAV_FILTER_RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            lines = [ln for ln in proc.stdout.splitlines() if ln]
+            self.assertEqual(
+                lines,
+                [
+                    "1\tjcz_favourite\t第二",
+                    "2\tjcz_favourite\t第一",
+                    "3\tjcz_wrap\tWRAP",
+                    "4\tjcz_linear\tLIN",
+                ],
+            )
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_favourites_table_matches_exact_code(self) -> None:
+        dict_path = REPO / "rime" / "jcz_johab.favourites.dict.yaml"
+        self.assertTrue(dict_path.is_file())
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".dict.yaml", delete=False, encoding="utf-8"
+        ) as handle:
+            handle.write(
+                "---\n"
+                "name: jcz_johab.favourites\n"
+                'version: "1"\n'
+                "sort: original\n"
+                "...\n"
+                "# 例\tsdw\n"
+                "第二\tsdw\n"
+                "第一\tsdw\textra\n"
+                "別處\tother\n"
+            )
+            fav_dict = Path(handle.name)
+        runner = (
+            FAV_LOAD_RUNNER.replace("LUA_DIR", str(LUA_DIR)).replace(
+                "DICT_PATH", str(fav_dict)
+            )
+        )
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            self.assertEqual(
+                [ln for ln in proc.stdout.splitlines() if ln],
+                [
+                    "1\tjcz_favourite\t第二",
+                    "2\tjcz_favourite\t第一",
+                    "3\tjcz_favourite\t別處",
+                ],
+            )
+        finally:
+            path.unlink(missing_ok=True)
+            fav_dict.unlink(missing_ok=True)
+
+    def test_gigat_spellings_lead(self) -> None:
+        """Continuous gigat leads with the three stored spellings, in file order."""
+        gi = chr(0x10B2C7)
+        gat = chr(0x10B2BC)
+        vs = chr(0xE0101) + chr(0xE0149)
+        expected = [
+            _hexes(gi + gat),
+            _hexes(gi + vs + gat + vs),
+            _hexes("言丩子言丩乜"),
+        ]
+        runner = GIGAT_MENU_RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="gigat\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            menus = _parse_menus(proc.stdout)
+        finally:
+            path.unlink(missing_ok=True)
+        rows = menus.get("gigat") or []
+        self.assertGreaterEqual(len(rows), 3)
+        for row, hexes in zip(rows, expected):
+            self.assertEqual(row["type"], "jcz_favourite")
+            self.assertEqual(row["hexes"], hexes)
+
+    def test_spaced_gigat_is_the_same_menu(self) -> None:
+        """gi gat is one favourite segment. The 言 wrap stays candidate 2."""
+        gi = chr(0x10B2C7)
+        gat = chr(0x10B2BC)
+        vs = chr(0xE0101) + chr(0xE0149)
+        expected = [
+            _hexes(gi + gat),
+            _hexes(gi + vs + gat + vs),
+            _hexes("言丩子言丩乜"),
+        ]
+        runner = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, text = text, comment = cmt or "", start = s, finish = e}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+function Segment(s, e)
+  return {start = s, _end = e, tags = nil}
+end
+Set = function(t) return t end
+local fav = require("jcz_favourites")
+local env = {engine = {schema = {schema_id = "jcz_johab"}}}
+fav.init(env)
+local claimed = {false}
+local segmentation = {
+  input = "gi gat",
+  get_current_start_position = function() return 0 end,
+  add_segment = function(_, seg)
+    claimed[1] = true
+    claimed.start = seg.start
+    claimed.finish = seg._end
+    return true
+  end,
+}
+local cont = fav.segment(segmentation, env)
+assert(cont == false, "span should claim and stop")
+assert(claimed[1] and claimed.start == 0 and claimed.finish == 6)
+-- Translator sees the whole spaced spelling as one segment.
+fav.func("gi gat", {start = 0, _end = 6}, env)
+local function hexes(text)
+  local bits = {}
+  for _, cp in utf8.codes(text) do
+    bits[#bits + 1] = string.format("%X", cp)
+  end
+  return table.concat(bits, " ")
+end
+for n, c in ipairs(yielded) do
+  io.write(string.format("%d\t%s\t%s\t%d\t%d\n", n, c.type, hexes(c.text), c.start, c.finish))
+end
+""".replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
+        lines = [ln for ln in proc.stdout.splitlines() if ln]
+        self.assertGreaterEqual(len(lines), 3)
+        for line, hexes in zip(lines, expected):
+            _n, typ, got, start, finish = line.split("\t")
+            self.assertEqual(typ, "jcz_favourite")
+            self.assertEqual(got, hexes)
+            self.assertEqual(start, "0")
+            self.assertEqual(finish, "6")
+        self.assertTrue(lines[1].split("\t")[2].startswith("10B2C7 E0101 E0149"))
+
+    def test_favourites_dict_path_falls_back_to_home_rime(self) -> None:
+        """Relative debug.getinfo still finds ~/Library/Rime favourites."""
+        runner = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+-- Pretend Squirrel loaded us with a relative source by calling dict_path
+-- after requiring; the real module's dict_path tries HOME.
+local fav = require("jcz_favourites")
+local path = fav.dict_path()
+io.write(tostring(path) .. "\n")
+local env = {}
+fav.init(env)
+local n = 0
+for _ in pairs(env.by_code or {}) do n = n + 1 end
+io.write(tostring(n) .. "\n")
+local rows = env.by_code and env.by_code["gigat"]
+io.write(tostring(rows and #rows or 0) .. "\n")
+""".replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        lines = [ln for ln in proc.stdout.splitlines() if ln]
+        self.assertGreaterEqual(len(lines), 3)
+        self.assertTrue(lines[0].endswith("jcz_johab.favourites.dict.yaml"))
+        self.assertGreaterEqual(int(lines[1]), 1)
+        self.assertEqual(lines[2], "3")
+
+    def test_ids_menu_drops_idc_and_uses_the_radical_character(self) -> None:
+        """IDS commits the letters and the real radical, never U+2FF0–U+2FFB."""
+        runner = RUNNER.replace(
+            'schema_id = "jcz_johab"',
+            'schema_id = "jcz_johab_ids"',
+        ).replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                input="sdw\nsdwx\n",
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        menus = _parse_menus(proc.stdout)
+        for key, rows in menus.items():
+            self.assertTrue(rows, msg=key)
+            for row in rows:
+                for cp in row["hexes"].split():
+                    self.assertFalse(0x2FF0 <= int(cp, 16) <= 0x2FFB, msg=row["hexes"])
+        wraps = [r for r in menus["sdwx"] if r["type"] == "jcz_wrap"]
+        self.assertTrue(wraps)
+        self.assertTrue(wraps[0]["hexes"].startswith("4EBB "))
+        self.assertNotIn("F73E6", wraps[0]["hexes"])
+        bare = menus["sdw"][0]["hexes"].split()
+        self.assertNotIn("4EBB", bare)
+        self.assertNotIn("F73E6", bare)
 
 
 if __name__ == "__main__":

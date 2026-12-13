@@ -221,8 +221,12 @@ def _bases() -> dict:
 
 
 def report_face(base: str, cfg: dict) -> dict:
-    src_path = REPO / cfg["letter_source"]
-    johab_path = {
+    from build.sources import resolve_letter_source
+
+    src_path = resolve_letter_source(cfg.get("letter_source"))
+    if src_path is None:
+        raise SystemExit(f"{base}: letter source not found")
+    named = {
         "source-han-sans-regular": PKG
         / "dist"
         / "source-han-sans-regular"
@@ -232,7 +236,13 @@ def report_face(base: str, cfg: dict) -> dict:
         / "source-han-serif-regular"
         / "JyutcitziJohabSerif-Regular.ttf",
         "pmingliu": PKG / "dist" / "pmingliu" / "JyutcitziJohabPmingliu-Regular.ttf",
-    }[base]
+    }
+    johab_path = named.get(base)
+    if johab_path is None:
+        hits = sorted((PKG / "dist" / base).glob("JyutcitziJohab*.ttf"))
+        if not hits:
+            raise SystemExit(f"{base}: no built johab face")
+        johab_path = hits[0]
 
     src = TTFont(str(src_path))
     src_gs = src.getGlyphSet()

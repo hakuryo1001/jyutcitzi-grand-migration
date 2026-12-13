@@ -93,6 +93,20 @@ def ladder() -> tuple[str, ...]:
     return tuple(load_encoding()["ladder"])
 
 
+def linear_sides() -> dict[str, str]:
+    """Slot → ``front`` or ``end``, in ladder order."""
+    raw = load_encoding()["linear_side"]
+    return {slot: raw[slot] for slot in ladder()}
+
+
+def linear_side(slot: str) -> str:
+    """``front`` (before the phonetic string) or ``end`` (after it)."""
+    side = load_encoding()["linear_side"].get(slot)
+    if side not in ("front", "end"):
+        raise KeyError(slot)
+    return side
+
+
 def mirror_image(start: int, end: int, base: int) -> tuple[int, int]:
     return base, base + (end - start)
 
@@ -140,3 +154,23 @@ def _validate(data: dict) -> None:
 
     if not data.get("ladder"):
         raise ValueError("the x-ladder is empty")
+
+    sides = data.get("linear_side")
+    if not isinstance(sides, dict):
+        raise ValueError("linear_side must map every ladder slot to front or end")
+    ladder_slots = tuple(data["ladder"])
+    missing = [slot for slot in ladder_slots if slot not in sides]
+    extra = [slot for slot in sides if slot not in ladder_slots]
+    if missing or extra:
+        detail = ""
+        if missing:
+            detail += " missing " + " ".join(missing)
+        if extra:
+            detail += " extra " + " ".join(extra)
+        raise ValueError("linear_side must cover the x-ladder exactly;" + detail)
+    for slot in ladder_slots:
+        side = sides[slot]
+        if side not in ("front", "end"):
+            raise ValueError(
+                f"linear_side[{slot}] must be front or end, not {side!r}"
+            )
