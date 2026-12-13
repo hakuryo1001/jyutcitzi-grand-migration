@@ -100,7 +100,7 @@ class SpellEncodeFixturesTest(unittest.TestCase):
         self.assertIn('\\u{0315}', text)  # tone 1
         self.assertIn('\\u{2E8D}', text)  # unary ⺍
         # Family ladder: first family is s-left (one x).
-        self.assertRegex(text, r'M\.wrap_families = \{\s*\{wrap="s-left"')
+        self.assertRegex(text, r'M\.wrap_families = \{\s*\{wrap="s-left", idc="[^"]+", side="front"')
 
     def test_split_suffix(self) -> None:
         self.assertEqual(split_suffix("sdw"), ("sdw", 0, 0))
@@ -133,7 +133,9 @@ class SpellEncodeFixturesTest(unittest.TestCase):
         families, _flat = bd._wrap_family_payload()
         self.assertEqual([f["wrap"] for f in families], expect)
         self.assertEqual(expect[0], "s-left")
+        self.assertEqual(families[0]["side"], "front")
         self.assertEqual(expect[1], "s-right")
+        self.assertEqual(families[1]["side"], "end")
         # One x → family 1; four x → s-bottom when that is 4th.
         self.assertEqual(expect[3], "s-bottom")
 
@@ -192,6 +194,45 @@ io.write(table.concat(out, "\n"))
                     self.assertEqual(got, expect, msg=f"{syl} {mode}")
         finally:
             Path(path).unlink(missing_ok=True)
+
+    def test_lua_linear_radical_matches_jczspec(self) -> None:
+        lua = shutil.which("lua") or shutil.which("luajit")
+        if not lua:
+            self.skipTest("lua not installed")
+        from jczspec.johab import to_johab_linear
+        from jczspec.parse import parse_syllable
+
+        runner = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local enc = require("jcz_encode")
+local parses = enc.parse_syllable(arg[1], true)
+local out = {}
+for _, p in ipairs(parses) do
+  out[#out+1] = enc.to_johab_linear(p, arg[2])
+end
+io.write(table.concat(out, "\n"))
+"""
+        runner = runner.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as handle:
+            handle.write(runner)
+            path = Path(handle.name)
+        try:
+            for radical in ("亻", "刂", "气", "門"):
+                proc = subprocess.run(
+                    [lua, str(path), "baa", radical],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+                got = [line for line in proc.stdout.splitlines() if line]
+                expect = [
+                    to_johab_linear(p, wrapped_semanophore=radical)
+                    for p in parse_syllable("baa", dual=True)
+                ]
+                self.assertEqual(got, expect, msg=radical)
+        finally:
+            path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

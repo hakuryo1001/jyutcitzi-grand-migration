@@ -1,5 +1,5 @@
 patch:
-  # Johab first; Honzi fallback matched to the Sans host metrics.
-  style/font_face: "Jyutcitzi Johab Sans, Source Han Sans HC, Source Han Sans TC, PMingLiU"
-  style/label_font_face: "Jyutcitzi Johab Sans, Source Han Sans HC, Source Han Sans TC, PMingLiU"
-  style/comment_font_face: "Jyutcitzi Johab Sans, Source Han Sans HC, Source Han Sans TC, PMingLiU"
+  # Johab first; BabelStone covers rare Ext-B (𠼻) when a cascade host misses it.
+  style/font_face: "Jyutcitzi Johab Sans, BabelStone Han, Source Han Sans HC, Source Han Sans TC, PMingLiU"
+  style/label_font_face: "Jyutcitzi Johab Sans, BabelStone Han, Source Han Sans HC, Source Han Sans TC, PMingLiU"
+  style/comment_font_face: "Jyutcitzi Johab Sans, BabelStone Han, Source Han Sans HC, Source Han Sans TC, PMingLiU"

@@ -72,5 +72,17 @@
     "s-top-right-cover",
     "s-bottom-left-support"
   ],
-  "ladder_note": "Append-only. A new wrap family is added at the end. The ladder is menu order. It does not assign a variation selector to a slot."
+  "ladder_note": "Append-only. A new wrap family is added at the end. The ladder is menu order. It does not assign a variation selector to a slot.",
+  "linear_side": {
+    "s-left": "front",
+    "s-right": "end",
+    "s-top": "front",
+    "s-bottom": "end",
+    "s-surrounding": "front",
+    "s-cap": "front",
+    "s-top-left-cover": "front",
+    "s-top-right-cover": "end",
+    "s-bottom-left-support": "front"
+  },
+  "linear_side_note": "Linear text places one full radical glyph for the whole phonetic string. front is before the letters; end is after them. Composed squares keep the ladder slot. A new ladder family needs a side here."
 }

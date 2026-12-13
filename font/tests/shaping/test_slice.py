@@ -18,7 +18,7 @@ FONT = PKG / "dist" / "source-han-sans-regular" / "JyutcitziJohabSans-Regular.tt
 # seats from letters.json
 C1, C2 = "\U0010f000", "\U0010f001"  # 比 并
 F1, F2 = "\U0010f014", "\U0010f015"  # 乍 介
-S1, S2 = "\u4ebb", "\u8279"
+S1, S2 = "\U000F73E6", "\u8279"  # mirror of 亻; the hanzi scalar is the donor outline
 J = JCZ_JOINER
 
 blob = hb.Blob.from_file_path(str(FONT))

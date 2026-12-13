@@ -1216,7 +1216,6 @@
             "㓁",
             "爫",
             "艹",
-            "龷",
             "𥫗"
           ],
           "medium": [
@@ -1229,7 +1228,6 @@
             "龶",
             "癶",
             "⺷",
-            "⺻",
             "𠫓"
           ],
           "thick": [
@@ -3631,14 +3629,6 @@
           "mirror": "󺞤"
         },
         {
-          "char": "龷",
-          "cp": 40887,
-          "wrap": "s-top",
-          "thickness": "thin",
-          "is_default": true,
-          "mirror": "󼓢"
-        },
-        {
           "char": "𥫗",
           "cp": 154327,
           "wrap": "s-top",
@@ -3717,14 +3707,6 @@
           "thickness": "medium",
           "is_default": true,
           "mirror": "󽼢"
-        },
-        {
-          "char": "⺻",
-          "cp": 11963,
-          "wrap": "s-top",
-          "thickness": "medium",
-          "is_default": true,
-          "mirror": "󽼦"
         },
         {
           "char": "𠫓",
@@ -4867,6 +4849,17 @@
       "base_roman": "ams",
       "family": "nucleus-coda",
       "template": "NC",
+      "ids": "⿰下⿱文厶",
+      "letters": "下文厶",
+      "johab": "􏀝􏁖􏀂􏁖􏀊",
+      "codepoints": "U+10F01D U+10F056 U+10F002 U+10F056 U+10F00A",
+      "wrap": null
+    },
+    {
+      "roman": "ams/alt",
+      "base_roman": "ams",
+      "family": "nucleus-coda",
+      "template": "NC",
       "ids": "⿰下⿱五厶",
       "letters": "下五厶",
       "johab": "􏀝􏁖􏀓􏁖􏀊",
@@ -5010,6 +5003,17 @@
       "base_roman": "mwui",
       "family": "cluster",
       "template": "CC",
+      "ids": "⿰⿱文禾会",
+      "letters": "文禾会",
+      "johab": "􏀂􏁖􏀒􏁖􏀿",
+      "codepoints": "U+10F002 U+10F056 U+10F012 U+10F056 U+10F03F",
+      "wrap": null
+    },
+    {
+      "roman": "mwui/alt",
+      "base_roman": "mwui",
+      "family": "cluster",
+      "template": "CC",
       "ids": "⿰⿱五禾会",
       "letters": "五禾会",
       "johab": "􏀓􏁖􏀒􏁖􏀿",
@@ -5106,6 +5110,17 @@
     },
     {
       "roman": "sm",
+      "base_roman": "sm",
+      "family": "co",
+      "template": "CO",
+      "ids": "⿱厶文",
+      "letters": "厶文",
+      "johab": "􏀊􏁖􏀂",
+      "codepoints": "U+10F00A U+10F056 U+10F002",
+      "wrap": null
+    },
+    {
+      "roman": "sm/alt",
       "base_roman": "sm",
       "family": "co",
       "template": "CO",
@@ -5261,6 +5276,17 @@
         "letters": "今厶",
         "johab": "􏀠􏁖􏀊",
         "codepoints": "U+10F020 U+10F056 U+10F00A",
+        "wrap": null
+      },
+      {
+        "roman": "ams/alt",
+        "base_roman": "ams",
+        "family": "nucleus-coda",
+        "template": "NC",
+        "ids": "⿰下⿱文厶",
+        "letters": "下文厶",
+        "johab": "􏀝􏁖􏀂􏁖􏀊",
+        "codepoints": "U+10F01D U+10F056 U+10F002 U+10F056 U+10F00A",
         "wrap": null
       },
       {
@@ -5428,6 +5454,17 @@
         "base_roman": "mwui",
         "family": "cluster",
         "template": "CC",
+        "ids": "⿰⿱文禾会",
+        "letters": "文禾会",
+        "johab": "􏀂􏁖􏀒􏁖􏀿",
+        "codepoints": "U+10F002 U+10F056 U+10F012 U+10F056 U+10F03F",
+        "wrap": null
+      },
+      {
+        "roman": "mwui/alt",
+        "base_roman": "mwui",
+        "family": "cluster",
+        "template": "CC",
         "ids": "⿰⿱五禾会",
         "letters": "五禾会",
         "johab": "􏀓􏁖􏀒􏁖􏀿",
@@ -5471,6 +5508,17 @@
     "co": [
       {
         "roman": "sm",
+        "base_roman": "sm",
+        "family": "co",
+        "template": "CO",
+        "ids": "⿱厶文",
+        "letters": "厶文",
+        "johab": "􏀊􏁖􏀂",
+        "codepoints": "U+10F00A U+10F056 U+10F002",
+        "wrap": null
+      },
+      {
+        "roman": "sm/alt",
         "base_roman": "sm",
         "family": "co",
         "template": "CO",

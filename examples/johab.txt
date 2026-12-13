@@ -15,6 +15,9 @@
 # ams	family=nucleus-coda	template=NC	ids=⿰今厶
 􏀠􏁖􏀊
 
+# ams/alt	family=nucleus-coda	template=NC	ids=⿰下⿱文厶
+􏀝􏁖􏀂􏁖􏀊
+
 # ams/alt	family=nucleus-coda	template=NC	ids=⿰下⿱五厶
 􏀝􏁖􏀓􏁖􏀊
 
@@ -54,7 +57,10 @@
 # maa	family=classical	template=D-TB	ids=⿱文乍
 􏀂􏁖􏀔
 
-# mwui	family=cluster	template=CC	ids=⿰⿱五禾会
+# mwui	family=cluster	template=CC	ids=⿰⿱文禾会
+􏀂􏁖􏀒􏁖􏀿
+
+# mwui/alt	family=cluster	template=CC	ids=⿰⿱五禾会
 􏀓􏁖􏀒􏁖􏀿
 
 # nei	family=classical	template=D-LR	ids=⿰乃丌
@@ -81,7 +87,10 @@
 # sdwenfs/alt	family=cluster	template=CC	ids=⿲⿳厶大禾旡⿳乃夫厶
 􏀊􏁖􏀄􏁖􏀒􏁖􏀦􏁖􏀆􏁖􏀃􏁖􏀊
 
-# sm	family=co	template=CO	ids=⿱厶五
+# sm	family=co	template=CO	ids=⿱厶文
+􏀊􏁖􏀂
+
+# sm/alt	family=co	template=CO	ids=⿱厶五
 􏀊􏁖􏀓
 
 # zzz	family=co	template=CO	ids=⿳止止止

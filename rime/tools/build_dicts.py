@@ -477,6 +477,7 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
     Family N is selected by typing N x's. Within a family, radicals run
     thin → medium → thick in file order, each with the VS for that slot.
     """
+    from jczspec.encoding import linear_side
     from jczspec.ids import WRAP_IDC
     from jczspec.selectors import pair_for
     from jczspec.semanophores import load_classified_inventory
@@ -488,6 +489,7 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
     for slot_info in inv["slots"]:
         wrap = slot_info["slot"]
         idc = slot_info.get("idc") or WRAP_IDC.get(wrap, "⿰")
+        side = linear_side(wrap)
         items: list[dict] = []
         for rec in slot_info.get("records") or []:
             char = rec["char"]
@@ -513,7 +515,7 @@ def _wrap_family_payload() -> tuple[list[dict], list[dict]]:
             }
             items.append(item)
             flat.append(item)
-        families.append({"wrap": wrap, "idc": idc, "items": items})
+        families.append({"wrap": wrap, "idc": idc, "side": side, "items": items})
     return families, flat
 
 
@@ -537,7 +539,9 @@ def write_wrap_lua() -> None:
         "M.wrap_families = {",
     ]
     for fam in families:
-        lines.append(f'  {{wrap="{fam["wrap"]}", idc="{fam["idc"]}", items={{')
+        lines.append(
+            f'  {{wrap="{fam["wrap"]}", idc="{fam["idc"]}", side="{fam["side"]}", items={{'
+        )
         for r in fam["items"]:
             lines.append(f"    {_emit_wrap_item_lua(r)},")
         lines.append("  }},")
@@ -726,7 +730,9 @@ def write_spell_data_lua() -> None:
     families, flat = _wrap_family_payload()
     lines.append("M.wrap_families = {")
     for fam in families:
-        lines.append(f'  {{wrap="{fam["wrap"]}", idc="{fam["idc"]}", items={{')
+        lines.append(
+            f'  {{wrap="{fam["wrap"]}", idc="{fam["idc"]}", side="{fam["side"]}", items={{'
+        )
         for r in fam["items"]:
             lines.append(f"    {_emit_wrap_item_lua(r)},")
         lines.append("  }},")

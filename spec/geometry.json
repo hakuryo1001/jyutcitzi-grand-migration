@@ -8,10 +8,16 @@
     "cell_frame": "unit boxes map into host ideo ink (cell.frame=ideo) or typo em"
   },
   "cells": {
+    "babelstone-han": {
+      "frame": "ideo",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "tuck": 0.015,
+      "source": "font/rules/babelstone-han/designed.json#cell"
+    },
     "pmingliu": {
       "frame": "ideo",
       "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
-      "tuck": -0.02,
+      "tuck": 0.015,
       "source": "font/rules/pmingliu/designed.json#cell"
     },
     "pmingliu-kage": {
@@ -25,17 +31,74 @@
     "source-han-sans-regular": {
       "frame": "ideo",
       "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
-      "tuck": -0.02,
+      "tuck": 0.015,
       "source": "font/rules/source-han-sans-regular/designed.json#cell"
     },
     "source-han-serif-regular": {
       "frame": "ideo",
       "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
-      "tuck": -0.02,
+      "tuck": 0.015,
       "source": "font/rules/source-han-serif-regular/designed.json#cell"
+    },
+    "tw-kai": {
+      "frame": "ideo",
+      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "tuck": 0.015,
+      "source": "font/rules/tw-kai/designed.json#cell"
     }
   },
   "tones": {
+    "babelstone-han": {
+      "fit": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "box": [
+        0.84,
+        -0.13,
+        0.16,
+        0.12
+      ],
+      "gap": 0.04,
+      "marks": {
+        "'": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "´": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "`": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "\"": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "¯": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "⁼": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "˝": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "ﾞ": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        }
+      },
+      "note": "Horizontal squish. Seeded from PMingLiU/Regular.",
+      "source": "font/rules/babelstone-han/designed.json#tone"
+    },
     "pmingliu": {
       "fit": [
         0.0,
@@ -188,6 +251,57 @@
       },
       "note": "Horizontal squish. Seeded from SourceHanSerifTC/Regular.",
       "source": "font/rules/source-han-serif-regular/designed.json#tone"
+    },
+    "tw-kai": {
+      "fit": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "box": [
+        0.84,
+        -0.13,
+        0.16,
+        0.12
+      ],
+      "gap": 0.04,
+      "marks": {
+        "'": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "´": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "`": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "\"": {
+          "x_nudge": 0.0,
+          "y_nudge": -0.02
+        },
+        "¯": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "⁼": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        },
+        "˝": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.02
+        },
+        "ﾞ": {
+          "x_nudge": 0.0,
+          "y_nudge": 0.0
+        }
+      },
+      "note": "Horizontal squish. Seeded from PMingLiU/Regular.",
+      "source": "font/rules/tw-kai/designed.json#tone"
     }
   },
   "shapes": [
@@ -3736,7 +3850,6 @@
         "㓁",
         "爫",
         "艹",
-        "龷",
         "𥫗",
         "𠆢",
         "亼",
@@ -3747,7 +3860,6 @@
         "龶",
         "癶",
         "⺷",
-        "⺻",
         "𠫓",
         "丄",
         "士",
@@ -3765,7 +3877,7 @@
         "非",
         "髟"
       ],
-      "count": 33,
+      "count": 31,
       "by_class": {
         "thin": [
           "冖",
@@ -3773,7 +3885,6 @@
           "㓁",
           "爫",
           "艹",
-          "龷",
           "𥫗"
         ],
         "medium": [
@@ -3786,7 +3897,6 @@
           "龶",
           "癶",
           "⺷",
-          "⺻",
           "𠫓"
         ],
         "thick": [

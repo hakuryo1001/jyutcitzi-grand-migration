@@ -18,6 +18,14 @@
 3. `python -m jczspec.cli enumerate-wraps`
 4. Rebuild the face(s); run `test_geometry.py --expect-green`; regenerate the contact sheet; commit.
 
+### Hand-drawn slot override
+
+Stem compensation restores stroke weight after a slot squeeze. When a particular atom in a particular slot still looks wrong, draw it:
+
+`font/rules/<base>/overrides/<atom>@<template>.<slot>.svg`
+
+Example: `口@D-LR.on.svg`. The same filename is also picked up from the host `chars/` or `special/` directory. That drawing is fitted into the slot as drawn. It is not run through stem compensation. Rebuild the face after adding or removing the file.
+
 ### Tune a look
 
 Fast loop: `PYTHONPATH=font python font/lab/server.py` → edit FIT/TONE/cell in the browser → **Build slice** (scratch TTF under `font/lab/scratch/`) → eyeball against 漢 → **Apply to repo** when happy.

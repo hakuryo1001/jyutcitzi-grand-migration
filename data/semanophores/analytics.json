@@ -2,43 +2,43 @@
   "source": "data/semanophores/all.json",
   "strokes_source": "data/semanophores/unihan_strokes.json",
   "totals": {
-    "unique_semanophores": 396,
-    "slot_placements": 396,
+    "unique_semanophores": 394,
+    "slot_placements": 394,
     "wrap_families": 9,
     "unclassified": 0,
     "multi_slot_chars": 0,
-    "avg_strokes": 5.997,
+    "avg_strokes": 6.003,
     "median_strokes": 5.0,
     "min_strokes": 1,
     "max_strokes": 18,
     "strokes_coverage": {
-      "with": 396,
+      "with": 394,
       "missing": 0,
       "missing_chars": []
     }
   },
   "by_thickness": {
     "thin": {
-      "semanophores": 40,
-      "count_with_strokes": 40,
+      "semanophores": 39,
+      "count_with_strokes": 39,
       "count_missing_strokes": 0,
-      "avg_strokes": 3.75,
-      "median_strokes": 3.0,
+      "avg_strokes": 3.744,
+      "median_strokes": 3,
       "min_strokes": 1,
       "max_strokes": 9,
       "font_glyphs_sum": 6211,
-      "font_radical_outlines_sum": 40
+      "font_radical_outlines_sum": 38
     },
     "medium": {
-      "semanophores": 114,
-      "count_with_strokes": 114,
+      "semanophores": 113,
+      "count_with_strokes": 113,
       "count_missing_strokes": 0,
-      "avg_strokes": 4.833,
-      "median_strokes": 5.0,
+      "avg_strokes": 4.823,
+      "median_strokes": 5,
       "min_strokes": 1,
       "max_strokes": 11,
       "font_glyphs_sum": 3732,
-      "font_radical_outlines_sum": 116
+      "font_radical_outlines_sum": 113
     },
     "thick": {
       "semanophores": 241,
@@ -49,7 +49,7 @@
       "min_strokes": 2,
       "max_strokes": 18,
       "font_glyphs_sum": 6451,
-      "font_radical_outlines_sum": 245
+      "font_radical_outlines_sum": 241
     },
     "unclassified": {
       "semanophores": 1,
@@ -59,7 +59,7 @@
       "median_strokes": 3,
       "min_strokes": 3,
       "max_strokes": 3,
-      "font_glyphs_sum": 1344,
+      "font_glyphs_sum": 1335,
       "font_radical_outlines_sum": 1
     }
   },
@@ -88,7 +88,7 @@
           "min_strokes": 1,
           "max_strokes": 11,
           "font_glyphs": 933,
-          "font_radical_outlines": 84
+          "font_radical_outlines": 82
         },
         "thick": {
           "semanophores": 85,
@@ -99,7 +99,7 @@
           "min_strokes": 3,
           "max_strokes": 16,
           "font_glyphs": 933,
-          "font_radical_outlines": 88
+          "font_radical_outlines": 84
         }
       },
       "count_with_strokes": 183,
@@ -110,16 +110,16 @@
       "max_strokes": 16,
       "font_by_thickness": {
         "unclassified": {
-          "glyphs": 196,
+          "glyphs": 190,
           "radicals": 0
         },
         "medium": {
           "glyphs": 933,
-          "radicals": 84
+          "radicals": 82
         },
         "thick": {
           "glyphs": 933,
-          "radicals": 88
+          "radicals": 84
         },
         "thin": {
           "glyphs": 933,
@@ -140,7 +140,7 @@
           "min_strokes": 2,
           "max_strokes": 2,
           "font_glyphs": 933,
-          "font_radical_outlines": 2
+          "font_radical_outlines": 1
         },
         "medium": {
           "semanophores": 19,
@@ -173,7 +173,7 @@
       "max_strokes": 18,
       "font_by_thickness": {
         "unclassified": {
-          "glyphs": 86,
+          "glyphs": 85,
           "radicals": 0
         },
         "medium": {
@@ -186,35 +186,35 @@
         },
         "thin": {
           "glyphs": 933,
-          "radicals": 2
+          "radicals": 1
         }
       }
     },
     "s-top": {
       "idc": "⿱",
-      "semanophores": 33,
+      "semanophores": 31,
       "by_thickness": {
         "thin": {
-          "semanophores": 7,
-          "count_with_strokes": 7,
+          "semanophores": 6,
+          "count_with_strokes": 6,
           "count_missing_strokes": 0,
-          "avg_strokes": 3.857,
-          "median_strokes": 4,
+          "avg_strokes": 3.833,
+          "median_strokes": 4.0,
           "min_strokes": 2,
           "max_strokes": 6,
           "font_glyphs": 773,
-          "font_radical_outlines": 7
+          "font_radical_outlines": 6
         },
         "medium": {
-          "semanophores": 11,
-          "count_with_strokes": 11,
+          "semanophores": 10,
+          "count_with_strokes": 10,
           "count_missing_strokes": 0,
-          "avg_strokes": 4.0,
-          "median_strokes": 4,
+          "avg_strokes": 3.8,
+          "median_strokes": 4.0,
           "min_strokes": 2,
           "max_strokes": 6,
           "font_glyphs": 933,
-          "font_radical_outlines": 11
+          "font_radical_outlines": 10
         },
         "thick": {
           "semanophores": 15,
@@ -228,20 +228,20 @@
           "font_radical_outlines": 15
         }
       },
-      "count_with_strokes": 33,
+      "count_with_strokes": 31,
       "count_missing_strokes": 0,
-      "avg_strokes": 4.818,
+      "avg_strokes": 4.806,
       "median_strokes": 4,
       "min_strokes": 2,
       "max_strokes": 10,
       "font_by_thickness": {
         "unclassified": {
-          "glyphs": 33,
+          "glyphs": 31,
           "radicals": 0
         },
         "medium": {
           "glyphs": 933,
-          "radicals": 11
+          "radicals": 10
         },
         "thick": {
           "glyphs": 933,
@@ -249,7 +249,7 @@
         },
         "thin": {
           "glyphs": 773,
-          "radicals": 7
+          "radicals": 6
         }
       }
     },
@@ -532,14 +532,14 @@
       "max_strokes": 18
     },
     "⿱": {
-      "semanophores": 119,
+      "semanophores": 117,
       "wraps": [
         "s-bottom",
         "s-top"
       ],
-      "count_with_strokes": 119,
+      "count_with_strokes": 117,
       "count_missing_strokes": 0,
-      "avg_strokes": 4.496,
+      "avg_strokes": 4.487,
       "median_strokes": 5,
       "min_strokes": 1,
       "max_strokes": 10
@@ -607,14 +607,14 @@
   },
   "unicode": {
     "planes": {
-      "BMP": 381,
+      "BMP": 379,
       "TIP": 15
     },
     "blocks": {
-      "CJK-URO": 360,
+      "CJK-URO": 359,
       "Ext-A": 15,
       "Ext-B": 13,
-      "CJK-Radicals-Supplement": 4,
+      "CJK-Radicals-Supplement": 3,
       "CJK-Symbols": 1,
       "Ext-E": 1,
       "Ext-F": 1,
@@ -625,20 +625,21 @@
   "font": {
     "note": "Glyph counts from font/dist/budget_report.json (first face). variants are phonetic×wrap design boxes; radicals are outline copies.",
     "base": "source-han-sans-regular",
-    "numGlyphs": 29197,
+    "numGlyphs": 49714,
     "kinds": {
-      "other": 3,
+      "other": 243,
       "linear": 87,
-      "semanophores": 806,
+      "semanophores": 788,
       "variants": 18059,
       "dual_cache": 1140,
-      "seats": 9102
+      "seats": 9102,
+      "hanzi": 20295
     },
     "path": "font/dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf",
     "inventory": {
-      "memberships": 403,
-      "unique_radicals": 403,
-      "radical_outlines": 806
+      "memberships": 394,
+      "unique_radicals": 394,
+      "radical_outlines": 788
     }
   }
 }

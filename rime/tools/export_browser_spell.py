@@ -33,10 +33,13 @@ from jczspec.inventory import (  # noqa: E402
     tone_mark,
     v_letters,
 )
+from jczspec.encoding import linear_side  # noqa: E402
+from jczspec.families import classify_family  # noqa: E402
 from jczspec.johab import dedicated_joiner_cp, seats, to_johab_linear  # noqa: E402
 from jczspec.parse import parse_syllable  # noqa: E402
+from jczspec.selectors import pair_for  # noqa: E402
 from jczspec.syllable_seat import load_indexes, to_johab_commit  # noqa: E402
-from jczspec.wrap_encode import load_wrapslots, mirror_cp  # noqa: E402
+from jczspec.wrap_encode import load_wrapslots  # noqa: E402
 
 
 def _wrap_families() -> list[dict]:
@@ -48,11 +51,16 @@ def _wrap_families() -> list[dict]:
         for char in slot.get("radicals") or []:
             if len(char) != 1:
                 continue
-            vs = ""
-            mirrored = mirror_cp(ord(char))
-            display = chr(mirrored) if mirrored is not None else char
-            items.append({"char": char, "display": display, "vs": vs})
-        families.append({"wrap": wrap, "idc": slot.get("idc") or "⿰", "items": items})
+            pair = pair_for(char) or ""
+            items.append({"char": char, "display": char, "vs": pair})
+        families.append(
+            {
+                "wrap": wrap,
+                "idc": slot.get("idc") or "⿰",
+                "side": linear_side(wrap),
+                "items": items,
+            }
+        )
     return families
 
 
@@ -119,17 +127,52 @@ def split_suffix(raw: str) -> tuple[str, int, int]:
     return raw[:i], n_x, n_v
 
 
+def _prefer_classical(parses):
+    return sorted(parses, key=lambda p: 0 if classify_family(p) == "classical" else 1)
+
+
+def _append_linear(body: str, family: dict | None, seen: set[str], out: list[str]) -> None:
+    if family:
+        side = family["side"]
+        for item in family["items"]:
+            ch = item["char"]
+            text = ch + body if side == "front" else body + ch
+            if text and text not in seen:
+                seen.add(text)
+                out.append(text)
+    if body and body not in seen:
+        seen.add(body)
+        out.append(body)
+
+
 def menu_texts(raw: str, payload: dict) -> list[str]:
     """Candidate commit strings in jcz_spell yield order. No honzi."""
     stem, n_x, n_v = split_suffix(raw)
     if not stem or n_v > 8:
         return []
-    parses = parse_syllable(stem, dual=True)
+    families = payload["wrapFamilies"]
+    family = families[n_x - 1] if 1 <= n_x <= len(families) else None
+    if "'" in stem:
+        if n_x < 1 or "''" in stem or stem.startswith("'") or stem.endswith("'"):
+            return []
+        pieces = stem.split("'")
+        if len(pieces) < 2:
+            return []
+        parts: list[str] = []
+        for piece in pieces:
+            parses = _prefer_classical(parse_syllable(piece, dual=True))
+            if not parses:
+                return []
+            parts.append(to_johab_linear(replace(parses[0], tone="")))
+        seen: set[str] = set()
+        linear: list[str] = []
+        _append_linear("".join(parts), family, seen, linear)
+        return linear
+
+    parses = _prefer_classical(parse_syllable(stem, dual=True))
     if not parses:
         return []
 
-    joiner = payload["joiner"]
-    families = payload["wrapFamilies"]
     seen: set[str] = set()
     composed: list[str] = []
     bases: list[str] = []
@@ -154,21 +197,20 @@ def menu_texts(raw: str, payload: dict) -> list[str]:
                 emit(replace(parse, tone=mark))
 
     wraps: list[str] = []
-    family = families[n_x - 1] if 1 <= n_x <= len(families) else None
     if family:
         for base in bases:
             for item in family["items"]:
-                text = base + joiner + item["display"] + (item.get("vs") or "")
+                pair = item.get("vs") or ""
+                if not pair:
+                    continue
+                text = base + pair
                 if text not in seen:
                     seen.add(text)
                     wraps.append(text)
 
     linear: list[str] = []
     for parse in parses:
-        lin = to_johab_linear(replace(parse, tone=""))
-        if lin and lin not in seen:
-            seen.add(lin)
-            linear.append(lin)
+        _append_linear(to_johab_linear(replace(parse, tone="")), family, seen, linear)
     return wraps + composed + linear
 
 

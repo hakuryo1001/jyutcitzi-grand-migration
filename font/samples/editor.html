@@ -59,13 +59,15 @@
 <main>
   <h1>Atomic square editor</h1>
   <p class="lede">
-    Document stores the <strong>decomposed</strong> spelling (letters + ZWJ + Mn tone).
-    Each square is one non-editable span: arrows, Backspace, Delete, and copy move by square.
+    Copy writes the spelling stored in the document. A johab commit
+    (a seat, or the first letter plus continuation selectors, then the radical pair)
+    is one square. Older joiner text still counts as one square so existing samples load.
+    Arrows, Backspace, Delete, and copy move by square.
     <a href="index.html">Explorer</a>
   </p>
   <div class="toolbar">
     <button type="button" id="btnLoad" class="primary">Load sample squares</button>
-    <button type="button" id="btnCopy">Copy decomposed</button>
+    <button type="button" id="btnCopy">Copy spelling</button>
     <button type="button" id="btnClear">Clear</button>
     <select id="face">
       <option value="JCZJohabSans">Sans</option>
@@ -185,7 +187,7 @@ function updateStatus() {
   const t = decomposedFromDom();
   const units = segmentSquares(t).filter((u) => u.type === "square");
   document.getElementById("status").textContent =
-    `squares=${units.length}\ndecomposed=${[...t].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase()).join(" ")}`;
+    `squares=${units.length}\nspelling=${[...t].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase()).join(" ")}`;
 }
 
 async function loadSamples() {

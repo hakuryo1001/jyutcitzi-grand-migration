@@ -4,9 +4,12 @@ RIME (johab + IDS) and the transliterate CLI are implemented under [`rime/`](../
 
 ## Document migration
 
-- CLI `tools/migrate-jcz` that rewrites UTF-8 text via [`data/legacy-pua/old-to-new.tsv`](../data/legacy-pua/old-to-new.tsv) (and/or glyph_id → johab/IDS)
+`python -m jczspec.cli migrate` rewrites UTF-8 through [`data/legacy-pua/old-to-new.tsv`](../data/legacy-pua/old-to-new.tsv): `glyph_id` becomes the johab commit, or IDS with `--ids`. The retired `new_cp` seat is not emitted. Ambiguous code points and abandoned letters are left unchanged and reported.
+
+Still open:
+
 - Round-trip tests on external corpora
-- Handling of ambiguous old codepoints with heuristics or manual override lists
+- Heuristics or an override list for the ambiguous code points the rewriter currently leaves alone
 
 ## Input method (phase 2)
 

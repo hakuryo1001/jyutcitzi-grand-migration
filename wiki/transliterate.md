@@ -6,8 +6,9 @@ CLI under [`transliterate/`](../transliterate/) converts Honzi / Latin Cantonese
 
 | `-m` | Output |
 | --- | --- |
-| `ids` (default) | IDS sequences |
-| `johab` | The joiner spelling: SPUA-B letters plus `U+10F056`. This is what the font expands a commit into. It is not what the IME inserts. The IME commit is in [writing.md](writing.md) |
+| `ids` (default) | IDS sequences, the interchange recipe |
+| `johab` | The composed commit: a seat when the shape is closed, otherwise the first letter, one continuation selector per later letter, then the tone |
+| `johab_linear` | The letters as Chinese characters, with the tone and with no selectors |
 
 `font` (precomposed seats) and `web` (middle-dot) modes are removed.
 
@@ -23,6 +24,7 @@ pip install -r transliterate/requirements.txt   # pycantonese, ToJyutping, …
 ```bash
 echo "喂，你好。" | python transliterate/transliterate.py -m ids
 echo "baa1" | python transliterate/transliterate.py -m johab
+echo "baa1" | python transliterate/transliterate.py -m johab_linear
 python transliterate/transliterate.py -m ids < examples/transliterate.txt
 python transliterate/tests/test_smoke.py
 ```

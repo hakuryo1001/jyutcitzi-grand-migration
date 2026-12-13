@@ -6,7 +6,7 @@
 schema:
   schema_id: jcz_johab
   name: 粵切字 (Johab 組字版)
-  version: "4"
+  version: "5"
 
 engine:
   processors:
@@ -18,10 +18,13 @@ engine:
     - express_editor
   segmentors:
     - ascii_segmentor
+    - lua_segmentor@jcz_favourite_span
+    - lua_segmentor@jcz_linear_span
     - abc_segmentor
     - punct_segmentor
   translators:
     - punct_translator
+    - lua_translator@jcz_favourites
     - lua_translator@jcz_spell
     - script_translator
   filters:
