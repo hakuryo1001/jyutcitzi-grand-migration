@@ -671,6 +671,8 @@ SERIF_TONE_CHARS = (
     REPO / "old-code/jyutcitzi-code/font/fonts/SourceHanSerifTC/Regular/chars"
 )
 TONE_FROM_SERIF = frozenset({"babelstone-han"})
+# BabelStone has no ⺍ drawing of its own; chars_dir is Sans. Use the host 𭕄.
+MARK_FROM_HOST = frozenset({"babelstone-han"})
 
 
 def tone_svg_path(
@@ -1153,6 +1155,7 @@ def resolve_outline(
     peer_cmap=None,
     peer_gs=None,
     prefer_svg_mark: bool = False,
+    base_id: str | None = None,
 ):
     """Return (how, ref, upm_o, tag, ink_box_or_None).
 
@@ -1181,6 +1184,10 @@ def resolve_outline(
                 return ("svg", draw, 1000, f"svg:{atom}.svg", ink)
 
     if prefer_svg_mark or atom in (UNARY_MARK, "⺍", "𭕄"):
+        if base_id in MARK_FROM_HOST:
+            host_cp = ord("𭕄")
+            if host_cp in src_cmap:
+                return ("font", src_cmap[host_cp], None, "font", None)
         candidates = []
         if chars_dir:
             candidates.append(chars_dir / "𭕄.svg")
@@ -1373,7 +1380,7 @@ def compile_real(
     def _atom_has_outline(atom: str) -> bool:
         how, *_rest = resolve_outline(
             atom, src_cmap, src_gs, chars_dir, special_dir, fb_cmap, fb_gs,
-            peer_cmap=peer_cmap, peer_gs=peer_gs,
+            peer_cmap=peer_cmap, peer_gs=peer_gs, base_id=base_id,
         )
         if how is not None:
             return True
@@ -1505,6 +1512,7 @@ def compile_real(
             fb_cmap, fb_gs,
             peer_cmap=peer_cmap, peer_gs=peer_gs,
             prefer_svg_mark=prefer_mark_svg,
+            base_id=base_id,
         )
         composed = (
             compose_draw(atom, src_gs, src_cmap, ideo)

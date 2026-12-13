@@ -238,6 +238,7 @@ def atom_outline(
         peer_cmap=host.get("peer_cmap"),
         peer_gs=host.get("peer_gs"),
         prefer_svg_mark=(atom == UNARY_MARK),
+        base_id=base_id,
     )
     if how == "font":
         d, bounds = _glyph_to_svg_d(host["gs"], ref)
