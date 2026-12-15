@@ -33,7 +33,7 @@
 \setstretch{1.12}
 \usepackage[hidelinks]{hyperref}
 
-% The three shipping faces. XeTeX shapes with the system shaper;
+% The four shipping faces. XeTeX shapes with the system shaper;
 % the lookups are installed under ccmp, liga, and rlig.
 \newfontfamily{\jczSans}{JyutcitziJohabSans-Regular}[
   Path = ../font/dist/source-han-sans-regular/,
@@ -50,6 +50,11 @@
   Extension = .ttf,
   RawFeature={+ccmp,+liga,+rlig}
 ]
+\newfontfamily{\jczBabel}{JyutcitziJohabBabelstone-Regular}[
+  Path = ../font/dist/babelstone-han/,
+  Extension = .ttf,
+  RawFeature={+ccmp,+liga,+rlig}
+]
 % The old-edition specimen. Not a shipping face, and not registered on macOS.
 \newfontfamily{\jczOld}{JyutcitziJohabOld-Regular}[
   Path = ../font/dist/contrast/,
@@ -59,6 +64,7 @@
 \newcommand{\jczFaceSans}{\jczSans}
 \newcommand{\jczFaceSerif}{\jczSerif}
 \newcommand{\jczFaceMing}{\jczMing}
+\newcommand{\jczFaceBabel}{\jczBabel}
 \newcommand{\jczFaceOld}{\jczOld}
 \newcommand{\useFace}[1]{\csname jczFace#1\endcsname}
 \newcommand{\X}[1]{\csname #1\endcsname}
@@ -72,9 +78,9 @@
   \mbox{\useFace{#1}\fontsize{26}{34}\selectfont\XeTeXinterchartokenstate=0 #2}%
 }
 \newcommand{\faces}[1]{%
-  \begin{tabular}{@{}c@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{}}
-    \sqbig[Sans]{#1} & \sqbig[Serif]{#1} & \sqbig[Ming]{#1} \\[0.45em]
-    {\footnotesize Sans} & {\footnotesize Serif} & {\footnotesize PMingLiU}
+  \begin{tabular}{@{}c@{\hspace{1.1em}}c@{\hspace{1.1em}}c@{\hspace{1.1em}}c@{}}
+    \sqbig[Sans]{#1} & \sqbig[Serif]{#1} & \sqbig[Ming]{#1} & \sqbig[Babel]{#1} \\[0.45em]
+    {\footnotesize Sans} & {\footnotesize Serif} & {\footnotesize PMingLiU} & {\footnotesize BabelStone}
   \end{tabular}%
 }
 % The inner tabular owns any \\ in the caption, so a line break
@@ -97,7 +103,7 @@
 \begin{document}
 \sloppy
 % Load the faces once. The group restores the text font.
-{\jczSans\jczSerif\jczMing\jczOld}
+{\jczSans\jczSerif\jczMing\jczBabel\jczOld}
 
 \begin{titlepage}
 \thispagestyle{empty}
@@ -111,14 +117,14 @@
 {\large what controls a square, and what only tunes it}
 
 \vspace{2.2em}
-\begin{tabular}{@{}c@{\hspace{2.2em}}c@{\hspace{2.2em}}c@{}}
-  \sqbig[Sans]{\X{exBaa}} & \sqbig[Serif]{\X{exBaa}} & \sqbig[Ming]{\X{exBaa}} \\[0.3em]
-  {\footnotesize Sans} & {\footnotesize Serif} & {\footnotesize PMingLiU}
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{\hspace{1.4em}}c@{\hspace{1.4em}}c@{}}
+  \sqbig[Sans]{\X{exBaa}} & \sqbig[Serif]{\X{exBaa}} & \sqbig[Ming]{\X{exBaa}} & \sqbig[Babel]{\X{exBaa}} \\[0.3em]
+  {\footnotesize Sans} & {\footnotesize Serif} & {\footnotesize PMingLiU} & {\footnotesize BabelStone}
 \end{tabular}
 
 \vspace{2.4em}
 {\normalsize A reading of the writing system, the placement,\\
-and the three faces, in the faces' own ink.}
+and the four faces, in the faces' own ink.}
 
 \vfill
 {\footnotesize The squares on this page are the fonts in \texttt{font/dist},\\

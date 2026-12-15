@@ -28,16 +28,16 @@ A \textbf{glyph} is one stored outline with a width. The font is a collection of
 \section*{The font}
 \addcontentsline{toc}{section}{The font}
 
-A \textbf{face} is one font file with one look: Sans, Serif, or PMingLiU. All three faces place atoms by the same rules. They differ in whose outlines they start from.
+A \textbf{face} is one font file with one look: Sans, Serif, PMingLiU, or BabelStone. All four faces place atoms by the same rules. They differ in whose outlines they start from.
 
-The \textbf{host font} is the Chinese typeface a face borrows its outlines from. Sans borrows a gothic, Serif a songti, PMingLiU a Ming. When the host has not drawn an atom, the face borrows that one outline from another host. The placement does not change. Only the drawing does.
+The \textbf{host font} is the Chinese typeface a face borrows its outlines from. Sans borrows a gothic, Serif a songti, PMingLiU a Ming, and BabelStone the BabelStone Han outlines. When the host has not drawn an atom, the face borrows that one outline from another host. The placement does not change. Only the drawing does.
 
-After the johab glyphs exist, the face also copies its hanzi donor into the same file. Ordinary 漢字 that donor contains are drawn by this face. A radical's own code point stays the johab glyph, so a wrap still forms. A character the donor does not contain still falls through to another font.
+After the johab glyphs exist, the face also copies its hanzi donor into the same file. Ordinary 漢字 that donor contains are drawn by this face. A radical's own code point stays the johab glyph, so a wrap still forms. A character the donor does not contain still falls through to another font. BabelStone's donor does not fit under the glyph ceiling, so that face stays johab-only.
 
 \begin{center}
 \faces{\X{exBaa}}
 \end{center}
-\figcap{One square, three faces. Same letters, same places, three hosts.}
+\figcap{One square, four faces. Same letters, same places, four hosts.}
 
 \section*{The square's geometry}
 \addcontentsline{toc}{section}{The square's geometry}

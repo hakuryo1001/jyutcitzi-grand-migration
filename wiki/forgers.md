@@ -37,19 +37,22 @@ Rectangles are font units, y up: `x0, y0, x1, y1`.
 | Sans | `[13, -104, 993, 865]` | design grid | none |
 | Serif | `[11, -104, 997, 867]` | design grid | 丩, 并 |
 | PMingLiU | `[-13.48, -191.48, 1036.48, 816.48]` | design grid | none |
+| BabelStone | `[7.62, -113.71, 1014.2, 894.81]` | design grid | none |
 
 Serif `design_grid.font_fb` is `[-284, -104, 993, 891]`.
 PMingLiU `design_grid.font_fb` is `[13, -104, 993, 865]`.
+BabelStone `design_grid.font_fb` is `[13, -104, 993, 865]`.
 
 ### Class regions for 言
 
-Unit square, origin at the top left, y downward: `x, y, w, h`. Live shares: Sans: thin 1:3, medium 1:2, thick 1:1; Serif: thin 1:3, medium 1:2, thick 1:1; PMingLiU: thin 1:3, medium 1:2, thick 1:1.
+Unit square, origin at the top left, y downward: `x, y, w, h`. Live shares: Sans: thin 1:3, medium 1:2, thick 1:1; Serif: thin 1:3, medium 1:2, thick 1:1; PMingLiU: thin 1:3, medium 1:2, thick 1:1; BabelStone: thin 1:3, medium 1:2, thick 1:1.
 
 | Face | thin | medium | thick |
 | --- | --- | --- | --- |
 | Sans | `0, 0, 0.25, 1` (1:3) | `0, 0, 0.333333, 1` (1:2) | `0, 0, 0.5, 1` (1:1) |
 | Serif | `0, 0, 0.25, 1` (1:3) | `0, 0, 0.333333, 1` (1:2) | `0, 0, 0.5, 1` (1:1) |
 | PMingLiU | `0, 0, 0.25, 1` (1:3) | `0, 0, 0.333333, 1` (1:2) | `0, 0, 0.5, 1` (1:1) |
+| BabelStone | `0, 0, 0.25, 1` (1:3) | `0, 0, 0.333333, 1` (1:2) | `0, 0, 0.5, 1` (1:1) |
 
 <!-- generated:forgers:end -->
 
