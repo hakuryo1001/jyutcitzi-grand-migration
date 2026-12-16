@@ -1505,23 +1505,30 @@ def compile_real(
                     adv[name] = int(g.get("advance", 0) or 0)
                 continue
 
-        how, ref, upm_o, tag, svg_ink = resolve_outline(
-            atom or "?",
-            src_cmap, src_gs,
-            chars_dir, special_dir,
-            fb_cmap, fb_gs,
-            peer_cmap=peer_cmap, peer_gs=peer_gs,
-            prefer_svg_mark=prefer_mark_svg,
-            base_id=base_id,
-        )
+        # A composed recipe wins over the host radical, the SVG shortcut, and
+        # BabelStone. The source character has the joins the full-em radical
+        # loses when it is squeezed into the slot. Stem offset is not applied
+        # to that ink: the offset is what opens those joins.
         composed = (
             compose_draw(atom, src_gs, src_cmap, ideo)
-            if how is None and atom in sem_atoms
+            if atom in sem_atoms
             else None
         )
+        if composed is None:
+            how, ref, upm_o, tag, svg_ink = resolve_outline(
+                atom or "?",
+                src_cmap, src_gs,
+                chars_dir, special_dir,
+                fb_cmap, fb_gs,
+                peer_cmap=peer_cmap, peer_gs=peer_gs,
+                prefer_svg_mark=prefer_mark_svg,
+                base_id=base_id,
+            )
+        else:
+            how = ref = upm_o = tag = svg_ink = None
         bs = (
             babelstone_glyph(atom)
-            if how is None and composed is None and atom in sem_atoms
+            if composed is None and how is None and atom in sem_atoms
             else None
         )
         if how is None and composed is None and bs is None:
@@ -1536,17 +1543,19 @@ def compile_real(
             fallbacks.append(f"{atom}:{tag}")
 
         if composed is not None:
-            draw_composed, comp_tag = composed
+            draw_composed, comp_tag, comp_box = composed
             fallbacks.append(f"{atom}:{comp_tag}")
-            src_box = ideo
+            src_box = comp_box if comp_box is not None else ideo
             ink_pen = BoundsPen(None)
             draw_composed(ink_pen)
             if atom and ink_pen.bounds is not None:
                 current_ink_for_stale[atom] = tuple(float(x) for x in ink_pen.bounds)
+            extract = str(comp_tag).startswith("compose:extract")
             glyphs[name] = place_with_weight(
                 draw_composed, box, src_box, src_upm,
                 tuck=tuck, cell_frame=cell_frame, clamp_ymax=tone_clamp,
-                atom=atom, kind=kind, session=masters,
+                atom=atom, kind=kind, session=None if extract else masters,
+                compensate=not extract,
             )
         elif bs is not None:
             fallbacks.append(f"{atom}:babelstone")
