@@ -2897,14 +2897,6 @@
       "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/chars",
       "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/special",
       "fallback_font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf"
-    },
-    "tw-kai": {
-      "family": "Jyutcitzi Johab Kai",
-      "letter_source": "$TWKAI",
-      "hanzi_source": "$TWKAI",
-      "chars_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/chars",
-      "special_dir": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/special",
-      "fallback_font": "$BABELSTONE"
     }
   }
 }

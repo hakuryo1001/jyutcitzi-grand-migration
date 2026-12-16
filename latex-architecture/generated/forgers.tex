@@ -37,8 +37,8 @@ s-bottom-left-support & ⿺ & 1 & 0 & 1 \\
 \end{tabular}%
 }
 
-\newcommand{\ForgersShares}{Sans: thin 1:3, medium 1:2, thick 1:1; Serif: thin 1:3, medium 1:2, thick 1:1; PMingLiU: thin 1:3, medium 1:2, thick 1:1}
-\newcommand{\ForgersOverrideLine}{Sans: none. Serif: 丩, 并. PMingLiU: none.}
+\newcommand{\ForgersShares}{Sans: thin 1:3, medium 1:2, thick 1:1; Serif: thin 1:3, medium 1:2, thick 1:1; PMingLiU: thin 1:3, medium 1:2, thick 1:1; BabelStone: thin 1:3, medium 1:2, thick 1:1}
+\newcommand{\ForgersOverrideLine}{Sans: none. Serif: 丩, 并. PMingLiU: none. BabelStone: none.}
 
 \newif\ifForgersSansSrcOwn
 \ForgersSansSrcOwnfalse
@@ -175,6 +175,51 @@ s-bottom-left-support & ⿺ & 1 & 0 & 1 \\
 \newcommand{\ForgersMingThickInnerW}{524.98}
 \newcommand{\ForgersMingThickInnerH}{1007.96}
 
+\newif\ifForgersBabelSrcOwn
+\ForgersBabelSrcOwnfalse
+\newcommand{\ForgersBabelSrcKind}{design grid}
+\newcommand{\ForgersBabelGridText}{[7.62, -113.71, 1014.2, 894.81]}
+\newcommand{\ForgersBabelGridX}{7.62}
+\newcommand{\ForgersBabelGridY}{-113.71}
+\newcommand{\ForgersBabelGridW}{1006.58}
+\newcommand{\ForgersBabelGridH}{1008.52}
+\newcommand{\ForgersBabelSrcX}{7.62}
+\newcommand{\ForgersBabelSrcY}{-113.71}
+\newcommand{\ForgersBabelSrcW}{1006.58}
+\newcommand{\ForgersBabelSrcH}{1008.52}
+\newcommand{\ForgersBabelLiveRatio}{1:2}
+\newcommand{\ForgersBabelLiveSemText}{0, 0, 0.333333, 1}
+\newcommand{\ForgersBabelThinSemX}{7.62}
+\newcommand{\ForgersBabelThinSemY}{-113.71}
+\newcommand{\ForgersBabelThinSemW}{251.645}
+\newcommand{\ForgersBabelThinSemH}{1008.52}
+\newcommand{\ForgersBabelThinSemText}{0, 0, 0.25, 1}
+\newcommand{\ForgersBabelThinRatio}{1:3}
+\newcommand{\ForgersBabelThinInnerX}{259.265}
+\newcommand{\ForgersBabelThinInnerY}{-113.71}
+\newcommand{\ForgersBabelThinInnerW}{754.935}
+\newcommand{\ForgersBabelThinInnerH}{1008.52}
+\newcommand{\ForgersBabelMediumSemX}{7.62}
+\newcommand{\ForgersBabelMediumSemY}{-113.71}
+\newcommand{\ForgersBabelMediumSemW}{335.526667}
+\newcommand{\ForgersBabelMediumSemH}{1008.52}
+\newcommand{\ForgersBabelMediumSemText}{0, 0, 0.333333, 1}
+\newcommand{\ForgersBabelMediumRatio}{1:2}
+\newcommand{\ForgersBabelMediumInnerX}{343.146667}
+\newcommand{\ForgersBabelMediumInnerY}{-113.71}
+\newcommand{\ForgersBabelMediumInnerW}{671.053333}
+\newcommand{\ForgersBabelMediumInnerH}{1008.52}
+\newcommand{\ForgersBabelThickSemX}{7.62}
+\newcommand{\ForgersBabelThickSemY}{-113.71}
+\newcommand{\ForgersBabelThickSemW}{503.29}
+\newcommand{\ForgersBabelThickSemH}{1008.52}
+\newcommand{\ForgersBabelThickSemText}{0, 0, 0.5, 1}
+\newcommand{\ForgersBabelThickRatio}{1:1}
+\newcommand{\ForgersBabelThickInnerX}{510.91}
+\newcommand{\ForgersBabelThickInnerY}{-113.71}
+\newcommand{\ForgersBabelThickInnerW}{503.29}
+\newcommand{\ForgersBabelThickInnerH}{1008.52}
+
 \newcommand{\ForgersWorksheets}{%
 \noindent\begin{minipage}{\textwidth}
 \begin{center}
@@ -229,6 +274,24 @@ s-bottom-left-support & ⿺ & 1 & 0 & 1 \\
 \end{cellpic}
 \end{center}
 \figcap{PMingLiU. Left, the design grid \texttt{\ForgersMingGridText}. The source rectangle is the \ForgersMingSrcKind. Right, \ForgersRadical\ fitted into \ForgersPlacement. Dashed is the radical's region. Solid is the phonetic. Share \ForgersMingLiveRatio.}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\textwidth}
+\begin{center}
+\begin{cellpic}[3.2]
+\draw[celledge] (\ForgersBabelGridX,\ForgersBabelGridY) rectangle ({\ForgersBabelGridX+\ForgersBabelGridW},{\ForgersBabelGridY+\ForgersBabelGridH});
+\ifForgersBabelSrcOwn
+\draw[phonbox] (\ForgersBabelSrcX,\ForgersBabelSrcY) rectangle ({\ForgersBabelSrcX+\ForgersBabelSrcW},{\ForgersBabelSrcY+\ForgersBabelSrcH});
+\fi
+\end{cellpic}
+\hfill
+\begin{cellpic}[3.2]
+\cellglyph[Babel]{\ForgersCommit}
+\draw[celledge] (\ForgersBabelGridX,\ForgersBabelGridY) rectangle ({\ForgersBabelGridX+\ForgersBabelGridW},{\ForgersBabelGridY+\ForgersBabelGridH});
+\draw[sembox] (\ForgersBabelMediumSemX,\ForgersBabelMediumSemY) rectangle ({\ForgersBabelMediumSemX+\ForgersBabelMediumSemW},{\ForgersBabelMediumSemY+\ForgersBabelMediumSemH});
+\draw[phonbox] (\ForgersBabelMediumInnerX,\ForgersBabelMediumInnerY) rectangle ({\ForgersBabelMediumInnerX+\ForgersBabelMediumInnerW},{\ForgersBabelMediumInnerY+\ForgersBabelMediumInnerH});
+\end{cellpic}
+\end{center}
+\figcap{BabelStone. Left, the design grid \texttt{\ForgersBabelGridText}. The source rectangle is the \ForgersBabelSrcKind. Right, \ForgersRadical\ fitted into \ForgersPlacement. Dashed is the radical's region. Solid is the phonetic. Share \ForgersBabelLiveRatio.}
 \end{minipage}\par\smallskip
 }
 

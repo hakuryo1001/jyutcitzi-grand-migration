@@ -14,7 +14,7 @@ for this donor outline, which is what linear text draws.
 | Jyutcitzi Johab Sans | Source Han Sans HK | HKSCS. Letters still come from the HWHC file |
 | Jyutcitzi Johab Serif | Source Han Serif TW | Traditional Chinese; no HKSCS |
 | Jyutcitzi Johab PMingLiU | PMingLiU | Big5. Proprietary; the built face is not redistributable |
-| BabelStone / Kai | the installed host | merged only when the donor fits under the glyph ceiling |
+| Jyutcitzi Johab BabelStone | the installed host | merged only when the donor fits under the glyph ceiling |
 
 A character the donor does not contain still uses the application cascade.
 Squirrel keeps a matched fallback list for that remainder. Vertical metrics
@@ -54,7 +54,6 @@ does not contain stays unmapped, and the application cascade draws it.
 ## Known face limits
 
 - On Sans and Serif the unary mark ⺍ sits high on tall single letters. 丩 and 亾 are the worst, and every composed unary is ⿱⺍ over that letter.
-- On Kai the 廴 stroke can cut through the phonetic.
 - Side-by-side squares are clear. These are ink limits, not a second encoding.
 
 ## Size

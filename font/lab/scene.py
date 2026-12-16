@@ -263,7 +263,7 @@ def build_scene(
         )
         ol = outlines.get(atom)
         if ol is None:
-            ol = atom_outline(host, atom, is_tone=is_tone)
+            ol = atom_outline(host, atom, is_tone=is_tone, base_id=base)
             outlines[atom] = ol
         mode_fit = "tone" if is_tone or ol.get("mode") == "tone" else "stretch"
         fam_id = family_id_for(template, slot) if kind == "slot" else None

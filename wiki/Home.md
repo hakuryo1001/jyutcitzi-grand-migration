@@ -30,7 +30,7 @@ Do not promote a picture or a private seat into the recipe.
 | Transliterate CLI | [`transliterate/`](../transliterate/) |
 | Example texts (johab / transliterate / shape matrix) | [`examples/`](../examples/) |
 | Semanophore radical lists | [`data/semanophores/`](../data/semanophores/) |
-| Legacy PUA maps + goetsu occupancy | [`data/legacy-pua/`](../data/legacy-pua/), [`data/goetsu/`](../data/goetsu/) |
+| Legacy PUA maps + goetsu occupancy | [`data/legacy-pua/`](../data/legacy-pua/), [`data/goetsu/`](../data/goetsu/). The four Johab faces are checked with `python font/tools/pua_collision.py` |
 
 Middle-dot (`·`) “web” orthography is **not** used. The retired precomposed-syllable RIME schema (seats at `U+100000+`) was deleted with the old SVG pipeline.
 

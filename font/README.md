@@ -76,6 +76,8 @@ python3 -m http.server 8766
 # open http://127.0.0.1:8766/font/samples/
 ```
 
+Private-use collision with goetsu-siauzy: `PYTHONPATH=font python font/tools/pua_collision.py` then open `http://127.0.0.1:8767/`.
+
 ## What still needs you
 
 - Open `engine/test.html` in Chrome / Firefox / Safari; install a face in TextEdit / Pages / LibreOffice; record under `engine/results/`.

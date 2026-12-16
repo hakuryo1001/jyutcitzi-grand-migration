@@ -515,7 +515,7 @@ def _ps_name(font) -> str:
 def check_hanzi_embed(font_path: Path, *, required: bool) -> int:
     """漢 and 亻 are this face's donor glyphs.
 
-    A face whose donor did not fit (BabelStone, a missing Kai) may lack 漢.
+    A face whose donor did not fit (BabelStone) may lack 漢.
     That is a skip, not a failure, unless the face is one of the three
     shipping donors that do fit. 亻 is the same donor outline: linear text
     types the radical, and the fitted semanophore stays on the mirror.
@@ -631,7 +631,6 @@ def run_hanzi_faces() -> int:
     ]
     optional = [
         PKG / "dist" / "babelstone-han" / "JyutcitziJohabBabelstone-Regular.ttf",
-        PKG / "dist" / "tw-kai" / "JyutcitziJohabKai-Regular.ttf",
     ]
     fails = 0
     for path in required:

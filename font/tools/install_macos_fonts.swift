@@ -47,11 +47,6 @@ let faces: [Face] = [
         relPath: "dist/babelstone-han/JyutcitziJohabBabelstone-Regular.ttf",
         familyHint: "Jyutcitzi Johab BabelStone"
     ),
-    Face(
-        destName: "JyutcitziJohabKai-Regular.ttf",
-        relPath: "dist/tw-kai/JyutcitziJohabKai-Regular.ttf",
-        familyHint: "Jyutcitzi Johab Kai"
-    ),
 ]
 
 func resolveFontRoot(arg: String?) -> URL {
