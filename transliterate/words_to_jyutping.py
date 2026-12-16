@@ -14,7 +14,7 @@ consonants = {'B': 'b',
               'N': 'n',
               'NG': 'ng',
               'P': 'p',
-              'R': 'r',
+              'R': 'wl',
               'S': 's',
               'SH': 'sh',
               'T': 't',
@@ -105,7 +105,7 @@ def word_to_jyutping(s, cur_cmu=None, debug=False):
     # carry_j = False
     while i < len(split):
       if carry_r:
-        syllable += "r"
+        syllable += "wl"
         carry_r = False
       if carry_w:
         syllable += "w"
@@ -117,17 +117,15 @@ def word_to_jyutping(s, cur_cmu=None, debug=False):
       # curr_consts = ""
 
       while split[i] in consonants:
-        if i == 0 and split[0] == 'V':
-          curr_consts += 'v'
-        else:
-          curr_consts += consonants[split[i]]
+        curr_consts += consonants[split[i]]
         i += 1
         if i == len(split):
-          if curr_consts[0] == 'r':
-            if curr_consts[1:] in devoice:
-              outs.append('aa'+devoice[curr_consts[1:]])
+          if curr_consts.startswith('wl'):
+            rest = curr_consts[2:]
+            if rest in devoice:
+              outs.append('aa'+devoice[rest])
             else:
-              outs.append('aa'+curr_consts[1:])
+              outs.append('aa'+rest)
           elif len(curr_consts) == 1:
             outs[-1] += curr_consts
           else:
@@ -136,9 +134,9 @@ def word_to_jyutping(s, cur_cmu=None, debug=False):
       if curr_consts == 'th':
         curr_consts = 'd'
 
-      if len(curr_consts) > 1 and curr_consts[0] == 'r':
+      if curr_consts.startswith('wl') and len(curr_consts) > 2:
         outs.append('aa')
-        curr_consts = curr_consts[1:]
+        curr_consts = curr_consts[2:]
 
       if len(curr_consts) > 2 and curr_consts[0:2] in {'sh','ch','zh','sj','zj','cj'}:
         outs.append(curr_consts[0:2])

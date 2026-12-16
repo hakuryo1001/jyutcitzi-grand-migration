@@ -222,10 +222,11 @@ def load_legacy() -> dict[int, _Row]:
 
 
 def migrate(text: str, *, ids: bool = False) -> tuple[str, list[Unconverted]]:
-    """Rewrite legacy code points. Modern text is unchanged.
+    """Rewrite legacy code points, then joiner-plus-mirror wraps.
 
-    ``ids`` emits IDS instead of the johab commit. Unconverted characters
-    stay in the text and are listed, in order, in the second return value.
+    ``ids`` emits IDS instead of the johab commit and skips the wrap upgrade.
+    Unconverted characters stay in the text and are listed, in order, in the
+    second return value. Modern text that is not a joiner wrap is unchanged.
     """
     table = load_legacy()
     out: list[str] = []
@@ -251,7 +252,13 @@ def migrate(text: str, *, ids: bool = False) -> tuple[str, list[Unconverted]]:
             report.append(Unconverted(cp, glyph_id, _reason_for(glyph_id)))
             continue
         out.append(to_ids(parsed) if ids else to_johab_commit(parsed))
-    return "".join(out), report
+    rewritten = "".join(out)
+    if ids:
+        return rewritten, report
+    from .selectors import upgrade_wraps
+
+    upgraded, _stats = upgrade_wraps(rewritten)
+    return upgraded, report
 
 
 def format_report(items: list[Unconverted]) -> str:

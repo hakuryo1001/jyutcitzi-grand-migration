@@ -33,3 +33,20 @@ def test_upgrade_seat_and_letters():
     upgraded, stats = upgrade_wraps(letters)
     assert stats["reseated"] == 1
     assert upgraded == compose(parse_syllable("baa")[0]) + pair
+
+
+def test_migrate_upgrades_joiner_beside_hanzi():
+    from jczspec.migrate import migrate
+
+    mirror = encode_semanophore("亻")
+    pair = pair_for("亻")
+    parse = parse_syllable("baa1")[0]
+    seat = compose(parse)
+    assert seat is not None and pair is not None
+    legacy = seat + parse.tone + JCZ_JOINER + mirror + "漢"
+    text, report = migrate(legacy)
+    assert report == []
+    assert text == seat + parse.tone + pair + "漢"
+    unchanged, report = migrate(legacy, ids=True)
+    assert report == []
+    assert unchanged == legacy
