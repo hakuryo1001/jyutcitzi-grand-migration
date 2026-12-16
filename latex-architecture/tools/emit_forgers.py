@@ -30,6 +30,7 @@ FACES = (
     ("Sans", "source-han-sans-regular", "Sans"),
     ("Serif", "source-han-serif-regular", "Serif"),
     ("Ming", "pmingliu", "PMingLiU"),
+    ("Babel", "babelstone-han", "BabelStone"),
 )
 THICKNESS = ("thin", "medium", "thick")
 

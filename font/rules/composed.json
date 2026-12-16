@@ -1,3 +1,27 @@
 {
-  "𣥄": {"op": "flip-x", "part": "正"}
+  "𣥄": {"op": "flip-x", "part": "正"},
+  "刂": {"op": "extract", "part": "剟", "cuts": ["right"]},
+  "𫧇": {"op": "extract", "part": "能", "cuts": ["right"]},
+  "攵": {"op": "extract", "part": "救", "cuts": ["right"]},
+  "飠": {"op": "extract", "part": "饞", "cuts": ["left"]},
+  "冖": {"op": "extract", "part": "冪", "cuts": ["top"], "max_h": 0.24},
+  "𠆢": {"op": "extract", "part": "亼", "cuts": ["top"]},
+  "亼": {"op": "extract", "part": "合", "cuts": ["top"]},
+  "雨": {"op": "extract", "part": "靈", "cuts": ["top"]},
+  "丽": {"op": "extract", "part": "麗", "cuts": ["top"], "at": [0.67]},
+  "𡗗": {"op": "extract", "part": "秦", "cuts": ["top"], "at": [0.55], "bar": true},
+  "⺷": {"op": "extract", "part": "羲", "cuts": ["top"], "neck": true},
+  "龶": {"op": "extract", "part": "毒", "cuts": ["top"]},
+  "气": {"op": "extract", "part": "氟", "cuts": ["enclosure"]},
+  "宀": {"op": "extract", "part": "塞", "cuts": ["top"], "lid": true},
+  "㓁": {"op": "extract", "part": "罕", "cuts": ["top"]},
+  "爫": {"op": "extract", "part": "覓", "cuts": ["top"], "at": [0.70], "narrow": 0.97, "stroke": 0.97},
+  "艹": {"op": "extract", "part": "夢", "cuts": ["top"]},
+  "糸": {"op": "extract", "part": "虆", "cuts": ["bottom", "bottom"]},
+  "卩": {"op": "extract", "part": "即", "cuts": ["right"]},
+  "𠬝": {"op": "extract", "part": "報", "cuts": ["right"]},
+  "𠂔": {"op": "extract", "part": "姊", "cuts": ["right"], "at": [0.458]},
+  "𠂤": {"op": "extract", "part": "垖", "cuts": ["right"]},
+  "𡵂": {"op": "extract", "part": "微", "cuts": ["right", "left"]},
+  "𠂢": {"op": "extract", "part": "派", "cuts": ["right"]}
 }

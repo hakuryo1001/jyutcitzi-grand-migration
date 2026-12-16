@@ -11,7 +11,7 @@ Sans, and Serif beside it if a second face is wanted. Both derive from Source Ha
 Leave these faces out of that zip:
 
 - **PMingLiU.** [font/docs/limitations.md](../font/docs/limitations.md) says the built face is not redistributable.
-- **BabelStone and Kai.** Their host licenses are not written down next to the file. They also skip embedded hanzi because the donor does not fit under the glyph ceiling.
+- **BabelStone.** Its host license is not written down next to the file. It also skips embedded hanzi because the donor does not fit under the glyph ceiling.
 
 RIME ships as the `jcz_*` schemas, the Lua, and the favourites table. [`rime/tools/install_macos_rime.py`](../rime/tools/install_macos_rime.py) merges those into an existing install. It does not replace `default.custom.yaml`.
 
@@ -30,7 +30,6 @@ Cut these tags only after the gate in [build.md](build.md) is green on the tree 
 Recorded in [font/docs/limitations.md](../font/docs/limitations.md):
 
 - On Sans and Serif the unary mark ⺍ sits high on tall single letters. 丩 and 亾 are the worst. Every composed unary is that mark over one letter.
-- On Kai the 廴 stroke can cut the phonetic.
 - An application that does not shape OpenType shows the spelling, not the square. That includes Google Docs, many terminals, and pdfLaTeX.
 - Windows and Word were not re-measured after the packed spelling.
 

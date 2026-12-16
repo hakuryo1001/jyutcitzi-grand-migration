@@ -197,6 +197,6 @@ Lab experiments (`font/lab/`, `font/engine/spike/`) stay for refinement; they ar
 
 - Precomposed-syllable SVG pipeline and its seat cache at `U+100000+` (that range is now the Ext-B mirror row)
 - Semanophore / KAGE experiment forks
-- Goetsu three-way viewer (occupancy data kept in `data/goetsu/`)
+- Goetsu three-way viewer of the old precomposed font (occupancy tables kept in `data/goetsu/`). The four Johab faces are checked with `python font/tools/pua_collision.py`
 - RIME precomposed-seat schema (replaced by johab + ids)
 - Middle-dot (`·`) spelling

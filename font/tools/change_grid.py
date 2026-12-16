@@ -33,7 +33,6 @@ FACES = {
     "source-han-serif-regular": "JyutcitziJohabSerif-Regular.ttf",
     "pmingliu": "JyutcitziJohabPmingliu-Regular.ttf",
     "babelstone-han": "JyutcitziJohabBabelstone-Regular.ttf",
-    "tw-kai": "JyutcitziJohabKai-Regular.ttf",
 }
 
 

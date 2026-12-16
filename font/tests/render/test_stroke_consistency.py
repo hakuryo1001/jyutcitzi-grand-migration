@@ -69,8 +69,7 @@ class TestStrokeMath(unittest.TestCase):
         )
         self.assertGreater(ax, 8.0)
         self.assertAlmostEqual(ay, 0.0, delta=1.0)
-        # A thinner-than-host stem at full size stays as drawn. Kai 十 measured
-        # a narrow brush and was being fattened up to the face median.
+        # A thinner-than-host stem at full size stays as drawn.
         full_x, full_y = stroke_comp.offsets(
             1.0, 1.0, 600.0, 800.0, 600.0, 800.0, stem_v=43.0, stem_h=43.0,
         )

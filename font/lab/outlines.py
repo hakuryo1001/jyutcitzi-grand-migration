@@ -201,12 +201,18 @@ def ideo_for_atoms(
     return (0.0, 0.0, upm, upm)
 
 
-def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
+def atom_outline(
+    host: dict, atom: str, *, is_tone: bool = False, base_id: str | None = None
+) -> dict:
     """Return {d, ink, src_box, mode, tag} for one atom (font y-up path data)."""
     if is_tone or atom in TONE_ATOMS or atom in LEGACY_TONE_ATOMS:
         draw_atom = TONE_MN_FROM_LEGACY.get(atom, atom)
         draw_tone, tone_src, tag = resolve_tone_outline(
-            draw_atom, host["chars_dir"], host["gs"], host["cmap"]
+            draw_atom,
+            host["chars_dir"],
+            host["gs"],
+            host["cmap"],
+            base_id=base_id,
         )
         pen = _PathOnlyPen()
         try:
@@ -232,6 +238,7 @@ def atom_outline(host: dict, atom: str, *, is_tone: bool = False) -> dict:
         peer_cmap=host.get("peer_cmap"),
         peer_gs=host.get("peer_gs"),
         prefer_svg_mark=(atom == UNARY_MARK),
+        base_id=base_id,
     )
     if how == "font":
         d, bounds = _glyph_to_svg_d(host["gs"], ref)
@@ -294,5 +301,5 @@ def batch_outlines(base: str, atoms: list[str]) -> dict:
         if not atom or atom in out:
             continue
         is_tone = atom in TONE_ATOMS or atom in LEGACY_TONE_ATOMS
-        out[atom] = atom_outline(host, atom, is_tone=is_tone)
+        out[atom] = atom_outline(host, atom, is_tone=is_tone, base_id=base)
     return {"ok": True, "outlines": out, "base": base}

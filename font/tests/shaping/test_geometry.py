@@ -45,10 +45,6 @@ FONTS = [
         "babelstone-han",
         PKG / "dist" / "babelstone-han" / "JyutcitziJohabBabelstone-Regular.ttf",
     ),
-    (
-        "tw-kai",
-        PKG / "dist" / "tw-kai" / "JyutcitziJohabKai-Regular.ttf",
-    ),
 ]
 
 HOST_REF = "漢"  # CJK Unified Ideograph — baseline / ink reference

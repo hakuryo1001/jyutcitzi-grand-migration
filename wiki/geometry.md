@@ -19,38 +19,31 @@ then regenerate. Every number below is annotated with its source.
 - **source-han-sans-bold** frame=`ideo` — source `font/rules/source-han-sans-bold/designed.json#cell`
 - **source-han-sans-regular** frame=`ideo` — source `font/rules/source-han-sans-regular/designed.json#cell`
 - **source-han-serif-regular** frame=`ideo` — source `font/rules/source-han-serif-regular/designed.json#cell`
-- **tw-kai** frame=`ideo` — source `font/rules/tw-kai/designed.json#cell`
 
 ## Tone (per face)
 
 ### babelstone-han
 
 - FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/babelstone-han/designed.json#tone`
-- TONE `[0.84, -0.13, 0.16, 0.12]` — same
+- TONE `[0.82, -0.17, 0.18, 0.16]` — same
 - gap `0.04`
 
 ### pmingliu
 
 - FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/pmingliu/designed.json#tone`
-- TONE `[0.84, -0.13, 0.16, 0.12]` — same
+- TONE `[0.82, -0.17, 0.18, 0.16]` — same
 - gap `0.04`
 
 ### source-han-sans-regular
 
 - FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/source-han-sans-regular/designed.json#tone`
-- TONE `[0.84, -0.13, 0.16, 0.12]` — same
+- TONE `[0.82, -0.17, 0.18, 0.16]` — same
 - gap `0.04`
 
 ### source-han-serif-regular
 
 - FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/source-han-serif-regular/designed.json#tone`
-- TONE `[0.84, -0.13, 0.16, 0.12]` — same
-- gap `0.04`
-
-### tw-kai
-
-- FIT `[0.0, 0.0, 1.0, 1.0]` — source `font/rules/tw-kai/designed.json#tone`
-- TONE `[0.84, -0.13, 0.16, 0.12]` — same
+- TONE `[0.82, -0.17, 0.18, 0.16]` — same
 - gap `0.04`
 
 ## Phonetic templates (35 shapes)
