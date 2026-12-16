@@ -36,7 +36,7 @@ PYTHONPATH=font python font/tests/shaping/test_full.py
 PYTHONPATH=font python font/tests/roundtrip/test_johab_roundtrip.py
 ```
 
-Outputs under `font/dist/<base>/JyutcitziJohab*-Regular.ttf` (gitignored). Dist names are `JyutcitziJohabSans-Regular.ttf`, `JyutcitziJohabSerif-Regular.ttf`, `JyutcitziJohabPmingliu-Regular.ttf`, and `JyutcitziJohabBabelstone-Regular.ttf`.
+Outputs under `font/dist/<base>/`. The four shipping TTFs are tracked: `JyutcitziJohabSans-Regular.ttf`, `JyutcitziJohabSerif-Regular.ttf`, `JyutcitziJohabPmingliu-Regular.ttf`, and `JyutcitziJohabBabelstone-Regular.ttf`. Reports, FEA, sheets, and lab dumps stay gitignored.
 
 BabelStone Han is not in the repo. Install `BabelStoneHan.ttf` in `~/Library/Fonts` (the compiler resolves `$BABELSTONE`). A missing file is skipped, not invented.
 

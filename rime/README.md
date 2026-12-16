@@ -48,7 +48,7 @@ Encoder: [`../jczspec/`](../jczspec/). Legacy Jyutping sources stay under [`../o
 
 ## Typing notes
 
-The menu is the **exact** syllable typed (no 1-/2-letter abbrev, no prefix completion). Apostrophe `'` separates syllables. `R` → `々`. Optional `QWERASD` punctuator marks still insert tone glyphs directly.
+The menu is the **exact** syllable typed (no 1-/2-letter abbrev, no prefix completion). Apostrophe `'` separates syllables. `R` → `々`. After a character is committed, typing that same character again keeps it and offers `々` (`同前`) on the next row, for a Johab square or one Honzi. Optional `QWERASD` punctuator marks still insert tone glyphs directly.
 
 | Keys | Candidates (then linear, then honzi) |
 | --- | --- |

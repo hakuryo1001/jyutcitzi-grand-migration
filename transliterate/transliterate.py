@@ -12,6 +12,7 @@ import sys
 import warnings
 from pathlib import Path
 
+from jczspec.parse import parse_syllable
 from jczspec.rime_encode import encode_syllable
 
 PKG = Path(__file__).resolve().parent
@@ -88,9 +89,7 @@ def words_to_jyutping(glyphs, cur_cmu, outs, unparsed, prev_was_eng_word):
         outs.append(" ")
         prev_was_eng_word = False
 
-    from syllable.parse import parse_syllable as _ps
-
-    is_jyutping = bool(_ps(glyphs, dual=False))
+    is_jyutping = bool(parse_syllable(glyphs, dual=False))
 
     if is_jyutping or (len(glyphs) == 1 and glyphs.isupper()):
         outs.append(glyphs)
@@ -223,20 +222,14 @@ def transliterate(
     mode: str = "ids",
     orthography: str = "honzi_jcz",
     use_repeat_char: bool = False,
-    initial_r_block: str = "r",
-    v_block: str = "v",
     tone_config: str = "default",
-    use_schwa_char: bool = False,
     algorithm: str = "PyCantonese",
     sep_eng_words: bool = True,
 ):
     assert mode in {"ids", "johab", "johab_linear"}
     assert orthography in {"jcz_only", "honzi_jcz"}
-    assert initial_r_block in {"r", "wl", "w"}
-    assert v_block in {"v", "f"}
     assert tone_config in {"horizontal", "vertical", "default"}
     assert algorithm in {"PyCantonese", "ToJyutping"}
-    # initial_r_block / v_block / use_schwa_char kept for CLI compatibility; unused by jczspec.
 
     # Default and classical "vertical" aesthetic: '/" for 1/4.
     # "horizontal" selects alternate ¯/⁼ for 1/4 (inventory vertical_tones=True).
@@ -329,22 +322,6 @@ if __name__ == "__main__":
         default="honzi_jcz",
     )
     parser.add_argument(
-        "-r",
-        "--r_block",
-        dest="initial_r_block",
-        help="r, wl, or w for onset 'r'",
-        metavar="R",
-        default="r",
-    )
-    parser.add_argument(
-        "-v",
-        "--v_block",
-        dest="v_block",
-        help="v or f for onset 'v'",
-        metavar="V",
-        default="v",
-    )
-    parser.add_argument(
         "-t",
         "--tone_config",
         dest="tone_config",
@@ -356,14 +333,6 @@ if __name__ == "__main__":
         "--use_repeat_char",
         dest="use_repeat_char",
         help="use repeat glyph 々",
-        metavar="BOOL",
-        type=lambda x: str(x).lower() in {"1", "true", "yes"},
-        default=False,
-    )
-    parser.add_argument(
-        "--use_schwa_char",
-        dest="use_schwa_char",
-        help="use 亇 for final 'a' instead of 乍",
         metavar="BOOL",
         type=lambda x: str(x).lower() in {"1", "true", "yes"},
         default=False,

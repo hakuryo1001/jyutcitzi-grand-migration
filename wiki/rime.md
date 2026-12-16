@@ -112,4 +112,4 @@ Encoder: [`jczspec`](../jczspec/). Legacy Jyutping sources: [`old-code/jyutcitzi
 
 ## Typing notes
 
-Menu order and the seat-first commit rule are above. `R` → `々`. Optional `Q` `W` `E` `A` `S` `D` punctuator keys still insert tone marks directly. Apostrophe `'` separates syllables. See [`rime/README.md`](../rime/README.md).
+Menu order and the seat-first commit rule are above. `R` → `々`. After a character is committed, typing that same character again keeps it and offers `々` (`同前`) on the next row, for a Johab square or one Honzi. Optional `Q` `W` `E` `A` `S` `D` punctuator keys still insert tone marks directly. Apostrophe `'` separates syllables. See [`rime/README.md`](../rime/README.md).

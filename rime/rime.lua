@@ -10,4 +10,5 @@ jcz_favourite_span = {
 }
 jcz_spell = require("jcz_spell")
 jcz_wrap_filter = require("jcz_wrap_filter")
+jcz_repeat = require("jcz_repeat")
 jcz_linear_span = require("jcz_linear_span")
