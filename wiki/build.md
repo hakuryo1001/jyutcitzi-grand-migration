@@ -53,6 +53,16 @@ The installer registers the **user** (and persistent) scope so the four families
 
 Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer).
 
+### PUA collision viewer
+
+Goetsu-siauzy against the four Johab faces. The page is side by side: a red row is a shared private-use seat. BabelStone Han, the donor, is a separate column and is off until you turn it on.
+
+```bash
+PYTHONPATH=font python font/tools/pua_collision.py
+# http://127.0.0.1:8767/
+PYTHONPATH=font python font/tools/pua_collision.py --no-serve   # report only
+```
+
 An inventory or geometry change should be followed by the [architecture reader](#architecture-reader) below, so [forgers.md](forgers.md) and the forger chapters stay on the stack that was just built. A font rebuild does not run XeTeX. Version axes for a later tag are in [release.md](release.md).
 
 ## Architecture reader

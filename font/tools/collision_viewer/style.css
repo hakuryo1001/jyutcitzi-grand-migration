@@ -1,0 +1,266 @@
+:root {
+  --bg: #f6f4ef;
+  --ink: #1a1814;
+  --muted: #6b6560;
+  --line: #d9d3c8;
+  --paper: #fffdf8;
+  --goetsu: #f4f0e6;
+  --johab: #e4eaf4;
+  --collision: #f8d0cb;
+  --donor: #f3e0b8;
+  --ok: #1f6b45;
+  --bad: #9c2f2f;
+  --row: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 0.85rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.verdict {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+
+.lede {
+  margin: 0.35rem 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  max-width: 52rem;
+}
+
+.mono { font-variant-numeric: tabular-nums; }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.78rem;
+  background: #fff;
+}
+
+.pill.ok { color: var(--ok); border-color: #b7d7c6; background: #f3faf6; }
+.pill.bad { color: var(--bad); border-color: #e4b4b4; background: #fdf6f6; }
+.pill.miss { color: var(--muted); }
+
+.donor {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  color: #6a5018;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  align-items: center;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 0;
+  padding: 0.25rem 0.55rem 0.35rem;
+}
+
+legend {
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 0.25rem;
+}
+
+label {
+  font-size: 0.82rem;
+  margin-right: 0.55rem;
+  white-space: nowrap;
+}
+
+input[type="search"], textarea {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+input[type="search"] {
+  padding: 0.25rem 0.45rem;
+  min-width: 7rem;
+}
+
+#status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.preview-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+#paste {
+  flex: 1;
+  min-height: 4.5rem;
+  padding: 0.4rem 0.5rem;
+  resize: vertical;
+}
+
+#preview {
+  flex: 1.4;
+  min-height: 4.5rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  overflow: auto;
+}
+
+.line {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  min-height: 1.7rem;
+}
+
+.tag {
+  flex: 0 0 6.5rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.line .text {
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.gap {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.95rem;
+  margin: 0 0.12rem;
+  border: 1px dashed #c8c0b4;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+#scroller {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+#spacer { width: 100%; pointer-events: none; }
+
+#head, #window .row {
+  display: grid;
+  align-items: center;
+  column-gap: 0.25rem;
+  padding: 0 0.75rem;
+}
+
+#head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 32px;
+  background: #efeae2;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+#window {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 32px;
+}
+
+.row {
+  height: var(--row);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.row.goetsu { background: var(--goetsu); }
+.row.johab { background: var(--johab); }
+.row.collision { background: var(--collision); }
+.row.hole { background: #fff; }
+
+.hex {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.4rem;
+}
+
+.slot .glyph {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.slot.empty {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px dashed #c8c0b4;
+  border-radius: 3px;
+  justify-self: center;
+}
+
+.slot.donor-hit {
+  background: var(--donor);
+  border-radius: 4px;
+}
+
+.colhead { text-align: center; }
+
+.empty {
+  padding: 2rem 1rem;
+  color: var(--muted);
+}

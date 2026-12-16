@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>PUA collision</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>PUA collision</h1>
+      <p id="verdict" class="verdict">Scanning…</p>
+    </div>
+    <p class="lede">
+      Goetsu-siauzy occupies <span class="mono">U+F021</span>–<span class="mono">U+F545</span>.
+      A row is red when a Johab face maps the same codepoint.
+      An empty slot is unmapped in that font, so the system fallback cannot draw it.
+    </p>
+    <div id="pills" class="pills"></div>
+    <p id="donor" class="donor" hidden></p>
+    <div class="controls">
+      <fieldset id="columns">
+        <legend>Columns</legend>
+      </fieldset>
+      <fieldset>
+        <legend>Range</legend>
+        <label><input type="radio" name="range" value="band" checked/> Band</label>
+        <label><input type="radio" name="range" value="ink"/> Goetsu ink</label>
+        <label><input type="radio" name="range" value="holes"/> Band holes</label>
+        <label><input type="radio" name="range" value="collisions"/> Collisions</label>
+        <label><input type="radio" name="range" value="letters"/> Johab letters</label>
+        <label><input type="radio" name="range" value="mirrors"/> Mirrors</label>
+        <label><input type="radio" name="range" value="seats"/> Seats</label>
+      </fieldset>
+      <label class="hex-label">Hex <input id="hex" type="search" placeholder="F021" autocomplete="off"/></label>
+      <span id="status"></span>
+    </div>
+    <div class="preview-row">
+      <textarea id="paste" placeholder="Paste private-use text. Each selected font draws its own line."></textarea>
+      <div id="preview" aria-label="Preview"></div>
+    </div>
+  </header>
+  <div id="scroller">
+    <div id="head" class="row head"></div>
+    <div id="spacer"></div>
+    <div id="window"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
