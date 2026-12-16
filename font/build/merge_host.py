@@ -28,6 +28,7 @@ if str(PKG) not in sys.path:
 from build.budget import CAP, RESERVE
 
 TARGET_UPM = 1000
+ITERATION_MARK = 0x3005
 # Bit 57 = CJK Symbols and Punctuation; bit 59 = CJK Unified Ideographs.
 # ulUnicodeRange2 holds bits 32–63.
 CJK_RANGE_MASK = (1 << (57 - 32)) | (1 << (59 - 32))
@@ -238,6 +239,91 @@ def merge_host(font: TTFont, donor_path: Path, *, label: str = "") -> dict:
         "reason": None,
         "source": str(donor_path),
     }
+
+
+def ensure_iteration_mark(
+    font: TTFont,
+    donor_path: Path | None = None,
+    *,
+    fallback_path: Path | None = None,
+    label: str = "",
+) -> dict:
+    """Map U+3005 when the full host merge left it out.
+
+    One glyph. The reserve that blocks a whole CJK cmap does not apply.
+    The hanzi donor is tried first, then the fallback face.
+    """
+    who = label or "iteration"
+    if ITERATION_MARK in (font.getBestCmap() or {}):
+        return {"added": 0, "mapped": 0, "reason": "present", "source": None}
+
+    chosen: tuple[TTFont, str, Path] | None = None
+    opened: list[TTFont] = []
+    try:
+        for path in (donor_path, fallback_path):
+            if path is None or not Path(path).is_file():
+                continue
+            donor = TTFont(str(path))
+            opened.append(donor)
+            src_name = (donor.getBestCmap() or {}).get(ITERATION_MARK)
+            if src_name and src_name != ".notdef":
+                chosen = (donor, src_name, Path(path))
+                break
+        if chosen is None:
+            print(f"SKIP iteration {who}: no U+3005 donor")
+            return {"added": 0, "mapped": 0, "reason": "missing", "source": None}
+
+        donor, src_name, path = chosen
+        if len(font.getGlyphOrder()) + 1 > CAP:
+            print(f"SKIP iteration {who}: glyph ceiling")
+            return {
+                "added": 0,
+                "mapped": 0,
+                "reason": "ceiling",
+                "source": str(path),
+            }
+
+        scale = TARGET_UPM / float(donor["head"].unitsPerEm)
+        try:
+            glyph = _draw_scaled(donor.getGlyphSet(), src_name, scale)
+        except Exception as exc:
+            print(f"SKIP iteration {who}: draw failed: {exc}")
+            return {"added": 0, "mapped": 0, "reason": "draw", "source": str(path)}
+
+        _ensure_format12(font)
+        tables = _unicode_tables(font)
+        if not tables:
+            print(f"SKIP iteration {who}: no format-12 cmap")
+            return {
+                "added": 0,
+                "mapped": 0,
+                "reason": "no format-12 cmap",
+                "source": str(path),
+            }
+
+        try:
+            aw = int(donor["hmtx"].metrics[src_name][0])
+        except KeyError:
+            aw = int(donor["head"].unitsPerEm)
+        new_name = f"hz.u{ITERATION_MARK:04X}"
+        order = list(font.getGlyphOrder())
+        taken = set(order)
+        if new_name in taken:
+            n = 2
+            while f"{new_name}.{n}" in taken:
+                n += 1
+            new_name = f"{new_name}.{n}"
+        font["glyf"][new_name] = glyph
+        font["hmtx"].metrics[new_name] = (int(round(aw * scale)), _lsb(glyph))
+        order.append(new_name)
+        font.setGlyphOrder(order)
+        font["maxp"].numGlyphs = len(order)
+        _map_codepoint(tables, ITERATION_MARK, new_name)
+        print(f"iteration {who}: U+3005 -> {new_name} from {path.name}")
+        return {"added": 1, "mapped": 1, "reason": None, "source": str(path)}
+    finally:
+        for donor in opened:
+            donor.close()
 
 
 def apply_coverage_bits(os2, font: TTFont, *, embedded: bool) -> None:

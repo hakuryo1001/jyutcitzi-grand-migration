@@ -1823,12 +1823,18 @@ def compile_real(
         "reason": "no donor",
         "source": None,
     }
-    if hanzi_source is not None:
-        from build.merge_host import merge_host
+    from build.merge_host import ensure_iteration_mark, merge_host
 
+    if hanzi_source is not None:
         hanzi_report = merge_host(
             fbld.font, hanzi_source, label=base_id or family
         )
+    hanzi_report["iteration"] = ensure_iteration_mark(
+        fbld.font,
+        hanzi_source,
+        fallback_path=fallback_font,
+        label=base_id or family,
+    )
     order = list(fbld.font.getGlyphOrder())
     ps = ps_name(family)
     sample = font_sample_text()

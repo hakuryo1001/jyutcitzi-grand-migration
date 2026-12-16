@@ -29,6 +29,7 @@ engine:
     - script_translator
   filters:
     - lua_filter@jcz_wrap_filter
+    - lua_filter@jcz_repeat
 
 translator:
   dictionary: jcz_johab
