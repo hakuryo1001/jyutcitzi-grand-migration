@@ -9,8 +9,12 @@ from pathlib import Path
 PKG = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PKG))
 
+import sqlite3
+
 from transliterate import jyutping_to_jcz, transliterate
 from jczspec.johab import JCZ_JOINER
+from jczspec.parse import parse_syllable
+from words_to_jyutping import word_to_jyutping
 
 
 def test_jyutping_units():
@@ -32,6 +36,18 @@ def test_jyutping_units():
     assert "\u00b7" not in dual
 
 
+def test_english_r_is_wl():
+    assert parse_syllable("baa1", dual=False)
+    con = sqlite3.connect(PKG / "cmudict.db")
+    try:
+        outs = word_to_jyutping("red", cur_cmu=con.cursor())
+    finally:
+        con.close()
+    assert outs == ["wlet"]
+    assert "r" not in outs[0]
+    assert parse_syllable(outs[0])
+
+
 def test_sample_snippet():
     text = "\u5582\uff0c\u4f60\u597d\u3002"
     out_ids = transliterate(text, mode="ids", orthography="honzi_jcz")
@@ -43,6 +59,7 @@ def test_sample_snippet():
 
 if __name__ == "__main__":
     test_jyutping_units()
+    test_english_r_is_wl()
     try:
         test_sample_snippet()
     except ModuleNotFoundError as e:

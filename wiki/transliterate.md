@@ -12,6 +12,8 @@ CLI under [`transliterate/`](../transliterate/) converts Honzi / Latin Cantonese
 
 `font` (precomposed seats) and `web` (middle-dot) modes are removed.
 
+A Latin token that `jczspec.parse` accepts is Jyutping and is encoded as written. Anything else is an English word: CMU `/r/` is the onset `wl` (禾力), and `/v/` is `f` (夫). An onset is still at most three atoms, so `br` fits as `bwl` and `str` does not.
+
 ## Setup
 
 ```bash
