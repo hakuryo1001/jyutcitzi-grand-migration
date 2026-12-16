@@ -875,6 +875,84 @@ def _top_piece(contours: list[_C], neck: bool) -> list[_C] | None:
     return got
 
 
+def _signed_area(poly) -> float:
+    acc = 0.0
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        acc += x1 * y2 - x2 * y1
+    return acc * 0.5
+
+
+def _orient(poly, positive: bool):
+    if (_signed_area(poly) > 0) != positive:
+        return list(reversed(poly))
+    return list(poly)
+
+
+def _clip_compound(contours: list[_C], side: str, cut: float) -> list[_C] | None:
+    """Clip every contour together, and keep the counters.
+
+    Clipping one fused contour on its own closes across the white inside it.
+    PMingLiU and BabelStone 𠂔 are that case: the right of 姊 is one outline
+    with a hole, and the hole has to stay a hole.
+    """
+    try:
+        import pyclipper
+    except ImportError:
+        return None
+    s = _CLIP_SCALE
+    pc = pyclipper.Pyclipper()
+    added = 0
+    for c in contours:
+        path = [(int(round(x * s)), int(round(y * s))) for x, y in c.flat]
+        if len(path) >= 2 and path[0] == path[-1]:
+            path = path[:-1]
+        if len(path) < 3:
+            continue
+        pc.AddPath(path, pyclipper.PT_SUBJECT, True)
+        added += 1
+    if not added:
+        return None
+    big = 2_000_000
+    c = int(round(cut * s))
+    if side == "right":
+        rect = [(c, -big), (big, -big), (big, big), (c, big)]
+    elif side == "left":
+        rect = [(-big, -big), (c, -big), (c, big), (-big, big)]
+    elif side == "top":
+        rect = [(-big, c), (big, c), (big, big), (-big, big)]
+    else:
+        rect = [(-big, -big), (big, -big), (big, c), (-big, c)]
+    pc.AddPath(rect, pyclipper.PT_CLIP, True)
+    try:
+        tree = pc.Execute2(
+            pyclipper.CT_INTERSECTION,
+            pyclipper.PFT_NONZERO,
+            pyclipper.PFT_NONZERO,
+        )
+    except Exception:
+        return None
+    found = []
+
+    def walk(node) -> None:
+        for child in node.Childs:
+            if child.Contour and len(child.Contour) >= 3:
+                found.append((bool(child.IsHole), child.Contour))
+            walk(child)
+
+    walk(tree)
+    if not found:
+        return None
+    pieces = []
+    for is_hole, raw in found:
+        poly = _orient([(x / s, y / s) for x, y in raw], positive=not is_hole)
+        if len(poly) >= 3:
+            pieces.append(_C(None, poly, poly=poly))
+    return pieces or None
+
+
 def _valley(contours: list[_C], side: str, frac) -> list[_C] | None:
     if frac is not None:
         cut = _cut_at(contours, side, float(frac))
@@ -882,9 +960,12 @@ def _valley(contours: list[_C], side: str, frac) -> list[_C] | None:
         cut = _choose_cut(contours, side)
     if cut is None:
         return None
-    # An explicit fraction is the gap the caller measured. Clip the contour
-    # that crosses it, even when most of that contour is the kept component.
-    got = _assign(contours, side, cut, force=frac is not None and side in ("left", "right"))
+    # An explicit side fraction is a fused component. Clip the whole outline
+    # so the counter stays open. A per-contour clip fills that counter.
+    if frac is not None and side in ("left", "right"):
+        got = _clip_compound(contours, side, cut)
+    else:
+        got = _assign(contours, side, cut)
     if side == "top" and got:
         got = _attached_to_top(got)
     return got
