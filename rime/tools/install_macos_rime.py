@@ -7,7 +7,7 @@ jyutcitzi_* files, installation.yaml, user.yaml, build/, or sync/.
 
 Merges (does not replace) default.custom.yaml and squirrel.custom.yaml so
 existing schema lists, font point sizes, and classical faces survive.
-Ensures rime.lua exports jcz_favourites, jcz_spell, jcz_wrap_filter, and jcz_linear_span without wiping other requires.
+Ensures rime.lua exports jcz_favourites, jcz_spell, jcz_wrap_filter, jcz_repeat, and jcz_linear_span without wiping other requires.
 
 Does not run build_dicts.py — copy whatever is already under rime/.
 
@@ -50,6 +50,7 @@ FONT_KEYS = (
 FAV_REQUIRE = 'jcz_favourites = require("jcz_favourites")'
 SPELL_REQUIRE = 'jcz_spell = require("jcz_spell")'
 WRAP_REQUIRE = 'jcz_wrap_filter = require("jcz_wrap_filter")'
+REPEAT_REQUIRE = 'jcz_repeat = require("jcz_repeat")'
 SPAN_REQUIRE = 'jcz_linear_span = require("jcz_linear_span")'
 FAV_SPAN_MARKER = "jcz_favourite_span"
 FAV_SPAN_BLOCK = (
@@ -59,7 +60,7 @@ FAV_SPAN_BLOCK = (
     "  fini = jcz_favourites.fini,\n"
     "}\n"
 )
-LUA_REQUIRES = (FAV_REQUIRE, SPELL_REQUIRE, WRAP_REQUIRE, SPAN_REQUIRE)
+LUA_REQUIRES = (FAV_REQUIRE, SPELL_REQUIRE, WRAP_REQUIRE, REPEAT_REQUIRE, SPAN_REQUIRE)
 BABEL_FACE = "BabelStone Han"
 OWNED_LUA = (
     "jcz_favourites.lua",
@@ -67,6 +68,7 @@ OWNED_LUA = (
     "jcz_encode.lua",
     "jcz_spell_data.lua",
     "jcz_wrap_filter.lua",
+    "jcz_repeat.lua",
     "jcz_wrap_data.lua",
     "jcz_linear_span.lua",
 )

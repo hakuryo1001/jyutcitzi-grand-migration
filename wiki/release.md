@@ -1,6 +1,6 @@
 # Release axes
 
-This repository is the workshop. `font/dist/` stays gitignored. People do not clone the repo to get a font. A later public object is a tagged release, not this tree.
+This repository is the workshop. Reports, FEA, sheets, and lab dumps under `font/dist/` stay gitignored. The four shipping TTFs are tracked. A later public object is a tagged release, not this tree.
 
 The code in this tree is under the MIT license at the repository root. `old-code/` stays a submodule so the proprietary hosts and the Adobe source files are not what a stranger gets by default.
 

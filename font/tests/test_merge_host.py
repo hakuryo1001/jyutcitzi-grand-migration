@@ -16,7 +16,12 @@ PKG = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PKG))
 
 from build.budget import CAP, RESERVE
-from build.merge_host import CJK_RANGE_MASK, apply_coverage_bits, merge_host
+from build.merge_host import (
+    CJK_RANGE_MASK,
+    apply_coverage_bits,
+    ensure_iteration_mark,
+    merge_host,
+)
 
 
 def _square(size: int):
@@ -132,6 +137,43 @@ class MergeHostTest(unittest.TestCase):
         self.assertEqual(report["reason"], "budget")
         self.assertEqual(report["added"], 0)
         self.assertNotIn(0x6F22, johab.getBestCmap() or {})
+
+    def test_iteration_mark_when_the_full_merge_is_skipped(self) -> None:
+        johab = _face(
+            1000,
+            {".notdef": _empty(), "space": _empty()},
+            {0x20: "space"},
+            {".notdef": 0, "space": 1000},
+        )
+        bare = _face(
+            1000,
+            {".notdef": _empty()},
+            {},
+            {".notdef": 0},
+        )
+        donor = _face(
+            500,
+            {".notdef": _empty(), "uni3005": _square(500)},
+            {0x3005: "uni3005"},
+            {".notdef": 0, "uni3005": 500},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            empty = Path(tmp) / "empty.ttf"
+            path = Path(tmp) / "donor.ttf"
+            bare.save(str(empty))
+            donor.save(str(path))
+            missing = ensure_iteration_mark(johab, empty, label="none")
+            report = ensure_iteration_mark(
+                johab, empty, fallback_path=path, label="test"
+            )
+        self.assertEqual(missing["reason"], "missing")
+        self.assertEqual(report["added"], 1)
+        cmap = johab.getBestCmap() or {}
+        self.assertEqual(cmap[0x3005], "hz.u3005")
+        self.assertEqual(johab["hmtx"]["hz.u3005"][0], 1000)
+        again = ensure_iteration_mark(johab, path, label="test")
+        self.assertEqual(again["reason"], "present")
+        self.assertEqual(johab.getGlyphOrder().count("hz.u3005"), 1)
 
     def test_coverage_bits_follow_the_merge(self) -> None:
         font = _face(

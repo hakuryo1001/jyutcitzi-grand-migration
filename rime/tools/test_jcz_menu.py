@@ -157,6 +157,75 @@ for n, c in ipairs(yielded) do
 end
 """
 
+REPEAT_RUNNER = r"""
+package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
+local yielded = {}
+function Candidate(typ, s, e, text, cmt)
+  return {type = typ, start = s, _end = e, text = text, comment = cmt or ""}
+end
+function yield(c)
+  yielded[#yielded + 1] = c
+end
+
+local repeat_filter = require("jcz_repeat")
+
+local function hexes(text)
+  local bits = {}
+  for _, cp in utf8.codes(text) do
+    bits[#bits + 1] = string.format("%X", cp)
+  end
+  return table.concat(bits, " ")
+end
+
+local function history(prev)
+  return {
+    empty = function() return prev == nil end,
+    back = function() return { text = prev } end,
+  }
+end
+
+local function run(prev, raw)
+  yielded = {}
+  local i = 0
+  local src = {
+    iter = function()
+      return function()
+        i = i + 1
+        return raw[i]
+      end
+    end,
+  }
+  local env = { engine = { context = { commit_history = history(prev) } } }
+  repeat_filter(src, env)
+  return yielded
+end
+
+local function row(typ, text)
+  return Candidate(typ, 0, 1, text, "")
+end
+
+local function emit(name, rows)
+  io.write("CASE\t" .. name .. "\n")
+  for n, c in ipairs(rows) do
+    io.write(string.format("%d\t%s\t%s\t%s\n", n, c.type, hexes(c.text), c.comment))
+  end
+  io.write("END\n")
+end
+
+local seat = utf8.char(0x10B123)
+local cluster = seat .. utf8.char(0x0301) .. utf8.char(0xE0100, 0xE0104)
+local ren = utf8.char(0x4EBA)
+local yan = utf8.char(0x4EC1)
+local tin = utf8.char(0x5929)
+
+emit("johab", run(seat, { row("jcz_spell", seat), row("jcz_linear", "LIN") }))
+emit("cluster", run(cluster, { row("jcz_spell", cluster), row("jcz_spell", seat) }))
+emit("honzi", run(ren, { row("hanzi", ren), row("hanzi", yan) }))
+emit("miss", run(ren, { row("hanzi", tin) }))
+emit("phrase", run(ren .. ren, { row("hanzi", ren) }))
+emit("once", run(ren, { row("hanzi", ren), row("hanzi", ren) }))
+"""
+
 FAV_LOAD_RUNNER = r"""
 package.path = [[LUA_DIR]] .. "/?.lua;" .. package.path
 local yielded = {}
@@ -632,6 +701,65 @@ class JczMenuTest(unittest.TestCase):
             )
         finally:
             path.unlink(missing_ok=True)
+
+    def test_repeat_mark_follows_the_same_character(self) -> None:
+        runner = REPEAT_RUNNER.replace("LUA_DIR", str(LUA_DIR))
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(runner)
+            path = Path(f.name)
+        try:
+            proc = subprocess.run(
+                [self.lua, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        finally:
+            path.unlink(missing_ok=True)
+        cases: dict[str, list[tuple[str, str, str]]] = {}
+        name = ""
+        for line in proc.stdout.splitlines():
+            if line.startswith("CASE\t"):
+                name = line.split("\t", 1)[1]
+                cases[name] = []
+            elif line == "END":
+                name = ""
+            elif name:
+                n, typ, hx, cmt = line.split("\t")
+                cases[name].append((typ, hx, cmt))
+        mark = f"{ord('々'):X}"
+        seat = f"{0x10B123:X}"
+        cluster = f"{0x10B123:X} {0x0301:X} {0xE0100:X} {0xE0104:X}"
+        ren = f"{0x4EBA:X}"
+        self.assertEqual(
+            cases["johab"],
+            [
+                ("jcz_spell", seat, ""),
+                ("repeat", mark, "同前"),
+                ("jcz_linear", _hexes("LIN"), ""),
+            ],
+        )
+        self.assertEqual(
+            cases["cluster"],
+            [
+                ("jcz_spell", cluster, ""),
+                ("repeat", mark, "同前"),
+                ("jcz_spell", seat, ""),
+            ],
+        )
+        self.assertEqual(cases["honzi"][0][0], "hanzi")
+        self.assertEqual(cases["honzi"][1], ("repeat", mark, "同前"))
+        self.assertEqual(cases["honzi"][2][0], "hanzi")
+        self.assertEqual(cases["miss"], [("hanzi", f"{0x5929:X}", "")])
+        self.assertEqual(
+            cases["phrase"],
+            [("hanzi", ren, ""), ("repeat", mark, "同前")],
+        )
+        self.assertEqual(
+            [row[0] for row in cases["once"]],
+            ["hanzi", "repeat", "hanzi"],
+        )
 
     def test_favourites_table_matches_exact_code(self) -> None:
         dict_path = REPO / "rime" / "jcz_johab.favourites.dict.yaml"
