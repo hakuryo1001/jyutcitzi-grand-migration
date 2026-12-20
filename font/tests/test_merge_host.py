@@ -19,6 +19,7 @@ from build.budget import CAP, RESERVE
 from build.merge_host import (
     CJK_RANGE_MASK,
     apply_coverage_bits,
+    claim_letter_scalars,
     ensure_iteration_mark,
     merge_host,
 )
@@ -174,6 +175,31 @@ class MergeHostTest(unittest.TestCase):
         again = ensure_iteration_mark(johab, path, label="test")
         self.assertEqual(again["reason"], "present")
         self.assertEqual(johab.getGlyphOrder().count("hz.u3005"), 1)
+
+    def test_missing_donor_letter_uses_the_letter_glyph(self) -> None:
+        johab = _face(
+            1000,
+            {".notdef": _empty(), "space": _empty(), "jcz.L.u4EBE": _square(1000)},
+            {0x20: "space"},
+            {".notdef": 0, "space": 1000, "jcz.L.u4EBE": 1000},
+        )
+        donor = _face(
+            1000,
+            {".notdef": _empty(), "uni6B62": _square(800)},
+            {0x6B62: "uni6B62"},
+            {".notdef": 0, "uni6B62": 1000},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "donor.ttf"
+            donor.save(str(path))
+            merge_host(johab, path, label="test")
+        claimed = claim_letter_scalars(johab, ["止", "亾"])
+        cmap = johab.getBestCmap() or {}
+        self.assertEqual(claimed, ["亾"])
+        self.assertEqual(cmap[0x6B62], "hz.u6B62")
+        self.assertEqual(cmap[0x4EBE], "jcz.L.u4EBE")
+        again = claim_letter_scalars(johab, ["止", "亾"])
+        self.assertEqual(again, [])
 
     def test_coverage_bits_follow_the_merge(self) -> None:
         font = _face(
