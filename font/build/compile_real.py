@@ -40,8 +40,12 @@ from build.tone_fit import (
 from build import stroke_comp
 from build.sources import babelstone_path, resolve_letter_source
 from jczspec.inventory import (
+    CONS_LETTERS,
+    FINALS,
     INITIAL_MODE,
     LEGACY_TONE_ATOMS,
+    SYLLABIC_M,
+    SYLLABIC_NG,
     TONE_ATOMS,
     TONE_DRAW_ATOM,
     TONE_MN_FROM_LEGACY,
@@ -1823,7 +1827,11 @@ def compile_real(
         "reason": "no donor",
         "source": None,
     }
-    from build.merge_host import ensure_iteration_mark, merge_host
+    from build.merge_host import (
+        claim_letter_scalars,
+        ensure_iteration_mark,
+        merge_host,
+    )
 
     if hanzi_source is not None:
         hanzi_report = merge_host(
@@ -1834,6 +1842,10 @@ def compile_real(
         hanzi_source,
         fallback_path=fallback_font,
         label=base_id or family,
+    )
+    hanzi_report["letter_scalars"] = claim_letter_scalars(
+        fbld.font,
+        list(CONS_LETTERS.values()) + list(FINALS.values()) + [SYLLABIC_M, SYLLABIC_NG],
     )
     order = list(fbld.font.getGlyphOrder())
     ps = ps_name(family)

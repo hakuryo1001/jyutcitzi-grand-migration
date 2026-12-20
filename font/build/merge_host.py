@@ -90,6 +90,18 @@ def _map_codepoint(tables: list, cp: int, name: str) -> None:
         table.cmap[cp] = name
 
 
+def _all_unicode_tables(font: TTFont) -> list:
+    """Every Unicode cmap, including the BMP format-4 tables."""
+    tables = []
+    for table in font["cmap"].tables:
+        is_unicode = table.platformID == 0 or (
+            table.platformID == 3 and table.platEncID in (1, 10)
+        )
+        if is_unicode and table.format >= 4:
+            tables.append(table)
+    return tables
+
+
 def _lsb(glyph) -> int:
     try:
         glyph.recalcBounds(None)
@@ -239,6 +251,34 @@ def merge_host(font: TTFont, donor_path: Path, *, label: str = "") -> dict:
         "reason": None,
         "source": str(donor_path),
     }
+
+
+def claim_letter_scalars(font: TTFont, atoms: list[str]) -> list[str]:
+    """Map letter characters the donor did not supply onto the letter glyph.
+
+    Linear text is the honzi. A donor that lacks 亾 leaves that scalar empty,
+    so the row drops the letter. The outline is already ``jcz.L.u4EBE``.
+    A scalar the donor claimed stays the donor outline.
+    """
+    cmap = font.getBestCmap() or {}
+    order = set(font.getGlyphOrder())
+    _ensure_format12(font)
+    tables = _all_unicode_tables(font)
+    claimed: list[str] = []
+    for atom in atoms:
+        if len(atom) != 1:
+            continue
+        cp = ord(atom)
+        if cmap.get(cp) not in (None, ".notdef"):
+            continue
+        name = f"jcz.L.u{cp:04X}"
+        if name not in order:
+            continue
+        _map_codepoint(tables, cp, name)
+        claimed.append(atom)
+    if claimed:
+        print("letter scalars claimed: " + " ".join(claimed))
+    return claimed
 
 
 def ensure_iteration_mark(

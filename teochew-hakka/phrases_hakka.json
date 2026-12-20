@@ -1,0 +1,1751 @@
+{
+  "status": "draft",
+  "note": "One hundred headwords copied from the Ministry of Education 《臺灣客語辭典》, Sixian list dated 2026-10-20. https://hakkadict.moe.edu.tw/resource_download/ Headword and reading only. Dictionary text © Ministry of Education, CC BY-ND 3.0 Taiwan. The keys are this mapping. A draft to read, not a canon.",
+  "lines": [
+    {
+      "title": "包包㘝㘝",
+      "cells": [
+        {
+          "hanzi": "包",
+          "roman": "bau24",
+          "keys": "baau1"
+        },
+        {
+          "hanzi": "包",
+          "roman": "bau24",
+          "keys": "baau1"
+        },
+        {
+          "hanzi": "㘝",
+          "roman": "ngiab2",
+          "keys": "ngjaap4"
+        },
+        {
+          "hanzi": "㘝",
+          "roman": "ngiab2",
+          "keys": "ngjaap4"
+        }
+      ]
+    },
+    {
+      "title": "交春",
+      "cells": [
+        {
+          "hanzi": "交",
+          "roman": "gau24",
+          "keys": "gaau1"
+        },
+        {
+          "hanzi": "春",
+          "roman": "cun24",
+          "keys": "cun1"
+        }
+      ]
+    },
+    {
+      "title": "郵便局",
+      "cells": [
+        {
+          "hanzi": "郵",
+          "roman": "iu11",
+          "keys": "iu5"
+        },
+        {
+          "hanzi": "便",
+          "roman": "pien55",
+          "keys": "pjen3"
+        },
+        {
+          "hanzi": "局",
+          "roman": "kiug5",
+          "keys": "kiuk8"
+        }
+      ]
+    },
+    {
+      "title": "人客",
+      "cells": [
+        {
+          "hanzi": "人",
+          "roman": "ngin11",
+          "keys": "ngin5"
+        },
+        {
+          "hanzi": "客",
+          "roman": "hag2",
+          "keys": "haak4"
+        }
+      ]
+    },
+    {
+      "title": "叔公太",
+      "cells": [
+        {
+          "hanzi": "叔",
+          "roman": "sug2",
+          "keys": "suk4"
+        },
+        {
+          "hanzi": "公",
+          "roman": "gung24",
+          "keys": "gung1"
+        },
+        {
+          "hanzi": "太",
+          "roman": "tai55",
+          "keys": "taai3"
+        }
+      ]
+    },
+    {
+      "title": "山牛眼",
+      "cells": [
+        {
+          "hanzi": "山",
+          "roman": "san24",
+          "keys": "saan1"
+        },
+        {
+          "hanzi": "牛",
+          "roman": "ngiu11",
+          "keys": "ngiu5"
+        },
+        {
+          "hanzi": "眼",
+          "roman": "ngien31",
+          "keys": "ngjen2"
+        }
+      ]
+    },
+    {
+      "title": "天災",
+      "cells": [
+        {
+          "hanzi": "天",
+          "roman": "tien24",
+          "keys": "tjen1"
+        },
+        {
+          "hanzi": "災",
+          "roman": "zai24",
+          "keys": "zaai1"
+        }
+      ]
+    },
+    {
+      "title": "毛腳",
+      "cells": [
+        {
+          "hanzi": "毛",
+          "roman": "mo24",
+          "keys": "mo1"
+        },
+        {
+          "hanzi": "腳",
+          "roman": "giog2",
+          "keys": "gjok4"
+        }
+      ]
+    },
+    {
+      "title": "出外",
+      "cells": [
+        {
+          "hanzi": "出",
+          "roman": "cud2",
+          "keys": "cut4"
+        },
+        {
+          "hanzi": "外",
+          "roman": "ngoi55",
+          "keys": "ngoi3"
+        }
+      ]
+    },
+    {
+      "title": "失神",
+      "cells": [
+        {
+          "hanzi": "失",
+          "roman": "siid2",
+          "keys": "sit4"
+        },
+        {
+          "hanzi": "神",
+          "roman": "siin11",
+          "keys": "sin5"
+        }
+      ]
+    },
+    {
+      "title": "瓜子仁",
+      "cells": [
+        {
+          "hanzi": "瓜",
+          "roman": "gua24",
+          "keys": "gwaa1"
+        },
+        {
+          "hanzi": "子",
+          "roman": "zii31",
+          "keys": "zi2"
+        },
+        {
+          "hanzi": "仁",
+          "roman": "in11",
+          "keys": "in5"
+        }
+      ]
+    },
+    {
+      "title": "印色",
+      "cells": [
+        {
+          "hanzi": "印",
+          "roman": "in55",
+          "keys": "in3"
+        },
+        {
+          "hanzi": "色",
+          "roman": "sed2",
+          "keys": "set4"
+        }
+      ]
+    },
+    {
+      "title": "年終獎金",
+      "cells": [
+        {
+          "hanzi": "年",
+          "roman": "ngien11",
+          "keys": "ngjen5"
+        },
+        {
+          "hanzi": "終",
+          "roman": "zung24",
+          "keys": "zung1"
+        },
+        {
+          "hanzi": "獎",
+          "roman": "jiong31",
+          "keys": "zjjong2"
+        },
+        {
+          "hanzi": "金",
+          "roman": "gim24",
+          "keys": "gim1"
+        }
+      ]
+    },
+    {
+      "title": "色素",
+      "cells": [
+        {
+          "hanzi": "色",
+          "roman": "sed2",
+          "keys": "set4"
+        },
+        {
+          "hanzi": "素",
+          "roman": "su55",
+          "keys": "su3"
+        }
+      ]
+    },
+    {
+      "title": "扯爛",
+      "cells": [
+        {
+          "hanzi": "扯",
+          "roman": "ca31",
+          "keys": "caa2"
+        },
+        {
+          "hanzi": "爛",
+          "roman": "lan55",
+          "keys": "laan3"
+        }
+      ]
+    },
+    {
+      "title": "命令",
+      "cells": [
+        {
+          "hanzi": "命",
+          "roman": "min55",
+          "keys": "min3"
+        },
+        {
+          "hanzi": "令",
+          "roman": "lin55",
+          "keys": "lin3"
+        }
+      ]
+    },
+    {
+      "title": "社團",
+      "cells": [
+        {
+          "hanzi": "社",
+          "roman": "sa55",
+          "keys": "saa3"
+        },
+        {
+          "hanzi": "團",
+          "roman": "ton11",
+          "keys": "ton5"
+        }
+      ]
+    },
+    {
+      "title": "鴨胗",
+      "cells": [
+        {
+          "hanzi": "鴨",
+          "roman": "ab2",
+          "keys": "aap4"
+        },
+        {
+          "hanzi": "胗",
+          "roman": "kin24",
+          "keys": "kin1"
+        }
+      ]
+    },
+    {
+      "title": "南洋",
+      "cells": [
+        {
+          "hanzi": "南",
+          "roman": "nam11",
+          "keys": "naam5"
+        },
+        {
+          "hanzi": "洋",
+          "roman": "iong11",
+          "keys": "jong5"
+        }
+      ]
+    },
+    {
+      "title": "研究所",
+      "cells": [
+        {
+          "hanzi": "研",
+          "roman": "ngien11",
+          "keys": "ngjen5"
+        },
+        {
+          "hanzi": "究",
+          "roman": "giu55",
+          "keys": "giu3"
+        },
+        {
+          "hanzi": "所",
+          "roman": "so31",
+          "keys": "so2"
+        }
+      ]
+    },
+    {
+      "title": "香絡仔",
+      "cells": [
+        {
+          "hanzi": "香",
+          "roman": "hiong24",
+          "keys": "hjong1"
+        },
+        {
+          "hanzi": "絡",
+          "roman": "log5",
+          "keys": "lok8"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "桌席",
+      "cells": [
+        {
+          "hanzi": "桌",
+          "roman": "zog2",
+          "keys": "zok4"
+        },
+        {
+          "hanzi": "席",
+          "roman": "xid5",
+          "keys": "sjit8"
+        }
+      ]
+    },
+    {
+      "title": "草莓",
+      "cells": [
+        {
+          "hanzi": "草",
+          "roman": "co31",
+          "keys": "co2"
+        },
+        {
+          "hanzi": "莓",
+          "roman": "moi11",
+          "keys": "moi5"
+        }
+      ]
+    },
+    {
+      "title": "動物",
+      "cells": [
+        {
+          "hanzi": "動",
+          "roman": "tung55",
+          "keys": "tung3"
+        },
+        {
+          "hanzi": "物",
+          "roman": "vud5",
+          "keys": "fwut8"
+        }
+      ]
+    },
+    {
+      "title": "產生",
+      "cells": [
+        {
+          "hanzi": "產",
+          "roman": "san31",
+          "keys": "saan2"
+        },
+        {
+          "hanzi": "生",
+          "roman": "sen24",
+          "keys": "sen1"
+        }
+      ]
+    },
+    {
+      "title": "敢死",
+      "cells": [
+        {
+          "hanzi": "敢",
+          "roman": "gam31",
+          "keys": "gaam2"
+        },
+        {
+          "hanzi": "死",
+          "roman": "xi31",
+          "keys": "sji2"
+        }
+      ]
+    },
+    {
+      "title": "腔調",
+      "cells": [
+        {
+          "hanzi": "腔",
+          "roman": "kiong24",
+          "keys": "kjong1"
+        },
+        {
+          "hanzi": "調",
+          "roman": "tiau55",
+          "keys": "tjaau3"
+        }
+      ]
+    },
+    {
+      "title": "感覺",
+      "cells": [
+        {
+          "hanzi": "感",
+          "roman": "gam31",
+          "keys": "gaam2"
+        },
+        {
+          "hanzi": "覺",
+          "roman": "gog2",
+          "keys": "gok4"
+        }
+      ]
+    },
+    {
+      "title": "號碼",
+      "cells": [
+        {
+          "hanzi": "號",
+          "roman": "ho55",
+          "keys": "ho3"
+        },
+        {
+          "hanzi": "碼",
+          "roman": "ma24",
+          "keys": "maa1"
+        }
+      ]
+    },
+    {
+      "title": "實際",
+      "cells": [
+        {
+          "hanzi": "實",
+          "roman": "siid5",
+          "keys": "sit8"
+        },
+        {
+          "hanzi": "際",
+          "roman": "ji55",
+          "keys": "zji3"
+        }
+      ]
+    },
+    {
+      "title": "剃頭",
+      "cells": [
+        {
+          "hanzi": "剃",
+          "roman": "ti55",
+          "keys": "ti3"
+        },
+        {
+          "hanzi": "頭",
+          "roman": "teu11",
+          "keys": "teu5"
+        }
+      ]
+    },
+    {
+      "title": "撐船仔",
+      "cells": [
+        {
+          "hanzi": "撐",
+          "roman": "cang55",
+          "keys": "caang3"
+        },
+        {
+          "hanzi": "船",
+          "roman": "son11",
+          "keys": "son5"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "醃缸",
+      "cells": [
+        {
+          "hanzi": "醃",
+          "roman": "am24",
+          "keys": "aam1"
+        },
+        {
+          "hanzi": "缸",
+          "roman": "gong24",
+          "keys": "gong1"
+        }
+      ]
+    },
+    {
+      "title": "選舉",
+      "cells": [
+        {
+          "hanzi": "選",
+          "roman": "xien31",
+          "keys": "sjjen2"
+        },
+        {
+          "hanzi": "舉",
+          "roman": "gi31",
+          "keys": "gi2"
+        }
+      ]
+    },
+    {
+      "title": "醫學",
+      "cells": [
+        {
+          "hanzi": "醫",
+          "roman": "i24",
+          "keys": "i1"
+        },
+        {
+          "hanzi": "學",
+          "roman": "hog5",
+          "keys": "hok8"
+        }
+      ]
+    },
+    {
+      "title": "蠟燭",
+      "cells": [
+        {
+          "hanzi": "蠟",
+          "roman": "lab5",
+          "keys": "laap8"
+        },
+        {
+          "hanzi": "燭",
+          "roman": "zug2",
+          "keys": "zuk4"
+        }
+      ]
+    },
+    {
+      "title": "八角亭",
+      "cells": [
+        {
+          "hanzi": "八",
+          "roman": "bad2",
+          "keys": "baat4"
+        },
+        {
+          "hanzi": "角",
+          "roman": "gog2",
+          "keys": "gok4"
+        },
+        {
+          "hanzi": "亭",
+          "roman": "tin11",
+          "keys": "tin5"
+        }
+      ]
+    },
+    {
+      "title": "筆尖",
+      "cells": [
+        {
+          "hanzi": "筆",
+          "roman": "bid2",
+          "keys": "bit4"
+        },
+        {
+          "hanzi": "尖",
+          "roman": "jiam24",
+          "keys": "zjjaam1"
+        }
+      ]
+    },
+    {
+      "title": "本等",
+      "cells": [
+        {
+          "hanzi": "本",
+          "roman": "bun31",
+          "keys": "bun2"
+        },
+        {
+          "hanzi": "等",
+          "roman": "den31",
+          "keys": "den2"
+        }
+      ]
+    },
+    {
+      "title": "賊路",
+      "cells": [
+        {
+          "hanzi": "賊",
+          "roman": "ced5",
+          "keys": "cet8"
+        },
+        {
+          "hanzi": "路",
+          "roman": "lu55",
+          "keys": "lu3"
+        }
+      ]
+    },
+    {
+      "title": "草案",
+      "cells": [
+        {
+          "hanzi": "草",
+          "roman": "co31",
+          "keys": "co2"
+        },
+        {
+          "hanzi": "案",
+          "roman": "on55",
+          "keys": "on3"
+        }
+      ]
+    },
+    {
+      "title": "抽稅",
+      "cells": [
+        {
+          "hanzi": "抽",
+          "roman": "cu24",
+          "keys": "cu1"
+        },
+        {
+          "hanzi": "稅",
+          "roman": "soi55",
+          "keys": "soi3"
+        }
+      ]
+    },
+    {
+      "title": "打子",
+      "cells": [
+        {
+          "hanzi": "打",
+          "roman": "da31",
+          "keys": "daa2"
+        },
+        {
+          "hanzi": "子",
+          "roman": "zii31",
+          "keys": "zi2"
+        }
+      ]
+    },
+    {
+      "title": "鬥緊",
+      "cells": [
+        {
+          "hanzi": "鬥",
+          "roman": "deu55",
+          "keys": "deu3"
+        },
+        {
+          "hanzi": "緊",
+          "roman": "gin31",
+          "keys": "gin2"
+        }
+      ]
+    },
+    {
+      "title": "當下",
+      "cells": [
+        {
+          "hanzi": "當",
+          "roman": "dong24",
+          "keys": "dong1"
+        },
+        {
+          "hanzi": "下",
+          "roman": "ha55",
+          "keys": "haa3"
+        }
+      ]
+    },
+    {
+      "title": "花蓼",
+      "cells": [
+        {
+          "hanzi": "花",
+          "roman": "fa24",
+          "keys": "faa1"
+        },
+        {
+          "hanzi": "蓼",
+          "roman": "liau24",
+          "keys": "ljaau1"
+        }
+      ]
+    },
+    {
+      "title": "火吹筒",
+      "cells": [
+        {
+          "hanzi": "火",
+          "roman": "fo31",
+          "keys": "fo2"
+        },
+        {
+          "hanzi": "吹",
+          "roman": "coi24",
+          "keys": "coi1"
+        },
+        {
+          "hanzi": "筒",
+          "roman": "tung11",
+          "keys": "tung5"
+        }
+      ]
+    },
+    {
+      "title": "風搓",
+      "cells": [
+        {
+          "hanzi": "風",
+          "roman": "fung24",
+          "keys": "fung1"
+        },
+        {
+          "hanzi": "搓",
+          "roman": "cai24",
+          "keys": "caai1"
+        }
+      ]
+    },
+    {
+      "title": "該析",
+      "cells": [
+        {
+          "hanzi": "該",
+          "roman": "ge55",
+          "keys": "ge3"
+        },
+        {
+          "hanzi": "析",
+          "roman": "sag2",
+          "keys": "saak4"
+        }
+      ]
+    },
+    {
+      "title": "結瘌",
+      "cells": [
+        {
+          "hanzi": "結",
+          "roman": "gied2",
+          "keys": "gjet4"
+        },
+        {
+          "hanzi": "瘌",
+          "roman": "lad2",
+          "keys": "laat4"
+        }
+      ]
+    },
+    {
+      "title": "久違",
+      "cells": [
+        {
+          "hanzi": "久",
+          "roman": "giu31",
+          "keys": "giu2"
+        },
+        {
+          "hanzi": "違",
+          "roman": "vi11",
+          "keys": "fwi5"
+        }
+      ]
+    },
+    {
+      "title": "趕早",
+      "cells": [
+        {
+          "hanzi": "趕",
+          "roman": "gon31",
+          "keys": "gon2"
+        },
+        {
+          "hanzi": "早",
+          "roman": "zo31",
+          "keys": "zo2"
+        }
+      ]
+    },
+    {
+      "title": "公館",
+      "cells": [
+        {
+          "hanzi": "公",
+          "roman": "gung24",
+          "keys": "gung1"
+        },
+        {
+          "hanzi": "館",
+          "roman": "gon31",
+          "keys": "gon2"
+        }
+      ]
+    },
+    {
+      "title": "係恁樣",
+      "cells": [
+        {
+          "hanzi": "係",
+          "roman": "he55",
+          "keys": "he3"
+        },
+        {
+          "hanzi": "恁",
+          "roman": "an31",
+          "keys": "aan2"
+        },
+        {
+          "hanzi": "樣",
+          "roman": "ngiong11",
+          "keys": "ngjong5"
+        }
+      ]
+    },
+    {
+      "title": "靴筒",
+      "cells": [
+        {
+          "hanzi": "靴",
+          "roman": "hio24",
+          "keys": "hjo1"
+        },
+        {
+          "hanzi": "筒",
+          "roman": "tung11",
+          "keys": "tung5"
+        }
+      ]
+    },
+    {
+      "title": "巷口",
+      "cells": [
+        {
+          "hanzi": "巷",
+          "roman": "hong55",
+          "keys": "hong3"
+        },
+        {
+          "hanzi": "口",
+          "roman": "heu31",
+          "keys": "heu2"
+        }
+      ]
+    },
+    {
+      "title": "圓滴滴",
+      "cells": [
+        {
+          "hanzi": "圓",
+          "roman": "ien11",
+          "keys": "jen5"
+        },
+        {
+          "hanzi": "滴",
+          "roman": "did5",
+          "keys": "dit8"
+        },
+        {
+          "hanzi": "滴",
+          "roman": "did5",
+          "keys": "dit8"
+        }
+      ]
+    },
+    {
+      "title": "有田有地",
+      "cells": [
+        {
+          "hanzi": "有",
+          "roman": "iu24",
+          "keys": "iu1"
+        },
+        {
+          "hanzi": "田",
+          "roman": "tien11",
+          "keys": "tjen5"
+        },
+        {
+          "hanzi": "有",
+          "roman": "iu24",
+          "keys": "iu1"
+        },
+        {
+          "hanzi": "地",
+          "roman": "ti55",
+          "keys": "ti3"
+        }
+      ]
+    },
+    {
+      "title": "浸穀種",
+      "cells": [
+        {
+          "hanzi": "浸",
+          "roman": "jim55",
+          "keys": "zjim3"
+        },
+        {
+          "hanzi": "穀",
+          "roman": "gug2",
+          "keys": "guk4"
+        },
+        {
+          "hanzi": "種",
+          "roman": "zung31",
+          "keys": "zung2"
+        }
+      ]
+    },
+    {
+      "title": "拳花摝天",
+      "cells": [
+        {
+          "hanzi": "拳",
+          "roman": "kien11",
+          "keys": "kjen5"
+        },
+        {
+          "hanzi": "花",
+          "roman": "fa24",
+          "keys": "faa1"
+        },
+        {
+          "hanzi": "摝",
+          "roman": "lug2",
+          "keys": "luk4"
+        },
+        {
+          "hanzi": "天",
+          "roman": "tien24",
+          "keys": "tjen1"
+        }
+      ]
+    },
+    {
+      "title": "苦工",
+      "cells": [
+        {
+          "hanzi": "苦",
+          "roman": "ku31",
+          "keys": "ku2"
+        },
+        {
+          "hanzi": "工",
+          "roman": "gung24",
+          "keys": "gung1"
+        }
+      ]
+    },
+    {
+      "title": "裂開",
+      "cells": [
+        {
+          "hanzi": "裂",
+          "roman": "lied5",
+          "keys": "ljet8"
+        },
+        {
+          "hanzi": "開",
+          "roman": "koi24",
+          "keys": "koi1"
+        }
+      ]
+    },
+    {
+      "title": "老阿伯",
+      "cells": [
+        {
+          "hanzi": "老",
+          "roman": "lo31",
+          "keys": "lo2"
+        },
+        {
+          "hanzi": "阿",
+          "roman": "a24",
+          "keys": "aa1"
+        },
+        {
+          "hanzi": "伯",
+          "roman": "bag2",
+          "keys": "baak4"
+        }
+      ]
+    },
+    {
+      "title": "毋識看過",
+      "cells": [
+        {
+          "hanzi": "毋",
+          "roman": "m11",
+          "keys": "m5"
+        },
+        {
+          "hanzi": "識",
+          "roman": "siid2",
+          "keys": "sit4"
+        },
+        {
+          "hanzi": "看",
+          "roman": "kon55",
+          "keys": "kon3"
+        },
+        {
+          "hanzi": "過",
+          "roman": "go55",
+          "keys": "go3"
+        }
+      ]
+    },
+    {
+      "title": "命理",
+      "cells": [
+        {
+          "hanzi": "命",
+          "roman": "miang55",
+          "keys": "mjaang3"
+        },
+        {
+          "hanzi": "理",
+          "roman": "li24",
+          "keys": "li1"
+        }
+      ]
+    },
+    {
+      "title": "無閒直掣",
+      "cells": [
+        {
+          "hanzi": "無",
+          "roman": "mo11",
+          "keys": "mo5"
+        },
+        {
+          "hanzi": "閒",
+          "roman": "han11",
+          "keys": "haan5"
+        },
+        {
+          "hanzi": "直",
+          "roman": "ciid5",
+          "keys": "cit8"
+        },
+        {
+          "hanzi": "掣",
+          "roman": "cad5",
+          "keys": "caat8"
+        }
+      ]
+    },
+    {
+      "title": "鬧熱煎煎",
+      "cells": [
+        {
+          "hanzi": "鬧",
+          "roman": "nau55",
+          "keys": "naau3"
+        },
+        {
+          "hanzi": "熱",
+          "roman": "ngied5",
+          "keys": "ngjet8"
+        },
+        {
+          "hanzi": "煎",
+          "roman": "jien24",
+          "keys": "zjjen1"
+        },
+        {
+          "hanzi": "煎",
+          "roman": "jien24",
+          "keys": "zjjen1"
+        }
+      ]
+    },
+    {
+      "title": "入莊隨俗",
+      "cells": [
+        {
+          "hanzi": "入",
+          "roman": "ngib5",
+          "keys": "ngip8"
+        },
+        {
+          "hanzi": "莊",
+          "roman": "zong24",
+          "keys": "zong1"
+        },
+        {
+          "hanzi": "隨",
+          "roman": "sui11",
+          "keys": "sui5"
+        },
+        {
+          "hanzi": "俗",
+          "roman": "xiug5",
+          "keys": "sjiuk8"
+        }
+      ]
+    },
+    {
+      "title": "暖冬",
+      "cells": [
+        {
+          "hanzi": "暖",
+          "roman": "non24",
+          "keys": "non1"
+        },
+        {
+          "hanzi": "冬",
+          "roman": "dung24",
+          "keys": "dung1"
+        }
+      ]
+    },
+    {
+      "title": "批判",
+      "cells": [
+        {
+          "hanzi": "批",
+          "roman": "pi24",
+          "keys": "pi1"
+        },
+        {
+          "hanzi": "判",
+          "roman": "pan55",
+          "keys": "paan3"
+        }
+      ]
+    },
+    {
+      "title": "悽慘",
+      "cells": [
+        {
+          "hanzi": "悽",
+          "roman": "qi24",
+          "keys": "cji1"
+        },
+        {
+          "hanzi": "慘",
+          "roman": "cam31",
+          "keys": "caam2"
+        }
+      ]
+    },
+    {
+      "title": "全部",
+      "cells": [
+        {
+          "hanzi": "全",
+          "roman": "qion11",
+          "keys": "cjjon5"
+        },
+        {
+          "hanzi": "部",
+          "roman": "pu55",
+          "keys": "pu3"
+        }
+      ]
+    },
+    {
+      "title": "山珍海味",
+      "cells": [
+        {
+          "hanzi": "山",
+          "roman": "san24",
+          "keys": "saan1"
+        },
+        {
+          "hanzi": "珍",
+          "roman": "ziin24",
+          "keys": "zin1"
+        },
+        {
+          "hanzi": "海",
+          "roman": "hoi31",
+          "keys": "hoi2"
+        },
+        {
+          "hanzi": "味",
+          "roman": "mi55",
+          "keys": "mi3"
+        }
+      ]
+    },
+    {
+      "title": "蕭條",
+      "cells": [
+        {
+          "hanzi": "蕭",
+          "roman": "seu24",
+          "keys": "seu1"
+        },
+        {
+          "hanzi": "條",
+          "roman": "tiau11",
+          "keys": "tjaau5"
+        }
+      ]
+    },
+    {
+      "title": "慎重",
+      "cells": [
+        {
+          "hanzi": "慎",
+          "roman": "siim31",
+          "keys": "sim2"
+        },
+        {
+          "hanzi": "重",
+          "roman": "cung55",
+          "keys": "cung3"
+        }
+      ]
+    },
+    {
+      "title": "上游",
+      "cells": [
+        {
+          "hanzi": "上",
+          "roman": "song55",
+          "keys": "song3"
+        },
+        {
+          "hanzi": "游",
+          "roman": "iu11",
+          "keys": "iu5"
+        }
+      ]
+    },
+    {
+      "title": "送鬼仔",
+      "cells": [
+        {
+          "hanzi": "送",
+          "roman": "sung55",
+          "keys": "sung3"
+        },
+        {
+          "hanzi": "鬼",
+          "roman": "gui31",
+          "keys": "gui2"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "頭那暈暈",
+      "cells": [
+        {
+          "hanzi": "頭",
+          "roman": "teu11",
+          "keys": "teu5"
+        },
+        {
+          "hanzi": "那",
+          "roman": "na11",
+          "keys": "naa5"
+        },
+        {
+          "hanzi": "暈",
+          "roman": "hin11",
+          "keys": "hin5"
+        },
+        {
+          "hanzi": "暈",
+          "roman": "hin11",
+          "keys": "hin5"
+        }
+      ]
+    },
+    {
+      "title": "定金",
+      "cells": [
+        {
+          "hanzi": "定",
+          "roman": "tin55",
+          "keys": "tin3"
+        },
+        {
+          "hanzi": "金",
+          "roman": "gim24",
+          "keys": "gim1"
+        }
+      ]
+    },
+    {
+      "title": "鈍刀仔",
+      "cells": [
+        {
+          "hanzi": "鈍",
+          "roman": "tun55",
+          "keys": "tun3"
+        },
+        {
+          "hanzi": "刀",
+          "roman": "do24",
+          "keys": "do1"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "禾鐮鐵",
+      "cells": [
+        {
+          "hanzi": "禾",
+          "roman": "vo11",
+          "keys": "fwo5"
+        },
+        {
+          "hanzi": "鐮",
+          "roman": "liam11",
+          "keys": "ljaam5"
+        },
+        {
+          "hanzi": "鐵",
+          "roman": "tied2",
+          "keys": "tjet4"
+        }
+      ]
+    },
+    {
+      "title": "邪教",
+      "cells": [
+        {
+          "hanzi": "邪",
+          "roman": "xia11",
+          "keys": "sjjaa5"
+        },
+        {
+          "hanzi": "教",
+          "roman": "gau55",
+          "keys": "gaau3"
+        }
+      ]
+    },
+    {
+      "title": "修路",
+      "cells": [
+        {
+          "hanzi": "修",
+          "roman": "xiu24",
+          "keys": "sjiu1"
+        },
+        {
+          "hanzi": "路",
+          "roman": "lu55",
+          "keys": "lu3"
+        }
+      ]
+    },
+    {
+      "title": "走相逐",
+      "cells": [
+        {
+          "hanzi": "走",
+          "roman": "zeu31",
+          "keys": "zeu2"
+        },
+        {
+          "hanzi": "相",
+          "roman": "xiong24",
+          "keys": "sjjong1"
+        },
+        {
+          "hanzi": "逐",
+          "roman": "giug2",
+          "keys": "giuk4"
+        }
+      ]
+    },
+    {
+      "title": "做餔娘",
+      "cells": [
+        {
+          "hanzi": "做",
+          "roman": "zo55",
+          "keys": "zo3"
+        },
+        {
+          "hanzi": "餔",
+          "roman": "bu24",
+          "keys": "bu1"
+        },
+        {
+          "hanzi": "娘",
+          "roman": "ngiong11",
+          "keys": "ngjong5"
+        }
+      ]
+    },
+    {
+      "title": "豬牯仔",
+      "cells": [
+        {
+          "hanzi": "豬",
+          "roman": "zu24",
+          "keys": "zu1"
+        },
+        {
+          "hanzi": "牯",
+          "roman": "gu31",
+          "keys": "gu2"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "擐人",
+      "cells": [
+        {
+          "hanzi": "擐",
+          "roman": "kuan55",
+          "keys": "kwaan3"
+        },
+        {
+          "hanzi": "人",
+          "roman": "ngin11",
+          "keys": "ngin5"
+        }
+      ]
+    },
+    {
+      "title": "甜滋滋仔",
+      "cells": [
+        {
+          "hanzi": "甜",
+          "roman": "tiam11",
+          "keys": "tjaam5"
+        },
+        {
+          "hanzi": "滋",
+          "roman": "zii24",
+          "keys": "zi1"
+        },
+        {
+          "hanzi": "滋",
+          "roman": "zii24",
+          "keys": "zi1"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "煙花",
+      "cells": [
+        {
+          "hanzi": "煙",
+          "roman": "ien24",
+          "keys": "jen1"
+        },
+        {
+          "hanzi": "花",
+          "roman": "fa24",
+          "keys": "faa1"
+        }
+      ]
+    },
+    {
+      "title": "石哀",
+      "cells": [
+        {
+          "hanzi": "石",
+          "roman": "sag5",
+          "keys": "saak8"
+        },
+        {
+          "hanzi": "哀",
+          "roman": "oi24",
+          "keys": "oi1"
+        }
+      ]
+    },
+    {
+      "title": "沙溜羌",
+      "cells": [
+        {
+          "hanzi": "沙",
+          "roman": "sa24",
+          "keys": "saa1"
+        },
+        {
+          "hanzi": "溜",
+          "roman": "liu24",
+          "keys": "liu1"
+        },
+        {
+          "hanzi": "羌",
+          "roman": "giong24",
+          "keys": "gjong1"
+        }
+      ]
+    },
+    {
+      "title": "孲嘍仔",
+      "cells": [
+        {
+          "hanzi": "孲",
+          "roman": "o11",
+          "keys": "o5"
+        },
+        {
+          "hanzi": "嘍",
+          "roman": "lo11",
+          "keys": "lo5"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "潑血",
+      "cells": [
+        {
+          "hanzi": "潑",
+          "roman": "pad5",
+          "keys": "paat8"
+        },
+        {
+          "hanzi": "血",
+          "roman": "hied2",
+          "keys": "hjet4"
+        }
+      ]
+    },
+    {
+      "title": "倒床",
+      "cells": [
+        {
+          "hanzi": "倒",
+          "roman": "do31",
+          "keys": "do2"
+        },
+        {
+          "hanzi": "床",
+          "roman": "cong11",
+          "keys": "cong5"
+        }
+      ]
+    },
+    {
+      "title": "靠溜皮",
+      "cells": [
+        {
+          "hanzi": "靠",
+          "roman": "ko55",
+          "keys": "ko3"
+        },
+        {
+          "hanzi": "溜",
+          "roman": "liu55",
+          "keys": "liu3"
+        },
+        {
+          "hanzi": "皮",
+          "roman": "pi11",
+          "keys": "pi5"
+        }
+      ]
+    },
+    {
+      "title": "土土",
+      "cells": [
+        {
+          "hanzi": "土",
+          "roman": "tu31",
+          "keys": "tu2"
+        },
+        {
+          "hanzi": "土",
+          "roman": "tu31",
+          "keys": "tu2"
+        }
+      ]
+    },
+    {
+      "title": "眼佛佛仔",
+      "cells": [
+        {
+          "hanzi": "眼",
+          "roman": "ngien31",
+          "keys": "ngjen2"
+        },
+        {
+          "hanzi": "佛",
+          "roman": "fud5",
+          "keys": "fut8"
+        },
+        {
+          "hanzi": "佛",
+          "roman": "fud5",
+          "keys": "fut8"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    },
+    {
+      "title": "鬍鬚馬加",
+      "cells": [
+        {
+          "hanzi": "鬍",
+          "roman": "fu11",
+          "keys": "fu5"
+        },
+        {
+          "hanzi": "鬚",
+          "roman": "xi24",
+          "keys": "sji1"
+        },
+        {
+          "hanzi": "馬",
+          "roman": "ma24",
+          "keys": "maa1"
+        },
+        {
+          "hanzi": "加",
+          "roman": "ga24",
+          "keys": "gaa1"
+        }
+      ]
+    },
+    {
+      "title": "膠膠",
+      "cells": [
+        {
+          "hanzi": "膠",
+          "roman": "gau24",
+          "keys": "gaau1"
+        },
+        {
+          "hanzi": "膠",
+          "roman": "gau24",
+          "keys": "gaau1"
+        }
+      ]
+    },
+    {
+      "title": "瞨目仔",
+      "cells": [
+        {
+          "hanzi": "瞨",
+          "roman": "pu31",
+          "keys": "pu2"
+        },
+        {
+          "hanzi": "目",
+          "roman": "mug2",
+          "keys": "muk4"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "e31",
+          "keys": "e2"
+        }
+      ]
+    }
+  ]
+}

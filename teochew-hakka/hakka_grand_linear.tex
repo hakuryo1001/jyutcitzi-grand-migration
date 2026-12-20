@@ -1,0 +1,168 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=594mm,paperheight=580mm,margin=14mm]{geometry}
+\usepackage{fontspec,xeCJK,graphicx,xcolor,array,booktabs,hyperref}
+\setmainfont{DejaVu Sans}
+\setCJKmainfont{Noto Sans CJK TC}
+\newCJKfontfamily\jcfont{Noto Serif CJK TC}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\tabcolsep}{3.3pt}
+\definecolor{ink}{HTML}{172F38}\definecolor{accent}{HTML}{176B76}\definecolor{muted}{HTML}{526971}
+\hypersetup{colorlinks=true,urlcolor=accent}
+% LINEAR PROOF. The supplied rebuild_grand.py replaces J calls with the real
+% jczspec.rime_encode outputs and sets the Grand Migration Johab font.
+\newcommand{\J}[2]{{\jcfont #2}}
+\newcommand{\proofstatus}{LINEAR PROOF / 未組字校樣}
+\newcommand{\sect}[1]{\par\vspace{3mm}{\color{accent}\fontsize{19}{23}\selectfont\bfseries #1}\par\vspace{1.6mm}}
+\newcommand{\smallnote}[1]{{\color{muted}\fontsize{12}{16}\selectfont #1\par}}
+\newcommand{\rubycell}[3]{\begin{minipage}[t]{14mm}\centering\color{accent}{\fontsize{10}{12}\selectfont #1}\par\vspace{.6mm}\color{ink}{\fontsize{21}{24}\selectfont #2}\par{\color{muted}\fontsize{7.7}{10}\selectfont #3}\end{minipage}}
+\newcommand{\pun}[1]{\begin{minipage}[t]{5mm}\centering\vspace{4.8mm}{\fontsize{18}{21}\selectfont #1}\end{minipage}}
+\newcommand{\art}[1]{\par\vspace{3mm}{\color{accent}\fontsize{17}{20}\selectfont\bfseries #1}\par\vspace{2mm}}
+\begin{document}\color{ink}
+{\fontsize{42}{48}\selectfont\bfseries 客切字\hspace{9mm}{\fontsize{24}{29}\selectfont\mdseries Hakka / Grand Migration}}\hfill{\fontsize{15}{18}\selectfont\color{muted}\proofstatus}\par\vspace{2mm}
+{\fontsize{19}{23}\selectfont 臺灣客語拼音方案（2024） · 四縣腔為本}\par\vspace{2mm}{\color{accent}\rule{\textwidth}{1.3pt}}\par\vspace{4mm}
+\begin{minipage}[t]{319mm}\vspace{0pt}\sect{聲母 / Initials}
+\begin{minipage}[t]{104mm}\vspace{0pt}{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule 客拼 & IPA & JCZ keys & Linear\\\midrule
+∅ & ∅ & — & —\\
+b & p & b & \J{b}{比}\\
+p & pʰ & p & \J{p}{并}\\
+m & m & m & \J{m}{五}\\
+f & f & f & \J{f}{夫}\\
+v & v & fw & \J{fw}{夫禾}\\
+d & t & d & \J{d}{大}\\
+t & tʰ & t & \J{t}{天}\\
+n & n & n & \J{n}{乃}\\\bottomrule\end{tabular}}\end{minipage}\begin{minipage}[t]{104mm}\vspace{0pt}{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule 客拼 & IPA & JCZ keys & Linear\\\midrule
+l & l & l & \J{l}{力}\\
+g & k & g & \J{g}{丩}\\
+k & kʰ & k & \J{k}{臼}\\
+ng & ŋ & ng & \J{ng}{乂}\\
+h & h & h & \J{h}{亾}\\
+z & ts & z & \J{z}{止}\\
+c & tsʰ & c & \J{c}{此}\\
+s & s & s & \J{s}{厶}\\
+j & tɕ & zj & \J{zj}{止央}\\\bottomrule\end{tabular}}\end{minipage}\begin{minipage}[t]{104mm}\vspace{0pt}{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule 客拼 & IPA & JCZ keys & Linear\\\midrule
+q & tɕʰ & cj & \J{cj}{此央}\\
+x & ɕ & sj & \J{sj}{厶央}\\
+bb & b & bh & \J{bh}{比亾}\\
+r & j~ʝ & jh & \J{jh}{央亾}\\
+zh & tʃ & zh & \J{zh}{止亾}\\
+ch & tʃʰ & ch & \J{ch}{此亾}\\
+sh & ʃ & sh & \J{sh}{厶亾}\\
+rh & ʒ & shh & \J{shh}{厶亾亾}\\\bottomrule\end{tabular}}\end{minipage}\par\vspace{2mm}\sect{韻母 / Finals and block keys}
+\begin{minipage}[t]{104mm}\vspace{0pt}{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule 客拼 & IPA & JCZ keys & Linear\\\midrule
+ii & ɨ & i a & \J{i a}{子 下}\\
+i & i & i & \J{i}{子}\\
+e & e & ei & \J{ei}{丌}\\
+ee & ɛ & e & \J{e}{旡}\\
+a & a & aa & \J{aa}{乍}\\
+o & o & ou & \J{ou}{冇}\\
+oo & ɔ & o & \J{o}{个}\\
+u & u & u & \J{u}{乎}\\
+er & ə & a & \J{a}{下}\\
+ie & ie & jei & \J{jei}{央丌}\\
+eu & eu & eu & \J{eu}{了}\\
+ieu & ieu & jeu & \J{jeu}{央了}\\
+ia & ia & jaa & \J{jaa}{央乍}\\
+ua & ua & waa & \J{waa}{禾乍}\\
+ai & ai & aai & \J{aai}{介}\\
+iai & iai & jaai & \J{jaai}{央介}\\
+uai & uai & waai & \J{waai}{禾介}\\
+au & au & aau & \J{aau}{丂}\\
+iau & iau & jaau & \J{jaau}{央丂}\\
+io & io & jou & \J{jou}{央冇}\\
+oi & oi & oi & \J{oi}{丐}\\
+ioi & ioi & joi & \J{joi}{央丐}\\
+iu & iu & iu & \J{iu}{么}\\
+ui & ui & ui & \J{ui}{会}\\
+iui & iui & jui & \J{jui}{央会}\\
+ue & ue & wei & \J{wei}{禾丌}\\
+iim & ɨm & i am & \J{i am}{子 今}\\
+im & im & im & \J{im}{欠}\\\bottomrule\end{tabular}}\end{minipage}\begin{minipage}[t]{104mm}\vspace{0pt}{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule 客拼 & IPA & JCZ keys & Linear\\\midrule
+em & em & eim & \J{eim}{丌文}\\
+iem & iem & jeim & \J{jeim}{央丌文}\\
+am & am & aam & \J{aam}{彡}\\
+iam & iam & jaam & \J{jaam}{央彡}\\
+iin & ɨn & i an & \J{i an}{子 云}\\
+in & in & in & \J{in}{千}\\
+en & en & ein & \J{ein}{丌乃}\\
+ien & ien & jein & \J{jein}{央丌乃}\\
+uen & uen & wein & \J{wein}{禾丌乃}\\
+an & an & aan & \J{aan}{万}\\
+ian & ian & jaan & \J{jaan}{央万}\\
+uan & uan & waan & \J{waan}{禾万}\\
+on & on & oun & \J{oun}{冇乃}\\
+ion & ion & joun & \J{joun}{央冇乃}\\
+un & un & un & \J{un}{本}\\
+iun & iun & iun & \J{iun}{么乃}\\
+ang & aŋ & aang & \J{aang}{生}\\
+iang & iaŋ & jaang & \J{jaang}{央生}\\
+uang & uaŋ & waang & \J{waang}{禾生}\\
+ong & oŋ & oung & \J{oung}{冇乂}\\
+iong & ioŋ & joung & \J{joung}{央冇乂}\\
+ung & uŋ & ung & \J{ung}{工}\\
+iung & iuŋ & iung & \J{iung}{么乂}\\
+iib & ɨp & i ap & \J{i ap}{子 十}\\
+ib & ip & ip & \J{ip}{頁}\\
+eb & ep & eip & \J{eip}{丌并}\\
+ieb & iep & jeip & \J{jeip}{央丌并}\\
+ab & ap & aap & \J{aap}{甲}\\\bottomrule\end{tabular}}\end{minipage}\begin{minipage}[t]{104mm}\vspace{0pt}{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule 客拼 & IPA & JCZ keys & Linear\\\midrule
+iab & iap & jaap & \J{jaap}{央甲}\\
+iid & ɨt & i at & \J{i at}{子 乜}\\
+id & it & it & \J{it}{必}\\
+ed & et & eit & \J{eit}{丌天}\\
+ied & iet & jeit & \J{jeit}{央丌天}\\
+ued & uet & weit & \J{weit}{禾丌天}\\
+ad & at & aat & \J{aat}{压}\\
+iad & iat & jaat & \J{jaat}{央压}\\
+uad & uat & waat & \J{waat}{禾压}\\
+od & ot & out & \J{out}{冇天}\\
+iod & iot & jout & \J{jout}{央冇天}\\
+ud & ut & ut & \J{ut}{末}\\
+iud & iut & iut & \J{iut}{么天}\\
+ag & ak & aak & \J{aak}{百}\\
+iag & iak & jaak & \J{jaak}{央百}\\
+uag & uak & waak & \J{waak}{禾百}\\
+og & ok & ouk & \J{ouk}{冇臼}\\
+iog & iok & jouk & \J{jouk}{央冇臼}\\
+ug & uk & uk & \J{uk}{玉}\\
+iug & iuk & iuk & \J{iuk}{么臼}\\
+eem & ɛm & em & \J{em}{壬}\\
+een & ɛn & en & \J{en}{円}\\
+eed & ɛt & et & \J{et}{叐}\\
+m & m̩ & m & \J{m}{五}\\
+n & n̩ & n & \J{n}{乃}\\
+ng & ŋ̍ & ng & \J{ng}{乂}\\
+uainn & ũãĩ & waainn & \J{waainn}{禾介乃乃}\\\bottomrule\end{tabular}}\end{minipage}\par\vspace{1mm}\sect{聲調 / Tone keys}
+{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule 四縣調類 & MOE mark & Pitch & JCZ tone\\\midrule
+陰平 & ˊ & 24 & 1\\
+陽平 & ˇ & 11 & 5\\
+上聲 & ˋ & 31 & 2\\
+去聲 & unmarked & 55 & 3\\
+陰入 & ˋ & 2 & 4\\
+陽入 & unmarked & 5 & 8\\\bottomrule\end{tabular}}\par\vspace{2mm}\smallnote{Proposed transcription, not a new JCZ standard. All letters and legal block shapes come from Grand Migration. A space in the keys column means two independent blocks, not a printed separator. The initial attaches to the first block; a tone is assigned to the final block. Use the existing native final atom when available; no manual stacking.}\par
+\smallnote{Approximations: gh, bh and zh represent voiced stops/affricate in Teochew; nn is a nasalization spelling, h an approximate glottal coda. /ɯ/ = u i; /ɤ/ = o a. v = fw; j/q/x = zj/cj/sj; ii = i a. These are proposed phonological conventions only. A medial i/u before a different vowel is j/w when no inherited diphthong is selected. Approximate spellings may merge contrasts; retain the original romanization as the authoritative data.}\par
+\smallnote{Repository tree 80e7e14d4ab19ef81667c47ec825d68dd1884303. Source inventory: jczspec/inventory.py; intended composed output: encode\_syllable\_johab. No obsolete components.}\par
+\end{minipage}\hfill\begin{minipage}[t]{235mm}\vspace{0pt}
+{\color{accent}\fontsize{24}{29}\selectfont\bfseries 世界人權宣言}\par\vspace{1mm}
+{\fontsize{14}{18}\selectfont\color{muted} Universal Declaration of Human Rights · Articles 1–3}\par\vspace{1.5mm}
+\smallnote{Draft vernacular translation; dictionary citation readings. Upper row: frozen Jyutcitzi letters (linear proof until the original font is available); lower row: source romanization for audit. Tone digits for Hakka are pitch tags. Native-speaker review is still required.}\par
+\art{第一條 / Article 1}
+\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{it4}{必}}{一}{id2}\rubycell{\J{cut4}{此末}}{出}{cud2}\rubycell{\J{sei3}{厶丌}}{世}{se55}\rubycell{\J{cjiu3}{此央么}}{就}{qiu55}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{ci a3}{此子 下}}{自}{cii55}\rubycell{\J{iu5}{么}}{由}{iu11}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\pun{，}\rubycell{\J{caai3}{此介}}{在}{cai55}\rubycell{\J{zun1}{止本}}{尊}{zun24}\rubycell{\J{ngjaam5}{乂央彡}}{嚴}{ngiam11}\rubycell{\J{laau1}{力丂}}{摎}{lau24}\rubycell{\J{kjein5}{臼央丌乃}}{權}{kien11}\par\vspace{2.0mm}
+\rubycell{\J{li3}{力子}}{利}{li55}\rubycell{\J{foung1}{夫冇乂}}{方}{fong24}\rubycell{\J{mjein3}{文央丌乃}}{面}{mien55}\rubycell{\J{cjjoun5}{此央央冇乃}}{全}{qion11}\rubycell{\J{pu3}{并乎}}{部}{pu55}\rubycell{\J{pjaang5}{并央生}}{平}{piang11}\rubycell{\J{dein2}{大丌乃}}{等}{den31}\pun{。}\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{saang1}{厶生}}{生}{sang24}\rubycell{\J{loi5}{力丐}}{來}{loi11}\rubycell{\J{du1}{大乎}}{都}{du24}\rubycell{\J{iu1}{么}}{有}{iu24}\rubycell{\J{li1}{力子}}{理}{li24}\rubycell{\J{sjin3}{厶央千}}{性}{xin55}\par\vspace{2.0mm}
+\rubycell{\J{laau1}{力丂}}{摎}{lau24}\rubycell{\J{ljoung5}{力央冇乂}}{良}{liong11}\rubycell{\J{sjim1}{厶央欠}}{心}{xim24}\pun{，}\rubycell{\J{in3}{千}}{應}{in55}\rubycell{\J{goi1}{丩丐}}{該}{goi24}\rubycell{\J{iung3}{么乂}}{用}{iung55}\rubycell{\J{hiung1}{亾么乂}}{兄}{hiung24}\rubycell{\J{ti3}{天子}}{弟}{ti55}\rubycell{\J{zji2}{止央子}}{姊}{ji31}\rubycell{\J{moi3}{文丐}}{妹}{moi55}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\rubycell{\J{zjin1}{止央千}}{精}{jin24}\rubycell{\J{si an5}{厶子 云}}{神}{siin11}\rubycell{\J{loi5}{力丐}}{來}{loi11}\rubycell{\J{sjjoung1}{厶央央冇乂}}{相}{xiong24}\par\vspace{2.0mm}
+\rubycell{\J{taai3}{天介}}{待}{tai55}\pun{。}\par\vspace{2.0mm}
+\art{第二條 / Article 2}
+\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{du1}{大乎}}{都}{du24}\rubycell{\J{iu1}{么}}{有}{iu24}\rubycell{\J{kjein5}{臼央丌乃}}{權}{kien11}\rubycell{\J{li3}{力子}}{利}{li55}\rubycell{\J{hjoung2}{亾央冇乂}}{享}{hiong31}\rubycell{\J{su3}{厶乎}}{受}{su55}\rubycell{\J{bun2}{比本}}{本}{bun31}\rubycell{\J{sjjein1}{厶央央丌乃}}{宣}{xien24}\rubycell{\J{ngjein5}{乂央丌乃}}{言}{ngien11}\rubycell{\J{sou2}{厶冇}}{所}{so31}\rubycell{\J{goung2}{丩冇乂}}{講}{gong31}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\rubycell{\J{it4}{必}}{一}{id2}\rubycell{\J{cjjeit4}{此央央丌天}}{切}{qied2}\par\vspace{2.0mm}
+\rubycell{\J{kjein5}{臼央丌乃}}{權}{kien11}\rubycell{\J{li3}{力子}}{利}{li55}\rubycell{\J{laau1}{力丂}}{摎}{lau24}\rubycell{\J{ci a3}{此子 下}}{自}{cii55}\rubycell{\J{iu5}{么}}{由}{iu11}\pun{，}\rubycell{\J{mou5}{文冇}}{無}{mo11}\rubycell{\J{lun3}{力本}}{論}{lun55}\rubycell{\J{gi5}{丩子}}{佢}{gi11}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{maa2}{文乍}}{麼}{ma31}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\rubycell{\J{zung2}{止工}}{種}{zung31}\rubycell{\J{cuk8}{此玉}}{族}{cug5}\pun{、}\rubycell{\J{fu1}{夫乎}}{膚}{fu24}\rubycell{\J{seit4}{厶丌天}}{色}{sed2}\par\vspace{2.0mm}
+\pun{、}\rubycell{\J{sjin3}{厶央千}}{性}{xin55}\rubycell{\J{pjeit8}{并央丌天}}{別}{pied5}\pun{、}\rubycell{\J{ngi1}{乂子}}{語}{ngi24}\rubycell{\J{ngjein5}{乂央丌乃}}{言}{ngien11}\pun{、}\rubycell{\J{zung1}{止工}}{宗}{zung24}\rubycell{\J{gaau3}{丩丂}}{教}{gau55}\pun{、}\rubycell{\J{zi an3}{止子 云}}{政}{ziin55}\rubycell{\J{ci a3}{此子 下}}{治}{cii55}\rubycell{\J{jaa3}{央乍}}{抑}{ia55}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{ki5}{臼子}}{其}{ki11}\rubycell{\J{taa1}{天乍}}{他}{ta24}\rubycell{\J{zu2}{止乎}}{主}{zu31}\rubycell{\J{zoung1}{止冇乂}}{張}{zong24}\pun{、}\par\vspace{2.0mm}
+\rubycell{\J{gweit4}{古丌天}}{國}{gued2}\rubycell{\J{sjit8}{厶央必}}{籍}{xid5}\rubycell{\J{jaa3}{央乍}}{抑}{ia55}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{saa1}{厶乍}}{社}{sa24}\rubycell{\J{fi3}{夫子}}{會}{fi55}\rubycell{\J{cut4}{此末}}{出}{cud2}\rubycell{\J{si an1}{厶子 云}}{身}{siin24}\pun{、}\rubycell{\J{coi5}{此丐}}{財}{coi11}\rubycell{\J{saan2}{厶万}}{產}{san31}\pun{、}\rubycell{\J{cut4}{此末}}{出}{cud2}\rubycell{\J{saang1}{厶生}}{生}{sang24}\rubycell{\J{jaa3}{央乍}}{抑}{ia55}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{ki5}{臼子}}{其}{ki11}\par\vspace{2.0mm}
+\rubycell{\J{taa1}{天乍}}{他}{ta24}\rubycell{\J{si an1}{厶子 云}}{身}{siin24}\rubycell{\J{fun3}{夫本}}{分}{fun55}\pun{，}\rubycell{\J{du1}{大乎}}{都}{du24}\rubycell{\J{m5}{五}}{毋}{m11}\rubycell{\J{zou3}{止冇}}{做}{zo55}\rubycell{\J{deit4}{大丌天}}{得}{ded2}\rubycell{\J{fun1}{夫本}}{分}{fun24}\rubycell{\J{pjeit8}{并央丌天}}{別}{pied5}\pun{。}\rubycell{\J{zaai3}{止介}}{再}{zai55}\rubycell{\J{gou3}{丩冇}}{過}{go55}\pun{，}\rubycell{\J{m5}{五}}{毋}{m11}\rubycell{\J{zou3}{止冇}}{做}{zo55}\rubycell{\J{deit4}{大丌天}}{得}{ded2}\par\vspace{2.0mm}
+\rubycell{\J{zeu3}{止了}}{照}{zeu55}\rubycell{\J{it4}{必}}{一}{id2}\rubycell{\J{saa5}{厶乍}}{儕}{sa11}\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{sou2}{厶冇}}{所}{so31}\rubycell{\J{suk8}{厶玉}}{屬}{sug5}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\rubycell{\J{gweit4}{古丌天}}{國}{gued2}\rubycell{\J{gaa1}{丩乍}}{家}{ga24}\rubycell{\J{jaa3}{央乍}}{抑}{ia55}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{ti3}{天子}}{地}{ti55}\rubycell{\J{ki1}{臼子}}{區}{ki24}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\rubycell{\J{zi an3}{止子 云}}{政}{ziin55}\rubycell{\J{ci a3}{此子 下}}{治}{cii55}\par\vspace{2.0mm}
+\pun{、}\rubycell{\J{haang5}{亾生}}{行}{hang11}\rubycell{\J{zi an3}{止子 云}}{政}{ziin55}\rubycell{\J{jaa3}{央乍}}{抑}{ia55}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{gweit4}{古丌天}}{國}{gued2}\rubycell{\J{zji3}{止央子}}{際}{ji55}\rubycell{\J{ti3}{天子}}{地}{ti55}\rubycell{\J{fwi3}{夫禾子}}{位}{vi55}\rubycell{\J{loi5}{力丐}}{來}{loi11}\rubycell{\J{fun1}{夫本}}{分}{fun24}\rubycell{\J{pjeit8}{并央丌天}}{別}{pied5}\rubycell{\J{dui3}{大会}}{對}{dui55}\rubycell{\J{taai3}{天介}}{待}{tai55}\pun{，}\rubycell{\J{mou5}{文冇}}{無}{mo11}\rubycell{\J{lun3}{力本}}{論}{lun55}\par\vspace{2.0mm}
+\rubycell{\J{goi1}{丩丐}}{該}{goi24}\rubycell{\J{ti3}{天子}}{地}{ti55}\rubycell{\J{ki1}{臼子}}{區}{ki24}\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{tuk8}{天玉}}{獨}{tug5}\rubycell{\J{lip8}{力頁}}{立}{lib5}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\pun{、}\rubycell{\J{touk4}{天冇臼}}{託}{tog2}\rubycell{\J{goun2}{丩冇乃}}{管}{gon31}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\pun{、}\rubycell{\J{mou5}{文冇}}{無}{mo11}\rubycell{\J{ci a3}{此子 下}}{自}{cii55}\rubycell{\J{ci a3}{此子 下}}{治}{cii55}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\rubycell{\J{jaa3}{央乍}}{抑}{ia55}\par\vspace{2.0mm}
+\rubycell{\J{hei3}{亾丌}}{係}{he55}\rubycell{\J{zu2}{止乎}}{主}{zu31}\rubycell{\J{kjein5}{臼央丌乃}}{權}{kien11}\rubycell{\J{su3}{厶乎}}{受}{su55}\rubycell{\J{ki5}{臼子}}{其}{ki11}\rubycell{\J{taa1}{天乍}}{他}{ta24}\rubycell{\J{haan3}{亾万}}{限}{han55}\rubycell{\J{zi a3}{止子 下}}{制}{zii55}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\pun{。}\par\vspace{2.0mm}
+\art{第三條 / Article 3}
+\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{du1}{大乎}}{都}{du24}\rubycell{\J{iu1}{么}}{有}{iu24}\rubycell{\J{sein1}{厶丌乃}}{生}{sen24}\rubycell{\J{mjaang3}{文央生}}{命}{miang55}\pun{、}\rubycell{\J{ci a3}{此子 下}}{自}{cii55}\rubycell{\J{iu5}{么}}{由}{iu11}\rubycell{\J{laau1}{力丂}}{摎}{lau24}\rubycell{\J{ngin5}{乂千}}{人}{ngin11}\rubycell{\J{si an1}{厶子 云}}{身}{siin24}\rubycell{\J{oun1}{冇乃}}{安}{on24}\rubycell{\J{cjjoun5}{此央央冇乃}}{全}{qion11}\rubycell{\J{gei3}{丩丌}}{个}{ge55}\rubycell{\J{kjein5}{臼央丌乃}}{權}{kien11}\par\vspace{2.0mm}
+\rubycell{\J{li3}{力子}}{利}{li55}\pun{。}\par\vspace{2.0mm}
+\vspace{2mm}\color{accent}\rule{\linewidth}{.6pt}\par\vspace{2mm}
+\smallnote{Sources: Grand Migration repository (current specification); UN UDHR; Taiwan MOE 2024 handbook (pp. 1–3, 15); Formospeech Sixian lexicon.}\par
+{\fontsize{11}{14}\selectfont\href{https://github.com/hakuryo1001/jyutcitzi-grand-migration}{Grand Migration repository}\par\href{https://www.un.org/en/about-us/universal-declaration-of-human-rights}{UN declaration}\par}
+\end{minipage}\par\end{document}
