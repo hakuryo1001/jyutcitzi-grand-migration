@@ -1,0 +1,1666 @@
+{
+  "status": "draft",
+  "note": "One hundred dialect headwords copied from pyPengIm word_teochew.txt, 府城音 in 廣東潮州話拼音, compiled from 《潮州音字典》. https://github.com/p1an-lin-jung/teochew-g2p The reading is the dictionary’s. The keys are this mapping. A draft to read, not a canon.",
+  "lines": [
+    {
+      "title": "下頦",
+      "cells": [
+        {
+          "hanzi": "下",
+          "roman": "ê6",
+          "keys": "e6"
+        },
+        {
+          "hanzi": "頦",
+          "roman": "hai5",
+          "keys": "haai5"
+        }
+      ]
+    },
+    {
+      "title": "𠁞成",
+      "cells": [
+        {
+          "hanzi": "𠁞",
+          "roman": "bhoi6",
+          "keys": "bhoi6"
+        },
+        {
+          "hanzi": "成",
+          "roman": "zian5",
+          "keys": "zjaann5"
+        }
+      ]
+    },
+    {
+      "title": "禾皋",
+      "cells": [
+        {
+          "hanzi": "禾",
+          "roman": "huên5",
+          "keys": "hwenn5"
+        },
+        {
+          "hanzi": "皋",
+          "roman": "gao1",
+          "keys": "gaau1"
+        }
+      ]
+    },
+    {
+      "title": "不正當",
+      "cells": [
+        {
+          "hanzi": "不",
+          "roman": "bug4",
+          "keys": "buk4"
+        },
+        {
+          "hanzi": "正",
+          "roman": "zian3",
+          "keys": "zjaann3"
+        },
+        {
+          "hanzi": "當",
+          "roman": "dang3",
+          "keys": "daang3"
+        }
+      ]
+    },
+    {
+      "title": "穿裘",
+      "cells": [
+        {
+          "hanzi": "穿",
+          "roman": "cêng7",
+          "keys": "ceng7"
+        },
+        {
+          "hanzi": "裘",
+          "roman": "hiun5",
+          "keys": "hiunn5"
+        }
+      ]
+    },
+    {
+      "title": "熱天時",
+      "cells": [
+        {
+          "hanzi": "熱",
+          "roman": "ruah8",
+          "keys": "zhwaah8"
+        },
+        {
+          "hanzi": "天",
+          "roman": "tin1",
+          "keys": "tinn1"
+        },
+        {
+          "hanzi": "時",
+          "roman": "si5",
+          "keys": "si5"
+        }
+      ]
+    },
+    {
+      "title": "細昣時",
+      "cells": [
+        {
+          "hanzi": "細",
+          "roman": "soi3",
+          "keys": "soi3"
+        },
+        {
+          "hanzi": "昣",
+          "roman": "diang1",
+          "keys": "djaang1"
+        },
+        {
+          "hanzi": "時",
+          "roman": "si5",
+          "keys": "si5"
+        }
+      ]
+    },
+    {
+      "title": "無變",
+      "cells": [
+        {
+          "hanzi": "無",
+          "roman": "bho5",
+          "keys": "bho5"
+        },
+        {
+          "hanzi": "變",
+          "roman": "biêng3",
+          "keys": "bjeng3"
+        }
+      ]
+    },
+    {
+      "title": "返去",
+      "cells": [
+        {
+          "hanzi": "返",
+          "roman": "deng2",
+          "keys": "dung2"
+        },
+        {
+          "hanzi": "去",
+          "roman": "ke3",
+          "keys": "ku3"
+        }
+      ]
+    },
+    {
+      "title": "四散來",
+      "cells": [
+        {
+          "hanzi": "四",
+          "roman": "si3",
+          "keys": "si3"
+        },
+        {
+          "hanzi": "散",
+          "roman": "suan3",
+          "keys": "swaann3"
+        },
+        {
+          "hanzi": "來",
+          "roman": "lai5",
+          "keys": "laai5"
+        }
+      ]
+    },
+    {
+      "title": "天光",
+      "cells": [
+        {
+          "hanzi": "天",
+          "roman": "tin1",
+          "keys": "tinn1"
+        },
+        {
+          "hanzi": "光",
+          "roman": "geng1",
+          "keys": "gung1"
+        }
+      ]
+    },
+    {
+      "title": "路墘",
+      "cells": [
+        {
+          "hanzi": "路",
+          "roman": "lou7",
+          "keys": "lou7"
+        },
+        {
+          "hanzi": "墘",
+          "roman": "gin5",
+          "keys": "ginn5"
+        }
+      ]
+    },
+    {
+      "title": "跋錢",
+      "cells": [
+        {
+          "hanzi": "跋",
+          "roman": "buah8",
+          "keys": "bwaah8"
+        },
+        {
+          "hanzi": "錢",
+          "roman": "zin5",
+          "keys": "zinn5"
+        }
+      ]
+    },
+    {
+      "title": "啡涎",
+      "cells": [
+        {
+          "hanzi": "啡",
+          "roman": "pui3",
+          "keys": "pui3"
+        },
+        {
+          "hanzi": "涎",
+          "roman": "nuan6",
+          "keys": "nwaann6"
+        }
+      ]
+    },
+    {
+      "title": "肚困",
+      "cells": [
+        {
+          "hanzi": "肚",
+          "roman": "dou2",
+          "keys": "dou2"
+        },
+        {
+          "hanzi": "困",
+          "roman": "kung3",
+          "keys": "kung3"
+        }
+      ]
+    },
+    {
+      "title": "眠起早",
+      "cells": [
+        {
+          "hanzi": "眠",
+          "roman": "mung5",
+          "keys": "mung5"
+        },
+        {
+          "hanzi": "起",
+          "roman": "ki2",
+          "keys": "ki2"
+        },
+        {
+          "hanzi": "早",
+          "roman": "za2",
+          "keys": "zaa2"
+        }
+      ]
+    },
+    {
+      "title": "鉸掉",
+      "cells": [
+        {
+          "hanzi": "鉸",
+          "roman": "ga1",
+          "keys": "gaa1"
+        },
+        {
+          "hanzi": "掉",
+          "roman": "diou7",
+          "keys": "djou7"
+        }
+      ]
+    },
+    {
+      "title": "耍手機",
+      "cells": [
+        {
+          "hanzi": "耍",
+          "roman": "seng2",
+          "keys": "sung2"
+        },
+        {
+          "hanzi": "手",
+          "roman": "ciu2",
+          "keys": "ciu2"
+        },
+        {
+          "hanzi": "機",
+          "roman": "gi1",
+          "keys": "gi1"
+        }
+      ]
+    },
+    {
+      "title": "伐過去",
+      "cells": [
+        {
+          "hanzi": "伐",
+          "roman": "huah8",
+          "keys": "hwaah8"
+        },
+        {
+          "hanzi": "過",
+          "roman": "guê3",
+          "keys": "gwe3"
+        },
+        {
+          "hanzi": "去",
+          "roman": "ke3",
+          "keys": "ku3"
+        }
+      ]
+    },
+    {
+      "title": "畀面",
+      "cells": [
+        {
+          "hanzi": "畀",
+          "roman": "bi2",
+          "keys": "bi2"
+        },
+        {
+          "hanzi": "面",
+          "roman": "ming7",
+          "keys": "ming7"
+        }
+      ]
+    },
+    {
+      "title": "底個",
+      "cells": [
+        {
+          "hanzi": "底",
+          "roman": "di7",
+          "keys": "di7"
+        },
+        {
+          "hanzi": "個",
+          "roman": "gai5",
+          "keys": "gaai5"
+        }
+      ]
+    },
+    {
+      "title": "好光",
+      "cells": [
+        {
+          "hanzi": "好",
+          "roman": "hoh4",
+          "keys": "hoh4"
+        },
+        {
+          "hanzi": "光",
+          "roman": "geng1",
+          "keys": "gung1"
+        }
+      ]
+    },
+    {
+      "title": "爆皮",
+      "cells": [
+        {
+          "hanzi": "爆",
+          "roman": "pog4",
+          "keys": "pok4"
+        },
+        {
+          "hanzi": "皮",
+          "roman": "puê5",
+          "keys": "pwe5"
+        }
+      ]
+    },
+    {
+      "title": "分人",
+      "cells": [
+        {
+          "hanzi": "分",
+          "roman": "bung1",
+          "keys": "bung1"
+        },
+        {
+          "hanzi": "人",
+          "roman": "nang5",
+          "keys": "naang5"
+        }
+      ]
+    },
+    {
+      "title": "掛目鏡",
+      "cells": [
+        {
+          "hanzi": "掛",
+          "roman": "gua3",
+          "keys": "gwaa3"
+        },
+        {
+          "hanzi": "目",
+          "roman": "mag8",
+          "keys": "maak8"
+        },
+        {
+          "hanzi": "鏡",
+          "roman": "gian3",
+          "keys": "gjaann3"
+        }
+      ]
+    },
+    {
+      "title": "胡蠅",
+      "cells": [
+        {
+          "hanzi": "胡",
+          "roman": "hou5",
+          "keys": "hou5"
+        },
+        {
+          "hanzi": "蠅",
+          "roman": "sing5",
+          "keys": "sing5"
+        }
+      ]
+    },
+    {
+      "title": "朖核",
+      "cells": [
+        {
+          "hanzi": "朖",
+          "roman": "lang6",
+          "keys": "laang6"
+        },
+        {
+          "hanzi": "核",
+          "roman": "hug8",
+          "keys": "huk8"
+        }
+      ]
+    },
+    {
+      "title": "韌過藤",
+      "cells": [
+        {
+          "hanzi": "韌",
+          "roman": "rung7",
+          "keys": "zhung7"
+        },
+        {
+          "hanzi": "過",
+          "roman": "guê3",
+          "keys": "gwe3"
+        },
+        {
+          "hanzi": "藤",
+          "roman": "ding5",
+          "keys": "ding5"
+        }
+      ]
+    },
+    {
+      "title": "拄拄",
+      "cells": [
+        {
+          "hanzi": "拄",
+          "roman": "du2",
+          "keys": "du2"
+        },
+        {
+          "hanzi": "拄",
+          "roman": "du2",
+          "keys": "du2"
+        }
+      ]
+    },
+    {
+      "title": "拍咳嚏",
+      "cells": [
+        {
+          "hanzi": "拍",
+          "roman": "pah4",
+          "keys": "paah4"
+        },
+        {
+          "hanzi": "咳",
+          "roman": "ga1",
+          "keys": "gaa1"
+        },
+        {
+          "hanzi": "嚏",
+          "roman": "ti3",
+          "keys": "ti3"
+        }
+      ]
+    },
+    {
+      "title": "撐起去",
+      "cells": [
+        {
+          "hanzi": "撐",
+          "roman": "tên3",
+          "keys": "tenn3"
+        },
+        {
+          "hanzi": "起",
+          "roman": "ki2",
+          "keys": "ki2"
+        },
+        {
+          "hanzi": "去",
+          "roman": "ke3",
+          "keys": "ku3"
+        }
+      ]
+    },
+    {
+      "title": "土竈",
+      "cells": [
+        {
+          "hanzi": "土",
+          "roman": "tou2",
+          "keys": "tou2"
+        },
+        {
+          "hanzi": "竈",
+          "roman": "zao3",
+          "keys": "zaau3"
+        }
+      ]
+    },
+    {
+      "title": "兮些",
+      "cells": [
+        {
+          "hanzi": "兮",
+          "roman": "hi1",
+          "keys": "hi1"
+        },
+        {
+          "hanzi": "些",
+          "roman": "sên1",
+          "keys": "senn1"
+        }
+      ]
+    },
+    {
+      "title": "平樣",
+      "cells": [
+        {
+          "hanzi": "平",
+          "roman": "pêng5",
+          "keys": "peng5"
+        },
+        {
+          "hanzi": "樣",
+          "roman": "iên7",
+          "keys": "jenn7"
+        }
+      ]
+    },
+    {
+      "title": "唔單",
+      "cells": [
+        {
+          "hanzi": "唔",
+          "roman": "m6",
+          "keys": "m6"
+        },
+        {
+          "hanzi": "單",
+          "roman": "duan1",
+          "keys": "dwaann1"
+        }
+      ]
+    },
+    {
+      "title": "愈來愈㩼",
+      "cells": [
+        {
+          "hanzi": "愈",
+          "roman": "ru2",
+          "keys": "zhu2"
+        },
+        {
+          "hanzi": "來",
+          "roman": "lai5",
+          "keys": "laai5"
+        },
+        {
+          "hanzi": "愈",
+          "roman": "ru2",
+          "keys": "zhu2"
+        },
+        {
+          "hanzi": "㩼",
+          "roman": "zoi7",
+          "keys": "zoi7"
+        }
+      ]
+    },
+    {
+      "title": "也好",
+      "cells": [
+        {
+          "hanzi": "也",
+          "roman": "ia7",
+          "keys": "jaa7"
+        },
+        {
+          "hanzi": "好",
+          "roman": "ho2",
+          "keys": "ho2"
+        }
+      ]
+    },
+    {
+      "title": "筆記簿",
+      "cells": [
+        {
+          "hanzi": "筆",
+          "roman": "big4",
+          "keys": "bik4"
+        },
+        {
+          "hanzi": "記",
+          "roman": "gi3",
+          "keys": "gi3"
+        },
+        {
+          "hanzi": "簿",
+          "roman": "pou6",
+          "keys": "pou6"
+        }
+      ]
+    },
+    {
+      "title": "行近路",
+      "cells": [
+        {
+          "hanzi": "行",
+          "roman": "gian5",
+          "keys": "gjaann5"
+        },
+        {
+          "hanzi": "近",
+          "roman": "geng6",
+          "keys": "gung6"
+        },
+        {
+          "hanzi": "路",
+          "roman": "lou7",
+          "keys": "lou7"
+        }
+      ]
+    },
+    {
+      "title": "跳落去",
+      "cells": [
+        {
+          "hanzi": "跳",
+          "roman": "tiou3",
+          "keys": "tjou3"
+        },
+        {
+          "hanzi": "落",
+          "roman": "loh8",
+          "keys": "loh8"
+        },
+        {
+          "hanzi": "去",
+          "roman": "ke3",
+          "keys": "ku3"
+        }
+      ]
+    },
+    {
+      "title": "兩主",
+      "cells": [
+        {
+          "hanzi": "兩",
+          "roman": "non6",
+          "keys": "nonn6"
+        },
+        {
+          "hanzi": "主",
+          "roman": "zu2",
+          "keys": "zu2"
+        }
+      ]
+    },
+    {
+      "title": "暗靜",
+      "cells": [
+        {
+          "hanzi": "暗",
+          "roman": "am3",
+          "keys": "aam3"
+        },
+        {
+          "hanzi": "靜",
+          "roman": "zên6",
+          "keys": "zenn6"
+        }
+      ]
+    },
+    {
+      "title": "返去內",
+      "cells": [
+        {
+          "hanzi": "返",
+          "roman": "deng2",
+          "keys": "dung2"
+        },
+        {
+          "hanzi": "去",
+          "roman": "ke3",
+          "keys": "ku3"
+        },
+        {
+          "hanzi": "內",
+          "roman": "lai6",
+          "keys": "laai6"
+        }
+      ]
+    },
+    {
+      "title": "開鋪",
+      "cells": [
+        {
+          "hanzi": "開",
+          "roman": "kui1",
+          "keys": "kui1"
+        },
+        {
+          "hanzi": "鋪",
+          "roman": "pou3",
+          "keys": "pou3"
+        }
+      ]
+    },
+    {
+      "title": "𡊵着",
+      "cells": [
+        {
+          "hanzi": "𡊵",
+          "roman": "dan6",
+          "keys": "daann6"
+        },
+        {
+          "hanzi": "着",
+          "roman": "diêh4",
+          "keys": "djeh4"
+        }
+      ]
+    },
+    {
+      "title": "熇張相",
+      "cells": [
+        {
+          "hanzi": "熇",
+          "roman": "ho3",
+          "keys": "ho3"
+        },
+        {
+          "hanzi": "張",
+          "roman": "diên1",
+          "keys": "djenn1"
+        },
+        {
+          "hanzi": "相",
+          "roman": "siên3",
+          "keys": "sjenn3"
+        }
+      ]
+    },
+    {
+      "title": "衹轉",
+      "cells": [
+        {
+          "hanzi": "衹",
+          "roman": "zi2",
+          "keys": "zi2"
+        },
+        {
+          "hanzi": "轉",
+          "roman": "deng2",
+          "keys": "dung2"
+        }
+      ]
+    },
+    {
+      "title": "落水",
+      "cells": [
+        {
+          "hanzi": "落",
+          "roman": "loh8",
+          "keys": "loh8"
+        },
+        {
+          "hanzi": "水",
+          "roman": "zui2",
+          "keys": "zui2"
+        }
+      ]
+    },
+    {
+      "title": "什乜",
+      "cells": [
+        {
+          "hanzi": "什",
+          "roman": "sib8",
+          "keys": "sip8"
+        },
+        {
+          "hanzi": "乜",
+          "roman": "minh4",
+          "keys": "minnh4"
+        }
+      ]
+    },
+    {
+      "title": "洗頭膏",
+      "cells": [
+        {
+          "hanzi": "洗",
+          "roman": "soi2",
+          "keys": "soi2"
+        },
+        {
+          "hanzi": "頭",
+          "roman": "tao5",
+          "keys": "taau5"
+        },
+        {
+          "hanzi": "膏",
+          "roman": "go1",
+          "keys": "go1"
+        }
+      ]
+    },
+    {
+      "title": "遇着",
+      "cells": [
+        {
+          "hanzi": "遇",
+          "roman": "ngon6",
+          "keys": "ngonn6"
+        },
+        {
+          "hanzi": "着",
+          "roman": "diêh4",
+          "keys": "djeh4"
+        }
+      ]
+    },
+    {
+      "title": "個伊人",
+      "cells": [
+        {
+          "hanzi": "個",
+          "roman": "gai5",
+          "keys": "gaai5"
+        },
+        {
+          "hanzi": "伊",
+          "roman": "i1",
+          "keys": "i1"
+        },
+        {
+          "hanzi": "人",
+          "roman": "nang7",
+          "keys": "naang7"
+        }
+      ]
+    },
+    {
+      "title": "打寸嫩",
+      "cells": [
+        {
+          "hanzi": "打",
+          "roman": "pah4",
+          "keys": "paah4"
+        },
+        {
+          "hanzi": "寸",
+          "roman": "cung3",
+          "keys": "cung3"
+        },
+        {
+          "hanzi": "嫩",
+          "roman": "lung3",
+          "keys": "lung3"
+        }
+      ]
+    },
+    {
+      "title": "通日",
+      "cells": [
+        {
+          "hanzi": "通",
+          "roman": "tang3",
+          "keys": "taang3"
+        },
+        {
+          "hanzi": "日",
+          "roman": "rig8",
+          "keys": "zhik8"
+        }
+      ]
+    },
+    {
+      "title": "好得",
+      "cells": [
+        {
+          "hanzi": "好",
+          "roman": "ho2",
+          "keys": "ho2"
+        },
+        {
+          "hanzi": "得",
+          "roman": "dig4",
+          "keys": "dik4"
+        }
+      ]
+    },
+    {
+      "title": "底種",
+      "cells": [
+        {
+          "hanzi": "底",
+          "roman": "di7",
+          "keys": "di7"
+        },
+        {
+          "hanzi": "種",
+          "roman": "zêng2",
+          "keys": "zeng2"
+        }
+      ]
+    },
+    {
+      "title": "底撮",
+      "cells": [
+        {
+          "hanzi": "底",
+          "roman": "di7",
+          "keys": "di7"
+        },
+        {
+          "hanzi": "撮",
+          "roman": "coh4",
+          "keys": "coh4"
+        }
+      ]
+    },
+    {
+      "title": "大大細細",
+      "cells": [
+        {
+          "hanzi": "大",
+          "roman": "dua7",
+          "keys": "dwaa7"
+        },
+        {
+          "hanzi": "大",
+          "roman": "dua7",
+          "keys": "dwaa7"
+        },
+        {
+          "hanzi": "細",
+          "roman": "soi3",
+          "keys": "soi3"
+        },
+        {
+          "hanzi": "細",
+          "roman": "soi3",
+          "keys": "soi3"
+        }
+      ]
+    },
+    {
+      "title": "覓着",
+      "cells": [
+        {
+          "hanzi": "覓",
+          "roman": "cuê7",
+          "keys": "cwe7"
+        },
+        {
+          "hanzi": "着",
+          "roman": "diêh4",
+          "keys": "djeh4"
+        }
+      ]
+    },
+    {
+      "title": "硬鱗",
+      "cells": [
+        {
+          "hanzi": "硬",
+          "roman": "ngên6",
+          "keys": "ngenn6"
+        },
+        {
+          "hanzi": "鱗",
+          "roman": "lang1",
+          "keys": "laang1"
+        }
+      ]
+    },
+    {
+      "title": "隻車",
+      "cells": [
+        {
+          "hanzi": "隻",
+          "roman": "ziah4",
+          "keys": "zjaah4"
+        },
+        {
+          "hanzi": "車",
+          "roman": "cia1",
+          "keys": "cjaa1"
+        }
+      ]
+    },
+    {
+      "title": "坪畔",
+      "cells": [
+        {
+          "hanzi": "坪",
+          "roman": "pian5",
+          "keys": "pjaann5"
+        },
+        {
+          "hanzi": "畔",
+          "roman": "boin5",
+          "keys": "boinn5"
+        }
+      ]
+    },
+    {
+      "title": "衹一",
+      "cells": [
+        {
+          "hanzi": "衹",
+          "roman": "zi2",
+          "keys": "zi2"
+        },
+        {
+          "hanzi": "一",
+          "roman": "zêg8",
+          "keys": "zek8"
+        }
+      ]
+    },
+    {
+      "title": "客廳",
+      "cells": [
+        {
+          "hanzi": "客",
+          "roman": "kah4",
+          "keys": "kaah4"
+        },
+        {
+          "hanzi": "廳",
+          "roman": "tian1",
+          "keys": "tjaann1"
+        }
+      ]
+    },
+    {
+      "title": "淖淖",
+      "cells": [
+        {
+          "hanzi": "淖",
+          "roman": "ciêh4",
+          "keys": "cjeh4"
+        },
+        {
+          "hanzi": "淖",
+          "roman": "ciêh4",
+          "keys": "cjeh4"
+        }
+      ]
+    },
+    {
+      "title": "挨倚",
+      "cells": [
+        {
+          "hanzi": "挨",
+          "roman": "oi1",
+          "keys": "oi1"
+        },
+        {
+          "hanzi": "倚",
+          "roman": "ua2",
+          "keys": "waa2"
+        }
+      ]
+    },
+    {
+      "title": "呾大話",
+      "cells": [
+        {
+          "hanzi": "呾",
+          "roman": "dan3",
+          "keys": "daann3"
+        },
+        {
+          "hanzi": "大",
+          "roman": "dua7",
+          "keys": "dwaa7"
+        },
+        {
+          "hanzi": "話",
+          "roman": "uê7",
+          "keys": "we7"
+        }
+      ]
+    },
+    {
+      "title": "看相",
+      "cells": [
+        {
+          "hanzi": "看",
+          "roman": "kang3",
+          "keys": "kaang3"
+        },
+        {
+          "hanzi": "相",
+          "roman": "siên3",
+          "keys": "sjenn3"
+        }
+      ]
+    },
+    {
+      "title": "壓腰",
+      "cells": [
+        {
+          "hanzi": "壓",
+          "roman": "dêh4",
+          "keys": "deh4"
+        },
+        {
+          "hanzi": "腰",
+          "roman": "iê1",
+          "keys": "je1"
+        }
+      ]
+    },
+    {
+      "title": "日好晏",
+      "cells": [
+        {
+          "hanzi": "日",
+          "roman": "rig8",
+          "keys": "zhik8"
+        },
+        {
+          "hanzi": "好",
+          "roman": "hoh4",
+          "keys": "hoh4"
+        },
+        {
+          "hanzi": "晏",
+          "roman": "uan3",
+          "keys": "waann3"
+        }
+      ]
+    },
+    {
+      "title": "囥好",
+      "cells": [
+        {
+          "hanzi": "囥",
+          "roman": "keng3",
+          "keys": "kung3"
+        },
+        {
+          "hanzi": "好",
+          "roman": "ho2",
+          "keys": "ho2"
+        }
+      ]
+    },
+    {
+      "title": "平㩼",
+      "cells": [
+        {
+          "hanzi": "平",
+          "roman": "bên5",
+          "keys": "benn5"
+        },
+        {
+          "hanzi": "㩼",
+          "roman": "zoi7",
+          "keys": "zoi7"
+        }
+      ]
+    },
+    {
+      "title": "肉蕳核",
+      "cells": [
+        {
+          "hanzi": "肉",
+          "roman": "nêg8",
+          "keys": "nek8"
+        },
+        {
+          "hanzi": "蕳",
+          "roman": "oin2",
+          "keys": "oinn2"
+        },
+        {
+          "hanzi": "核",
+          "roman": "hug8",
+          "keys": "huk8"
+        }
+      ]
+    },
+    {
+      "title": "𢤱悷",
+      "cells": [
+        {
+          "hanzi": "𢤱",
+          "roman": "lang6",
+          "keys": "laang6"
+        },
+        {
+          "hanzi": "悷",
+          "roman": "li7",
+          "keys": "li7"
+        }
+      ]
+    },
+    {
+      "title": "夠下",
+      "cells": [
+        {
+          "hanzi": "夠",
+          "roman": "gao3",
+          "keys": "gaau3"
+        },
+        {
+          "hanzi": "下",
+          "roman": "ê7",
+          "keys": "e7"
+        }
+      ]
+    },
+    {
+      "title": "抑𠁞",
+      "cells": [
+        {
+          "hanzi": "抑",
+          "roman": "a1",
+          "keys": "aa1"
+        },
+        {
+          "hanzi": "𠁞",
+          "roman": "bhoi6",
+          "keys": "bhoi6"
+        }
+      ]
+    },
+    {
+      "title": "褲橛",
+      "cells": [
+        {
+          "hanzi": "褲",
+          "roman": "kou3",
+          "keys": "kou3"
+        },
+        {
+          "hanzi": "橛",
+          "roman": "guêh8",
+          "keys": "gweh8"
+        }
+      ]
+    },
+    {
+      "title": "相唚",
+      "cells": [
+        {
+          "hanzi": "相",
+          "roman": "siê1",
+          "keys": "sje1"
+        },
+        {
+          "hanzi": "唚",
+          "roman": "zim1",
+          "keys": "zim1"
+        }
+      ]
+    },
+    {
+      "title": "扞掉",
+      "cells": [
+        {
+          "hanzi": "扞",
+          "roman": "hang2",
+          "keys": "haang2"
+        },
+        {
+          "hanzi": "掉",
+          "roman": "diou7",
+          "keys": "djou7"
+        }
+      ]
+    },
+    {
+      "title": "羹菜",
+      "cells": [
+        {
+          "hanzi": "羹",
+          "roman": "gên1",
+          "keys": "genn1"
+        },
+        {
+          "hanzi": "菜",
+          "roman": "cai3",
+          "keys": "caai3"
+        }
+      ]
+    },
+    {
+      "title": "孫仔",
+      "cells": [
+        {
+          "hanzi": "孫",
+          "roman": "sung1",
+          "keys": "sung1"
+        },
+        {
+          "hanzi": "仔",
+          "roman": "gian2",
+          "keys": "gjaann2"
+        }
+      ]
+    },
+    {
+      "title": "青盲",
+      "cells": [
+        {
+          "hanzi": "青",
+          "roman": "cên1",
+          "keys": "cenn1"
+        },
+        {
+          "hanzi": "盲",
+          "roman": "mên5",
+          "keys": "menn5"
+        }
+      ]
+    },
+    {
+      "title": "蛤虯",
+      "cells": [
+        {
+          "hanzi": "蛤",
+          "roman": "gab4",
+          "keys": "gaap4"
+        },
+        {
+          "hanzi": "虯",
+          "roman": "giu2",
+          "keys": "giu2"
+        }
+      ]
+    },
+    {
+      "title": "腳頭",
+      "cells": [
+        {
+          "hanzi": "腳",
+          "roman": "ka1",
+          "keys": "kaa1"
+        },
+        {
+          "hanzi": "頭",
+          "roman": "tao7",
+          "keys": "taau7"
+        }
+      ]
+    },
+    {
+      "title": "橫鉸裏搹",
+      "cells": [
+        {
+          "hanzi": "橫",
+          "roman": "huên5",
+          "keys": "hwenn5"
+        },
+        {
+          "hanzi": "鉸",
+          "roman": "ga1",
+          "keys": "gaa1"
+        },
+        {
+          "hanzi": "裏",
+          "roman": "li2",
+          "keys": "li2"
+        },
+        {
+          "hanzi": "搹",
+          "roman": "gêh8",
+          "keys": "geh8"
+        }
+      ]
+    },
+    {
+      "title": "大大粒",
+      "cells": [
+        {
+          "hanzi": "大",
+          "roman": "dua7",
+          "keys": "dwaa7"
+        },
+        {
+          "hanzi": "大",
+          "roman": "dua7",
+          "keys": "dwaa7"
+        },
+        {
+          "hanzi": "粒",
+          "roman": "liab8",
+          "keys": "ljaap8"
+        }
+      ]
+    },
+    {
+      "title": "踢桃",
+      "cells": [
+        {
+          "hanzi": "踢",
+          "roman": "tig4",
+          "keys": "tik4"
+        },
+        {
+          "hanzi": "桃",
+          "roman": "to5",
+          "keys": "to5"
+        }
+      ]
+    },
+    {
+      "title": "佪佪踅",
+      "cells": [
+        {
+          "hanzi": "佪",
+          "roman": "huainh4",
+          "keys": "hwaainnh4"
+        },
+        {
+          "hanzi": "佪",
+          "roman": "huainh4",
+          "keys": "hwaainnh4"
+        },
+        {
+          "hanzi": "踅",
+          "roman": "soh4",
+          "keys": "soh4"
+        }
+      ]
+    },
+    {
+      "title": "相續",
+      "cells": [
+        {
+          "hanzi": "相",
+          "roman": "siê1",
+          "keys": "sje1"
+        },
+        {
+          "hanzi": "續",
+          "roman": "sua3",
+          "keys": "swaa3"
+        }
+      ]
+    },
+    {
+      "title": "嫪毐",
+      "cells": [
+        {
+          "hanzi": "嫪",
+          "roman": "lao6",
+          "keys": "laau6"
+        },
+        {
+          "hanzi": "毐",
+          "roman": "iêng6",
+          "keys": "jeng6"
+        }
+      ]
+    },
+    {
+      "title": "生好",
+      "cells": [
+        {
+          "hanzi": "生",
+          "roman": "sên1",
+          "keys": "senn1"
+        },
+        {
+          "hanzi": "好",
+          "roman": "ho2",
+          "keys": "ho2"
+        }
+      ]
+    },
+    {
+      "title": "相虎",
+      "cells": [
+        {
+          "hanzi": "相",
+          "roman": "siên3",
+          "keys": "sjenn3"
+        },
+        {
+          "hanzi": "虎",
+          "roman": "houn2",
+          "keys": "hounn2"
+        }
+      ]
+    },
+    {
+      "title": "相狗",
+      "cells": [
+        {
+          "hanzi": "相",
+          "roman": "siên3",
+          "keys": "sjenn3"
+        },
+        {
+          "hanzi": "狗",
+          "roman": "gao2",
+          "keys": "gaau2"
+        }
+      ]
+    },
+    {
+      "title": "霍斛",
+      "cells": [
+        {
+          "hanzi": "霍",
+          "roman": "kag4",
+          "keys": "kaak4"
+        },
+        {
+          "hanzi": "斛",
+          "roman": "hog8",
+          "keys": "hok8"
+        }
+      ]
+    },
+    {
+      "title": "旮對",
+      "cells": [
+        {
+          "hanzi": "旮",
+          "roman": "ga1",
+          "keys": "gaa1"
+        },
+        {
+          "hanzi": "對",
+          "roman": "dui3",
+          "keys": "dui3"
+        }
+      ]
+    },
+    {
+      "title": "田鱔",
+      "cells": [
+        {
+          "hanzi": "田",
+          "roman": "cang5",
+          "keys": "caang5"
+        },
+        {
+          "hanzi": "鱔",
+          "roman": "cuain6",
+          "keys": "cwaainn6"
+        }
+      ]
+    },
+    {
+      "title": "華塢",
+      "cells": [
+        {
+          "hanzi": "華",
+          "roman": "hao7",
+          "keys": "haau7"
+        },
+        {
+          "hanzi": "塢",
+          "roman": "u5",
+          "keys": "u5"
+        }
+      ]
+    },
+    {
+      "title": "在生樣",
+      "cells": [
+        {
+          "hanzi": "在",
+          "roman": "zai6",
+          "keys": "zaai6"
+        },
+        {
+          "hanzi": "生",
+          "roman": "sên1",
+          "keys": "senn1"
+        },
+        {
+          "hanzi": "樣",
+          "roman": "iên7",
+          "keys": "jenn7"
+        }
+      ]
+    },
+    {
+      "title": "憶得",
+      "cells": [
+        {
+          "hanzi": "憶",
+          "roman": "ig4",
+          "keys": "ik4"
+        },
+        {
+          "hanzi": "得",
+          "roman": "dig4",
+          "keys": "dik4"
+        }
+      ]
+    },
+    {
+      "title": "狐狸精",
+      "cells": [
+        {
+          "hanzi": "狐",
+          "roman": "hou5",
+          "keys": "hou5"
+        },
+        {
+          "hanzi": "狸",
+          "roman": "lai5",
+          "keys": "laai5"
+        },
+        {
+          "hanzi": "精",
+          "roman": "zian1",
+          "keys": "zjaann1"
+        }
+      ]
+    }
+  ]
+}

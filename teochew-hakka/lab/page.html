@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+  @font-face {
+    font-family: "Jyutcitzi Johab Sans";
+    src: url("/font/JyutcitziJohabSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+    unicode-range:
+      U+0300-0301, U+0304, U+0308, U+030B, U+030E, U+0315, U+3099,
+      U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+E0100-E01EF, U+20000-2A6DF, U+10B000-10DFFF, U+10F000-10F0FF;
+  }
+  :root {
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --line: #e4dcd0;
+    --paper: #f6f1e8;
+    --card: #fffdf8;
+    --accent: #8a3b12;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.5 system-ui, sans-serif;
+  }
+  header, main { width: min(1080px, calc(100% - 2.5rem)); margin: 0 auto; }
+  header { padding: 1.6rem 0 0.6rem; }
+  h1 { margin: 0; font-size: 2rem; font-weight: 650; }
+  .sub { margin: 0.2rem 0 0; color: var(--muted); }
+  nav.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 1rem 0 0.4rem;
+  }
+  button, nav.langs a {
+    font: inherit;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  button[aria-selected="true"], button[aria-pressed="true"],
+  nav.langs a[aria-current="page"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  nav.langs { display: flex; gap: 0.45rem; margin: 0 0 0.9rem; }
+  .note { color: var(--muted); font-size: 0.92rem; max-width: 46rem; }
+  section { display: none; padding: 0.6rem 0 3rem; }
+  section.active { display: block; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  th, td { text-align: left; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  tr.diff td { background: #f4e2cc; }
+  tr.novowel td { background: #ece7dc; }
+  .shape { color: var(--muted); font: 0.92rem/1.4 ui-monospace, monospace; }
+  nav.tools .sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 0.15rem; }
+  .spell, .letter, ruby, .han {
+    font-family: "Jyutcitzi Johab Sans", sans-serif;
+  }
+  td.glyph { font-size: 1.7rem; line-height: 1.8; }
+  caption { text-align: left; font-weight: 650; padding: 1.2rem 0 0.4rem; }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    column-gap: 0.55em;
+    row-gap: 1.15em;
+    font-size: 2rem;
+    line-height: 1.15;
+    margin: 1.1rem 0 1.3rem;
+  }
+  ruby {
+    display: inline-flex;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+  rt {
+    font-family: "Jyutcitzi Johab Sans", sans-serif;
+    font-size: 0.42em;
+    line-height: 1;
+    padding-top: 0.65em;
+    padding-bottom: 0.28em;
+    white-space: nowrap;
+  }
+  .punct { margin: 0 0.05em; }
+  article h2 { margin: 1.4rem 0 0.2rem; font-size: 1.25rem; }
+  article h2 span { color: var(--muted); font-weight: 450; font-size: 0.85rem; margin-left: 0.5rem; }
+  .phrase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.85rem;
+    margin-top: 1.1rem;
+  }
+  .word-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 7.5rem;
+    padding: 1rem 0.9rem 0.85rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+  }
+  .word-card .line { margin: 0; justify-content: center; }
+  .word-card .roman { margin: 0; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="langs" id="langs"></nav>
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+  <nav class="tools">
+    <button type="button" id="proposal-1" aria-selected="true">Proposal 1</button>
+    <button type="button" id="proposal-2" aria-selected="false">Proposal 2</button>
+    <span class="sep"></span>
+    <button type="button" id="tab-mapping" aria-selected="true">Mapping</button>
+    <button type="button" id="tab-declaration" aria-selected="false">Declaration</button>
+    <button type="button" id="tab-phrases" aria-selected="false">Phrases</button>
+    <button type="button" id="toggle" aria-pressed="true">Composed</button>
+  </nav>
+</header>
+<main>
+  <section id="mapping" class="active"></section>
+  <section id="declaration"></section>
+  <section id="phrases"></section>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+const data = JSON.parse(document.getElementById("payload").textContent);
+const mode = { value: "composed" };
+const proposal = { value: 1 };
+
+function proposalFields(item) {
+  if (proposal.value === 2) {
+    return {
+      letters: item.letters2 || item.letters || "",
+      composed: item.composed2 || item.composed || "",
+      linear: item.linear2 || item.linear || "",
+      ipa: item.jcz_ipa2 || item.jcz_ipa || "",
+      shape: item.shape2 || item.shape || "",
+    };
+  }
+  return {
+    letters: item.letters || "",
+    composed: item.composed || "",
+    linear: item.linear || "",
+    ipa: item.jcz_ipa || "",
+    shape: item.shape || "",
+  };
+}
+
+document.title = data.title;
+document.getElementById("title").textContent = data.title;
+document.getElementById("subtitle").textContent = data.subtitle;
+const langs = document.getElementById("langs");
+data.pages.forEach((page) => {
+  const link = document.createElement("a");
+  link.href = page.href;
+  link.textContent = page.title;
+  if (page.id === data.lang) link.setAttribute("aria-current", "page");
+  langs.append(link);
+});
+
+function applyMode() {
+  document.querySelectorAll(".spell").forEach((el) => {
+    el.textContent = el.dataset[mode.value] || "";
+  });
+}
+
+function letterSpan(item) {
+  const el = document.createElement("span");
+  el.className = "letter";
+  el.textContent = proposalFields(item).letters;
+  return el;
+}
+
+function shapeSpan(text) {
+  const el = document.createElement("span");
+  el.className = "shape";
+  el.textContent = text || "—";
+  return el;
+}
+
+function shapeText(row) {
+  const text = proposalFields(row).shape || "—";
+  if (proposal.value === 2 && row.type === "final" && row.keys && !row.vowel2) {
+    return text + " · no vowel";
+  }
+  return text;
+}
+
+function cellNode(cell) {
+  if (cell.punct) {
+    const el = document.createElement("span");
+    el.className = "punct";
+    el.textContent = cell.punct;
+    return el;
+  }
+  const ruby = document.createElement("ruby");
+  ruby.className = "han";
+  ruby.append(cell.hanzi);
+  const fields = proposalFields(cell);
+  const rt = document.createElement("rt");
+  rt.className = "spell";
+  rt.dataset.composed = fields.composed;
+  rt.dataset.linear = fields.linear;
+  rt.textContent = fields.composed;
+  ruby.append(rt);
+  const shape = fields.shape ? " · " + fields.shape : "";
+  ruby.title = cell.roman + " · " + cell.keys + shape;
+  return ruby;
+}
+
+function lineNode(cells) {
+  const line = document.createElement("div");
+  line.className = "line";
+  cells.forEach((cell) => line.append(cellNode(cell)));
+  return line;
+}
+
+function sameSound(source, spelling) {
+  const bare = (text) => (text || "").replace(/[ː̩̍̚ .∅]/g, "");
+  return bare(source) === bare(spelling);
+}
+
+function table(caption, headers, records, cells, differ, mark) {
+  const el = document.createElement("table");
+  const cap = document.createElement("caption");
+  cap.textContent = caption;
+  el.append(cap);
+  const head = document.createElement("tr");
+  headers.forEach((label) => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    head.append(th);
+  });
+  el.append(head);
+  records.forEach((record) => {
+    const tr = document.createElement("tr");
+    if (differ && differ(record)) tr.classList.add("diff");
+    if (mark && mark(record)) tr.classList.add("novowel");
+    cells(record).forEach((node) => {
+      const td = document.createElement("td");
+      if (node instanceof Node) td.append(node);
+      else td.textContent = node;
+      if (node instanceof Node && node.classList.contains("letter")) td.classList.add("glyph");
+      tr.append(td);
+    });
+    el.append(tr);
+  });
+  return el;
+}
+
+function renderMapping(root) {
+  const note = document.createElement("p");
+  note.className = "note";
+  const language = data.lang === "hakka" ? "Hakka" : "Teochew";
+  if (proposal.value === 2) {
+    note.textContent = "Proposal 2 spells a vowel syllable as [c][c][c][v][c][c][c]: up to three consonants, one vowel letter, then up to three consonants. A diphthong letter such as 介 is that one vowel. A [vc] letter in proposal 1 is written here as that vowel plus its ending consonants. An onset row is the leading consonants. A grey row is a syllabic nasal, which has no vowel letter and stays consonants. A shaded row is a " + language + " sound and a letter spelling that differ. Length and the unreleased mark are ignored.";
+  } else {
+    note.textContent = "Proposal 1 is the current spelling. A shaded row is a " + language + " sound and a Jyutcitzi spelling that are not the same. Length and the unreleased mark are ignored. An initial m is 文. m on its own is 五.";
+  }
+  root.append(note);
+  const toneHeaders = ["調類", data.tone_source, data.tone_other, "JCZ"];
+  root.append(table("聲調", toneHeaders, data.tones, (tone) => [
+    tone.cls, tone.source, tone.other, tone.jcz,
+  ]));
+  const showOther = data.rows.some((row) => row.other);
+  const headers = [data.roman_label];
+  if (showOther) headers.push(data.other_label);
+  const ipaLabel = data.lang === "hakka" ? "Hakka IPA" : "Teochew IPA";
+  headers.push(ipaLabel, "JCZ IPA", "keys", "shape", "Jyutcitzi");
+  ["onset", "final"].forEach((type) => {
+    const rows = data.rows.filter((row) => row.type === type);
+    root.append(table(type === "onset" ? "聲母" : "韻母", headers, rows, (row) => {
+      const fields = proposalFields(row);
+      const drawn = row.keys ? letterSpan(row) : "—";
+      const out = [row.romanization || "∅"];
+      if (showOther) out.push(row.other || "—");
+      out.push(row.ipa || "—", fields.ipa || "—", row.keys || "—", shapeSpan(shapeText(row)), drawn);
+      return out;
+    }, (row) => {
+      const fields = proposalFields(row);
+      return row.keys && !sameSound(row.ipa, fields.ipa);
+    }, (row) => proposal.value === 2 && row.type === "final" && row.keys && !row.vowel2));
+  });
+}
+
+function renderDeclaration(root) {
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = data.udhr.note;
+  root.append(note);
+  data.udhr.articles.forEach((article) => {
+    const block = document.createElement("article");
+    const h2 = document.createElement("h2");
+    h2.textContent = article.heading;
+    const en = document.createElement("span");
+    en.textContent = article.en;
+    h2.append(en);
+    block.append(h2);
+    article.lines.forEach((line) => block.append(lineNode(line)));
+    root.append(block);
+  });
+}
+
+function renderPhrases(root) {
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = data.phrases.note;
+  const grid = document.createElement("div");
+  grid.className = "phrase-grid";
+  data.phrases.lines.forEach((line) => {
+    const card = document.createElement("article");
+    card.className = "word-card";
+    const roman = document.createElement("p");
+    roman.className = "roman";
+    roman.textContent = line.cells.map((cell) => cell.roman).filter(Boolean).join(" ");
+    card.append(lineNode(line.cells), roman);
+    grid.append(card);
+  });
+  root.append(note, grid);
+}
+
+function redraw() {
+  ["mapping", "declaration", "phrases"].forEach((id) => {
+    document.getElementById(id).replaceChildren();
+  });
+  renderMapping(document.getElementById("mapping"));
+  renderDeclaration(document.getElementById("declaration"));
+  renderPhrases(document.getElementById("phrases"));
+  applyMode();
+}
+
+redraw();
+
+document.querySelectorAll("nav.tools button[id^='tab-']").forEach((button) => {
+  button.addEventListener("click", () => {
+    const name = button.id.slice(4);
+    document.querySelectorAll("nav.tools button[id^='tab-']").forEach((otherButton) => {
+      otherButton.setAttribute("aria-selected", otherButton === button ? "true" : "false");
+    });
+    document.querySelectorAll("main section").forEach((section) => {
+      section.classList.toggle("active", section.id === name);
+    });
+  });
+});
+
+document.querySelectorAll("button[id^='proposal-']").forEach((button) => {
+  button.addEventListener("click", () => {
+    proposal.value = button.id === "proposal-2" ? 2 : 1;
+    document.querySelectorAll("button[id^='proposal-']").forEach((otherButton) => {
+      otherButton.setAttribute("aria-selected", otherButton === button ? "true" : "false");
+    });
+    redraw();
+  });
+});
+
+document.getElementById("toggle").addEventListener("click", () => {
+  mode.value = mode.value === "composed" ? "linear" : "composed";
+  const composed = mode.value === "composed";
+  const toggle = document.getElementById("toggle");
+  toggle.setAttribute("aria-pressed", composed ? "true" : "false");
+  toggle.textContent = composed ? "Composed" : "Linear";
+  applyMode();
+});
+</script>
+</body>
+</html>
