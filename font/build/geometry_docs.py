@@ -121,6 +121,27 @@ def cell_tuck_for(base: str | None = None) -> float:
     return DEFAULT_TUCK
 
 
+def cell_face_for(base: str) -> tuple[float, float, float, float]:
+    """Target box the johab square maps into, in font units (x0, y0, x1, y1).
+
+    ``designed.json#cell.face`` when declared. Otherwise the face's design
+    grid, so a face with no face box compiles as before. The design grid
+    stays the source frame; this box is only the placement target.
+    """
+    try:
+        cell = load_designed_doc(base).get("cell") or {}
+    except Exception:
+        cell = {}
+    if isinstance(cell, dict):
+        face = cell.get("face")
+        if isinstance(face, (list, tuple)) and len(face) == 4:
+            box = tuple(float(x) for x in face)
+            if box[2] > box[0] and box[3] > box[1]:
+                return box  # type: ignore[return-value]
+            raise ValueError(f"{base}: cell.face must be [x0,y0,x1,y1] with x1>x0 and y1>y0")
+    return design_grid_for(base)["font"]
+
+
 def load_designed_doc(base: str) -> dict:
     """Load shipping/designed geometry for a face (with legacy shim)."""
     dp = designed_path(base)

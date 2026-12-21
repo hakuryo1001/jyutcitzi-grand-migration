@@ -28,7 +28,7 @@ from build.make_fea import generate_fea, atom_tag, var_name, sem_var
 from build.gen_variants import variants_for_inventory
 from build.compose_radical import compose_draw
 from build.design_box import resolve_design_box, stale_design_boxes
-from build.geometry_docs import cell_tuck_for, design_grid_for, load_designed_doc
+from build.geometry_docs import cell_face_for, cell_tuck_for, design_grid_for, load_designed_doc
 from build.ot_tables import install_gdef_gpos
 from build.wrap_mirror import mirror_cp
 from build import tone_fit as tone_fit_mod
@@ -242,7 +242,8 @@ def resolve_cell_frame(
 ) -> tuple[float, float, float, float]:
     """Return font-unit (x0,y0,x1,y1) for the johab cell.
 
-    ``ideo`` — measured host letter ink union.
+    ``ideo`` — placement target. Shipping builds pass ``cell.face`` when
+    declared, otherwise the design grid (the host letter ink union).
     ``em`` — typo ascender..descender, full UPM width.
     """
     if mode == "em":
@@ -1375,8 +1376,11 @@ def compile_real(
     # Tone ink may sit above the square; do not clamp to the old typo 880.
     tone_clamp = None
     cell_mode = tone_cfg.get("cell_frame") or "ideo"
+    # Source frame stays the design grid (``ideo``). The square maps into the
+    # face box so composed ink sits on the host Hanzi face, with side bearings.
+    target = cell_face_for(base_id) if base_id else ideo
     cell_frame = resolve_cell_frame(
-        cell_mode, ideo, typo_asc=typo_asc, typo_desc=typo_desc
+        cell_mode, target, typo_asc=typo_asc, typo_desc=typo_desc
     )
 
     sem_atoms = {s.get("char") for s in (sl.get("semanophores") or []) if s.get("char")}

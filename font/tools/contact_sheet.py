@@ -209,7 +209,7 @@ def stroke_compare(base: str) -> dict:
     from build import stroke_comp
     from build.compile_real import glyph_bounds, place_from_draw
     from build.design_box import resolve_design_box
-    from build.geometry_docs import design_grid_for
+    from build.geometry_docs import cell_face_for
     from build.sources import resolve_letter_source
     from build.stems import glyph_polygons, measure_polygons
 
@@ -226,7 +226,7 @@ def stroke_compare(base: str) -> dict:
     cmap = font.getBestCmap() or {}
     upm = int(font["head"].unitsPerEm)
     stroke_comp.configure(base)
-    grid = design_grid_for(base)["font"]
+    grid = cell_face_for(base)
     samples = [ch for ch in "口木十目日" if ord(ch) in cmap]
     boxes = {
         "full": (0.0, 0.0, 1.0, 1.0),

@@ -17,7 +17,7 @@ from build.compile_real import (
     resolve_outline,
     resolve_tone_outline,
 )
-from build.geometry_docs import design_grid_for
+from build.geometry_docs import cell_face_for, design_grid_for
 from jczspec.inventory import LEGACY_TONE_ATOMS, TONE_ATOMS, TONE_MN_FROM_LEGACY, UNARY_MARK
 
 REPO = Path(__file__).resolve().parents[2]
@@ -179,8 +179,16 @@ def load_host(base_cfg: dict) -> dict:
 
 
 def ideo_for_base(base: str) -> tuple[float, float, float, float]:
-    """Declared design grid for a face (never recomputed from inventory)."""
+    """Declared design grid for a face (never recomputed from inventory).
+
+    This is the source frame. Placement into the em uses ``face_for_base``.
+    """
     return design_grid_for(base)["font"]
+
+
+def face_for_base(base: str) -> tuple[float, float, float, float]:
+    """Target box the johab square maps into (``cell.face``, else the design grid)."""
+    return cell_face_for(base)
 
 
 def ideo_for_atoms(

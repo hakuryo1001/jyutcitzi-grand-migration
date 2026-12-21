@@ -23,7 +23,12 @@ sys.path.insert(0, str(REPO))
 from build.compile_real import glyph_bounds  # noqa: E402
 from build.design_box import resolve_design_box, stale_design_boxes  # noqa: E402
 from build.gen_variants import variants_for_inventory  # noqa: E402
-from build.geometry_docs import design_grid_for, load_glyphs_doc, load_rules_layout  # noqa: E402
+from build.geometry_docs import (  # noqa: E402
+    cell_face_for,
+    design_grid_for,
+    load_glyphs_doc,
+    load_rules_layout,
+)
 from fontTools.ttLib import TTFont  # noqa: E402
 
 DISTORTION_K = 1.25
@@ -183,6 +188,7 @@ def report_for_base(base: str) -> dict:
     return {
         "base": base,
         "design_grid_version": grid["version"],
+        "cell_face": [round(v, 2) for v in cell_face_for(base)],
         "member_count": len(members),
         "distortion_k": DISTORTION_K,
         "distortion_count": len(distortion),

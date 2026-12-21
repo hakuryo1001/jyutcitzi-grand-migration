@@ -56,6 +56,22 @@ HOST_Y_TOL = 80.0
 UPM = 1000.0
 # Report-only: tone-bbox to nearest square-bbox, in em. Written before the census.
 MIN_TONE_GAP = 0.03
+# Intra-square half gap must sit this many font units below the gap between
+# two adjacent squares, so a left-right square reads as one character.
+LR_GAP_MARGIN = 8.0
+# D-LR is the structure that reads as two characters when the square is too wide.
+# RA/NC have three columns or a sparse coda; their largest internal gap is slot
+# occupancy, not the face box, so they are measured and printed, not failed.
+LR_GAP_SYLS = (
+    ("paa", "D-LR"),
+    ("zik", "D-LR"),
+    ("faa", "D-LR"),
+    ("naa", "D-LR"),
+)
+LR_GAP_REPORT = (
+    ("kis", "RA"),
+    ("as", "NC"),
+)
 
 # Representative romanizations covering the 35-shape families.
 SHAPE_ROMANS = [
@@ -211,6 +227,65 @@ def ink_in_frame(
         and y0 >= fy0 - tol
         and y1 <= fy1 + tol
     )
+
+
+def _lr_intra_gap(font_path: Path, text: str) -> float | None:
+    from tools.gutter_report import _shape, measure_glyph, measure_shaped_groups
+
+    shaped, _gs = _shape(font_path, text)
+    inked = [(name, boxes) for name, _adv, boxes in shaped if boxes]
+    if len(inked) == 1:
+        tt = TTFont(str(font_path))
+        m = measure_glyph(tt.getGlyphSet(), inked[0][0], "x")
+        return None if m is None else float(m["gutter"])
+    m = measure_shaped_groups([boxes for _n, boxes in inked], "x")
+    return None if m is None else float(m["gutter"])
+
+
+def _pair_gap(font_path: Path, text: str) -> float | None:
+    from tools.gutter_report import _shape
+
+    shaped, _gs = _shape(font_path, text + text)
+    first: list = []
+    second: list = []
+    seen = False
+    for _name, adv, contours in shaped:
+        (second if seen else first).extend(contours)
+        if not seen and abs(adv - 1000.0) < 1.0:
+            seen = True
+    if not first or not second:
+        return None
+    return min(b[0] for b in second) - max(b[2] for b in first)
+
+
+def check_lr_square_gaps(font_path: Path) -> list[str]:
+    """Left-right halves must sit closer than two neighbouring squares."""
+    fails: list[str] = []
+    for syl, _expect in LR_GAP_SYLS:
+        parses = parse_syllable(syl)
+        if not parses:
+            fails.append(f"{syl}: no parse")
+            continue
+        text = to_johab_commit(parses[0])
+        intra = _lr_intra_gap(font_path, text)
+        inter = _pair_gap(font_path, text)
+        if intra is None or inter is None:
+            fails.append(f"{syl}: could not measure intra/inter gap")
+            continue
+        if intra + LR_GAP_MARGIN >= inter:
+            fails.append(
+                f"{syl} intra gap {intra:.1f} is not clearly below "
+                f"inter-square gap {inter:.1f} (need intra+{LR_GAP_MARGIN:.0f} < inter)"
+            )
+    for syl, kind in LR_GAP_REPORT:
+        parses = parse_syllable(syl)
+        if not parses:
+            continue
+        text = to_johab_commit(parses[0])
+        intra = _lr_intra_gap(font_path, text)
+        inter = _pair_gap(font_path, text)
+        print(f"  {kind} {syl} intra={intra} inter={inter} (report-only)")
+    return fails
 
 
 def check_carrier_last(glyphs: list[ShapedGlyph]) -> list[str]:
@@ -736,6 +811,13 @@ def run_oracle(font_path: Path, base: str, *, expect_green: bool = True) -> int:
             print("FAIL", line)
     else:
         print("PASS dangling-joiner (harfbuzz + coretext)")
+    lr_gaps = check_lr_square_gaps(font_path)
+    if lr_gaps:
+        fails += len(lr_gaps)
+        for line in lr_gaps:
+            print("FAIL", line)
+    else:
+        print("PASS lr-square-gap (intra clearly below inter)")
     scripts_seen: set[str] = set()
     red_examples: list[str] = []
     gap_rows: list[tuple[str, str, float]] = []
@@ -870,11 +952,16 @@ def main() -> int:
         r = run_oracle(path, base, expect_green=expect_green)
         rc = rc or r
     from tests.test_geometry_boxes import main as box_main
+    from tests.test_cell_face import main as face_main
 
     br = box_main()
     if br:
         print("box unit tests failed")
         rc = rc or br
+    fr = face_main()
+    if fr:
+        print("cell.face unit tests failed")
+        rc = rc or fr
     return rc
 
 

@@ -2,8 +2,14 @@
   "level": "L0",
   "cell": {
     "frame": "ideo",
-    "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
-    "tuck": 0.015
+    "note": "Map unit-square boxes into cell.face (font units). face is a uniform scale of the design grid, recentred on the host left-right Hanzi ink, so composed squares keep Hanzi side bearings. Source frame stays glyphs.json#design_grid. tuck insets shared edges (negative = overlap).",
+    "tuck": 0.015,
+    "face": [
+      29.94,
+      -90.73,
+      970.18,
+      851.33
+    ]
   },
   "templates": {
     "D-LR": {

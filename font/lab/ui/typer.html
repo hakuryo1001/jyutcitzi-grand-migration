@@ -1339,7 +1339,7 @@
       body: JSON.stringify({
         policy,
         anchor: ["center", "center"],
-        cell_frame: sc.ideo,
+        cell_frame: sc.cell_frame || sc.ideo,
         policy_origin: "session trial",
         items,
       }),

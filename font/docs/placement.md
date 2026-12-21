@@ -73,9 +73,11 @@ Verified before coding:
 2. Its `design_box` says which extent counts as the letter. Default: the whole grid.
 3. The class transform `(sx, sy, anchor)` maps `design_box` onto the class region.
    It is identical for every member of the class.
-4. The region sits in the cell. Tuck and pad are the **only** margin; they live in
-   `cell_box_to_font`, not in `design_box`. Tones, FIT frames and `cell_frame` work
-   as today.
+4. The region sits in the cell. The cell maps into `designed.json#cell.face`
+   (font units) when that box is declared; otherwise it maps into the design
+   grid. The design grid stays the source frame. Tuck and pad are the **only**
+   margin inside the cell; they live in `cell_box_to_font`, not in `design_box`.
+   Tones and FIT frames stay relative to the cell, so they move with the square.
 
 The designer controls step 2 only. The typography team controls step 3 only.
 

@@ -23,6 +23,7 @@ from build.fit import (
     policy_definition,
 )
 from build.geometry_docs import (
+    cell_face_for,
     design_box_scope,
     design_grid_for,
     load_glyphs_doc,
@@ -261,7 +262,7 @@ def _from_scene_atom(
     ink = [float(v) for v in (ol.get("ink") or comp.get("ink") or [])]
     if len(ink) != 4:
         return None
-    frame = tuple(float(v) for v in scene["ideo"])
+    frame = tuple(float(v) for v in (scene.get("cell_frame") or scene["ideo"]))
     cell = tuple(float(v) for v in comp["cell"])
     tuck = bool(comp.get("tuck", True))
     target = list(_target_from_cell(cell, frame, tuck=tuck))
@@ -307,7 +308,7 @@ def _synthetic_slot(
     ink = [float(v) for v in ol["ink"]]
     if ink[2] <= ink[0] or ink[3] <= ink[1]:
         return None
-    frame = design_grid_for(face)["font"]
+    frame = cell_face_for(face)
     local = default_local(template, slot)
     cell = local_to_cell(local)
     target = list(_target_from_cell(cell, frame, tuck=True))
@@ -830,7 +831,7 @@ def generate(out_root: Path | None = None, *, faces: tuple[str, ...] = FACES) ->
         "stages_2_to_5": "gated",
     }
     for face in faces:
-        frame = design_grid_for(face)["font"]
+        frame = cell_face_for(face)
         specs = specimens_for_face(face)
         face_dir = dest / face
         face_dir.mkdir(parents=True, exist_ok=True)

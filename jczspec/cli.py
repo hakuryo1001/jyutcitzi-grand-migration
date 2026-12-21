@@ -328,13 +328,15 @@ def cmd_write_geometry(_: argparse.Namespace) -> int:
         "- Unit square, origin **top-left**, y **down**.",
         "- `nest(outer, inner) = (ox+ix·ow, oy+iy·oh, iw·ow, ih·oh)`.",
         "- Composition order: phonetic slots → optional wrap inner → optional FIT; tone in TONE box.",
-        "- Cell frame: unit boxes map into the host ideographic ink box (`cell.frame=ideo`) or typo em.",
+        "- Cell frame: unit boxes map into `cell.face` when declared, otherwise the host ideographic ink box (`cell.frame=ideo`) or typo em.",
         "",
         "## Cell frame (per face)",
         "",
     ]
     for base, c in cells.items():
-        md_lines.append(f"- **{base}** frame=`{c.get('frame')}` — source `{c.get('source')}`")
+        face = c.get("face")
+        extra = f" face=`{face}`" if face else ""
+        md_lines.append(f"- **{base}** frame=`{c.get('frame')}`{extra} — source `{c.get('source')}`")
     md_lines += ["", "## Tone (per face)", ""]
     for base, t in tones.items():
         md_lines.append(f"### {base}")

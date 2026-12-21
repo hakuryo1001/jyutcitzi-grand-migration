@@ -10,14 +10,26 @@
   "cells": {
     "babelstone-han": {
       "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "note": "Map unit-square boxes into cell.face (font units). face is a uniform scale of the design grid, recentred on the host left-right Hanzi ink, so composed squares keep Hanzi side bearings. Source frame stays glyphs.json#design_grid. tuck insets shared edges (negative = overlap).",
       "tuck": 0.015,
+      "face": [
+        29.94,
+        -90.73,
+        970.18,
+        851.33
+      ],
       "source": "font/rules/babelstone-han/designed.json#cell"
     },
     "pmingliu": {
       "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "note": "Map unit-square boxes into cell.face (font units). face is a uniform scale of the design grid, recentred on the host left-right Hanzi ink, so composed squares keep Hanzi side bearings. Source frame stays glyphs.json#design_grid. tuck insets shared edges (negative = overlap).",
       "tuck": 0.015,
+      "face": [
+        14.67,
+        -163.24,
+        984.05,
+        767.36
+      ],
       "source": "font/rules/pmingliu/designed.json#cell"
     },
     "pmingliu-kage": {
@@ -30,14 +42,26 @@
     },
     "source-han-sans-regular": {
       "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "note": "Map unit-square boxes into cell.face (font units). face is a uniform scale of the design grid, recentred on the host left-right Hanzi ink, so composed squares keep Hanzi side bearings. Source frame stays glyphs.json#design_grid. tuck insets shared edges (negative = overlap).",
       "tuck": 0.015,
+      "face": [
+        32.61,
+        -82.27,
+        966.01,
+        840.65
+      ],
       "source": "font/rules/source-han-sans-regular/designed.json#cell"
     },
     "source-han-serif-regular": {
       "frame": "ideo",
-      "note": "Map unit-square boxes into the host letter-source ink union (ideo_box). Options: ideo | em. tuck insets shared edges (negative = overlap).",
+      "note": "Map unit-square boxes into cell.face (font units). face is a uniform scale of the design grid, recentred on the host left-right Hanzi ink, so composed squares keep Hanzi side bearings. Source frame stays glyphs.json#design_grid. tuck insets shared edges (negative = overlap).",
       "tuck": 0.015,
+      "face": [
+        33.8,
+        -81.25,
+        971.46,
+        842.13
+      ],
       "source": "font/rules/source-han-serif-regular/designed.json#cell"
     }
   },
@@ -83,11 +107,13 @@
         },
         "˝": {
           "x_nudge": 0.0,
-          "y_nudge": 0.02
+          "y_nudge": 0.02,
+          "scale": 1.15
         },
         "ﾞ": {
           "x_nudge": 0.0,
-          "y_nudge": 0.0
+          "y_nudge": 0.0,
+          "scale": 1.15
         }
       },
       "note": "Horizontal squish. Seeded from PMingLiU/Regular.",
@@ -134,11 +160,13 @@
         },
         "˝": {
           "x_nudge": 0.0,
-          "y_nudge": 0.02
+          "y_nudge": 0.02,
+          "scale": 1.25
         },
         "ﾞ": {
           "x_nudge": 0.0,
-          "y_nudge": 0.0
+          "y_nudge": 0.0,
+          "scale": 1.25
         }
       },
       "note": "Horizontal squish. Seeded from PMingLiU/Regular.",
@@ -236,11 +264,13 @@
         },
         "˝": {
           "x_nudge": 0.0,
-          "y_nudge": 0.0
+          "y_nudge": 0.0,
+          "scale": 1.15
         },
         "ﾞ": {
           "x_nudge": 0.0,
-          "y_nudge": 0.0
+          "y_nudge": 0.0,
+          "scale": 1.15
         }
       },
       "note": "Horizontal squish. Seeded from SourceHanSerifTC/Regular.",

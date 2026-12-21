@@ -138,7 +138,7 @@ class TestPlacedConsistency(unittest.TestCase):
 
         from build.compile_real import glyph_bounds
         from build.design_box import resolve_design_box
-        from build.geometry_docs import design_grid_for
+        from build.geometry_docs import cell_face_for
 
         font = TTFont(str(SANS))
         gs = font.getGlyphSet()
@@ -148,7 +148,7 @@ class TestPlacedConsistency(unittest.TestCase):
         # Fall back to ink if the atom has no explicit box (grid is fine too).
         if src is None:
             src = glyph_bounds(gs, name)
-        frame = design_grid_for("source-han-sans-regular")["font"]
+        frame = cell_face_for("source-han-sans-regular")
 
         def draw(pen, _gs=gs, _name=name):
             _gs[_name].draw(pen)

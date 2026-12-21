@@ -9,16 +9,16 @@ then regenerate. Every number below is annotated with its source.
 - Unit square, origin **top-left**, y **down**.
 - `nest(outer, inner) = (ox+ix·ow, oy+iy·oh, iw·ow, ih·oh)`.
 - Composition order: phonetic slots → optional wrap inner → optional FIT; tone in TONE box.
-- Cell frame: unit boxes map into the host ideographic ink box (`cell.frame=ideo`) or typo em.
+- Cell frame: unit boxes map into `cell.face` when declared, otherwise the host ideographic ink box (`cell.frame=ideo`) or typo em.
 
 ## Cell frame (per face)
 
-- **babelstone-han** frame=`ideo` — source `font/rules/babelstone-han/designed.json#cell`
-- **pmingliu** frame=`ideo` — source `font/rules/pmingliu/designed.json#cell`
+- **babelstone-han** frame=`ideo` face=`[29.94, -90.73, 970.18, 851.33]` — source `font/rules/babelstone-han/designed.json#cell`
+- **pmingliu** frame=`ideo` face=`[14.67, -163.24, 984.05, 767.36]` — source `font/rules/pmingliu/designed.json#cell`
 - **pmingliu-kage** frame=`ideo` — source `font/rules/pmingliu-kage/designed.json#cell`
 - **source-han-sans-bold** frame=`ideo` — source `font/rules/source-han-sans-bold/designed.json#cell`
-- **source-han-sans-regular** frame=`ideo` — source `font/rules/source-han-sans-regular/designed.json#cell`
-- **source-han-serif-regular** frame=`ideo` — source `font/rules/source-han-serif-regular/designed.json#cell`
+- **source-han-sans-regular** frame=`ideo` face=`[32.61, -82.27, 966.01, 840.65]` — source `font/rules/source-han-sans-regular/designed.json#cell`
+- **source-han-serif-regular** frame=`ideo` face=`[33.8, -81.25, 971.46, 842.13]` — source `font/rules/source-han-serif-regular/designed.json#cell`
 
 ## Tone (per face)
 

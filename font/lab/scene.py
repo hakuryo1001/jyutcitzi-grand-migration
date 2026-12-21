@@ -37,7 +37,7 @@ from lab.families import (
 from lab.semanophore_compose import pair_allowed_lab, thickness_for_lab
 from build.design_box import resolve_design_box
 from build.geometry_docs import design_box_scope
-from lab.outlines import atom_outline, ideo_for_atoms, load_host
+from lab.outlines import atom_outline, face_for_base, ideo_for_atoms, load_host
 from lab.place import forward_ink, local_to_cell
 
 PKG = Path(__file__).resolve().parents[1]
@@ -622,6 +622,7 @@ def build_scene(
         "toned": toned,
         "tone": p.tone,
         "ideo": list(ideo),
+        "cell_frame": list(face_for_base(base)) if base else list(ideo),
         "fit": list(fit_local),
         "tone_box": list(tone_local),
         "wrap_inner": list(wrap_inner) if wrap_inner else None,
