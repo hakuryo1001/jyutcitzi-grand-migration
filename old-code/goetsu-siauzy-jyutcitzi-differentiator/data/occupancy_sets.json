@@ -1,7 +1,7 @@
 {
   "meta": {
     "description": "Inked PUA occupancy sets for Goetsuese vs Jyutcitzi detection.",
-    "goetsu_font": "/Users/bon/Documents/goetsuese/goetsusioji-mapping/goetsusioji.ttf",
+    "goetsu_font": "/Users/bon/Documents/goetsuese/goetsu-siauzy-mapping/goetsu-siauzy.ttf",
     "jcz_font": "/Users/bon/Documents/goetsuese/goetsu-siauzy-jyutcitzi-differentiator/fonts/JyutcitziWithSourceHanSerifTCRegular.ttf",
     "counts": {
       "goetsu_only": 0,

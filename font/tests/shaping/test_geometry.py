@@ -716,8 +716,40 @@ def build_corpus() -> list[dict]:
             "parity": False,
         }
     )
-    p1 = parse_syllable("baa1", dual=True)[0]
+    p_plain = parse_syllable("baa", dual=True)[0]
     from jczspec.wrap_encode import encode_semanophore
+
+    extra_radical = encode_semanophore("亻", None)
+    for mark, tag in (("\u0302", "circumflex"), ("\u030c", "caron")):
+        cases.append(
+            {
+                "label": f"baa+{tag}/spell",
+                "text": to_johab(p_plain) + mark,
+                "tone": mark,
+                "kind": "spelling",
+                "parity": False,
+            }
+        )
+        cases.append(
+            {
+                "label": f"baa+{tag}/seat",
+                "text": to_johab_commit(p_plain) + mark,
+                "tone": mark,
+                "kind": "seat",
+                "parity": False,
+            }
+        )
+        cases.append(
+            {
+                "label": f"baa+{tag}/wrap",
+                "text": to_johab_commit(p_plain) + mark + "\u200d" + extra_radical,
+                "tone": mark,
+                "kind": "wrap",
+                "parity": False,
+            }
+        )
+
+    p1 = parse_syllable("baa1", dual=True)[0]
 
     # The hanzi scalar is the donor outline. Composition uses the mirror.
     radical = encode_semanophore("亻", None)

@@ -51,7 +51,7 @@ Quit/reopen TextEdit. Squirrel already lists `Jyutcitzi Johab Sans` in [`rime/sq
 
 The installer registers the **user** (and persistent) scope so the four families show under Font Book → User, not only as a session-only registration. **Recovery** if Font Book says “already installed” / Replace is grey after you deleted files by hand: quit Font Book → re-run the installer (or `--uninstall` then install) → do not keep deleting files alone. Clearing `~/Library/Caches/com.apple.FontRegistry` / `atsutil databases -removeUser` helps when ghosts remain.
 
-Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer).
+Example texts: [`examples/`](../examples/). Demo page: `python3 -m http.server 8766` then open `/font/samples/` (loads TTFs from `font/dist/` — no install needed for the explorer). Specials: `/font/samples/specials.html`.
 
 ### PUA collision viewer
 

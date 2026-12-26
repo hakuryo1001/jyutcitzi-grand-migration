@@ -196,8 +196,9 @@ _SKIP_SPLIT_V = frozenset({"eo"})
 # Legacy spacing / PUA tone identities (stable SPUA seat order — do not reorder).
 LEGACY_TONE_ATOMS: tuple[str, ...] = ("¯", "´", "`", "⁼", "˝", "ﾞ", "'", '"')
 
-# Live combining tone marks (Mn / Mc). Drawn with LEGACY_TONE_ATOMS art.
+# Live combining tone marks (Mn / Mc). Digits 1..8 use LEGACY_TONE_ATOMS art.
 # Digits 1..8 → U+0315, U+0301, U+0300, U+0308, U+030B, U+3099, U+0304, U+030E.
+# Circumflex and caron are extra marks. They are not Jyutping digits.
 TONE_ATOMS: tuple[str, ...] = (
     "\u0315",  # 1 combining comma above right
     "\u0301",  # 2 acute
@@ -207,6 +208,8 @@ TONE_ATOMS: tuple[str, ...] = (
     "\u3099",  # 6 combining voiced sound mark
     "\u0304",  # 7 macron
     "\u030e",  # 8 combining double vertical line above
+    "\u0302",  # extra circumflex
+    "\u030c",  # extra caron
 )
 
 # Mn mark → legacy drawing atom (glyph art / SVG names).

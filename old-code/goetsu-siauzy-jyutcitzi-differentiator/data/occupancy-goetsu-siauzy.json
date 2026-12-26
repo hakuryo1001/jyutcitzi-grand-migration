@@ -1,8 +1,8 @@
 {
   "meta": {
     "label": "goetsuese",
-    "font": "/Users/bon/Documents/goetsuese/goetsusioji-mapping/goetsusioji.ttf",
-    "font_name": "goetsusioji.ttf",
+    "font": "/Users/bon/Documents/goetsuese/goetsu-siauzy-mapping/goetsu-siauzy.ttf",
+    "font_name": "goetsu-siauzy.ttf",
     "cmap_pua_count": 1085,
     "ink_pua_count": 1085,
     "empty_mapped_pua": 0,

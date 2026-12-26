@@ -1,10 +1,10 @@
 [submodule "old-code/jyutcitzi-code"]
 	path = old-code/jyutcitzi-code
-	url = https://github.com/cantonese-jyutcitzi/jyutcitzi-code.git
+	url = https://github.com/cantonese-jyutcitzi/jyutcitzi-code-legacy.git
 [submodule "old-code/jyutcitzi-RIME"]
 	path = old-code/jyutcitzi-RIME
-	url = https://github.com/cantonese-jyutcitzi/jyutcitzi-RIME.git
+	url = https://github.com/cantonese-jyutcitzi/jyutcitzi-RIME-legacy.git
 [submodule "old-code/jyutcitzi-transliterate"]
 	path = old-code/jyutcitzi-transliterate
-	url = https://github.com/cantonese-jyutcitzi/jyutcitzi-transliterate.git
+	url = https://github.com/cantonese-jyutcitzi/jyutcitzi-transliterate-legacy.git
 	branch = dev

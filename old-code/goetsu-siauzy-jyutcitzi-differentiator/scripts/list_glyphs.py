@@ -50,7 +50,7 @@ def main() -> int:
     out_dir = args.data_dir or data_dir()
 
     mapping = {
-        "goetsusioji": out_dir / "occupancy-goetsusioji.json",
+        "goetsu-siauzy": out_dir / "occupancy-goetsu-siauzy.json",
         "jyutcitzi": out_dir / "occupancy-jyutcitzi.json",
     }
     for label, src in mapping.items():

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Jyutcitzi Johab — specials</title>
+<style>
+  @font-face {
+    font-family: "JCZJohabSans";
+    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf?v=20261227a") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabSerif";
+    src: url("../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf?v=20261227a") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabPMing";
+    src: url("../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf?v=20261227a") format("truetype");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JCZJohabBabelstone";
+    src: url("../dist/babelstone-han/JyutcitziJohabBabelstone-Regular.ttf?v=20261227a") format("truetype");
+    font-display: block;
+  }
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --line: #e2e2e2;
+    --bg: #f6f4ef;
+    --card: #fffef9;
+    --accent: #0b3d2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 10% 0%, #e8efe8 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 10%, #efe8df 0%, transparent 40%),
+      var(--bg);
+    line-height: 1.45;
+  }
+  main { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+  h1 {
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.35rem;
+    color: var(--accent);
+  }
+  .lede { color: var(--muted); margin: 0 0 1rem; max-width: 48em; }
+  a { color: #0b3d2e; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 0.65rem 0.7rem; vertical-align: middle; }
+  th { text-align: left; font-weight: 600; background: #f3f0e8; }
+  .glyph { font-size: 3.2rem; line-height: 1; }
+  .sans { font-family: "JCZJohabSans", sans-serif; }
+  .serif { font-family: "JCZJohabSerif", serif; }
+  .pming { font-family: "JCZJohabPMing", serif; }
+  .babel { font-family: "JCZJohabBabelstone", serif; }
+  .hex { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; color: var(--muted); }
+  .label { font-size: 1.05rem; }
+  .note { color: var(--muted); font-size: 0.88rem; margin: 1rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reserved specials seats</h1>
+  <p class="lede">
+    <span class="hex">U+10F200</span>–<span class="hex">U+10F203</span> stay reserved for these characters.
+    The seats currently carry no glyphs. The labels are meanings. Ordinary 蟹, 蝦, 啲, 豸, and 龍 keep their host drawings.
+    <a href="index.html">Explorer</a>
+    · <a href="editor.html">Atomic editor</a>
+    · <a href="editions.html">Editions</a>
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Label</th>
+        <th>Sans</th>
+        <th>Serif</th>
+        <th>PMingLiU</th>
+        <th>BabelStone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="hex">U+10F200</td>
+        <td class="label">蟹<br><span class="hex">⿲爿⿱艹田片</span></td>
+        <td class="glyph sans">&#x10F200;</td>
+        <td class="glyph serif">&#x10F200;</td>
+        <td class="glyph pming">&#x10F200;</td>
+        <td class="glyph babel">&#x10F200;</td>
+      </tr>
+      <tr>
+        <td class="hex">U+10F201</td>
+        <td class="label">蝦<br><span class="hex">⿱䒑𳑳</span></td>
+        <td class="glyph sans">&#x10F201;</td>
+        <td class="glyph serif">&#x10F201;</td>
+        <td class="glyph pming">&#x10F201;</td>
+        <td class="glyph babel">&#x10F201;</td>
+      </tr>
+      <tr>
+        <td class="hex">U+10F202</td>
+        <td class="label">啲<br><span class="hex">⿱少𠚤</span></td>
+        <td class="glyph sans">&#x10F202;</td>
+        <td class="glyph serif">&#x10F202;</td>
+        <td class="glyph pming">&#x10F202;</td>
+        <td class="glyph babel">&#x10F202;</td>
+      </tr>
+      <tr>
+        <td class="hex">U+10F203</td>
+        <td class="label">豸 + 龍右<br><span class="hex">one square</span></td>
+        <td class="glyph sans">&#x10F203;</td>
+        <td class="glyph serif">&#x10F203;</td>
+        <td class="glyph pming">&#x10F203;</td>
+        <td class="glyph babel">&#x10F203;</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">
+    Remaining slots <span class="hex">U+10F204</span>–<span class="hex">U+10F3FF</span> stay reserved and unmapped.
+    Circumflex and caron are extra tone marks in the same TONE box as digits 1–8:
+    <span class="glyph sans">a&#x0302; a&#x030c;</span>
+  </p>
+</main>
+</body>
+</html>

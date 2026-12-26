@@ -109,7 +109,7 @@ def main() -> int:
     goetsu_only, jcz_only, both_ink = load_occupancy_sets(occupancy_path)
     goetsu_only_s, jcz_only_s, both_s = set(goetsu_only), set(jcz_only), set(both_ink)
 
-    goetsu_glyphs = json.loads((out_dir / "glyphs-goetsusioji.json").read_text(encoding="utf-8"))["glyphs"]
+    goetsu_glyphs = json.loads((out_dir / "glyphs-goetsu-siauzy.json").read_text(encoding="utf-8"))["glyphs"]
     jcz_glyphs = json.loads((out_dir / "glyphs-jyutcitzi.json").read_text(encoding="utf-8"))["glyphs"]
 
     goetsu_report = classify_inventory(

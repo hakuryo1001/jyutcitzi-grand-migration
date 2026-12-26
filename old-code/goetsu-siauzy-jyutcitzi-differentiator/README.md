@@ -6,13 +6,13 @@ Runtime detection does **not** load the fonts. Analysis scripts scan the fonts o
 
 ## Findings (from these two fonts)
 
-| | Goetsusioji | JyutcitziWithSourceHanSerifTCRegular |
+| | Goetsu Siauzy | JyutcitziWithSourceHanSerifTCRegular |
 |---|---|---|
 | Inked PUA | 1085 | 35667 |
 | `U+F021–U+F545` | 1085 ink, **232 empty** | **1317/1317 filled** |
 | Exclusive PUA | **0** | 34582 |
 
-Jyutcitzi occupies every Goetsuese slot that has ink, plus the 232 holes Goetsusioji leaves (grid columns 26–31, e.g. `U+F03E`), plus `U+E000–EFFF`, `U+F546–F8FF`, and SPUA-A (`U+F0000+`).
+Jyutcitzi occupies every Goetsuese slot that has ink, plus the 232 holes Goetsu Siauzy leaves (grid columns 26–31, e.g. `U+F03E`), plus `U+E000–EFFF`, `U+F546–F8FF`, and SPUA-A (`U+F0000+`).
 
 So:
 
@@ -31,7 +31,7 @@ pip install -e ".[dev]"
 
 Fonts are read-only inputs:
 
-- `fonts/goetsusioji.ttf` — Goetsu TTF is an external input, not shipped here (place it at this path when analysing)
+- `fonts/goetsu-siauzy.ttf` — Goetsu TTF is an external input, not shipped here (place it at this path when analysing)
 - `fonts/JyutcitziWithSourceHanSerifTCRegular.ttf`
 
 ```bash

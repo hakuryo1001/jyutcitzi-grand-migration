@@ -22,10 +22,14 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 PKG = Path(__file__).resolve().parents[1]
+REPO = PKG.parent
 if str(PKG) not in sys.path:
     sys.path.insert(0, str(PKG))
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
 
 from build.budget import CAP, RESERVE
+from jczspec.encoding import specials_range
 
 TARGET_UPM = 1000
 ITERATION_MARK = 0x3005
@@ -143,8 +147,9 @@ def merge_host(font: TTFont, donor_path: Path, *, label: str = "") -> dict:
         pending: list[tuple[int, str]] = []
         seen: dict[str, int] = {}
         reserved = 0
+        special_lo, special_hi = specials_range()
         for cp, src_name in donor_cmap.items():
-            if cp in owned:
+            if cp in owned or special_lo <= cp <= special_hi:
                 reserved += 1
                 continue
             if not src_name or src_name == ".notdef":

@@ -79,6 +79,15 @@ def letter_range() -> tuple[int, int]:
     return span("letters")
 
 
+def specials_range() -> tuple[int, int]:
+    return span("specials")
+
+
+def unassigned_range() -> tuple[int, int]:
+    row = load_encoding()["unassigned"]
+    return _hex(row["start"]), _hex(row["end"])
+
+
 def joiner_cp() -> int:
     return _hex(load_encoding()["letters"]["joiner"])
 
@@ -151,6 +160,20 @@ def _validate(data: dict) -> None:
     letter_lo, letter_hi = next(image for name, image in reserved if name == "letters")
     if not letter_lo <= joiner <= letter_hi:
         raise ValueError("joiner is outside the letter block")
+
+    unassigned = data.get("unassigned")
+    if unassigned:
+        free = (_hex(unassigned["start"]), _hex(unassigned["end"]))
+        if free[1] < free[0]:
+            raise ValueError("unassigned span ends before it starts")
+        for name, image in reserved:
+            if _overlap(free, image):
+                raise ValueError(f"unassigned span overlaps reserved span {name}")
+        for block, image in images:
+            if _overlap(free, image):
+                raise ValueError(f"unassigned span overlaps mirror row {block}")
+        if _overlap(free, spill):
+            raise ValueError("unassigned span overlaps spill pool")
 
     if not data.get("ladder"):
         raise ValueError("the x-ladder is empty")

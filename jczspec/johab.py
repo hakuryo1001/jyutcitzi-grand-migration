@@ -14,6 +14,7 @@ from .inventory import (
     TONE_DRAW_ATOM,
     TONE_MN_FROM_LEGACY,
     UNARY_MARK,
+    tone_draw_atom,
 )
 from .parse import SyllableParse
 
@@ -364,7 +365,7 @@ def _payload_from_table(table: dict[str, int]) -> dict:
             "cp": ord(mn),
             "cp_hex": hex(ord(mn)),
             "name": f"jcz.T.{ord(mn):04X}",
-            "draw": TONE_DRAW_ATOM[mn],
+            "draw": tone_draw_atom(mn),
             "note": "live combining tone mark (Mn)",
         }
         for mn in TONE_ATOMS

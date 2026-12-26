@@ -1,6 +1,6 @@
 {
-  "edition": 2,
-  "note": "Normative private-use allocation for Jyutcitzi, edition 2. BMP private use is unused, so goetsu-siauzy (U+F021–U+F545) is never touched. Formula rows, reserved spans, the spill pool, the letter block, and the x-ladder live here. Edition 2 adds the radical selector pair in radical_selectors.json. Code loads this file; it does not hard-code the numbers.",
+  "edition": 3,
+  "note": "Normative private-use allocation for Jyutcitzi, edition 3. BMP private use is unused, so goetsu-siauzy (U+F021–U+F545) is never touched. Formula rows, reserved spans, the spill pool, the letter block, and the x-ladder live here. Edition 2 adds the radical selector pair in radical_selectors.json. Edition 3 reserves U+10F200–U+10F3FF for specially designed characters. Code loads this file; it does not hard-code the numbers.",
   "selectors": {
     "start": "0xE0100",
     "count": 240,
@@ -40,6 +40,12 @@
       "start": "0x10F100",
       "end": "0x10F1FF",
       "note": "Reserved for a future word-scope and compound-semanophore grammar. Nothing emits these."
+    },
+    {
+      "name": "specials",
+      "start": "0x10F200",
+      "end": "0x10F3FF",
+      "note": "Specially designed characters. 512 slots. Append-only. Never a mirror. Does not override ordinary Unicode hanzi. Assignments live in spec/specials.json."
     }
   ],
   "spill": {
@@ -57,7 +63,7 @@
     "note": "Plane 15 left free for formula rows of Unicode blocks added after edition 1."
   },
   "unassigned": {
-    "start": "0x10F200",
+    "start": "0x10F400",
     "end": "0x10FFFD",
     "note": "Not allocated."
   },

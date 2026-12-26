@@ -1,6 +1,6 @@
 @font-face {
-  font-family: Goetsusioji;
-  src: url("../fonts/goetsusioji.ttf") format("truetype");
+  font-family: Goetsu Siauzy;
+  src: url("../fonts/goetsu-siauzy.ttf") format("truetype");
   font-display: block;
 }
 
@@ -128,7 +128,7 @@ input[type="search"] {
 
 #preview.goetsu,
 .grid.goetsu .glyph {
-  font-family: Goetsusioji, serif;
+  font-family: Goetsu Siauzy, serif;
 }
 
 #preview.jcz,
@@ -137,7 +137,7 @@ input[type="search"] {
 }
 
 .grid.both .glyph-a {
-  font-family: Goetsusioji, serif;
+  font-family: Goetsu Siauzy, serif;
 }
 
 .grid.both .glyph-b {
@@ -151,7 +151,7 @@ input[type="search"] {
 }
 
 #preview.both .glyph-a {
-  font-family: Goetsusioji, serif;
+  font-family: Goetsu Siauzy, serif;
 }
 
 #preview.both .glyph-b {

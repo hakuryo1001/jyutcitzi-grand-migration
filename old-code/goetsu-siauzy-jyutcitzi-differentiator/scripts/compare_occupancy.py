@@ -61,10 +61,10 @@ def overlap_html(goetsu: dict, jcz: dict, comparison: dict, out_path: Path) -> N
 <meta charset="utf-8"/>
 <title>Goetsuese vs Jyutcitzi PUA overlap U+F021–U+F545</title>
 <style>
-  @font-face {{ font-family: Goetsusioji; src: url("{goetsu_font}"); }}
+  @font-face {{ font-family: Goetsu Siauzy; src: url("{goetsu_font}"); }}
   @font-face {{ font-family: Jyutcitzi; src: url("{jcz_font}"); }}
   body {{ font-family: sans-serif; margin: 1.5rem; }}
-  td.g {{ font-family: Goetsusioji, serif; font-size: 28px; }}
+  td.g {{ font-family: Goetsu Siauzy, serif; font-size: 28px; }}
   td.j {{ font-family: Jyutcitzi, serif; font-size: 28px; }}
   tr.both {{ background: #eee; }}
   tr.goetsu {{ background: #e8f4e8; }}
@@ -81,7 +81,7 @@ def overlap_html(goetsu: dict, jcz: dict, comparison: dict, out_path: Path) -> N
 jcz_only={comparison["meta"]["goetsuese_band"]["jcz_only"]}
 both={comparison["meta"]["goetsuese_band"]["both_ink"]}</p>
 <table>
-<thead><tr><th>cp</th><th>Goetsusioji</th><th>Jyutcitzi</th><th>status</th></tr></thead>
+<thead><tr><th>cp</th><th>Goetsu Siauzy</th><th>Jyutcitzi</th><th>status</th></tr></thead>
 <tbody>
 {"".join(rows)}
 </tbody>
@@ -98,7 +98,7 @@ def main() -> int:
     args = parser.parse_args()
     out_dir = args.data_dir or data_dir()
 
-    goetsu = load_json(out_dir / "occupancy-goetsusioji.json")
+    goetsu = load_json(out_dir / "occupancy-goetsu-siauzy.json")
     jcz = load_json(out_dir / "occupancy-jyutcitzi.json")
     comparison = compare_occupancy(goetsu, jcz)
 

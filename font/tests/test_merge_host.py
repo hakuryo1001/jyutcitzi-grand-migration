@@ -201,6 +201,28 @@ class MergeHostTest(unittest.TestCase):
         again = claim_letter_scalars(johab, ["止", "亾"])
         self.assertEqual(again, [])
 
+    def test_specials_span_stays_unmapped(self) -> None:
+        johab = _face(
+            1000,
+            {".notdef": _empty(), "space": _empty()},
+            {0x20: "space"},
+            {".notdef": 0, "space": 1000},
+        )
+        donor = _face(
+            1000,
+            {".notdef": _empty(), "uniSpecial": _square(1000), "uni6F22": _square(1000)},
+            {0x10F200: "uniSpecial", 0x6F22: "uni6F22"},
+            {".notdef": 0, "uniSpecial": 1000, "uni6F22": 1000},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "donor.ttf"
+            donor.save(str(path))
+            report = merge_host(johab, path, label="specials")
+        self.assertFalse(report["skipped"])
+        cmap = johab.getBestCmap() or {}
+        self.assertNotIn(0x10F200, cmap)
+        self.assertEqual(cmap[0x6F22], "hz.u6F22")
+
     def test_coverage_bits_follow_the_merge(self) -> None:
         font = _face(
             1000,

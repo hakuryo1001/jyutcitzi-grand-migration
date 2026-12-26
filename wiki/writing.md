@@ -2,7 +2,7 @@
 
 This is the writing system and the input method: what a composed Jyutcitzi square is, and what text the input method commits. How a font turns that text into one square — the composition decisions, the tradeoffs, and what they cost a later fontmaker — is [architecture.md](architecture.md).
 
-The orthography itself, including the spatial cases, lives in the root [README](../README.md) and in [encoding.md](encoding.md). The private-use numbers live in [`spec/encoding.json`](../spec/encoding.json), edition 2.
+The orthography itself, including the spatial cases, lives in the root [README](../README.md) and in [encoding.md](encoding.md). The private-use numbers live in [`spec/encoding.json`](../spec/encoding.json), edition 3.
 
 ## The writing system
 
@@ -44,7 +44,7 @@ A picture and a private-use seat are not the recipe. Copying text out of the sys
 | --- | --- | --- |
 | Closed-set phonetic | One seat at `U+10B000+` (`to_johab_commit`) | Eight shapes: `c`, `[v]`, `[vc]`, `c[v]`, `c[vc]`, `c[v]c`, `[v]c`, `[vc]c`. Backspace deletes the syllable in one keypress. The seat expands under `ccmp` to letters plus the joiner |
 | Unseated phonetic | The first letter, then one continuation selector per later letter (`U+E0102`–`U+E014F`), then the tone | The other 27 shapes, including `cc`, `ccc[v]`, `cc[v]c`, `cc[v]cc`, `ccc[v]ccc`. Letters joined by `U+10F056` draw one square and delete one letter at a time, because a private-use base does not join a grapheme. The selectors extend the first letter. `U+200D` stays a cmap alias of the joiner for text that already contains it |
-| Tone | A Unicode combining mark after the phonetic and before a radical pair | Eight marks, digits 1–8. Tone does not multiply the seat table. The marks sit after the variation selectors, which are combining class 0, so normalization does not pull the tone forward |
+| Tone | A Unicode combining mark after the phonetic and before a radical pair | Eight Cantonese marks, digits 1–8, plus circumflex `U+0302` and caron `U+030C`. Tone does not multiply the seat table. The marks sit after the variation selectors, which are combining class 0, so normalization does not pull the tone forward |
 | Semanophore | Two ideographic variation selectors after the phonetic ([`spec/radical_selectors.json`](../spec/radical_selectors.json)) | The pair names the radical. Its slot and thickness stay the rule in [`data/semanophores/all.json`](../data/semanophores/all.json). Encoding a different slot is refused. The font rewrites the pair to the joiner plus the radical glyph |
 | Linear candidate | The hanzi letters and a combining tone, with no joiner, no ⺍, and no mirror. One radical, the real character, at the front or the end of the whole string | The mundane register. It is ordinary Unicode. The side is character order, from the radical's slot |
 
@@ -87,7 +87,8 @@ Plane 16
   U+10E000–U+10EFFF spill pool, append-only. Edition 1 started empty. 𬀷 is U+10E000, 𮥶 is U+10E001, and 𫧇 is U+10E002
   U+10F000–U+10F0FF letters, unary mark, legacy tone aliases, joiner
   U+10F100–U+10F1FF reserved controls, nothing emits them
-  U+10F200–U+10FFFD unassigned
+  U+10F200–U+10F3FF specials, specially designed characters
+  U+10F400–U+10FFFD unassigned
 ```
 
 A mirror is `base + (codepoint − block start)` for the radical's Unicode block. `亻` is `U+F73E6`. A radical from a block with no row, or whose formula address falls in a reserved span, takes the next codepoint in the spill pool. The pool is there so Ext-C and later blocks remain admissible without inventing a second numbering scheme after the fact.
@@ -97,6 +98,8 @@ Seats sit at `U+10B000` so the Ext-B row can occupy `U+100000`–`U+10A6DF` with
 Letter codepoints are frozen in [`spec/letters.json`](../spec/letters.json), read by `jczspec.johab` rather than computed from dictionary order. Reordering the inventory used to renumber every later letter. A new letter is appended after the joiner `U+10F056`, inside `U+10F000`–`U+10F0FF`. Renumbering a letter would invalidate every document already written.
 
 `U+10F100`–`U+10F1FF` is reserved for a word-scope and compound-semanophore grammar (a radical attached to a whole word, or a semanophore built from several atoms). Edition 1 does not define those marks. Reserving the block now means the spill pool and the letter block cannot grow into them.
+
+`U+10F200`–`U+10F3FF` holds specially designed characters. Assignments are append-only in [`spec/specials.json`](../spec/specials.json). A special never overrides an ordinary Unicode hanzi: 蟹, 蝦, 啲, 豸, and 龍 keep their host drawings. `U+10F200`–`U+10F203` stay reserved for those four characters and currently ship with no glyphs.
 
 ## Input
 

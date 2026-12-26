@@ -6,7 +6,7 @@ Old jyutcitzi fonts packed precomposed syllables into BMP PUA (`U+E000`) and SPU
 
 ## Findings (three fonts)
 
-| | Goetsusioji | Old Jyutcitzi | New Jyutcitzi (precomposed SPUA-B) |
+| | Goetsu Siauzy | Old Jyutcitzi | New Jyutcitzi (precomposed SPUA-B) |
 |---|---|---|---|
 | Inked PUA | 1085 | 35667 | ~35559 |
 | `U+F021–U+F545` | 1085 ink, **232 empty** | **1317/1317 filled** | **0** (band left free) |
@@ -17,7 +17,7 @@ Old jyutcitzi fonts packed precomposed syllables into BMP PUA (`U+E000`) and SPU
 
 | File | Role |
 | --- | --- |
-| `occupancy-goetsusioji.json` | Inked PUA set for goetsu-siauzy |
+| `occupancy-goetsu-siauzy.json` | Inked PUA set for goetsu-siauzy |
 | `occupancy_sets.json` | Compared sets including `jcz_new` |
 | `occupancy-comparison.json` | Summary comparison |
 

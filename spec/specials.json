@@ -1,0 +1,33 @@
+{
+  "block": {
+    "start": "0x10F200",
+    "end": "0x10F3FF",
+    "note": "Append-only specially designed characters. These code points are not ordinary Unicode hanzi."
+  },
+  "assignments": [
+    {
+      "cp": "0x10F200",
+      "label": "蟹",
+      "ids": "⿲爿⿱艹田片",
+      "note": "Reserved seat. Semantic label only. Does not replace U+87F9. No glyph is shipped yet."
+    },
+    {
+      "cp": "0x10F201",
+      "label": "蝦",
+      "ids": "⿱䒑〔龍の右〕",
+      "note": "Reserved seat. Semantic label only. Does not replace U+8766. No glyph is shipped yet."
+    },
+    {
+      "cp": "0x10F202",
+      "label": "啲",
+      "ids": "⿱少々",
+      "note": "Reserved seat. Semantic label only. Does not replace U+5572. No glyph is shipped yet."
+    },
+    {
+      "cp": "0x10F203",
+      "label": "豸+龍右",
+      "ids": "⿱豸〔龍の右〕",
+      "note": "Reserved seat. One square. Does not replace U+8C78 or U+9F8D. No glyph is shipped yet."
+    }
+  ]
+}

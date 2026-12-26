@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dump PUA occupancy (cmap + ink) for Goetsusioji and Jyutcitzi fonts."""
+"""Dump PUA occupancy (cmap + ink) for Goetsu Siauzy and Jyutcitzi fonts."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from goetsu_jcz_detect.occupancy import extract_occupancy, occupancy_summary
-from goetsu_jcz_detect.paths import data_dir, goetsusioji_font, jyutcitzi_font
+from goetsu_jcz_detect.paths import data_dir, goetsu_siauzy_font, jyutcitzi_font
 
 
 def dump_json(path: Path, payload: dict) -> None:
@@ -32,12 +32,12 @@ def main() -> int:
     args = parser.parse_args()
 
     out_dir = args.out_dir or data_dir()
-    goetsu_path = args.goetsu_font or goetsusioji_font()
+    goetsu_path = args.goetsu_font or goetsu_siauzy_font()
     jcz_path = args.jcz_font or jyutcitzi_font()
 
     print(f"Scanning {goetsu_path} ...")
     goetsu = extract_occupancy(goetsu_path, label="goetsuese")
-    goetsu_out = out_dir / "occupancy-goetsusioji.json"
+    goetsu_out = out_dir / "occupancy-goetsu-siauzy.json"
     dump_json(goetsu_out, goetsu)
     print(occupancy_summary(goetsu))
     print(f"Wrote {goetsu_out}")

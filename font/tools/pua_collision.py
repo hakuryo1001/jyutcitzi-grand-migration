@@ -42,11 +42,11 @@ FACES = (
 )
 
 GOETSU_CANDIDATES = (
-    Path("/Users/bon/Documents/goetsuese/goetsusioji-mapping/goetsusioji.ttf"),
-    Path("/Users/bon/Documents/goetsuese/goetsu-siauzy-jyutcitzi-differentiator/fonts/goetsusioji.ttf"),
-    Path("/Users/bon/Documents/goetsuese/goetsusioji-reference/goetsusioji.ttf"),
-    Path("/Users/bon/Documents/fonts/goetsusioji.ttf"),
-    Path("/Users/bon/Documents/latex-books/fonts/goetsusioji.ttf"),
+    Path("/Users/bon/Documents/goetsuese/goetsu-siauzy-mapping/goetsu-siauzy.ttf"),
+    Path("/Users/bon/Documents/goetsuese/goetsu-siauzy-jyutcitzi-differentiator/fonts/goetsu-siauzy.ttf"),
+    Path("/Users/bon/Documents/goetsuese/goetsu-siauzy-reference/goetsu-siauzy.ttf"),
+    Path("/Users/bon/Documents/fonts/goetsu-siauzy.ttf"),
+    Path("/Users/bon/Documents/latex-books/fonts/goetsu-siauzy.ttf"),
 )
 
 
@@ -72,6 +72,10 @@ def bucket(cp: int) -> str:
         return "spill"
     if 0x10F000 <= cp <= 0x10F0FF:
         return "letters"
+    if 0x10F100 <= cp <= 0x10F1FF:
+        return "controls"
+    if 0x10F200 <= cp <= 0x10F3FF:
+        return "specials"
     if 0x100000 <= cp <= 0x10FFFD:
         return "spua_b_other"
     return "other_pua"
@@ -415,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--goetsu", type=Path, default=None, help="goetsusioji.ttf")
+    parser.add_argument("--goetsu", type=Path, default=None, help="goetsu-siauzy.ttf")
     parser.add_argument("--host-babelstone", type=Path, default=None)
     parser.add_argument("--no-serve", action="store_true", help="print the report and exit")
     parser.add_argument("--no-open", action="store_true", help="do not open a browser")
@@ -434,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
     payload, fonts = build_payload(goetsu, list(FACES), host)
     print(report(payload))
     if goetsu is None:
-        print("Pass --goetsu /path/to/goetsusioji.ttf to include that face.", file=sys.stderr)
+        print("Pass --goetsu /path/to/goetsu-siauzy.ttf to include that face.", file=sys.stderr)
     if args.no_serve:
         return 0
     missing = [name for name in ("index.html", "app.js", "style.css") if not (VIEW_DIR / name).is_file()]

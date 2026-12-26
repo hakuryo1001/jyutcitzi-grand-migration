@@ -1,7 +1,7 @@
 """Classify text as Goetsuese vs Jyutcitzi from PUA occupancy.
 
 Jyutcitzi-sure codepoints are those inked in the Jyutcitzi font and empty in
-Goetsusioji: band holes in U+F021–F545, U+E000–EFFF, U+F000–F020, U+F546–F8FF,
+Goetsu Siauzy: band holes in U+F021–F545, U+E000–EFFF, U+F000–F020, U+F546–F8FF,
 and SPUA-A.
 
 Rules:

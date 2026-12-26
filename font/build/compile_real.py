@@ -23,6 +23,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 PKG = Path(__file__).resolve().parents[1]
 REPO = PKG.parent
 sys.path.insert(0, str(PKG))
+sys.path.insert(0, str(REPO))
 
 from build.make_fea import generate_fea, atom_tag, var_name, sem_var
 from build.gen_variants import variants_for_inventory
@@ -54,6 +55,7 @@ from jczspec.inventory import (
     UNARY_MARK,
     tone_draw_atom,
 )
+from jczspec.encoding import specials_range
 from jczspec.johab import JCZ_JOINER_ZWJ_CP, dedicated_joiner_cp, letter_cp
 
 UPM, ASC, DESC = 1000, 880, -120
@@ -646,6 +648,24 @@ def tone_mark_glyph(cp: int) -> object:
             pen.lineTo((cx + 30, cy + 30))
             pen.lineTo((cx + 30, cy - 30))
             pen.closePath()
+    elif ch == "\u0302":
+        # One joined circumflex. Two separate arms left a gap at the peak.
+        pen.moveTo((610, 740))
+        pen.lineTo((750, 890))
+        pen.lineTo((890, 740))
+        pen.lineTo((835, 740))
+        pen.lineTo((750, 830))
+        pen.lineTo((665, 740))
+        pen.closePath()
+    elif ch == "\u030c":
+        # One joined caron. Two separate arms left a gap at the point.
+        pen.moveTo((610, 890))
+        pen.lineTo((750, 740))
+        pen.lineTo((890, 890))
+        pen.lineTo((835, 890))
+        pen.lineTo((750, 800))
+        pen.lineTo((665, 890))
+        pen.closePath()
     else:
         # generic tick
         pen.moveTo((800, 700))
@@ -1256,6 +1276,29 @@ def find_slot_override(
     return None
 
 
+def install_special_glyphs(glyphs, adv, order, cmap, cell_frame) -> int:
+    """Keep assigned specials reserved and unmapped.
+
+    The seats stay in ``spec/specials.json``. No outline is installed, so the
+    four code points draw nothing until a later design is added. Ordinary
+    hanzi scalars stay free for the donor.
+    """
+    spec_path = REPO / "spec" / "specials.json"
+    if not spec_path.is_file():
+        return 0
+    data = json.loads(spec_path.read_text(encoding="utf-8"))
+    lo, hi = specials_range()
+    for row in data.get("assignments") or []:
+        cp = int(str(row["cp"]), 16)
+        if not lo <= cp <= hi:
+            raise RuntimeError(f"special {row['cp']} is outside the specials span")
+        if cp in cmap:
+            raise RuntimeError(
+                f"special U+{cp:04X} is already mapped to {cmap[cp]}"
+            )
+    return 0
+
+
 def compile_real(
     sl: dict,
     letter_source: Path,
@@ -1770,6 +1813,8 @@ def compile_real(
             adv[name] = 0
             order.append(name)
         cmap[mark] = name
+
+    install_special_glyphs(glyphs, adv, order, cmap, cell_frame)
 
     fea = generate_fea(
         sl["consonants"], sl["finals"], sl["semanophores"],

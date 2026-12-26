@@ -17,6 +17,7 @@ from jczspec.inventory import (
     CONS_LETTERS,
     FINALS,
     INITIAL_MODE,
+    TONE_ATOMS,
     TONES_HORIZONTAL,
     UNARY_MARK,
     V_FINALS,
@@ -130,6 +131,17 @@ def inventory_payload() -> dict:
             "cp": ord(atom),
             "char": atom,
         })
+    extra_labels = {"\u0302": "^", "\u030c": "ˇ"}
+    for atom in TONE_ATOMS:
+        if atom in extra_labels:
+            tones.append({
+                "digit": extra_labels[atom],
+                "atom": atom,
+                "roman": extra_labels[atom],
+                "role": "T",
+                "cp": ord(atom),
+                "char": atom,
+            })
     return {
         "joiner": JCZ_JOINER,
         "unary_mark": {

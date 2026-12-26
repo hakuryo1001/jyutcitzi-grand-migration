@@ -32,6 +32,10 @@ class PuaCollisionTest(unittest.TestCase):
         self.assertEqual(bucket(0xF732B), "spua_a_mirrors")
         self.assertEqual(bucket(0x10B000), "seats")
         self.assertEqual(bucket(0x10F000), "letters")
+        self.assertEqual(bucket(0x10F100), "controls")
+        self.assertEqual(bucket(0x10F200), "specials")
+        self.assertEqual(bucket(0x10F3FF), "specials")
+        self.assertEqual(bucket(0x10F400), "spua_b_other")
 
     def test_blocks_merge_runs(self):
         self.assertEqual(blocks([1, 2, 3, 5, 8, 9]), [[1, 3], [5, 5], [8, 9]])

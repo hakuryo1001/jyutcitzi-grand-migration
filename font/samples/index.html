@@ -7,22 +7,22 @@
 <style>
   @font-face {
     font-family: "JCZJohabSans";
-    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf?v=20261219a") format("truetype");
+    src: url("../dist/source-han-sans-regular/JyutcitziJohabSans-Regular.ttf?v=20261227b") format("truetype");
     font-display: block;
   }
   @font-face {
     font-family: "JCZJohabSerif";
-    src: url("../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf?v=20261219a") format("truetype");
+    src: url("../dist/source-han-serif-regular/JyutcitziJohabSerif-Regular.ttf?v=20261227b") format("truetype");
     font-display: block;
   }
   @font-face {
     font-family: "JCZJohabPMing";
-    src: url("../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf?v=20261219a") format("truetype");
+    src: url("../dist/pmingliu/JyutcitziJohabPmingliu-Regular.ttf?v=20261227b") format("truetype");
     font-display: block;
   }
   @font-face {
     font-family: "JCZJohabBabelstone";
-    src: url("../dist/babelstone-han/JyutcitziJohabBabelstone-Regular.ttf?v=20261219a") format("truetype");
+    src: url("../dist/babelstone-han/JyutcitziJohabBabelstone-Regular.ttf?v=20261227b") format("truetype");
     font-display: block;
   }
   :root {
@@ -291,6 +291,7 @@
       Tick slots, letters, wraps, and radicals on the right. Each cell is the dist font.
       <a href="editor.html">Atomic editor</a> — caret moves by square; clipboard is the stored spelling (a johab commit, or older joiner text).
       <a href="editions.html">Editions</a> — one commit in the old specimen and in shipping Sans.
+      <a href="specials.html">Specials</a> — the four reserved seats at U+10F200–U+10F203.
     </p>
     <div class="panel">
       <div class="row-controls">
@@ -423,6 +424,7 @@ async function main() {
   const $ = (id) => document.getElementById(id);
 
   const explorer = new LabExplorer(inv, { onChange: () => render() });
+  explorer.selectedTones = new Set(["\u0302", "\u030c"]);
 
   function applyFace() {
     const fam = facePick.value;

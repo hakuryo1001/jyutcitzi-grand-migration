@@ -8,9 +8,9 @@ These are real git submodules (see [`.gitmodules`](../.gitmodules)). Detached HE
 
 | Path | Remote |
 | --- | --- |
-| [`jyutcitzi-code/`](jyutcitzi-code/) | https://github.com/cantonese-jyutcitzi/jyutcitzi-code.git |
-| [`jyutcitzi-RIME/`](jyutcitzi-RIME/) | https://github.com/cantonese-jyutcitzi/jyutcitzi-RIME.git |
-| [`jyutcitzi-transliterate/`](jyutcitzi-transliterate/) | https://github.com/cantonese-jyutcitzi/jyutcitzi-transliterate.git (`branch = dev` in `.gitmodules`) |
+| [`jyutcitzi-code/`](jyutcitzi-code/) | https://github.com/cantonese-jyutcitzi/jyutcitzi-code-legacy.git |
+| [`jyutcitzi-RIME/`](jyutcitzi-RIME/) | https://github.com/cantonese-jyutcitzi/jyutcitzi-RIME-legacy.git |
+| [`jyutcitzi-transliterate/`](jyutcitzi-transliterate/) | https://github.com/cantonese-jyutcitzi/jyutcitzi-transliterate-legacy.git (`branch = dev` in `.gitmodules`) |
 
 After clone:
 

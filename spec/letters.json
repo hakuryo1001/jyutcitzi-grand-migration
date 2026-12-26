@@ -11,7 +11,9 @@
     "0x30b",
     "0x3099",
     "0x304",
-    "0x30e"
+    "0x30e",
+    "0x302",
+    "0x30c"
   ],
   "letters": [
     {
@@ -782,6 +784,24 @@
       "cp_hex": "0x30e",
       "name": "jcz.T.030E",
       "draw": "⁼",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "̂",
+      "role": "T",
+      "cp": 770,
+      "cp_hex": "0x302",
+      "name": "jcz.T.0302",
+      "draw": "̂",
+      "note": "live combining tone mark (Mn)"
+    },
+    {
+      "atom": "̌",
+      "role": "T",
+      "cp": 780,
+      "cp_hex": "0x30c",
+      "name": "jcz.T.030C",
+      "draw": "̌",
       "note": "live combining tone mark (Mn)"
     }
   ]

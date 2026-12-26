@@ -21,19 +21,19 @@ def data_dir() -> Path:
     return path
 
 
-def goetsusioji_font() -> Path:
+def goetsu_siauzy_font() -> Path:
     root = repo_root()
     parent = root.parent
     candidates = [
-        parent / "goetsusioji-mapping" / "goetsusioji.ttf",
-        parent / "goetsusioji-reference" / "goetsusioji.ttf",
-        root / "fonts" / "goetsusioji.ttf",
+        parent / "goetsu-siauzy-mapping" / "goetsu-siauzy.ttf",
+        parent / "goetsu-siauzy-reference" / "goetsu-siauzy.ttf",
+        root / "fonts" / "goetsu-siauzy.ttf",
     ]
     for path in candidates:
         if path.is_file():
             return path
     raise FileNotFoundError(
-        "goetsusioji.ttf not found (looked in goetsusioji-mapping and goetsusioji-reference)"
+        "goetsu-siauzy.ttf not found (looked in goetsu-siauzy-mapping and goetsu-siauzy-reference)"
     )
 
 
@@ -45,7 +45,7 @@ def jyutcitzi_font() -> Path:
 
 
 def goetsuese_mapping_json() -> Path:
-    path = repo_root().parent / "goetsusioji-mapping" / "mapping" / "goetsuese-mapping.json"
+    path = repo_root().parent / "goetsu-siauzy-mapping" / "mapping" / "goetsuese-mapping.json"
     if not path.is_file():
         raise FileNotFoundError(f"goetsuese-mapping.json not found: {path}")
     return path
