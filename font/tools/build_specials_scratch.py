@@ -27,6 +27,7 @@ from build.compile_real import load_svg_glyph  # noqa: E402
 from build.compose_radical import _extract_draw, _fit_uniform  # noqa: E402
 from build.geometry_docs import cell_face_for  # noqa: E402
 from build.sources import resolve_letter_source  # noqa: E402
+from build.stroke_comp import compensate_stems  # noqa: E402
 
 SCRATCH = REPO / "data" / "specials" / "scratch.json"
 UPM = 1000
@@ -285,12 +286,20 @@ def _place(draw, ink, slot_font, part: dict, ttpen, cell=None) -> None:
             tdx + dx * (box[2] - box[0]),
             tdy + dy * (box[3] - box[1]),
         )
-    thicken = float(part.get("thicken_x") or 0.0)
-    offsets = (0.0,) if thicken == 0.0 else (-thicken, 0.0, thicken)
-    xx, xy, yx, yy, tdx, tdy = transform
-    for ox in offsets:
-        shifted = Transform(xx, xy, yx, yy, tdx + ox * (box[2] - box[0]), tdy)
-        draw(TransformPen(Cu2QuPen(ttpen, max_err=1.0), shifted))
+    temp = TTGlyphPen(None)
+    draw(TransformPen(Cu2QuPen(temp, max_err=1.0), transform))
+    glyph = temp.glyph()
+    thicken_x = float(part.get("thicken_x") or 0.0)
+    thicken_y = float(part.get("thicken_y") or 0.0)
+    if thicken_x or thicken_y:
+        # thicken_* is the extra stem width as a fraction of the cell.
+        # compensate_stems takes a per-side push, so split the total in half.
+        glyph = compensate_stems(
+            glyph,
+            thicken_x * (box[2] - box[0]) / 2.0,
+            thicken_y * (box[3] - box[1]) / 2.0,
+        )
+    glyph.draw(ttpen, None)
 
 
 def _split_ltr(slot, parts, gap: float):

@@ -36,8 +36,8 @@
           "gap": 0.030,
           "parts": [
             { "extract": { "char": "牆", "cuts": ["left"] }, "share": 0.333, "fit": "height" },
-            { "char": "苗", "share": 0.334, "fit": "fill", "thicken_x": 0.016 },
-            { "extract": { "char": "㸞", "cuts": ["right"], "font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf" }, "share": 0.333, "fit": "y", "scale_x": 0.58, "thicken_x": 0.008 }
+            { "char": "苗", "share": 0.334, "fit": "fill", "thicken_x": 0.045 },
+            { "extract": { "char": "㸞", "cuts": ["right"], "font": "old-code/jyutcitzi-code/font/fonts/SourceHanSansHWHC/Regular/SourceHanSansHWHC-Regular.otf" }, "share": 0.333, "fit": "y", "scale_x": 0.58, "thicken_x": 0.026 }
           ]
         },
         "serif": {
@@ -45,8 +45,8 @@
           "gap": 0.030,
           "parts": [
             { "extract": { "char": "牆", "cuts": ["left"] }, "share": 0.333, "fit": "y", "scale_x": 0.90 },
-            { "char": "苗", "share": 0.334, "fit": "fill", "thicken_x": 0.014 },
-            { "op": "svg", "svg": "data/specials/svg/10F200-serif-pian.svg", "share": 0.333, "fit": "y", "scale_x": 0.53, "thicken_x": 0.007 }
+            { "char": "苗", "share": 0.334, "fit": "fill", "thicken_x": 0.036 },
+            { "op": "svg", "svg": "data/specials/svg/10F200-serif-pian.svg", "share": 0.333, "fit": "y", "scale_x": 0.53, "thicken_x": 0.024 }
           ]
         },
         "pmingliu": {
@@ -54,8 +54,8 @@
           "gap": 0.030,
           "parts": [
             { "extract": { "char": "牆", "cuts": ["left"] }, "share": 0.333, "fit": "height", "dy": 0.082 },
-            { "char": "苗", "share": 0.334, "fit": "fill", "dy": 0.082, "thicken_x": 0.014 },
-            { "extract": { "char": "㸞", "cuts": ["right"] }, "share": 0.333, "fit": "y", "scale_x": 0.61, "dy": 0.082, "thicken_x": 0.006 }
+            { "char": "苗", "share": 0.334, "fit": "fill", "dy": 0.082, "thicken_x": 0.034 },
+            { "extract": { "char": "㸞", "cuts": ["right"] }, "share": 0.333, "fit": "y", "scale_x": 0.61, "dy": 0.082, "thicken_x": 0.020 }
           ]
         },
         "babelstone": { "op": "svg", "svg": "data/specials/svg/10F200.svg", "fit": "uniform" }
@@ -105,7 +105,7 @@
           "gap": 0.008,
           "parts": [
             { "char": "少", "share": 0.45, "fit": "fill", "align": "bottom", "scale": 0.97, "scale_x": 0.98 },
-            { "char": "々", "share": 0.54, "fit": "fill", "align": "top" }
+            { "char": "々", "share": 0.54, "fit": "fill", "align": "top", "scale_x": 0.90 }
           ]
         },
         "serif": {
@@ -113,7 +113,7 @@
           "gap": 0.008,
           "parts": [
             { "char": "少", "share": 0.45, "fit": "fill", "align": "bottom", "scale": 0.97, "scale_x": 0.98 },
-            { "char": "々", "share": 0.54, "fit": "fill", "align": "top" }
+            { "char": "々", "share": 0.54, "fit": "fill", "align": "top", "scale_x": 0.90 }
           ]
         },
         "pmingliu": {
@@ -121,7 +121,7 @@
           "gap": 0.008,
           "parts": [
             { "char": "少", "share": 0.45, "fit": "fill", "align": "bottom", "scale": 0.97, "scale_x": 0.98 },
-            { "char": "々", "share": 0.54, "fit": "fill", "align": "top" }
+            { "char": "々", "share": 0.54, "fit": "fill", "align": "top", "scale_x": 0.90 }
           ]
         },
         "babelstone": { "op": "svg", "svg": "data/specials/svg/10F202-trace.svg", "fit": "uniform" }
