@@ -136,6 +136,10 @@ local function translate(input, seg, env)
   if stem == "" then
     return
   end
+  -- Cantonese IME offers tones 1–6. Digits 7 and 8 are not Cantonese tones.
+  if n_v > 6 or stem:match("[78]$") then
+    return
+  end
 
   local start_pos, end_pos = seg.start, seg._end
   local ids_mode = env.ids_mode
@@ -179,7 +183,7 @@ local function translate(input, seg, env)
   local tone_lo, tone_hi = nil, nil
   if n_v > 0 then
     tone_lo = n_v
-    tone_hi = 8
+    tone_hi = 6
     if tone_lo > tone_hi then
       return
     end

@@ -53,8 +53,8 @@ The menu is the **exact** syllable typed (no 1-/2-letter abbrev, no prefix compl
 | Keys | Candidates (then linear, then honzi) |
 | --- | --- |
 | `sdw` | toneless composed `sdw` |
-| `sdwv` / `sdwvv` | composed tones 1–8 / 2–8 |
+| `sdwv` / `sdwvv` | composed tones 1–6 / 2–6 |
 | `sdwx` | s-left wraps, then composed, then linear with each s-left radical as a full glyph in front |
-| `sdwxv` / `sdwvx` | composed tones 1–8, then those wraps with those tones |
+| `sdwxv` / `sdwvx` | composed tones 1–6, then those wraps with those tones |
 
-`v` is the only tone key: **N** `v`s means tones **N–8**. `x` is the semanophore selector only (no tone). Linear jyutcitzi is always last among jyutcitzi; a selected family adds each radical as one full glyph before or after the letters, then the bare linear row. `ei'ai'i'samx` is that linear span for the whole apostrophe-joined string. Imported hanzi from `jyut6ping3` stay after that. Dual parses (e.g. `sdwenfs`) stay inside the composed tier. Requires the current johab face (cmap14 for alternate wrap slots).
+`v` is the only tone key: **N** `v`s means tones **N–6**. `x` is the semanophore selector only (no tone). Linear jyutcitzi is always last among jyutcitzi; a selected family adds each radical as one full glyph before or after the letters, then the bare linear row. `ei'ai'i'samx` is that linear span for the whole apostrophe-joined string. Imported hanzi from `jyut6ping3` stay after that. Dual parses (e.g. `sdwenfs`) stay inside the composed tier. Requires the current johab face (cmap14 for alternate wrap slots).

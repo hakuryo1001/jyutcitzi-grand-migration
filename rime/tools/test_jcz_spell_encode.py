@@ -140,10 +140,10 @@ class SpellEncodeFixturesTest(unittest.TestCase):
         self.assertEqual(expect[3], "s-bottom")
 
     def test_tone_window(self) -> None:
-        # N v's → tones N..8
-        for n_v in range(1, 9):
-            lo, hi = n_v, 8
-            self.assertEqual(list(range(lo, hi + 1)), list(range(n_v, 9)))
+        # N v's → tones N..6
+        for n_v in range(1, 7):
+            lo, hi = n_v, 6
+            self.assertEqual(list(range(lo, hi + 1)), list(range(n_v, 7)))
 
     def test_lua_encoder_against_fixtures(self) -> None:
         lua = shutil.which("lua") or shutil.which("luajit")

@@ -34,6 +34,7 @@ PYTHONPATH=font python font/samples/build_samples.py
 | --- | --- |
 | `index.html` | Lab pick column (slots, letters, wrap, radicals); cells are the dist font |
 | `specials.html` | The four reserved specials seats at `U+10F200`–`U+10F203` on all four faces |
+| `specials-scratch.html` | Throwaway scratch fonts for iterating those four drawings. Rebuild with `PYTHONPATH=font python font/tools/build_specials_scratch.py` |
 | `editions.html` | One IME commit in the old specimen and in shipping Sans |
 | `demo-data.json` | Explorer payload (inventory + curated cases) |
 | `cmp-three-faces.png` | Sans / Serif / PMingLiU strip |

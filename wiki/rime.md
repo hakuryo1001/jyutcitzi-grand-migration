@@ -35,20 +35,20 @@ Live IME joiner is the dedicated SPUA seat (`jcz.J`). `U+200D` stays a cmap alia
 
 ## Menu order
 
-`v` is the only tone key. **N** `v`s means tones **N–8** (tone N first). No `v` means no tone marks. **N** `x`s pick wrap family **N** in `data/semanophores/all.json` order. `q` is not a tone. What is on top is exactly the syllable typed (`sdw` is the `sdw` block, not a longer word that starts with those letters). No prefix completion, no 1- or 2-letter abbreviation.
+`v` is the only tone key. **N** `v`s means tones **N–6** (tone N first). No `v` means no tone marks. **N** `x`s pick wrap family **N** in `data/semanophores/all.json` order. `q` is not a tone. What is on top is exactly the syllable typed (`sdw` is the `sdw` block, not a longer word that starts with those letters). No prefix completion, no 1- or 2-letter abbreviation.
 
 Rows in [`rime/jcz_johab.favourites.dict.yaml`](../rime/jcz_johab.favourites.dict.yaml) whose code is those exact keys sit in front of the tiers below. A code may be several syllables written together, and each row is one spelling of that code. `gigat` is the first: the bare seats for `gi` and `gat`, those seats with 言, then the linear spelling 言丩子言丩乜. File order is menu order. Both schemas use it.
 
 | Keys | Order |
 | --- | --- |
 | `sdw` | toneless composed (classical dual first), then linear, then honzi |
-| `sdwv` | composed tones 1–8 (classical dual of tone N first), then linear, then honzi |
-| `sdwvv` | composed tones 2–8 (classical dual of tone 2 first), then linear, then honzi |
+| `sdwv` | composed tones 1–6 (classical dual of tone N first), then linear, then honzi |
+| `sdwvv` | composed tones 2–6 (classical dual of tone 2 first), then linear, then honzi |
 | `sdwx` | **s-left** wraps of the classical dual, other wraps, composed, linear, honzi |
 | `sdwxx` | **s-right** wraps of the classical dual, other wraps, composed, linear, honzi |
 | `sdwxxxx` | **s-bottom** wraps of the classical dual, other wraps, composed, linear, honzi |
-| `sdwxv` / `sdwvx` | s-left wraps of the classical dual (tones 1–8), other wraps, composed, linear, honzi |
-| `sdwxxv` / `sdwvxx` | s-right wraps of the classical dual (tones 1–8), other wraps, composed, linear, honzi |
+| `sdwxv` / `sdwvx` | s-left wraps of the classical dual (tones 1–6), other wraps, composed, linear, honzi |
+| `sdwxxv` / `sdwvxx` | s-right wraps of the classical dual (tones 1–6), other wraps, composed, linear, honzi |
 
 `x` ladder (family index = number of `x`s; more `x`s than families → no wrap tier):
 
@@ -79,7 +79,7 @@ Tiers, when the keys call for them:
 
 1. Favourites whose code is the exact keys (`jcz_favourites`).
 2. Composed jyutcitzi with semanophore (only when `1 ≤ n_x ≤ #families`). Classical-dual wraps first.
-3. Composed jyutcitzi (toneless, or tones N–8 once `v` is typed). Classical dual first.
+3. Composed jyutcitzi (toneless, or tones N–6 once `v` is typed). Classical dual first.
 4. Linear jyutcitzi — always, toneless, after the composed tiers. When `1 ≤ n_x ≤ #families`, each radical of that family is a full glyph on the family's side, then the bare linear row. More `x`s than families leaves the bare linear row only.
 5. Honzi — always last.
 

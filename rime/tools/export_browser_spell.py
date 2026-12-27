@@ -148,7 +148,9 @@ def _append_linear(body: str, family: dict | None, seen: set[str], out: list[str
 def menu_texts(raw: str, payload: dict) -> list[str]:
     """Candidate commit strings in jcz_spell yield order. No honzi."""
     stem, n_x, n_v = split_suffix(raw)
-    if not stem or n_v > 8:
+    if not stem or n_v > 6:
+        return []
+    if stem[-1] in "78":
         return []
     families = payload["wrapFamilies"]
     family = families[n_x - 1] if 1 <= n_x <= len(families) else None
@@ -191,7 +193,7 @@ def menu_texts(raw: str, payload: dict) -> list[str]:
         for parse in parses:
             emit(parse)
     else:
-        for tone in range(n_v, 9):
+        for tone in range(n_v, 7):
             mark = tone_mark(str(tone))
             for parse in parses:
                 emit(replace(parse, tone=mark))
